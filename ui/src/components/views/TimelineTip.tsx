@@ -1,3 +1,4 @@
+import { spellDescription, useSpellDetails } from '../auras/auraSpellDescriptions';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { TimelineItem } from '../../api/types';
 import { spellIcon } from '../../icons';
@@ -47,8 +48,12 @@ export function TipCard({ id, tip, tipText, onClose }: { id: string; tip: Tip; t
   const close = useRef<HTMLButtonElement>(null);
   const [top, setTop] = useState(tip.y + OFFSET_PX);
   const at = itemTime(tip.item);
+  const isAura = tip.item.kind === 'aura';
+  const details = useSpellDetails(tipText.spellId, undefined, isAura ? 'aura' : 'spell');
+  const description = spellDescription(details, isAura);
+  const facts = details.online?.facts;
 
-  useLayoutEffect(() => setTop(cardTop(card.current, tip.y)), [tip]);
+  useLayoutEffect(() => setTop(cardTop(card.current, tip.y)), [tip, description, facts]);
 
   useEffect(() => {
     if (tip.pinned && tip.keyboard) close.current?.focus();
@@ -68,6 +73,12 @@ export function TipCard({ id, tip, tipText, onClose }: { id: string; tip: Tip; t
           </button>
         )}
       </div>
+      {description && <p className="hud-aura-tip-description">{description}</p>}
+      {facts && facts.length > 0 && (
+        <div className="hud-aura-tip-facts">
+          {facts.map(fact => <span key={fact}>{fact}</span>)}
+        </div>
+      )}
       <dl className="tl-tip-grid">
         <dt className="cap">{t('tl.tip.what')}</dt>
         <dd>{tipText.what}</dd>

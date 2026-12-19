@@ -9,13 +9,24 @@
   z-index: 10;
   top: calc(100% + 6px);
   right: 0;
-  min-width: 280px;
+  width: min(280px, calc(100vw - 32px));
   margin: 0;
   padding: 6px;
   list-style: none;
   background: var(--panel-raised);
   border: 1px solid var(--line-strong);
   border-radius: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .compare-list {
+    animation: compare-open 150ms ease-out;
+  }
+  .compare-option {
+    transition: background-color 150ms ease;
+  }
+  @keyframes compare-open {
+    from { opacity: 0; transform: translateY(-3px); }
+  }
 }
 .compare-option {
   width: 100%;
@@ -37,7 +48,7 @@
 /* Pull comparison: pull cards, the over-time plots and the deaths of both pulls. */
 .cmp-pulls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 12px;
 }
 .cmp-pull {
@@ -45,7 +56,22 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
+  border-inline-start: 3px solid var(--cmp-side);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--cmp-side) 16%, transparent), transparent 72%), var(--panel);
 }
+.cmp-pull > .h2 { color: var(--cmp-side-text); }
+.cmp-pull-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px 10px;
+  margin-inline-start: auto;
+}
+.cmp-pull-details .num { color: var(--cmp-side-text); font-weight: 650; }
+.cmp-side-a { --cmp-side: var(--pull-a); }
+.cmp-side-b { --cmp-side: var(--pull-b); }
+.cmp-side-a,
+.cmp-side-b { --cmp-side-text: color-mix(in srgb, var(--cmp-side) 78%, var(--text)); }
 .cmp-swatch {
   display: inline-block;
   width: 12px;
@@ -60,11 +86,74 @@
   background: var(--pull-b);
 }
 .legend-pull-a::before {
-  background: var(--pull-a);
+  border-block-start: 2px solid var(--pull-a);
 }
 .legend-pull-b::before {
-  background: var(--pull-b);
+  border-block-start: 2px dashed var(--pull-b);
 }
+.cmp-chart .legend li::before {
+  width: 18px;
+  height: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.cmp-table :is(th, td) { padding-block: 8px; }
+.cmp-summary-table { table-layout: fixed; }
+.cmp-summary-table thead th:first-child { width: 31%; }
+.cmp-table thead th {
+  background: var(--tile);
+  border-bottom: 1px solid var(--line);
+}
+.cmp-table :is(.cmp-side-a, .cmp-side-b) {
+  color: var(--cmp-side-text);
+  background: color-mix(in srgb, var(--cmp-side) 6%, transparent);
+}
+.cmp-table thead :is(.cmp-side-a, .cmp-side-b) {
+  background: color-mix(in srgb, var(--cmp-side) 15%, var(--panel));
+  border-bottom-color: var(--cmp-side);
+}
+.cmp-table thead .cmp-side-b { border-bottom-style: dashed; }
+.cmp-table .cmp-difference {
+  border-inline-start: 1px solid var(--line);
+  background: color-mix(in srgb, var(--text) 3%, transparent);
+}
+.cmp-table tbody tr:nth-child(even) { background: color-mix(in srgb, var(--text) 2%, transparent); }
+.cmp-table tbody tr:hover { background: var(--hover-soft); }
+.cmp-table .cmp-metric-start { border-inline-start: 1px solid var(--line); }
+.cmp-delta {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 5ch;
+  padding: 1px 6px;
+  border-radius: 5px;
+  color: var(--cmp-delta-tone, var(--muted));
+  font-weight: 650;
+  white-space: nowrap;
+}
+.cmp-delta:not([data-direction='flat']) {
+  --cmp-delta-tone: var(--kill-text);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.cmp-delta[data-tone='gain'] { --cmp-delta-tone: var(--support-text); }
+.cmp-delta[data-tone='loss'] { --cmp-delta-tone: var(--death); }
+.cmp-delta:not([data-direction='flat'])::before {
+  content: '';
+  border-inline: 3px solid transparent;
+  border-block-end: 5px solid currentColor;
+}
+.cmp-delta[data-direction='down']::before { transform: rotate(180deg); }
+.cmp-death-count {
+  display: inline-block;
+  min-width: 2ch;
+  padding-inline: 5px;
+  text-align: center;
+  color: var(--death);
+  background: var(--death-tint);
+  border-radius: 5px;
+}
+.cmp-death-zero { color: var(--muted); }
 .cmp-plot {
   position: relative;
   height: 110px;
@@ -97,30 +186,87 @@
   stroke-dasharray: 6 4;
 }
 .cmp-dps-a {
-  fill: color-mix(in srgb, var(--pull-a) 30%, transparent);
+  fill: color-mix(in srgb, var(--pull-a) 19%, transparent);
+  stroke: var(--pull-a);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
 }
 .cmp-dps-b {
-  fill: color-mix(in srgb, var(--pull-b) 30%, transparent);
+  fill: color-mix(in srgb, var(--pull-b) 19%, transparent);
   /* Dashed like B's HP line, so the areas differ by more than colour. */
   stroke: var(--pull-b);
-  stroke-width: 1;
+  stroke-width: 1.5;
   stroke-dasharray: 6 4;
   vector-effect: non-scaling-stroke;
 }
 .cmp-deaths {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 0 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 12px;
   padding: 0 16px 14px;
 }
+.cmp-death-column {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-block-start: 2px solid var(--cmp-side);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--cmp-side) 5%, transparent);
+}
+.cmp-death-column.cmp-side-b { border-block-start-style: dashed; }
 .cmp-deaths .h3 {
   margin: 0 0 8px;
+  color: var(--cmp-side-text);
 }
 .cmp-death {
   display: grid;
-  grid-template-columns: 52px minmax(90px, 1fr) minmax(140px, 2fr);
+  grid-template-columns: 52px minmax(0, 1fr) minmax(0, 2fr);
   gap: 10px;
   align-items: start;
   padding: 8px 0;
   border-top: 1px solid var(--line-soft);
+}
+.cmp-players { container: compared-players / inline-size; }
+@container compared-players (width < 680px) {
+  .cmp-players table,
+  .cmp-players tbody {
+    display: block;
+  }
+  .cmp-players thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .cmp-players tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 12px;
+    padding: 10px 14px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .cmp-players tbody th {
+    grid-column: 1 / -1;
+  }
+  .cmp-players tbody th,
+  .cmp-players tbody td {
+    padding: 0;
+    border: 0;
+  }
+  .cmp-players td[data-label] {
+    display: flex;
+    gap: 6px;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 3px 6px;
+    border: 0;
+    border-radius: 4px;
+  }
+  .cmp-players td.cmp-difference { grid-column: 1 / -1; }
+  .cmp-players td[data-label]::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font: 11px var(--font-text);
+    text-align: left;
+  }
 }

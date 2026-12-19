@@ -1,0 +1,44 @@
+.wcl-fields {
+  display: grid;
+  gap: .6rem;
+}
+.wcl-fields label {
+  display: grid;
+  gap: .25rem;
+}
+.wcl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .5rem;
+}
+.wcl-actions label {
+  display: grid;
+  flex: 1 1 15rem;
+  gap: .25rem;
+}
+.wcl-actions input,
+.wcl-actions select,
+.wcl-fields input {
+  min-width: 0;
+}
+.wcl-event-table {
+  max-height: 45vh;
+  overflow: auto;
+  margin-block: .5rem;
+}
+.wcl-event-table table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.wcl-event-table td,
+.wcl-event-table th {
+  padding: .35rem .5rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+.wcl-event-table td:first-child,
+.wcl-event-table td:last-child {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

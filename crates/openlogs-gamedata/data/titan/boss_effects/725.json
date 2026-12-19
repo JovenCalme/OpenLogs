@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "encounter_id": 725,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Meteor Slash 45150 uses SpellRadius 24 (65 yd) and 120 degrees. Logged wind-up is 994–1021 ms across 29 matched cast pairs. The 40-second aura applies increased fire damage and is distinct from the one-time frontal strike.",
+  "effects": [
+    {
+      "spell_ids": [45150],
+      "name": "流星猛击",
+      "trigger": "cast_start",
+      "anchor": "caster_at_cast",
+      "radius_yd": 65,
+      "shape": {
+        "type": "cone",
+        "angle_deg": 120,
+        "direction": "caster_facing_during_cast"
+      },
+      "duration": {
+        "type": "until_cast_end"
+      },
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [45150]
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

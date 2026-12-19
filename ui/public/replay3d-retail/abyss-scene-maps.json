@@ -1,0 +1,11 @@
+{
+  "maps": [
+    {"instanceId":3004,"uiMapId":2606,"encounters":[3470],"mesh":"abyss-room-nekzali","texture":"abyss-room-nekzali","minGroundZ":-6,"directory":"replay3d-retail"},
+    {"instanceId":3004,"uiMapId":2608,"encounters":[3455],"mesh":"abyss-room-vashnik","texture":"abyss-room-vashnik","directory":"replay3d-retail"},
+    {"instanceId":3004,"uiMapId":2609,"encounters":[3497],"mesh":"abyss-room-explorers","texture":"abyss-room-explorers","directory":"replay3d-retail"},
+    {"instanceId":3004,"uiMapId":2609,"encounters":[3420],"mesh":"abyss-room-sszorak","texture":"abyss-room-sszorak","directory":"replay3d-retail"},
+    {"instanceId":3004,"uiMapId":2607,"encounters":[3421],"mesh":"abyss-room-twin-fangs","texture":"abyss-room-twin-fangs","directory":"replay3d-retail"},
+    {"instanceId":3004,"uiMapId":2610,"encounters":[3429],"mesh":"abyss-room-coiled-altar","texture":"abyss-room-coiled-altar","directory":"replay3d-retail"},
+    {"instanceId":3004,"uiMapId":2610,"encounters":[3492],"mesh":"abyss-room-ulatek","texture":"abyss-room-ulatek","directory":"replay3d-retail"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "encounter_id": 744,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. SpellEffect 62533 triggers the destination frost impact 62297 with a 10 yd radius. The December log has five cast-success positions from emitter NPC 33212 and one matched direct hit at 2.622 yd about 3737 ms later. The projection uses the frozen cast position only when the source logs an impact in the correlation window. Later victim damage ticks are the resulting debuff.",
+  "effects": [
+    {
+      "spell_ids": [62533], "name": "霍迪尔之怒",
+      "trigger": "cast", "anchor": "caster_at_cast", "radius_yd": 10,
+      "duration": { "type": "until_impact", "max_ms": 5000 },
+      "evidence": { "aura_ids": [], "hit_ids": [62297] },
+      "kind": "harmful", "category": "boss_mechanic",
+      "approximate": true
+    }
+  ]
+}

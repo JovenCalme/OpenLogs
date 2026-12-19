@@ -1,13 +1,13 @@
 import { readStored, writeStored } from './storage';
 
-export type ThemeName = 'slate' | 'bark';
+export const THEMES = ['linear', 'apple', 'wise', 'nvidia', 'kraken', 'voltagent', 'ferrari', 'slate', 'bark'] as const;
+export type ThemeName = (typeof THEMES)[number];
 /** What the user picked; `system` follows the OS colour scheme. */
 export type ThemeMode = 'system' | 'light' | 'dark';
 type ResolvedMode = 'light' | 'dark';
 
-export const THEMES: readonly ThemeName[] = ['slate', 'bark'];
 export const THEME_MODES: readonly ThemeMode[] = ['system', 'light', 'dark'];
-const DEFAULT_THEME: ThemeName = 'slate';
+const DEFAULT_THEME = THEMES[0];
 const DEFAULT_THEME_MODE: ThemeMode = 'dark';
 
 const THEME_KEY = 'theme';

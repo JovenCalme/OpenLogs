@@ -1,0 +1,262 @@
+{
+  "1853": {
+    "mesh": "model-5e45a7fd3ed2",
+    "texture": "skin-11070",
+    "size": 3.037
+  },
+  "9196": {
+    "mesh": "model-6fea2b93b648",
+    "texture": "skin-11565",
+    "size": 7.793
+  },
+  "9236": {
+    "mesh": "model-eab701d3d849",
+    "texture": "skin-9732",
+    "size": 2.879
+  },
+  "9237": {
+    "mesh": "model-45a9f1c3dbee",
+    "texture": "skin-9733",
+    "size": 3.353
+  },
+  "9568": {
+    "mesh": "model-10b557e736cf",
+    "texture": "skin-8711",
+    "size": 6.733
+  },
+  "9736": {
+    "mesh": "model-3ba58e4a9ca1",
+    "texture": "skin-9738",
+    "size": 2.776
+  },
+  "9816": {
+    "mesh": "model-1f98d2cff64a",
+    "texture": "skin-143803",
+    "size": 2.516
+  },
+  "10220": {
+    "mesh": "model-9d61b380ba4e",
+    "texture": "skin-9567",
+    "size": 3.747
+  },
+  "10264": {
+    "mesh": "model-10b557e736cf",
+    "texture": "skin-9581",
+    "size": 5.891
+  },
+  "10268": {
+    "mesh": "model-9d61b380ba4e",
+    "texture": "skin-9564",
+    "size": 5.62
+  },
+  "10339": {
+    "mesh": "model-05bcef04473e",
+    "texture": "skin-9806",
+    "size": 8.215
+  },
+  "10393": {
+    "mesh": "model-f6629a610b55",
+    "texture": "skin-2606",
+    "size": 3.423
+  },
+  "10429": {
+    "mesh": "model-ec5550ae8ad5",
+    "texture": "skin-9778",
+    "size": 2.776
+  },
+  "10430": {
+    "mesh": "model-a3314f6bbda9",
+    "texture": "skin-10193",
+    "size": 14.169
+  },
+  "10432": {
+    "mesh": "model-f6629a610b55",
+    "texture": "skin-2606",
+    "size": 3.423
+  },
+  "10433": {
+    "mesh": "model-7a816c3e3f09",
+    "texture": "skin-10248",
+    "size": 2.994
+  },
+  "10435": {
+    "mesh": "model-af4599897ae3",
+    "texture": "skin-10433",
+    "size": 3.251
+  },
+  "10436": {
+    "mesh": "model-1e6d647f83f0",
+    "texture": "skin-10698",
+    "size": 5.062
+  },
+  "10437": {
+    "mesh": "model-b27894acee40",
+    "texture": "skin-9793",
+    "size": 4.643
+  },
+  "10438": {
+    "mesh": "model-659439497775",
+    "texture": "skin-10546",
+    "size": 2.025
+  },
+  "10439": {
+    "mesh": "model-aa355fc5c489",
+    "texture": "skin-12818",
+    "size": 7.015
+  },
+  "10440": {
+    "mesh": "model-511840f3d9b3",
+    "texture": "skin-10729",
+    "size": 4.599
+  },
+  "10502": {
+    "mesh": "model-76f94a2a6a75",
+    "texture": "skin-11835",
+    "size": 2.386
+  },
+  "10503": {
+    "mesh": "model-d86217bec4e5",
+    "texture": "skin-11073",
+    "size": 2.386
+  },
+  "10504": {
+    "mesh": "model-50677c93cf45",
+    "texture": "skin-11072",
+    "size": 3.543
+  },
+  "10505": {
+    "mesh": "model-3003176b90b1",
+    "texture": "skin-11069",
+    "size": 1.981
+  },
+  "10506": {
+    "mesh": "model-cc4131659d72",
+    "texture": "skin-143673",
+    "size": 3.878
+  },
+  "10507": {
+    "mesh": "model-af4599897ae3",
+    "texture": "skin-10433",
+    "size": 3.251
+  },
+  "10508": {
+    "mesh": "model-78eb27396d8a",
+    "texture": "skin-7919",
+    "size": 6.041
+  },
+  "10516": {
+    "mesh": "model-76049abde190",
+    "texture": "skin-10771",
+    "size": 3.049
+  },
+  "10558": {
+    "mesh": "model-64e649b4bdd3",
+    "texture": "skin-10482",
+    "size": 2.025
+  },
+  "10584": {
+    "mesh": "model-6fea2b93b648",
+    "texture": "skin-11583",
+    "size": 8.235
+  },
+  "10596": {
+    "mesh": "model-e6b58674e3fa",
+    "texture": "skin-9929",
+    "size": 3.431
+  },
+  "10808": {
+    "mesh": "model-d660b6ae295f",
+    "texture": "skin-571",
+    "size": 3.242
+  },
+  "10809": {
+    "mesh": "model-cc4131659d72",
+    "texture": "skin-7856",
+    "size": 5.041
+  },
+  "10811": {
+    "mesh": "model-a7ec5ee1a482",
+    "texture": "skin-10544",
+    "size": 2.025
+  },
+  "10812": {
+    "mesh": "model-6295efde861d",
+    "texture": "skin-10545",
+    "size": 2.025
+  },
+  "10813": {
+    "mesh": "model-355119677781",
+    "texture": "skin-10691",
+    "size": 9.658
+  },
+  "10899": {
+    "mesh": "model-4214e1374dd3",
+    "texture": "skin-10222",
+    "size": 3.007
+  },
+  "10901": {
+    "mesh": "model-2ff786b15e61",
+    "texture": "skin-11492",
+    "size": 3.738
+  },
+  "10997": {
+    "mesh": "model-6295efde861d",
+    "texture": "skin-10674",
+    "size": 2.025
+  },
+  "11032": {
+    "mesh": "model-0f56676993c1",
+    "texture": "skin-10458",
+    "size": 2.025
+  },
+  "11058": {
+    "mesh": "model-17ab108288df",
+    "texture": "skin-10475",
+    "size": 2.303
+  },
+  "11120": {
+    "mesh": "model-1549f213b4e1",
+    "texture": "skin-10637",
+    "size": 2.025
+  },
+  "11121": {
+    "mesh": "model-a50f90bf6550",
+    "texture": "skin-775",
+    "size": 3.249
+  },
+  "11143": {
+    "mesh": "model-5b343eabd311",
+    "texture": "skin-10669",
+    "size": 2.43
+  },
+  "11261": {
+    "mesh": "model-0f56676993c1",
+    "texture": "skin-10901",
+    "size": 2.025
+  },
+  "11622": {
+    "mesh": "model-ff612275ae4c",
+    "texture": "skin-12073",
+    "size": 3.73
+  },
+  "16042": {
+    "mesh": "model-f107101eaa55",
+    "texture": "skin-14308",
+    "size": 10.462
+  },
+  "16080": {
+    "mesh": "model-bdde4c3d39f2",
+    "texture": "skin-15997",
+    "size": 3.635
+  },
+  "16102": {
+    "mesh": "model-56fc42f31708",
+    "texture": "skin-16003",
+    "size": 2.764
+  },
+  "16118": {
+    "mesh": "model-08ff94c4090f",
+    "texture": "skin-16020",
+    "size": 8.878
+  }
+}

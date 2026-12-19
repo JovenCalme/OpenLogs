@@ -124,6 +124,9 @@ fn a_run_is_indexed_with_its_key_its_roster_and_its_prelude() {
                 talent_set: None,
                 snapshot: None,
                 bear_form: false,
+                forever_flask: None,
+                forever_timed_buffs: Vec::new(),
+                forever_raid_buffs: Vec::new(),
             },
             RosterEntry {
                 guid: "Player-4101-77D4A765".into(),
@@ -132,6 +135,9 @@ fn a_run_is_indexed_with_its_key_its_roster_and_its_prelude() {
                 talent_set: None,
                 snapshot: None,
                 bear_form: false,
+                forever_flask: None,
+                forever_timed_buffs: Vec::new(),
+                forever_raid_buffs: Vec::new(),
             },
         ]
     );

@@ -1,4 +1,5 @@
 import type { Breakdown, DamageReport, PlayerDamage } from '../../api/types';
+import { formatAmount } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
 import { useApp } from '../../store';
 import { useAugExtras } from './augExtras';
@@ -13,7 +14,10 @@ const damageSplit = (p: PlayerDamage) => p;
  */
 export function DamageDoneTab({ report, breakdown }: { report: DamageReport; breakdown: Breakdown }) {
   const aug = useAugExtras(report, breakdown, 'damage', damageSplit);
-  const singleSource = useApp((s) => s.scope.source.length === 1);
+  const scope = useApp((s) => s.scope);
+  const singleSource = scope.source.length === 1;
+  const vehicleDamage = scope.perspective === 'friendly' && !scope.source.length && !scope.target.length && !scope.ability.length
+    ? report.raidVehicleDamage ?? 0 : 0;
   return (
     <BreakdownPanel
       tab="damage"
@@ -22,6 +26,7 @@ export function DamageDoneTab({ report, breakdown }: { report: DamageReport; bre
       unit={t('report.dps')}
       extraColumns={[...(singleSource ? hitColumns(true) : [castsColumn()]), ...aug.deltaColumns]}
       {...aug.panel}
+      hint={vehicleDamage > 0 ? t('report.raidVehicleDamage', { amount: formatAmount(vehicleDamage) }) : undefined}
     />
   );
 }

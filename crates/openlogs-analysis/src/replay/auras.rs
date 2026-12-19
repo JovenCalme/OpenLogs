@@ -1,11 +1,14 @@
 use std::collections::HashMap;
 
-use openlogs_gamedata::{CooldownCategory, Curated, EnemyDebuffKind, SpellClasses};
+use openlogs_gamedata::{
+    ConsumableEvent, CooldownCategory, CooldownSpell, Curated, EnemyDebuffKind, SpellClasses,
+};
 
 use crate::actors::ActorId;
 use crate::auras::AuraInterval;
 use crate::fight::{AuraAction, AuraType, EventKind, Fight, SpellId};
 use crate::replay::units::{Roster, UnitKind};
+use crate::usage::{consumable_kind, consumables_for, major_buff};
 
 /// Raid frame priorities after the curated list's (lower is shown first).
 const HOSTILE_DEBUFF: u8 = 10;
@@ -163,14 +166,21 @@ fn raid_frame(
     if target_spec.is_some_and(|spec| curated.defensive(spell, spec).is_some()) {
         return Some(PERSONAL_DEFENSIVE);
     }
-    let caster_spec = fight
-        .actors
-        .credited_player(interval.source)
-        .and_then(|player| fight.actors.get(player).spec_id);
-    curated
-        .cooldown(spell, caster_spec)
-        .filter(|cooldown| cooldown.category == CooldownCategory::RaidDefensive)
-        .map(|_| RAID_DEFENSIVE)
+    major_aura(fight, curated, interval).and_then(|cooldown| match cooldown.category {
+        CooldownCategory::PersonalDefensive => Some(PERSONAL_DEFENSIVE),
+        CooldownCategory::RaidDefensive => Some(RAID_DEFENSIVE),
+        _ => None,
+    })
+}
+
+fn major_aura<'a>(
+    fight: &Fight,
+    curated: &'a Curated,
+    interval: &AuraInterval,
+) -> Option<&'a CooldownSpell> {
+    let player = fight.actors.credited_player(interval.source)?;
+    let spec = fight.actors.get(player).spec_id;
+    major_buff(fight, curated, interval.spell, spec)
 }
 
 fn category(
@@ -187,9 +197,13 @@ fn category(
     );
     let player_on_enemy = enemy_held && fight.actors.credited_player(interval.source).is_some();
     let no_class_spell = spell_classes.is_loaded() && !spell_classes.is_class_spell(spell);
-    if interval.applier_against_raid(fight)
-        || (no_class_spell && !player_on_enemy && !curated.is_lockout(spell))
-    {
+    if interval.applier_against_raid(fight) {
+        return AuraCategory::Encounter;
+    }
+    if interval.aura_type == AuraType::Buff && major_aura(fight, curated, interval).is_some() {
+        return AuraCategory::Cooldown;
+    }
+    if no_class_spell && !player_on_enemy && !curated.is_lockout(spell) {
         return AuraCategory::Encounter;
     }
     if interval.aura_type == AuraType::Debuff && spell_classes.is_crowd_control(spell) {
@@ -199,27 +213,22 @@ fn category(
         Some(EnemyDebuffKind::Amp) => AuraCategory::Amp,
         Some(EnemyDebuffKind::Cooldown) => AuraCategory::Cooldown,
         Some(EnemyDebuffKind::Encounter) => AuraCategory::Encounter,
-        None if interval.aura_type == AuraType::Buff && is_major_buff(fight, curated, interval) => {
+        None if interval.aura_type == AuraType::Buff
+            && is_curated_buff(fight, curated, interval) =>
+        {
             AuraCategory::Cooldown
         }
         None => AuraCategory::Other,
     }
 }
 
-fn is_major_buff(fight: &Fight, curated: &Curated, interval: &AuraInterval) -> bool {
+fn is_curated_buff(fight: &Fight, curated: &Curated, interval: &AuraInterval) -> bool {
     let spell = interval.spell;
-    let name = fight.spells.get(&spell).map(|info| info.name.as_str());
     let target_spec = fight.actors.get(interval.target).spec_id;
-    let caster_spec = fight
-        .actors
-        .credited_player(interval.source)
-        .and_then(|player| fight.actors.get(player).spec_id);
     target_spec.is_some_and(|spec| curated.defensive(spell, spec).is_some())
         || curated.raid_frame_priority(spell).is_some()
-        || curated.cooldown(spell, caster_spec).is_some()
-        || name.is_some_and(|name| curated.cooldown_named(name, caster_spec).is_some())
         || curated.is_proc(spell)
-        || curated
-            .consumable_kind(spell, name.unwrap_or_default())
+        || consumables_for(fight, curated)
+            .and_then(|list| consumable_kind(fight, curated, list, spell, ConsumableEvent::Cast))
             .is_some()
 }

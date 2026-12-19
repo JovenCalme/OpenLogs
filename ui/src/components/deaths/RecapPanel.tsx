@@ -4,6 +4,7 @@ import { useFocusRequest } from '../../hooks/useFocusRequest';
 import { classIcon } from '../../icons';
 import { formatAmount, formatEventTime, formatEventTimeTenths, formatPercent } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
+import { localizeSpecName } from '../../i18n/specNames';
 import type { PullView } from '../../pulls/groupPulls';
 import { focusedPlayer, replayOffered, useApp } from '../../store';
 import { GameIcon, MonogramTile } from '../GameIcon';
@@ -31,7 +32,7 @@ export function RecapPanel({ recap, report, pull = null }: { recap: DeathRecap; 
   const plot = recapPlot(recap);
   const first = recap.hp[0];
   const last = recap.hp[recap.hp.length - 1];
-  const facts = [recap.specName, pull && t('recap.pull', { n: pull.n, status: t(`status.${pull.status}`) }), t('recap.number', { n: recap.number })].filter(Boolean).join(' · ');
+  const facts = [localizeSpecName(recap.specName), pull && t('recap.pull', { n: pull.n, status: t(`status.${pull.status}`) }), t('recap.number', { n: recap.number })].filter(Boolean).join(' · ');
   const resurrected =
     recap.resurrectedAt === null
       ? null

@@ -52,7 +52,11 @@ impl Roster {
                     UnitKind::Player
                 } else if bosses.contains(&actor.id) {
                     UnitKind::Boss
-                } else if actor.is_hostile() && fight.actors.credited_player(actor.id).is_none() {
+                } else if fight.actors.is_unowned_npc(actor.id)
+                    && (actor.is_hostile()
+                        || actor.mostly_hostile()
+                        || fight.actors.fights_group_unfriendly(actor.id))
+                {
                     UnitKind::Add
                 } else {
                     UnitKind::Pet

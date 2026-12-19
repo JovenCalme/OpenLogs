@@ -1,0 +1,326 @@
+{
+  "258557": {
+    "mesh": "entombed-sentinel",
+    "texture": "entombed-breath",
+    "size": 9.032,
+    "encounters": [
+      3445
+    ],
+    "displayId": 143437,
+    "modelFileDataId": 7491708
+  },
+  "258558": {
+    "mesh": "entombed-sentinel",
+    "texture": "entombed-blood",
+    "size": 9.032,
+    "encounters": [
+      3445
+    ],
+    "displayId": 143436,
+    "modelFileDataId": 7491708
+  },
+  "259927": {
+    "mesh": "abyss-nekzali",
+    "texture": "abyss-nekzali",
+    "size": 11.208,
+    "encounters": [
+      3470
+    ],
+    "displayId": 142077,
+    "modelFileDataId": 7490191,
+    "journalCreatureId": 6155,
+    "textureFileDataIds": [
+      7543252,
+      7543255,
+      7543257
+    ],
+    "geometry": {
+      "vertices": 9617,
+      "triangles": 14513
+    },
+    "texturePixels": [
+      1552,
+      1552
+    ]
+  },
+  "263050": {
+    "mesh": "abyss-echo-of-jawae",
+    "texture": "abyss-echo-of-jawae",
+    "size": 7.56,
+    "encounters": [
+      3470
+    ],
+    "displayId": 143697,
+    "modelFileDataId": 6366139,
+    "journalCreatureId": 6192,
+    "textureFileDataIds": [
+      6799471,
+      6838198,
+      6838204,
+      6937824
+    ],
+    "geometry": {
+      "vertices": 8687,
+      "triangles": 13108
+    },
+    "texturePixels": [
+      1688,
+      1040
+    ]
+  },
+  "257347": {
+    "mesh": "abyss-sszorak",
+    "texture": "abyss-sszorak",
+    "size": 28.638,
+    "nameplateHeight": 0.53,
+    "encounters": [
+      3420
+    ],
+    "displayId": 142788,
+    "modelFileDataId": 7446905,
+    "journalCreatureId": 6128,
+    "textureFileDataIds": [
+      7646054,
+      7646061
+    ],
+    "geometry": {
+      "vertices": 5923,
+      "triangles": 10838
+    },
+    "texturePixels": [
+      1552,
+      520
+    ]
+  },
+  "259181": {
+    "mesh": "abyss-vashnik",
+    "texture": "abyss-vashnik",
+    "size": 6.981,
+    "encounters": [
+      3455
+    ],
+    "displayId": 141675,
+    "modelFileDataId": 7377755,
+    "journalCreatureId": 6170,
+    "textureFileDataIds": [
+      7473347,
+      7473351
+    ],
+    "geometry": {
+      "vertices": 9040,
+      "triangles": 12904
+    },
+    "texturePixels": [
+      2048,
+      1024
+    ]
+  },
+  "257911": {
+    "mesh": "abyss-zuljan",
+    "texture": "abyss-zuljan",
+    "size": 13.391,
+    "encounters": [
+      3429
+    ],
+    "displayId": 142472,
+    "modelFileDataId": 7274446,
+    "journalCreatureId": 6184,
+    "textureFileDataIds": [
+      7443852,
+      7443860
+    ],
+    "geometry": {
+      "vertices": 6956,
+      "triangles": 11808
+    },
+    "texturePixels": [
+      2048,
+      516
+    ]
+  },
+  "259854": {
+    "mesh": "abyss-malacrass",
+    "texture": "abyss-malacrass",
+    "size": 6.177,
+    "encounters": [
+      3429
+    ],
+    "displayId": 142140,
+    "modelFileDataId": 7539964,
+    "journalCreatureId": 6182,
+    "textureFileDataIds": [
+      7542794,
+      7542795,
+      7542796,
+      7579783
+    ],
+    "geometry": {
+      "vertices": 4549,
+      "triangles": 7448
+    },
+    "texturePixels": [
+      1432,
+      1296
+    ]
+  },
+  "257361": {
+    "mesh": "abyss-vexhul",
+    "texture": "abyss-vexhul",
+    "size": 47.4,
+    "encounters": [
+      3421
+    ],
+    "displayId": 140993,
+    "modelFileDataId": 7377851,
+    "journalCreatureId": 6151,
+    "textureFileDataIds": [
+      7483945
+    ],
+    "geometry": {
+      "vertices": 5149,
+      "triangles": 9482
+    },
+    "texturePixels": [
+      520,
+      1032
+    ]
+  },
+  "257368": {
+    "mesh": "abyss-vexhul",
+    "texture": "abyss-ithraz",
+    "size": 47.4,
+    "encounters": [
+      3421
+    ],
+    "displayId": 141309,
+    "modelFileDataId": 7377851,
+    "journalCreatureId": 6150,
+    "textureFileDataIds": [
+      7556500
+    ],
+    "geometry": {
+      "vertices": 5149,
+      "triangles": 9482
+    },
+    "texturePixels": [
+      520,
+      1032
+    ]
+  },
+  "261584": {
+    "mesh": "abyss-morzahi",
+    "texture": "abyss-morzahi",
+    "size": 9.838,
+    "encounters": [
+      3497
+    ],
+    "displayId": 143824,
+    "modelFileDataId": 6875165,
+    "journalCreatureId": 6196,
+    "textureFileDataIds": [
+      6881414,
+      6881416,
+      6881418,
+      7082576
+    ],
+    "geometry": {
+      "vertices": 8909,
+      "triangles": 13292
+    },
+    "texturePixels": [
+      1294,
+      2048
+    ]
+  },
+  "261843": {
+    "mesh": "abyss-native-261843",
+    "texture": "abyss-native-nema-epu-gebbo",
+    "size": 7.789,
+    "encounters": [
+      3497
+    ],
+    "displayId": 144892,
+    "modelFileDataId": 7531583,
+    "journalCreatureId": 6195,
+    "textureFileDataIds": [
+      7552048,
+      7552044
+    ],
+    "geometry": {
+      "vertices": 8016,
+      "triangles": 9423
+    },
+    "texturePixels": [
+      256,
+      256
+    ]
+  },
+  "261835": {
+    "mesh": "abyss-native-261835",
+    "texture": "abyss-native-nema-epu-gebbo",
+    "size": 7.789,
+    "encounters": [
+      3497
+    ],
+    "displayId": 144893,
+    "modelFileDataId": 7531583,
+    "journalCreatureId": 6193,
+    "textureFileDataIds": [
+      7552048,
+      7552044
+    ],
+    "geometry": {
+      "vertices": 8678,
+      "triangles": 8927
+    },
+    "texturePixels": [
+      256,
+      256
+    ]
+  },
+  "261848": {
+    "mesh": "abyss-native-261848",
+    "texture": "abyss-native-nema-epu-gebbo",
+    "size": 8.609,
+    "encounters": [
+      3497
+    ],
+    "displayId": 144894,
+    "modelFileDataId": 7531583,
+    "journalCreatureId": 6194,
+    "textureFileDataIds": [
+      7552048,
+      7552044
+    ],
+    "geometry": {
+      "vertices": 9330,
+      "triangles": 10985
+    },
+    "texturePixels": [
+      256,
+      256
+    ]
+  },
+  "257758": {
+    "mesh": "abyss-ulatek",
+    "texture": "abyss-ulatek",
+    "size": 40.471,
+    "encounters": [
+      3492
+    ],
+    "displayId": 140369,
+    "modelFileDataId": 7234130,
+    "journalCreatureId": 6186,
+    "textureFileDataIds": [
+      7477017
+    ],
+    "geometry": {
+      "vertices": 12596,
+      "triangles": 19296
+    },
+    "texturePixels": [
+      1032,
+      520
+    ]
+  }
+}

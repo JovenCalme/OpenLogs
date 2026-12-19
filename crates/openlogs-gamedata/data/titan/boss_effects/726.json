@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "encounter_id": 726,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Gas Nova 45855 impact uses SpellRadius 12 (100 yd). Eight logged starts/successes and 141 direct hits (maximum observed distance 81.626 yd). Its associated periodic poisoning is a unit aura and does not leave a ground field.",
+  "effects": [
+    {
+      "spell_ids": [45855],
+      "name": "毒气新星",
+      "trigger": "cast_start",
+      "anchor": "caster_at_cast",
+      "radius_yd": 100,
+      "shape": {
+        "type": "circle"
+      },
+      "duration": {
+        "type": "until_cast_end"
+      },
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [45855]
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

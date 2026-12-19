@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "axes": "Right-handed replay coordinates. +Z is up, +X is the Mutilate facing axis, and model units and pivots are preserved.",
+  "source": {
+    "product": "retail",
+    "build": "12.1.7.71319",
+    "storage": "local CASC",
+    "buildVerifiedWith": "LycheeDev 4.0.1 data build-info",
+    "associationTables": [
+      "SpellXSpellVisual",
+      "SpellVisualEvent",
+      "SpellVisualKitModelAttach",
+      "SpellVisualEffectName",
+      "AnimKitSegment",
+      "Positioner",
+      "PositionerState"
+    ],
+    "modelExporter": "wow_model_export format obj"
+  },
+  "models": {
+    "tentacle-slam": {
+      "meshFile": "tentacle-slam.json",
+      "textureFile": "tentacle-slam.webp",
+      "spellId": 1227280,
+      "spellVisualIds": [
+        159314,
+        160425
+      ],
+      "visualKitIds": [
+        227950,
+        229661
+      ],
+      "stage": "launch",
+      "anchor": "caster",
+      "attachmentScale": 0.6,
+      "localLateralOffsets": [
+        2,
+        -2
+      ],
+      "modelAttachIds": [
+        567293,
+        569667
+      ],
+      "positionerId": 569,
+      "animationKit": {
+        "id": 32840,
+        "segments": [
+          { "clip": 224, "startMs": 100, "speed": 1.2, "endDelayMs": 450 },
+          { "clip": 16, "startMs": 100, "speed": 1.15, "endDelayMs": 1000 },
+          { "clip": 201, "startMs": 1900, "speed": 1.35, "endDelayMs": 450 }
+        ]
+      },
+      "motionKey": "spell-model-tentacle-slam",
+      "modelFileDataId": 6725910,
+      "modelPath": "spells/cfx_priest_tentacleslam_cast.m2",
+      "textureFileDataId": 2469220,
+      "texturePath": "spells/11fx_greenmissile01_2469220.blp",
+      "axisFromObj": [
+        "+X",
+        "-Z",
+        "+Y"
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "bounds": [
+        [
+          -1.46795,
+          -1.51491,
+          -0.29041
+        ],
+        [
+          1.56131,
+          1.51506,
+          14.67936
+        ]
+      ],
+      "modelExportSha256": "14e70c769a807623a9da0411579bd00ebc22c68ca3c6a9c24c295d7c9d308acd",
+      "textureExportSha256": "196e24646c9a25ae8ac65bf266729f8cbf6c64bc74f442f6f2c19a8d09a77453",
+      "vertices": 129,
+      "triangles": 248,
+      "sourceGeosets": [
+        1
+      ],
+      "sourceMaterialTint": [
+        0.7764706,
+        0,
+        1
+      ],
+      "note": "Native upright single-texture skin section at the model origin. The native color track is constant purple. The original bone deformation, second texture layer, and emitters require the client effect runtime."
+    },
+    "tentacle-impact": {
+      "meshFile": "tentacle-impact.json",
+      "textureFile": "tentacle-impact.webp",
+      "spellId": 1227621,
+      "spellVisualIds": [
+        159470
+      ],
+      "visualKitIds": [
+        228368
+      ],
+      "stage": "impact",
+      "anchor": "target",
+      "attachmentScale": 1.8,
+      "attachmentDelayMs": 250,
+      "modelAttachIds": [
+        567832
+      ],
+      "modelFileDataId": 3061924,
+      "modelPath": "world/expansion07/doodads/fx/8fx_generic_shadow_novalow_base.m2",
+      "textureFileDataId": 3072842,
+      "texturePath": "spells/11fx_voidimpact01_3072842.blp",
+      "axisFromObj": [
+        "+X",
+        "-Z",
+        "+Y"
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "bounds": [
+        [
+          -4.37745,
+          -4.37745,
+          0.21876
+        ],
+        [
+          4.37745,
+          4.37745,
+          0.21876
+        ]
+      ],
+      "modelExportSha256": "0a96e2cc55b45e62cab42847e27de5300dcd81697e456fac549f57dbef5bcfa6",
+      "textureExportSha256": "e432a1fce2b1e4595b05fb0a673b09df6df3e2931c4dcc9b7d716291c97bfe30",
+      "vertices": 4,
+      "triangles": 2,
+      "sourceGeosets": [
+        4
+      ],
+      "sourceMaterialTint": [
+        0.9529412,
+        0.6431373,
+        1
+      ],
+      "note": "Native circular surface flare, 4.377 source units from model origin to each side. The first diffuse layer uses the color at the 134 ms keyframe. The secondary texture layer and particle emitters require further effect support.",
+      "alphaKeyframesMs": [
+        [
+          0,
+          0
+        ],
+        [
+          100,
+          0
+        ],
+        [
+          134,
+          1
+        ],
+        [
+          200,
+          1
+        ],
+        [
+          234,
+          0
+        ]
+      ]
+    },
+    "mutilate-cast": {
+      "meshFile": "mutilate-cast.json",
+      "textureFile": "mutilate-cast.webp",
+      "spellId": 1277027,
+      "spellVisualIds": [
+        178115
+      ],
+      "visualKitIds": [
+        258357
+      ],
+      "stage": "launch",
+      "anchor": "caster",
+      "attachmentScale": 1,
+      "attachmentHeight": 1,
+      "attachmentYawDegrees": [
+        -10,
+        0,
+        10
+      ],
+      "modelAttachIds": [
+        609760,
+        609767,
+        609764
+      ],
+      "animationKit": {
+        "id": 36292,
+        "segments": [
+          { "clip": 0, "startMs": 0, "speed": 0.75 },
+          { "clip": 159, "startMs": 0, "speed": 0.75 }
+        ]
+      },
+      "modelFileDataId": 7034065,
+      "modelPath": "spells/12fx_ulatekraid_sszorak_mutilate_cast.m2",
+      "textureFileDataId": 5688748,
+      "texturePath": "spells/12fx_ulatekraid_sszorak_mutilate_cast_5688748.blp",
+      "axisFromObj": [
+        "-X",
+        "+Z",
+        "+Y"
+      ],
+      "pivot": [
+        0,
+        0,
+        0
+      ],
+      "bounds": [
+        [
+          -0.31434,
+          -8.56558,
+          -0.31897
+        ],
+        [
+          15.0307,
+          10.2761,
+          1.08186
+        ]
+      ],
+      "modelExportSha256": "1d87004998ced0c55b62cf34741066412c404d311256a72cbb479022acf92b06",
+      "textureExportSha256": "2a17a6258325c6786145886a4a494ade76bbf565510e92db33b8848ab4244956",
+      "vertices": 1894,
+      "triangles": 2982,
+      "sourceGeosets": [
+        4,
+        5
+      ],
+      "sourceMaterialTint": [
+        1,
+        1,
+        1
+      ],
+      "note": "Native green sweep sections, rotated so +X is forward from the native caster pivot. The selected sections extend about 15 units at rest. The game-data hit envelope is a separate 30-yard analytic cone. The secondary texture, noise planes, bone deformation, and emitters require the client effect runtime."
+    }
+  }
+}

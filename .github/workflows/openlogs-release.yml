@@ -1,9 +1,8 @@
 name: OpenLogs unified release
 
+# This fork publishes the verified Chinese installer and Easylog together.
+# Run the upstream web/desktop workflow only when explicitly requested on a tag.
 on:
-  push:
-    tags:
-      - 'v*'
   workflow_dispatch:
 
 # One Git tag produces both release artifacts; neither is published alone.

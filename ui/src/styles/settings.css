@@ -1,29 +1,38 @@
-.modal-scrim {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 72px 16px 16px;
+.settings::backdrop {
   background: var(--dialog-scrim);
 }
 .settings {
-  width: 100%;
-  max-width: 440px;
-  /* Zoomed lengths include vh: dividing by the scale keeps the dialog within the unscaled scrim padding. */
-  max-height: calc((100vh - 88px) / var(--ui-scale, 1));
-  overflow-y: auto;
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--shadow) 55%, transparent);
+  width: calc((100vw - 32px) / var(--ui-scale, 1));
+  max-width: 510px;
+  max-height: calc((100dvh - 32px) / var(--ui-scale, 1));
+  padding: 0;
+  color: var(--text);
+  overflow: hidden;
+  box-shadow: 0 18px 56px color-mix(in srgb, var(--shadow) 65%, transparent);
+}
+.settings[open] {
+  display: flex;
+  flex-direction: column;
+  animation: settings-arrive 160ms ease-out both;
+}
+:root:has(.settings[open]) {
+  overflow: hidden;
+}
+.settings .panel-head {
+  flex: none;
+  border-bottom: 1px solid var(--line-soft);
+  padding: 12px 20px;
 }
 .settings-body {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 0 16px 16px;
+  padding: 8px 20px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .settings-label {
-  margin: 10px 0 2px;
+  margin: 14px 0 4px;
 }
 .settings-tables {
   list-style: none;
@@ -45,7 +54,8 @@
 }
 .settings-note {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1.5;
   color: var(--muted);
 }
 .settings-notes {
@@ -63,10 +73,38 @@
 .settings-toggle {
   margin: 4px -8px 0;
 }
+.settings-update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0;
+}
 .settings-source {
   margin-top: 8px;
   padding-top: 12px;
   border-top: 1px solid var(--line-soft);
+}
+.settings-log-directories {
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.settings-log-directories li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.settings-log-folder {
+  flex: 1 1 105px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .ui-size {
   display: grid;
@@ -87,4 +125,11 @@
   color: var(--muted);
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+@keyframes settings-arrive {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .settings[open] { animation: none; }
+  .settings .theme-choice { transition: none; }
 }

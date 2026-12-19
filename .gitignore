@@ -14,11 +14,13 @@ dist/
 Thumbs.db
 .vscode/
 .idea/
+/.omx/
+__pycache__/
+*.pyc
 
 # UI build output
 ui/dist/
 ui/src/engine/pkg/
-ui/public/game-data/
 ui/images/
 
 # Tauri generated schemas

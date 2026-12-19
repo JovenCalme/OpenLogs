@@ -1,0 +1,91 @@
+{
+  "259866": {
+    "mesh": "barrow-259866",
+    "texture": "barrow-259866",
+    "size": 15.878,
+    "encounters": [
+      3483
+    ],
+    "portrait": "barrow-259866-portrait",
+    "portraitFor": 3483
+  },
+  "259867": {
+    "mesh": "barrow-259867",
+    "texture": "barrow-259867",
+    "size": 17.157,
+    "encounters": [
+      3491
+    ],
+    "portrait": "barrow-259867-portrait",
+    "portraitFor": 3491
+  },
+  "259902": {
+    "mesh": "barrow-259902",
+    "texture": "barrow-259902",
+    "size": 7.611,
+    "encounters": [
+      3489
+    ],
+    "portrait": "barrow-259902-portrait",
+    "portraitFor": 3489
+  },
+  "259904": {
+    "mesh": "barrow-259904",
+    "texture": "barrow-259904",
+    "size": 9.923,
+    "encounters": [
+      3486
+    ],
+    "portrait": "barrow-259904-portrait",
+    "portraitFor": 3486
+  },
+  "259905": {
+    "mesh": "barrow-259905",
+    "texture": "barrow-259905",
+    "size": 8.795,
+    "encounters": [
+      3485
+    ],
+    "portrait": "barrow-259905-portrait",
+    "portraitFor": 3485
+  },
+  "259907": {
+    "mesh": "barrow-259907",
+    "texture": "barrow-259907",
+    "size": 23.473,
+    "encounters": [
+      3484
+    ],
+    "portrait": "barrow-259907-portrait",
+    "portraitFor": 3484
+  },
+  "259911": {
+    "mesh": "barrow-259911",
+    "texture": "barrow-259911",
+    "size": 4.927,
+    "encounters": [
+      3487
+    ],
+    "portrait": "barrow-259911-portrait",
+    "portraitFor": 3487
+  },
+  "259912": {
+    "mesh": "barrow-259912",
+    "texture": "barrow-259912",
+    "size": 4.534,
+    "encounters": [
+      3490
+    ],
+    "portrait": "barrow-259912-portrait",
+    "portraitFor": 3490
+  },
+  "271308": {
+    "mesh": "barrow-259902",
+    "texture": "barrow-271308",
+    "size": 13.32,
+    "encounters": [
+      3489
+    ],
+    "portrait": "barrow-271308-portrait"
+  }
+}

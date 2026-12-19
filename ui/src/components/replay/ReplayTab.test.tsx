@@ -1,23 +1,82 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { useEffect } from 'react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { t } from '../../i18n/i18n';
 import { initialState, useApp } from '../../store';
 import { overviewFixture } from '../../test/overviewFixture';
 import { replayFixture } from '../../test/replayFixture';
+import { ReplayControls } from './ReplayControls';
 import { ReplayTab } from './ReplayTab';
 
 vi.mock('../../api/client', () => ({ api: {} }));
+vi.mock('./ReplayScene3D', () => ({
+  default: ({ quality, onRenderer }: { quality: string; onRenderer(name: string): void }) => {
+    useEffect(() => { onRenderer('Example WebGL renderer'); }, [onRenderer]);
+    return <div aria-label="3D scene test">{quality}</div>;
+  },
+}));
 
 const replay = () => useApp.getState().replay;
+const { setReplayTime, setTab, loadReplay } = useApp.getState();
 
 beforeEach(() => {
-  useApp.setState({ ...initialState(), tab: 'replay', replayData: replayFixture });
+  useApp.setState({ ...initialState(), tab: 'replay', replayData: replayFixture, setReplayTime, setTab, loadReplay });
 });
 
 afterEach(() => vi.restoreAllMocks());
 
 describe('ReplayTab', () => {
+  it('exposes independent spell switches in 3D and keeps the effect control in 2D', async () => {
+    const controls = { data: replayFixture, bounds: { startMs: 0, endMs: 300_000 }, limitMs: 300_000,
+      cameraControls: { current: null }, orbitControls: { current: null }, onViewMode: vi.fn(),
+      sceneUnavailable: false, sceneInUse: true };
+    const view = render(<ReplayControls {...controls} viewMode="3d" />);
+    const boss = screen.getByRole('button', { name: t('replay.bossEffects') });
+    const player = screen.getByRole('button', { name: t('replay.playerEffects') });
+    expect(boss).toHaveAttribute('aria-pressed', 'true');
+    expect(player).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(boss);
+    expect(boss).toHaveAttribute('aria-pressed', 'false');
+    expect(player).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(player);
+    await userEvent.click(boss);
+    expect(player).toHaveAttribute('aria-pressed', 'false');
+    expect(boss).toHaveAttribute('aria-pressed', 'true');
+    view.rerender(<ReplayControls {...controls} viewMode="2d" />);
+    expect(screen.getByRole('button', { name: t('replay.effects') })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('shows the renderer and remembers the 3D performance preference without showing it in 2D', async () => {
+    const key = 'openlogs.replay3dQuality';
+    const previous = localStorage.getItem(key);
+    localStorage.removeItem(key);
+    try {
+      const name = t('replay.sceneQuality');
+      const view = render(<ReplayTab />);
+      expect(screen.queryByRole('combobox', { name })).toBeNull();
+      await userEvent.click(screen.getByRole('button', { name: '3D' }));
+      const control = screen.getByRole('combobox', { name });
+      expect(control).toHaveValue('auto');
+      expect(await screen.findByLabelText('3D scene test')).toHaveTextContent('auto');
+      await waitFor(() => expect(control).toHaveAttribute('title', t('replay.sceneRenderer', { renderer: 'Example WebGL renderer' })));
+
+      await userEvent.selectOptions(control, 'smooth');
+      expect(screen.getByLabelText('3D scene test')).toHaveTextContent('smooth');
+      expect(localStorage.getItem(key)).toBe('smooth');
+      await userEvent.click(screen.getByRole('button', { name: '2D' }));
+      expect(screen.queryByRole('combobox', { name })).toBeNull();
+
+      view.unmount();
+      render(<ReplayTab />);
+      await userEvent.click(screen.getByRole('button', { name: '3D' }));
+      expect(screen.getByRole('combobox', { name })).toHaveValue('smooth');
+    } finally {
+      if (previous === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, previous);
+    }
+  });
+
   it('space toggles play and arrows jump five seconds', async () => {
     useApp.setState({ replay: { ...initialState().replay, time: 60_000 } });
     render(<ReplayTab />);
@@ -93,6 +152,17 @@ describe('ReplayTab', () => {
       expect(seek).toHaveBeenLastCalledWith(130_321);
       // At the cut the wheel scrolls the page again.
       expect(fireEvent.wheel(timeline, { deltaY: 100 })).toBe(true);
+    });
+
+    it('both arrow pairs seek once and page keys jump by one tenth', () => {
+      render(<ReplayTab />);
+      const timeline = screen.getByRole('slider', { name: 'Timeline' });
+      fireEvent.keyDown(timeline, { key: 'ArrowUp' });
+      expect(replay().time).toBe(5_000);
+      fireEvent.keyDown(timeline, { key: 'ArrowRight' });
+      expect(replay().time).toBe(10_000);
+      fireEvent.keyDown(timeline, { key: 'PageUp' });
+      expect(replay().time).toBe(40_000);
     });
   });
 
@@ -173,6 +243,27 @@ describe('ReplayTab', () => {
     render(<ReplayTab />);
     expect(screen.getByRole('heading', { name: 'No positions in this log' })).toBeInTheDocument();
     expect(screen.queryByRole('application', { name: 'Replay stage' })).toBeNull();
+  });
+
+  it('explains that an advanced log still needs positions and offers a way back', async () => {
+    const setTab = vi.fn();
+    useApp.setState({ replayData: { ...replayFixture, tracks: [] }, setTab });
+    render(<ReplayTab />);
+    expect(screen.getByText(t('replay.noSamplesHint'))).toBeInTheDocument();
+    expect(screen.queryByRole('slider')).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: t('replay.backToOverview') }));
+    expect(setTab).toHaveBeenCalledWith('overview');
+  });
+
+  it('announces loading and keeps replay load errors retryable', async () => {
+    const loadReplay = vi.fn();
+    useApp.setState({ replayData: null, loadReplay });
+    render(<ReplayTab />);
+    expect(screen.getByRole('status')).toHaveTextContent(t('replay.loading'));
+    act(() => useApp.setState({ replayError: 'Unable to read the log.' }));
+    expect(screen.getByRole('alert')).toHaveTextContent(t('replay.loadErrorTitle'));
+    await userEvent.click(screen.getByRole('button', { name: t('replay.retry') }));
+    expect(loadReplay).toHaveBeenCalledTimes(2);
   });
 
   it('legend click hides a unit', async () => {

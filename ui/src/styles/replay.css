@@ -21,7 +21,7 @@
   --hud-meter-entry: 20px;
   --hud-unit-width: 620px;
   --hud-unit-frame-width: 236px;
-  --hud-tot-width: 130px;
+  --hud-tot-width: 140px;
   --hud-unit-hp: 15px;
   --hud-unit-power: 11px;
   --hud-raid-width: 470px;
@@ -59,6 +59,32 @@
   font-size: 14px;
   line-height: 1.5;
   color: var(--muted);
+}
+.replay-notice > .btn {
+  margin-block-start: 4px;
+}
+.replay-notice-error {
+  border-inline-start: 3px solid var(--death);
+}
+.replay-notice-error p {
+  margin-block-start: 8px;
+  overflow-wrap: anywhere;
+}
+.replay-notice-loading {
+  flex-direction: row;
+  align-items: center;
+  color: var(--muted);
+}
+.replay-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: replay-loading 0.8s linear infinite;
+}
+@keyframes replay-loading {
+  to { transform: rotate(1turn); }
 }
 
 .replay-strip {
@@ -112,7 +138,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--legend-class, currentColor);
 }
 .replay-legend-boss .replay-legend-dot,
 .replay-legend-add .replay-legend-dot {
@@ -162,6 +188,53 @@
   display: block;
   width: 100%;
   height: 100%;
+}
+.replay-stage-3d {
+  background: #0b0e12;
+}
+.replay-stage-3d[data-dragging='true'] {
+  cursor: grabbing;
+}
+.replay-stage-3d .scene3d-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.scene3d-fps {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  pointer-events: none;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: rgb(12 15 22 / 82%);
+  color: #f0f4fb;
+  font: 600 12px/14px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 1610px) {
+  .replay-stage-3d ~ .hud-layout { bottom: 32px; }
+}
+.scene3d-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: var(--plot);
+}
+.scene3d-hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line-soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.scene3d-unavailable {
+  padding: 8px 14px;
+  font-size: 13px;
 }
 
 .replay-controls {
@@ -233,6 +306,9 @@
   align-items: center;
   gap: 10px 18px;
 }
+.replay-bar[data-view='3d'] {
+  column-gap: 6px;
+}
 .replay-play {
   display: flex;
   align-items: center;
@@ -255,7 +331,15 @@
   display: flex;
   border: 1px solid var(--line);
   border-radius: 6px;
-  overflow: hidden;
+}
+.replay-floor-select {
+  min-height: 34px;
+  padding-inline: 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: 13px var(--font-text);
 }
 .replay-seg button {
   min-width: 44px;
@@ -271,6 +355,38 @@
   background: var(--accent);
   color: var(--on-accent);
 }
+.replay-seg button:first-child { border-start-start-radius: 5px; border-end-start-radius: 5px; }
+.replay-seg button:last-child { border-start-end-radius: 5px; border-end-end-radius: 5px; }
+.replay-camera button {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+}
+.replay-camera button + button { border-inline-start: 1px solid var(--line); }
+.replay-camera svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.replay-play,
+.replay-seg button,
+.replay-chip,
+.replay-legend-entry,
+.hud-toggle {
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, opacity 150ms ease;
+}
+@media (hover: hover) {
+  .replay-play:hover { background-color: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+  .replay-seg button:not(.on):hover,
+  .replay-chip:not(.on, :disabled):hover { background-color: var(--hover); color: var(--text); }
+}
+.replay-play:active,
+.replay-seg button:active,
+.replay-chip:active,
+.hud-toggle:active { opacity: 0.78; }
+.replay-seg button:focus-visible { outline-offset: -2px; outline-color: var(--text); }
 .replay-chips {
   display: flex;
   flex-wrap: wrap;
@@ -295,11 +411,36 @@
   background: var(--accent-tint);
   color: var(--text);
 }
+.replay-chip:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
 .replay-follow {
   margin-left: auto;
 }
 .replay-follow:not(.on) {
   color: var(--text);
+}
+@media (min-width: 601px) {
+  .replay-bar[data-view='3d'] .replay-chip { padding-inline: 9px; }
+}
+@media (max-width: 600px), (pointer: coarse) {
+  .replay-play,
+  .replay-seg button,
+  .replay-chip { min-height: 44px; min-width: 44px; }
+  .replay-scrubber { height: 32px; }
+  .hud-toggle { min-height: 36px; }
+  .replay-legend-entry { min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .replay-play,
+  .replay-seg button,
+  .replay-chip,
+  .replay-legend-entry,
+  .hud-toggle,
+  .hud-toggle svg { transition: none; }
+  .replay-spinner { animation: none; }
 }
 
 /* HUD overlays on the stage. Only their own boxes take pointer events; the stage around them keeps wheel and drag. */
@@ -482,6 +623,9 @@
   position: absolute;
   inset: 0 auto 0 0;
   background: color-mix(in srgb, var(--meter-color) var(--meter-fill-mix), transparent);
+}
+.hud-meter-rows[data-category='damageDone'] .hud-meter-fill {
+  box-shadow: inset 0 -2px var(--meter-color);
 }
 .hud-meter-name,
 .hud-meter-value {
@@ -696,6 +840,42 @@
 .hud-unit-caption {
   color: var(--muted);
   font-size: 11px;
+}
+.hud-unit-identity {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+}
+.hud-unit-portrait {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.hud-unit-portrait.small {
+  width: 20px;
+  height: 20px;
+}
+.hud-unit-tot .hud-unit-identity {
+  gap: 5px;
+}
+.hud-unit-portrait > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hud-unit .hud-hp-unit > span {
+  background: var(--unit-health-fill, var(--hp-fill));
+}
+.hud-unit .hud-unit-health-text {
+  background: none;
+  color: #f8f9fc;
+  font-weight: 600;
+  text-shadow: -1px 0 #11151c, 1px 0 #11151c, 0 -1px #11151c, 0 1px #11151c, 0 1px 2px #11151c;
 }
 .hud-frame-pick {
   padding: 0;
@@ -939,36 +1119,48 @@
   right: 1px;
 }
 .hud-aura-tip {
-  position: absolute;
-  z-index: 10;
+  position: fixed;
+  z-index: 50;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  max-width: 260px;
-  padding: 6px 9px;
+  gap: 8px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 8px));
+  padding: 9px 11px;
   border: 1px solid var(--line-strong);
   border-radius: 6px;
   background: var(--panel-raised);
   box-shadow: 0 8px 20px color-mix(in srgb, var(--shadow) 45%, transparent);
   color: var(--text);
   font-size: 12px;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   pointer-events: none;
 }
 .hud-aura-tip-head {
   display: flex;
-  align-items: baseline;
-  gap: 10px;
+  align-items: center;
+  gap: 8px;
 }
 .hud-aura-tip-name {
-  overflow: hidden;
-  font-weight: 600;
-  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 700;
 }
 .hud-aura-tip-kind {
-  margin-left: auto;
   color: var(--muted);
   font-size: 11px;
+}
+.hud-aura-tip-description {
+  margin: 0;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+.hud-aura-tip-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line-strong);
 }
 .hud-aura-tip-source {
   font-weight: 600;
@@ -981,17 +1173,16 @@
 
 .hud-raid .hud-body {
   overflow-y: auto;
-  padding: 8px;
+  padding: 6px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: var(--panel-raised);
+  background: var(--panel);
 }
 .hud-raid-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
+  gap: 3px;
 }
-/* The outline and the --bar-track behind the health tint keep every frame the same visible size at any health. */
 .hud-raid-frame {
   position: relative;
   display: flex;
@@ -999,27 +1190,47 @@
   justify-content: space-between;
   gap: 2px;
   min-height: var(--hud-raid-frame);
-  padding: 4px 5px;
-  border: 1px solid var(--line-strong);
+  padding: 4px 5px 5px;
+  border: 1px solid #10141a;
   border-radius: 4px;
   overflow: hidden;
-  background: var(--bar-track);
+  color: #f8f9fc;
+  background: #242a33;
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
 }
 .hud-raid-frame:hover {
-  border-color: var(--muted);
+  border-color: #a0acbc;
 }
 .hud-raid-frame.on {
-  border-color: var(--accent);
+  border-color: #ffcf73;
+  box-shadow: 0 0 0 1px #ffcf73;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-raid-frame { transition: none; }
+}
+.hud-raid-frame.unknown {
+  background: repeating-linear-gradient(-45deg, #282e38, #282e38 4px, #242a33 4px, #242a33 8px);
 }
 .hud-raid-fill {
   position: absolute;
   inset: 0 auto 0 0;
-  background: var(--hp-tint);
+  background: linear-gradient(180deg, var(--raid-class), color-mix(in srgb, var(--raid-class) 83%, #121824));
+}
+.hud-raid-power {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #10141a;
+  pointer-events: none;
+}
+.hud-raid-power > span {
+  display: block;
+  height: 100%;
 }
 .hud-raid-head {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .hud-raid-select {
@@ -1027,7 +1238,8 @@
   padding: 0;
   border: 0;
   background: none;
-  font: 600 12px var(--font-text);
+  color: inherit;
+  font: 700 12px var(--font-text);
   text-align: left;
   cursor: pointer;
 }
@@ -1045,7 +1257,6 @@
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
-/* Text keeps its contrast on --bar-track; the halo keeps it over the health tint. */
 .hud-raid-select span,
 .hud-raid-status {
   position: relative;
@@ -1053,10 +1264,7 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  text-shadow:
-    0 0 2px var(--bar-track),
-    0 0 2px var(--bar-track),
-    0 0 3px var(--bar-track);
+  text-shadow: -1px 0 #11151c, 1px 0 #11151c, 0 -1px #11151c, 0 1px #11151c, 0 1px 2px #11151c;
 }
 /* Bar text in two colours split at --fill: --bar-text-fill over the fill, --text over the track. A halo would paint over the clipped colours. */
 .hud-bar-text,
@@ -1067,7 +1275,18 @@
   color: transparent;
 }
 .hud-raid-frame.dead .hud-raid-select span {
-  color: var(--muted);
+  color: #c4ccd7;
+}
+.hud-raid-role {
+  position: relative;
+  flex: none;
+  fill: #8aceff;
+  stroke: #14212e;
+  stroke-width: 1;
+  pointer-events: none;
+}
+.hud-raid-role.healer {
+  fill: #d7fba3;
 }
 .hud-raid-marker {
   position: relative;
@@ -1076,8 +1295,9 @@
   pointer-events: none;
 }
 .hud-raid-status {
-  color: var(--muted);
+  color: #e0e6ee;
   font-size: 10px;
+  pointer-events: none;
 }
 .hud-raid-auras {
   position: relative;
@@ -1089,6 +1309,11 @@
 }
 .hud-raid-auras .hud-auras {
   flex-wrap: nowrap;
+}
+@container (max-width: 540px) {
+  .hud-raid-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 /* The icons take the pointer for their tooltips; the rest of the frame stays the select button's target. */
 .hud-raid-auras .hud-aura {
@@ -1122,7 +1347,19 @@
   /* --replay-split-top: the split's page offset, measured; the pane fills the window below it at scroll 0. */
   --replay-pane-height: max(360px, calc(100vh - var(--replay-split-top, 0px) - 14px));
   display: grid;
+  grid-template-columns: var(--replay-columns);
   align-items: start;
+}
+.replay-split[data-stacked] {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.replay-split[data-stacked] .replay-split-pane {
+  position: static;
+  height: auto;
+}
+.replay-split[data-stacked] .replay-plot {
+  min-height: clamp(224px, 40vh, 420px);
 }
 .replay-split-report {
   display: flex;
@@ -1207,10 +1444,7 @@
 .replay-compact .replay-bar {
   gap: 10px 14px;
 }
-.replay-hint {
-  font-size: 12px;
-  color: var(--muted);
-}
+.replay-full-action { margin-inline-start: auto; }
 
 .dlink-replay {
   font-size: 12px;

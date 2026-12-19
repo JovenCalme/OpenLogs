@@ -10,6 +10,7 @@ use crate::reports::{
     keeps_support, per_second, sorted_by_amount, support_entry,
 };
 use crate::scope::Scope;
+use crate::timeline::{credited_as_damage_done, damage_done_amount, dealt_damage, hits_enemy};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct PlayerDamage {
@@ -46,7 +47,10 @@ pub struct PlayerDamage {
 #[derive(Debug, Clone, PartialEq)]
 pub struct DamageReport {
     pub duration_ms: u64,
+    /// Damage credited to players, including their owned units.
     pub total: u64,
+    /// Enemy damage from raid vehicles with no player owner in the log.
+    pub raid_vehicle_damage: u64,
     pub players: Vec<PlayerDamage>,
     /// Every support share by buff, Evoker, buffed player and ability; the same in both modes.
     pub support: Vec<SupportShare>,
@@ -98,6 +102,7 @@ fn damage_done_grouped(
     let mut pets = PetNames::default();
     let mut ledger = SupportLedger::default();
     let mut units = UnitCounts::default();
+    let mut raid_vehicle_damage = 0;
     for (index, event) in fight
         .events
         .iter()
@@ -143,6 +148,16 @@ fn damage_done_grouped(
                     entry,
                     parts,
                 );
+            }
+            None if event.source_logged_raid_vehicle
+                && fight.actors.credited_player(event.source).is_none()
+                && !fight.source_against_raid(event)
+                && hits_enemy(fight, event)
+                && keeps_own(fight, scope, event.source, event.spell, event.target) =>
+            {
+                if let Some(damage) = dealt_damage(event).filter(credited_as_damage_done) {
+                    raid_vehicle_damage += damage_done_amount(&damage, filter.overkill);
+                }
             }
             Some(Share::Cost { .. }) | None => {}
         }
@@ -209,6 +224,7 @@ fn damage_done_grouped(
     DamageReport {
         duration_ms,
         total,
+        raid_vehicle_damage,
         players,
         support: ledger.into_sorted(),
         units: units.into_sorted(fight),

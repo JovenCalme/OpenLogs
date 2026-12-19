@@ -488,6 +488,169 @@ fn a_forever_pull_knows_who_began_it_in_bear_form() {
     );
 }
 
+fn preparation_aura(timestamp: &str, action: &str, spell: u32) -> String {
+    format!(
+        "{timestamp}  SPELL_AURA_{action},{guid},\"{name}\",0x511,0x0,{guid},\"{name}\",0x511,0x0,{spell},\"Natural flask\",0x1,BUFF\n",
+        guid = FAELAN.guid,
+        name = FAELAN.name,
+    )
+}
+
+fn opening_flask(log: &str) -> Option<u32> {
+    opening_entry(log).forever_flask
+}
+
+fn opening_entry(log: &str) -> openlogs_index::RosterEntry {
+    index_bytes(log.as_bytes())
+        .fights
+        .into_iter()
+        .find(|fight| fight.encounter_id == 3492)
+        .unwrap()
+        .roster
+        .into_iter()
+        .find(|entry| entry.guid == FAELAN.guid)
+        .unwrap()
+}
+
+#[test]
+fn forever_flask_at_pull_start_survives_death_and_same_build_header() {
+    let previous = [
+        &preparation_aura("10/7/2026 17:03:01.0000", "APPLIED", 1293742),
+        &preparation_aura("10/7/2026 18:02:00.0000", "REFRESH", 1293742),
+        "10/7/2026 19:02:58.0000  UNIT_DIED,0000000000000000,nil,0x0,0x0,Player-4101-8E8C0182,\"Faelan\",0x511,0x0,0\n",
+        "10/7/2026 19:03:01.0000  COMBAT_LOG_VERSION,22,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,1.60.1,PROJECT_ID,18\n",
+    ]
+    .concat();
+    let log = boss_then_trash_with(18, &previous, "").replacen("19:03:00", "17:03:00", 1);
+    assert_eq!(opening_flask(&log), Some(1293742));
+}
+
+#[test]
+fn all_four_forever_flasks_use_the_spell_id_even_when_names_collide() {
+    for spell in 1293740..=1293743 {
+        let apply = preparation_aura("10/7/2026 19:03:00.5000", "APPLIED", spell);
+        let remove = preparation_aura("10/7/2026 19:03:01.3000", "REMOVED", spell);
+        assert_eq!(
+            opening_flask(&boss_then_trash_with(18, &apply, "")),
+            Some(spell)
+        );
+        let removed = boss_then_trash_with(18, &format!("{apply}{remove}"), "");
+        assert_eq!(opening_flask(&removed), None);
+    }
+}
+
+#[test]
+fn forever_flask_replacement_removal_expiry_and_clock_reset() {
+    let old = preparation_aura("10/7/2026 19:03:00.5000", "APPLIED", 1293742);
+    let new = preparation_aura("10/7/2026 19:03:01.0000", "APPLIED", 1293740);
+    let remove_old = preparation_aura("10/7/2026 19:03:01.2000", "REMOVED", 1293742);
+    let remove_new = preparation_aura("10/7/2026 19:03:01.3000", "REMOVED", 1293740);
+    let replacement = format!("{old}{new}{remove_old}");
+    let pull = |project, pre: &str| opening_flask(&boss_then_trash_with(project, pre, ""));
+    assert_eq!(pull(18, &replacement), Some(1293740));
+    assert_eq!(pull(18, &format!("{replacement}{remove_new}")), None);
+    assert_eq!(pull(18, &new.replace("19:03:01", "19:04:01")), None);
+    assert_eq!(pull(1, &replacement), None);
+
+    let expired = boss_then_trash_with(18, &old, "").replace("19:03:02.0762", "21:03:02.0762");
+    assert_eq!(opening_flask(&expired), None);
+}
+
+#[test]
+fn forever_keeps_opening_buffs_across_millisecond_jitter_and_in_pull_removals() {
+    let flask = preparation_aura("10/7/2026 19:03:00.5000", "APPLIED", 1293742);
+    let elixir = preparation_aura("10/7/2026 19:03:01.0000", "APPLIED", 1250920);
+    // The client may emit the previous frame's aura removals after ENCOUNTER_END.
+    let previous_end = "10/7/2026 19:03:01.4158  ENCOUNTER_END,3338,\"Boss\",242,20,1,263164\n";
+    let late = preparation_aura("10/7/2026 19:03:01.4148", "REMOVED", 13555);
+    let pre = format!("{flask}{elixir}{previous_end}{late}");
+    let log = boss_then_trash_with(18, &pre, "");
+    let remove = preparation_aura("10/7/2026 19:03:04.0000", "REMOVED", 1250920);
+    let replace = preparation_aura("10/7/2026 19:03:05.0000", "APPLIED", 1293741);
+    let end = "10/7/2026 19:04:02.0762  ENCOUNTER_END";
+    let log = log.replacen(end, &format!("{remove}{replace}{end}"), 1);
+    let start = opening_entry(&log);
+    assert_eq!(start.forever_flask, Some(1293742));
+    assert_eq!(start.forever_timed_buffs, [1250920]);
+
+    // A real, slightly delayed removal is still applied before the next pull.
+    let expired = preparation_aura("10/7/2026 19:03:01.4148", "REMOVED", 1250920);
+    let next = opening_entry(&boss_then_trash_with(18, &format!("{pre}{expired}"), ""));
+    assert_eq!(next.forever_flask, Some(1293742));
+    assert!(next.forever_timed_buffs.is_empty());
+}
+
+#[test]
+fn forever_timed_buffs_can_coexist_and_only_the_matching_removal_clears_one() {
+    let first = preparation_aura("10/7/2026 19:03:00.5000", "APPLIED", 1250920);
+    let second = preparation_aura("10/7/2026 19:03:01.0000", "APPLIED", 1250948);
+    let remove = preparation_aura("10/7/2026 19:03:01.2000", "REMOVED", 1250920);
+    let flask = preparation_aura("10/7/2026 19:03:01.3000", "APPLIED", 1293742);
+    let both = format!("{first}{second}{flask}");
+    let log = boss_then_trash_with(18, &both, "");
+    assert_eq!(opening_entry(&log).forever_timed_buffs, [1250920, 1250948]);
+    assert_eq!(opening_flask(&log), Some(1293742));
+
+    let after_removal = boss_then_trash_with(18, &format!("{first}{second}{remove}"), "");
+    assert_eq!(opening_entry(&after_removal).forever_timed_buffs, [1250948]);
+}
+
+#[test]
+fn forever_timed_buffs_expire_on_their_own_timer_or_die_with_the_player() {
+    let start = preparation_aura("10/7/2026 18:03:01.0000", "APPLIED", 1250920);
+    let refresh = preparation_aura("10/7/2026 18:43:01.0000", "REFRESH", 1250948);
+    let flask = preparation_aura("10/7/2026 19:00:01.0000", "APPLIED", 1293742);
+    let auras = format!("{start}{refresh}{flask}");
+    let log = boss_then_trash_with(18, &auras, "").replacen("19:03:00", "18:03:00", 1);
+    assert_eq!(opening_entry(&log).forever_timed_buffs, [1250948]);
+
+    let death = "10/7/2026 19:02:58.0000  UNIT_DIED,0000000000000000,nil,0x0,0x0,Player-4101-8E8C0182,\"Faelan\",0x511,0x0,0\n";
+    let dead = log.replacen(
+        "10/7/2026 19:03:02.0762  ENCOUNTER_START",
+        &format!("{death}10/7/2026 19:03:02.0762  ENCOUNTER_START"),
+        1,
+    );
+    assert!(opening_entry(&dead).forever_timed_buffs.is_empty());
+    assert_eq!(opening_flask(&dead), Some(1293742));
+}
+
+#[test]
+fn forever_raid_buffs_keep_the_provider_and_remaining_time_separately_from_consumables() {
+    let cast = |time, action, spell| {
+        preparation_aura(time, action, spell).replacen(FAELAN.guid, PYRRIN.guid, 1)
+    };
+    let opening = |project, lines: &str| {
+        let log = boss_then_trash_with(project, lines, "").replacen("19:03:00", "17:00:00", 1);
+        opening_entry(&log)
+    };
+
+    let old = cast("10/7/2026 18:02:00.0000", "APPLIED", 25898);
+    let expired = cast("10/7/2026 19:00:01.0000", "APPLIED", 6673);
+    let refresh = cast("10/7/2026 19:01:01.0000", "REFRESH", 25898);
+    let fort = cast("10/7/2026 19:02:00.0000", "APPLIED", 21564);
+    let removed = cast("10/7/2026 19:02:01.0000", "REMOVED", 21564);
+    let consumable = cast("10/7/2026 19:02:10.0000", "APPLIED", 1293742);
+    let lines = format!("{old}{expired}{refresh}{fort}{removed}{consumable}");
+    let entry = opening(18, &lines);
+    assert_eq!(entry.forever_flask, Some(1293742));
+    let [kings] = entry.forever_raid_buffs.as_slice() else {
+        panic!("only the renewed Kings buff should carry into the pull");
+    };
+    assert_eq!(
+        (kings.spell_id, kings.source_guid.as_str()),
+        (25898, PYRRIN.guid)
+    );
+    assert!((3_475_000..3_485_000).contains(&kings.remaining_ms));
+    assert!(opening(1, &lines).forever_raid_buffs.is_empty());
+
+    let death = "10/7/2026 19:02:58.0000  UNIT_DIED,0000000000000000,nil,0x0,0x0,Player-4101-8E8C0182,\"Faelan\",0x511,0x0,0\n";
+    assert!(
+        opening(18, &format!("{lines}{death}"))
+            .forever_raid_buffs
+            .is_empty()
+    );
+}
+
 /// Each player's `(node, rank)` talents, by GUID.
 type RosterTalents<'a> = Vec<(&'a str, Vec<(u32, u32)>)>;
 

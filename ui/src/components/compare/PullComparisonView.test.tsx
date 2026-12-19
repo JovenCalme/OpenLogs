@@ -35,6 +35,19 @@ describe('PullComparisonView', () => {
     ]);
   });
 
+  it('distinguishes the series, favourable changes and changes without a preferred direction', () => {
+    render(<PullComparisonView row={KILL} />);
+    const kpis = within(screen.getByRole('table', { name: 'Key figures' }));
+    expect(kpis.getByRole('columnheader', { name: 'Pull #1' })).toHaveClass('cmp-side-a');
+    expect(kpis.getByRole('columnheader', { name: 'Pull #3' })).toHaveClass('cmp-side-b');
+    expect(kpis.getByText('+5:36')).toHaveAttribute('data-tone', 'neutral');
+    expect(kpis.getByText('+2.01M')).toHaveAttribute('data-tone', 'gain');
+    expect(kpis.getByText('+1')).toHaveAttribute('data-tone', 'loss');
+    const players = within(screen.getByRole('table', { name: 'Players' }));
+    expect(players.getByText('+120k')).toHaveAttribute('data-direction', 'up');
+    expect(players.getByText('−30.0k')).toHaveAttribute('data-direction', 'down');
+  });
+
   it('recalculates in the other Aug mode and goes back to the pull', async () => {
     vi.mocked(api.comparePulls).mockReset().mockResolvedValue(comparisonFixture);
     render(<PullComparisonView row={KILL} />);

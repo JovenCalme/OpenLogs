@@ -1,0 +1,47 @@
+{
+  "wmo": 7442757,
+  "mapId": 2981,
+  "placement": 69319159,
+  "anchor": [
+    -4759.924877,
+    14290.483413,
+    916.563206
+  ],
+  "radius": 76,
+  "depth": 15,
+  "height": 9,
+  "tolerance": 0.15,
+  "asset": "hyjal-summit-crown",
+  "anchorErrorYd": 0.0,
+  "materials": [
+    4080371,
+    7789182,
+    7820067,
+    8216298,
+    8216299,
+    8216300,
+    8521612,
+    8521613
+  ],
+  "vertices": 3427,
+  "triangles": 4967,
+  "floorTriangles": 1776,
+  "texels": 2091715,
+  "bounds2d": [
+    -14366.483413,
+    -4835.924877,
+    -14214.483413,
+    -4683.924877
+  ],
+  "source": "WoW Forever zhCN 1.60.1.71346 local CASC",
+  "wdtFileDataId": 7096265,
+  "obj0FileDataId": 7304072,
+  "wmoGroupId": 7443036,
+  "wmoGroupName": "crownboss",
+  "textureSize": [
+    2048,
+    2048
+  ],
+  "coordinateSystem": "east=-logY, north=logX, up=client elevation",
+  "validation": "Center read directly from the visible opaque native WMO floor and verified after cutaway/texture baking. Its log coordinates are synthetic test anchors, independent of encounter ID."
+}

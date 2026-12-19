@@ -21,9 +21,8 @@ fn damage<'a>(event: &CombatEvent<'a>) -> Damage<'a> {
 
 #[test]
 fn spell_damage_with_target_side_advanced_info() {
-    let e = combat(
-        r#"10/7/2026 19:03:02.2242  SPELL_DAMAGE,Player-4101-ACCA502A,"Ulvara-Emberfall-EU",0x514,0x80000000,Vehicle-0-3892-3004-1387-257758-00004679D4,"Ula'tek",0x10a48,0x80000000,8092,"Mind Blast",0x20,Vehicle-0-3892-3004-1387-257758-00004679D4,0000000000000000,1268044623,1268079760,0,0,1470,0,0,0,3,0,100,0,1599.81,-1.23,2610,3.1461,93,35137,34114,-1,32,0,0,0,nil,nil,nil,ST"#,
-    );
+    let line = r#"10/7/2026 19:03:02.2242  SPELL_DAMAGE,Player-4101-ACCA502A,"Ulvara-Emberfall-EU",0x514,0x80000000,Vehicle-0-3892-3004-1387-257758-00004679D4,"Ula'tek",0x10a48,0x80000000,8092,"Mind Blast",0x20,Vehicle-0-3892-3004-1387-257758-00004679D4,0000000000000000,1268044623,1268079760,0,0,1470,0,0,0,3,0,100,0,1599.81,-1.23,2610,3.1461,93,35137,34114,-1,32,0,0,0,nil,nil,nil,ST"#;
+    let e = combat(line);
     assert_eq!(e.name, "SPELL_DAMAGE");
     assert_eq!(
         e.source,
@@ -55,6 +54,7 @@ fn spell_damage_with_target_side_advanced_info() {
         damage(&e),
         Damage {
             via: DamageVia::Spell,
+            single_target: true,
             environmental_type: None,
             amount: 35137,
             base_amount: 34114,
@@ -69,6 +69,30 @@ fn spell_damage_with_target_side_advanced_info() {
             supporter: None,
         }
     );
+    let untagged = line.strip_suffix(",ST").unwrap();
+    assert!(!damage(&combat(untagged)).single_target);
+    assert!(!damage(&combat(&format!("{untagged},AOE"))).single_target);
+    let periodic = line.replace("SPELL_DAMAGE", "SPELL_PERIODIC_DAMAGE");
+    assert!(damage(&combat(&periodic)).single_target);
+}
+
+#[test]
+fn pandaria_short_snapshot_keeps_position_and_amounts_without_a_version_header() {
+    let e = combat(
+        r#"7/30/2025 23:35:17.0000  SPELL_DAMAGE,Player-1-00000001,"Tank",0x514,0x80000000,Creature-0-1-1007-1-58633-0000000001,"Boss",0xa48,0x80000000,148187,"Rushing Jade Wind",0x1,Creature-0-1-1007-1-58633-0000000001,0000000000000000,5054837,5059104,0,0,0,0,0,-1,0,0,0,195.33,66.76,476,1.5708,92,4267,6399,-1,1,0,0,0,nil,nil,nil,AOE"#,
+    );
+    let info = e.advanced.unwrap();
+    assert_eq!(info.ui_map_id, 476);
+    assert_eq!((info.x, info.y), (195.33, 66.76));
+    assert_eq!((damage(&e).amount, damage(&e).base_amount), (4267, 6399));
+
+    let heal = combat(
+        r#"7/30/2025 23:35:18.0000  SPELL_HEAL,Player-1-00000002,"Healer",0x514,0x80000000,Player-1-00000001,"Tank",0x514,0x80000000,61295,"Riptide",0x8,Player-1-00000001,0000000000000000,84,100,145,18461,12729,0,0,0,300000,300000,0,199.88,125.35,476,4.6775,462,29933,29933,1500,0,1"#,
+    );
+    let CombatKind::Heal(heal) = heal.kind else {
+        panic!("expected healing")
+    };
+    assert_eq!((heal.amount, heal.overheal), (29933, 1500));
 }
 
 #[test]

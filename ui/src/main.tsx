@@ -8,6 +8,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/fraunces/700.css';
 import './styles/tokens.css';
+import './styles/palettes.css';
 import './styles/base.css';
 import './styles/start.css';
 import './styles/fight.css';
@@ -23,11 +24,15 @@ import './styles/breakdown.css';
 import './styles/filters.css';
 import './styles/views.css';
 import './styles/replay.css';
+import './styles/diagnosis.css';
+import './styles/raid-summary.css';
 import './styles/brand.css';
 import './styles/theme.css';
+import './styles/interaction.css';
 
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { SpellHover } from './components/SpellHover';
 import { App } from './App';
 import { startNavHistory } from './navHistory';
 import { applyTheme, readTheme, readThemeMode } from './theme';
@@ -41,5 +46,6 @@ startNavHistory();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
+    <SpellHover />
   </StrictMode>,
 );

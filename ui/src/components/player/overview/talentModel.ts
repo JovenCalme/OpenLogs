@@ -3,6 +3,7 @@ import type { HeroChoice, LayoutNode, LayoutTree, TalentLayout } from '../../../
 
 export interface PlacedNode {
   id: number;
+  entryId: number;
   x: number;
   y: number;
   kind: LayoutNode['kind'];
@@ -52,6 +53,7 @@ function placeNode(node: LayoutNode, picks: TalentPick[], spacing: number): Plac
   const maxRank = node.kind === 'tiered' ? node.entries.reduce((sum, entry) => sum + entry.maxRank, 0) : shown.maxRank;
   return {
     id: node.id,
+    entryId: shown.id,
     x: node.col * spacing,
     y: node.row * spacing,
     kind: node.kind,

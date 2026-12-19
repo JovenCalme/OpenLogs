@@ -34,6 +34,7 @@ pub(crate) fn dealt_damage(event: &Event) -> Option<Damage> {
         EventKind::Damage(damage) => Some(damage),
         EventKind::Missed(missed) if missed.miss_type == MissType::Absorb => Some(Damage {
             via: missed.via,
+            single_target: false,
             amount: 0,
             overkill: 0,
             school: 0,

@@ -51,9 +51,17 @@ fn corrupt_or_outdated_cache_is_rebuilt() {
         stored["index"]["fights"] = serde_json::json!([]);
         fs::write(path, serde_json::to_vec(&stored).unwrap()).unwrap();
     };
+    // A current key alone cannot vouch for an older, still readable payload.
+    let stale_payload = |path: &Path| {
+        let mut stored: serde_json::Value =
+            serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
+        stored["index"]["format_version"] = serde_json::json!(INDEX_FORMAT_VERSION - 1);
+        fs::write(path, serde_json::to_vec(&stored).unwrap()).unwrap();
+    };
     for (case, rewrite) in [
         ("corrupt", &corrupt as &dyn Fn(&Path)),
         ("outdated", &outdated),
+        ("stale payload", &stale_payload),
     ] {
         let dir = tempfile::tempdir().unwrap();
         let log = write_log(dir.path());

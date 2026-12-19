@@ -1,12 +1,15 @@
-import { type CSSProperties, type KeyboardEvent, useEffect, useId, useRef } from 'react';
-import { APP_VERSION, IN_DESKTOP_APP, IS_WEBSITE, PRIVACY_NOTICE_URL, SOURCE_URL } from '../build';
+import { type CSSProperties, type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
+import { APP_VERSION, IN_DESKTOP_APP, IS_WEBSITE, PRIVACY_NOTICE_URL, RELEASES_URL, SOURCE_URL, WCL_ENABLED } from '../build';
 import type { GameDataManifest } from '../gameData';
 import { formatLocalDate } from '../i18n/format';
 import { type MessageKey, t } from '../i18n/i18n';
 import { useApp } from '../store';
 import { THEMES, type ThemeName } from '../theme';
 import { effectiveScale, SCALE_AT_BASE, UI_SIZES } from '../uiScale';
+import { type AvailableUpdate, fetchUpdate } from '../updateCheck';
 import { useAutoScale } from '../hooks/useAutoScale';
+import { LogDirectorySettings } from './LogDirectorySettings';
+import { WclSettings } from './wcl/WclSettings';
 
 const TABLES: { key: keyof Omit<GameDataManifest, 'fetchedUnixMs' | 'build' | 'forever'>; name: MessageKey; entries: MessageKey }[] = [
   { key: 'spellIcons', name: 'settings.spellIcons', entries: 'settings.entries.spellIcons' },
@@ -16,12 +19,88 @@ const TABLES: { key: keyof Omit<GameDataManifest, 'fetchedUnixMs' | 'build' | 'f
   { key: 'mapArt', name: 'settings.mapArt', entries: 'settings.entries.mapArt' },
 ];
 
-const THEME_TEXT: Record<ThemeName, { name: MessageKey; hint: MessageKey }> = {
-  slate: { name: 'theme.slate', hint: 'theme.slateHint' },
-  bark: { name: 'theme.bark', hint: 'theme.barkHint' },
-};
-
 const percentOfBase = (scale: number) => Math.round((scale / SCALE_AT_BASE) * 100);
+
+type UpdateCheckResult =
+  | { state: 'idle' | 'checking' | 'current' | 'failed' }
+  | { state: 'available'; update: AvailableUpdate };
+
+function UpdateSettings() {
+  const updateCheck = useApp((s) => s.updateCheck);
+  const setUpdateCheck = useApp((s) => s.setUpdateCheck);
+  const [result, setResult] = useState<UpdateCheckResult>({ state: 'idle' });
+  const [openError, setOpenError] = useState(false);
+  const checking = useRef(false);
+
+  async function checkNow() {
+    if (checking.current) return;
+    checking.current = true;
+    setOpenError(false);
+    setResult({ state: 'checking' });
+    try {
+      const update = await fetchUpdate(APP_VERSION);
+      setResult(update ? { state: 'available', update } : { state: 'current' });
+    } catch {
+      setResult({ state: 'failed' });
+    } finally {
+      checking.current = false;
+    }
+  }
+
+  async function openRelease(url: string) {
+    setOpenError(false);
+    try {
+      const { openUrl } = await import('@tauri-apps/plugin-opener');
+      await openUrl(url);
+    } catch {
+      setOpenError(true);
+    }
+  }
+
+  let status = '';
+  switch (result.state) {
+    case 'checking': status = t('settings.updateChecking'); break;
+    case 'current': status = t('settings.updateCurrent'); break;
+    case 'failed': status = t('settings.updateFailed'); break;
+    case 'available': status = t('settings.updateAvailable', { version: result.update.version, current: APP_VERSION }); break;
+    case 'idle': break;
+  }
+  const update = result.state === 'available' ? result.update : undefined;
+  const downloadUrl = update?.downloadUrl;
+
+  return (
+    <>
+      <h3 className="cap settings-label">{t('settings.updates')}</h3>
+      <p className="settings-note">{t('settings.version', { version: APP_VERSION })}</p>
+      <label className="options-row settings-toggle">
+        <input type="checkbox" checked={updateCheck} onChange={() => setUpdateCheck(!updateCheck)} />
+        <span>
+          {t('settings.updateCheck')}
+          <span className="options-hint">{t('settings.updateCheckHint')}</span>
+        </span>
+      </label>
+      <div className="settings-update-actions">
+        <button type="button" className="btn" disabled={result.state === 'checking'} onClick={() => void checkNow()}>
+          {t('settings.updateCheckNow')}
+        </button>
+        {downloadUrl && (
+          <button type="button" className="btn btn-accent" onClick={() => void openRelease(downloadUrl)}>
+            {t('settings.updateDownload')}
+          </button>
+        )}
+        {(update || result.state === 'failed') && (
+          <button type="button" className="btn" onClick={() => void openRelease(update?.url ?? `${RELEASES_URL}latest`)}>
+            {t('update.viewRelease')}
+          </button>
+        )}
+      </div>
+      <div className="settings-note" role="status">
+        {status}
+        {openError && <p>{t('settings.updateOpenFailed')}</p>}
+      </div>
+    </>
+  );
+}
 
 /** The theme, the UI size, the shipped game data, the update check and what stays on the device. */
 export function SettingsDialog() {
@@ -32,58 +111,52 @@ export function SettingsDialog() {
   const loading = useApp((s) => s.gameDataLoading);
   const uiSize = useApp((s) => s.uiSize);
   const setUiSize = useApp((s) => s.setUiSize);
-  const updateCheck = useApp((s) => s.updateCheck);
-  const setUpdateCheck = useApp((s) => s.setUpdateCheck);
   const auto = useAutoScale();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const sliderRef = useRef<HTMLInputElement>(null);
   const sliderId = useId();
-  const hintId = useId();
 
   // Focus moves into the dialog and back to where it came from (the Settings button).
   useEffect(() => {
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const dialog = dialogRef.current;
+    if (typeof dialog?.showModal === 'function') dialog.showModal();
+    else dialog?.setAttribute('open', '');
     closeRef.current?.focus();
-    return () => previous?.focus();
-  }, []);
-
-  // Native and non-passive: React's onWheel cannot stop the dialog from scrolling under the slider.
-  useEffect(() => {
-    const slider = sliderRef.current;
-    if (!slider) return;
-    const onWheel = (event: WheelEvent) => {
-      if (event.deltaY === 0) return;
-      event.preventDefault();
-      const direction = event.deltaY < 0 ? 1 : -1;
-      const current = useApp.getState().uiSize;
-      const next = Math.min(UI_SIZES[UI_SIZES.length - 1], Math.max(UI_SIZES[0], current + direction * 5));
-      if (next !== current) useApp.getState().setUiSize(next);
+    return () => {
+      if (typeof dialog?.close === 'function' && dialog.open) dialog.close();
+      previous?.focus();
     };
-    slider.addEventListener('wheel', onWheel, { passive: false });
-    return () => slider.removeEventListener('wheel', onWheel);
   }, []);
 
-  function onKeyDown(event: KeyboardEvent<HTMLElement>) {
-    if (event.key !== 'Escape') return;
-    event.stopPropagation();
-    closeSettings();
+  function onKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== 'Tab') return;
+    const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), select:not(:disabled), a[href]'));
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (event.shiftKey ? event.target === first : event.target === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first)?.focus();
+    }
   }
 
   return (
-    <div
-      className="modal-scrim"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) closeSettings();
-      }}
-    >
-      <section
+      <dialog
+        ref={dialogRef}
         className="panel settings ui-scaled"
         // Zoomed by the automatic factor only: the user's size would move the slider away from the pointer while dragging.
         style={{ '--ui-scale': auto } as CSSProperties}
-        role="dialog"
-        aria-modal="true"
         aria-labelledby="settings-title"
         onKeyDown={onKeyDown}
+        onCancel={(event) => {
+          event.preventDefault();
+          closeSettings();
+        }}
+        onMouseDown={(event) => {
+          if (event.target !== event.currentTarget) return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeSettings();
+        }}
       >
         <div className="panel-head">
           <h2 id="settings-title" className="h2">
@@ -94,27 +167,15 @@ export function SettingsDialog() {
           </button>
         </div>
         <div className="settings-body">
+          <LogDirectorySettings />
+          {WCL_ENABLED && <WclSettings />}
           <h3 className="cap settings-label">{t('theme.title')}</h3>
-          <fieldset className="theme-choices">
-            <legend className="sr-only">{t('theme.theme')}</legend>
-            {THEMES.map((name) => (
-              <label key={name} className={name === theme ? 'theme-choice theme-choice-on' : 'theme-choice'}>
-                <input
-                  type="radio"
-                  name="theme"
-                  value={name}
-                  checked={name === theme}
-                  aria-describedby={`${hintId}-${name}`}
-                  onChange={() => setTheme(name)}
-                />
-                <span className="theme-choice-name">{t(THEME_TEXT[name].name)}</span>
-                {/* Out of the radio's name; read as its description instead. */}
-                <span id={`${hintId}-${name}`} className="theme-choice-hint" aria-hidden="true">
-                  {t(THEME_TEXT[name].hint)}
-                </span>
-              </label>
-            ))}
-          </fieldset>
+          <div className="theme-picker">
+            <span className="theme-preview" aria-hidden="true" />
+            <select aria-label={t('theme.theme')} value={theme} onChange={(event) => setTheme(event.currentTarget.value as ThemeName)}>
+              {THEMES.map((name) => <option key={name} value={name}>{t(`theme.${name}`)}</option>)}
+            </select>
+          </div>
           <h3 className="cap settings-label">{t('uiSize.title')}</h3>
           <p className="settings-note">
             {t('uiSize.readout', { auto: percentOfBase(auto), now: percentOfBase(effectiveScale(auto, uiSize)) })}
@@ -124,7 +185,6 @@ export function SettingsDialog() {
               {t('uiSize.adjust')}
             </label>
             <input
-              ref={sliderRef}
               id={sliderId}
               type="range"
               min={UI_SIZES[0]}
@@ -160,19 +220,7 @@ export function SettingsDialog() {
               <p className="settings-note settings-source">{t('settings.source', { date: formatLocalDate(gameData.fetchedUnixMs) })}</p>
             </>
           )}
-          {IN_DESKTOP_APP && (
-            <>
-              <h3 className="cap settings-label">{t('settings.updates')}</h3>
-              <p className="settings-note">{t('settings.version', { version: APP_VERSION })}</p>
-              <label className="options-row settings-toggle">
-                <input type="checkbox" checked={updateCheck} onChange={() => setUpdateCheck(!updateCheck)} />
-                <span>
-                  {t('settings.updateCheck')}
-                  <span className="options-hint">{t('settings.updateCheckHint')}</span>
-                </span>
-              </label>
-            </>
-          )}
+          {IN_DESKTOP_APP && <UpdateSettings />}
           <h3 className="cap settings-label">{t('settings.privacy')}</h3>
           <div className="settings-notes">
             <p className="settings-note">{t('settings.privacyLocal')}</p>
@@ -206,7 +254,6 @@ export function SettingsDialog() {
             )}
           </div>
         </div>
-      </section>
-    </div>
+      </dialog>
   );
 }

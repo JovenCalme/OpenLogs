@@ -2,8 +2,12 @@ import type { CSSProperties } from 'react';
 import type { ReplayUnit } from '../../api/types';
 import { formatAmount, formatPercent } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
+import { localizeSpecName } from '../../i18n/specNames';
+import { classIcon, specIcon } from '../../icons';
 import { useApp } from '../../store';
-import { classColor } from '../overview/players';
+import { BossTile } from '../BossTile';
+import { GameIcon, MonogramTile } from '../GameIcon';
+import { classColor, gameClassColor } from '../overview/players';
 import { formatPower, powerInGameUnits, powerName } from '../resources/powerNames';
 import { AuraIcons } from './AuraIcons';
 import { type AuraHolder, ownPlayerOf, shownAuras } from './auraFilter';
@@ -16,11 +20,14 @@ import { useReplayTime } from './useReplayTime';
 
 const AURA_PX = 18;
 
-function nameColor(hud: HudIndex, unit: ReplayUnit): string | undefined {
-  if (unit.kind !== 'player' && unit.kind !== 'pet') return undefined;
-  const player = hud.roster.get(unit.kind === 'pet' ? (unit.owner ?? -1) : unit.actor);
-  return player ? classColor(player.classToken) : undefined;
+function unitPlayer(hud: HudIndex, unit: ReplayUnit) {
+  return hud.roster.get(unit.kind === 'pet' ? (unit.owner ?? -1) : unit.actor);
 }
+
+const enemy = (unit: ReplayUnit) => unit.kind === 'boss' || unit.kind === 'add';
+const healthColor = (hud: HudIndex, unit: ReplayUnit) => ({
+  '--unit-health-fill': enemy(unit) ? 'var(--hp-boss)' : gameClassColor(unitPlayer(hud, unit)?.classToken ?? null, 'var(--hp-fill)'),
+} as CSSProperties);
 
 const share = (current: number, max: number) => (max > 0 ? Math.min(100, Math.max(0, (current / max) * 100)) : 0);
 
@@ -28,12 +35,18 @@ const valueOfMax = (current: number, max: number) => t('replay.valueOfMax', { cu
 const powerValueOfMax = (powerType: number, current: number, max: number) =>
   t('replay.valueOfMax', { current: formatPower(powerType, current), max: formatPower(powerType, max) });
 
-function UnitName({ hud, unit, dead, onSelect }: { hud: HudIndex; unit: ReplayUnit; dead: boolean; onSelect?: () => void }) {
-  const color = dead ? undefined : nameColor(hud, unit);
-  const spec = hud.roster.get(unit.actor)?.specName;
+function UnitIdentity({ hud, unit, dead, onSelect, compact = false }: { hud: HudIndex; unit: ReplayUnit; dead: boolean; onSelect?: () => void; compact?: boolean }) {
+  const player = unitPlayer(hud, unit);
+  const color = dead || !player ? undefined : classColor(player.classToken);
+  const spec = localizeSpecName(hud.roster.get(unit.actor)?.specName);
+  const name = unitLabel(unit);
+  const iconName = unit.specIcon ?? player?.specIcon;
+  const classId = unit.classId ?? player?.classId;
+  const icon = iconName ? specIcon(iconName) : classId != null ? classIcon(classId) : null;
+  const size = compact ? 20 : 28;
   const content = (
     <>
-      {unitLabel(unit)}
+      {name}
       {dead ? (
         <span className="hud-frame-status">{`${t('replay.separator')}${t('replay.dead')}`}</span>
       ) : (
@@ -41,14 +54,22 @@ function UnitName({ hud, unit, dead, onSelect }: { hud: HudIndex; unit: ReplayUn
       )}
     </>
   );
-  return onSelect ? (
-    <button type="button" className="hud-frame-name hud-frame-pick" style={{ color }} onClick={onSelect}>
-      {content}
-    </button>
-  ) : (
-    <span className="hud-frame-name" style={{ color }}>
-      {content}
-    </span>
+  return (
+    <div className="hud-unit-identity">
+      <span className={compact ? 'hud-unit-portrait small' : 'hud-unit-portrait'} aria-hidden="true">
+        {unit.kind === 'boss' ? <BossTile encounterId={hud.data.encounterId} name={name} npcId={unit.npcId} />
+          : icon ? <GameIcon icon={icon} name={name} size={size} /> : <MonogramTile name={name} size={size} />}
+      </span>
+      {onSelect ? (
+        <button type="button" className="hud-frame-name hud-frame-pick" title={name} style={{ color }} onClick={onSelect}>
+          {content}
+        </button>
+      ) : (
+        <span className="hud-frame-name" title={name} style={{ color }}>
+          {content}
+        </span>
+      )}
+    </div>
   );
 }
 
@@ -57,20 +78,20 @@ function BigFrame({ hud, unit, time, label, ownPlayer, onSelect }: { hud: HudInd
   const dead = isDeadAt(hud, unit.actor, time);
   const health = healthShareAt(hud, unit.actor, time);
   const power = powerAt(hud, unit.actor, time);
-  const holder: AuraHolder = unit.kind === 'boss' || unit.kind === 'add' ? 'enemy' : 'player';
+  const holder: AuraHolder = enemy(unit) ? 'enemy' : 'player';
   const auras = shownAuras(aurasAt(hud.auras.get(unit.actor) ?? [], unit.actor, time), holder, ownPlayer, allAuras).sort((a, b) => a.startMs - b.startMs);
   const healthFill = dead || !health ? 0 : share(health.current, health.max);
   return (
-    <div role="group" aria-label={label} className="hud-frame hud-unit-frame">
+    <div role="group" aria-label={label} className="hud-frame hud-unit-frame" style={healthColor(hud, unit)}>
       <div className="hud-unit-auras">
         <AuraIcons hud={hud} auras={auras.filter((aura) => aura.buff)} time={time} label={t('replay.buffs')} size={AURA_PX} />
         <AuraIcons hud={hud} auras={auras.filter((aura) => !aura.buff)} time={time} label={t('replay.debuffs')} size={AURA_PX} />
       </div>
-      <UnitName hud={hud} unit={unit} dead={dead} onSelect={onSelect} />
+      <UnitIdentity hud={hud} unit={unit} dead={dead} onSelect={onSelect} />
       <div className="hud-bar hud-bar-health" style={{ '--fill': `${healthFill}%` } as CSSProperties}>
         <HealthBar percent={dead ? 0 : (health?.percent ?? null)} tone="unit" />
         {health && !dead && (
-          <div className="hud-bar-text num">
+          <div className="hud-bar-text hud-unit-health-text num">
             <span>{valueOfMax(health.current, health.max)}</span>
             {health.percent !== null && <span>{formatPercent(health.percent)}</span>}
           </div>
@@ -104,9 +125,9 @@ function TargetOfTarget({ hud, unit, time, onSelect }: { hud: HudIndex; unit: Re
   const dead = isDeadAt(hud, unit.actor, time);
   const health = healthShareAt(hud, unit.actor, time);
   return (
-    <div role="group" aria-label={t('replay.targetOfTarget')} className="hud-frame hud-unit-tot">
+    <div role="group" aria-label={t('replay.targetOfTarget')} className="hud-frame hud-unit-tot" style={healthColor(hud, unit)}>
       <span className="hud-unit-caption">{t('replay.targetOfTarget')}</span>
-      <UnitName hud={hud} unit={unit} dead={dead} onSelect={onSelect} />
+      <UnitIdentity hud={hud} unit={unit} dead={dead} onSelect={onSelect} compact />
       <HealthBar percent={dead ? 0 : (health?.percent ?? null)} tone="unit" />
       {health && !dead && <span className="hud-frame-hp num">{healthText(health)}</span>}
     </div>

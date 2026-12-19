@@ -1,5 +1,5 @@
 /** The browser database: stored log indexes and the recent list. */
-export type StoreName = 'indexes' | 'indexes-used' | 'recent';
+export type StoreName = 'indexes' | 'indexes-used' | 'recent' | 'log-directories';
 
 export interface Database {
   get<T>(store: StoreName, key: string): Promise<T | undefined>;
@@ -9,18 +9,21 @@ export interface Database {
 }
 
 const NAME = 'openlogs';
-const VERSION = 1;
+const VERSION = 2;
 
 let opening: Promise<IDBDatabase> | null = null;
 
 function connect(): Promise<IDBDatabase> {
   opening ??= new Promise<IDBDatabase>((resolve, reject) => {
     const request = indexedDB.open(NAME, VERSION);
-    request.onupgradeneeded = () => {
+    request.onupgradeneeded = ({ oldVersion }) => {
       const database = request.result;
-      database.createObjectStore('indexes', { keyPath: 'key' });
-      database.createObjectStore('indexes-used', { keyPath: 'key' });
-      database.createObjectStore('recent', { keyPath: 'id' });
+      if (oldVersion === 0) {
+        database.createObjectStore('indexes', { keyPath: 'key' });
+        database.createObjectStore('indexes-used', { keyPath: 'key' });
+        database.createObjectStore('recent', { keyPath: 'id' });
+      }
+      database.createObjectStore('log-directories', { keyPath: 'game' });
     };
     request.onsuccess = () => {
       // Another tab upgrades the schema: give way; the next call reconnects.

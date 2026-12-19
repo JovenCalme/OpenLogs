@@ -1,24 +1,148 @@
 {
   "version": 1,
-  "note": "Consumables detected from SPELL_CAST_SUCCESS. IDs checked on Wowhead for 12.1 (Lightfused Mana Potion seen in 12.1 logs); name patterns catch new tiers until the IDs are added. Each potion kind has its own cooldown: in 12.x logs a health potion follows a combat potion within 90 s, so potion_cooldown_s applies per kind.",
+  "note": "Consumables detected from SPELL_CAST_SUCCESS. IDs checked on Wowhead for 12.1 (Lightfused Mana Potion seen in 12.1 logs); name patterns catch new tiers until the IDs are added. Each potion kind has its own cooldown: in 12.x logs a health potion follows a combat potion within 90 s, so potion_cooldown_s applies per kind. The existing classifications and cooldowns are preserved. CN client DB2 verifies the spell labels and linked item IDs.",
   "potion_cooldown_s": 300,
   "healthstone_cooldown_s": 60,
   "consumables": [
-    { "spell_id": 1236994, "name": "Potion of Recklessness", "kind": "combat_potion" },
-    { "spell_id": 1236616, "name": "Light's Potential", "kind": "combat_potion" },
-    { "spell_id": 1295132, "name": "Liquid Luster", "kind": "combat_potion" },
-    { "spell_id": 431932, "name": "Tempered Potion", "kind": "combat_potion" },
-    { "spell_id": 1295247, "name": "Concentrated Silvermoon Health Potion", "kind": "health_potion" },
-    { "spell_id": 1234768, "name": "Silvermoon Health Potion", "kind": "health_potion" },
-    { "spell_id": 1262857, "name": "Potent Healing Potion", "kind": "health_potion" },
-    { "spell_id": 1236648, "name": "Lightfused Mana Potion", "kind": "mana_potion" },
-    { "spell_id": 6262, "name": "Healthstone", "kind": "healthstone" },
-    { "spell_id": 452930, "name": "Demonic Healthstone", "kind": "healthstone" }
+    {
+      "spell_id": 1236994,
+      "name": "Potion of Recklessness",
+      "kind": "combat_potion",
+      "name_zh": "鲁莽药水",
+      "item_ids": [
+        241288,
+        241289,
+        245902,
+        245903,
+        246128
+      ]
+    },
+    {
+      "spell_id": 1236616,
+      "name": "Light's Potential",
+      "kind": "combat_potion",
+      "name_zh": "圣光潜力",
+      "item_ids": [
+        241308,
+        241309,
+        245897,
+        245898,
+        246134
+      ]
+    },
+    {
+      "spell_id": 1295132,
+      "name": "Liquid Luster",
+      "kind": "combat_potion",
+      "name_zh": "液态光泽",
+      "item_ids": [
+        271886,
+        271887,
+        274738,
+        274763,
+        274764
+      ]
+    },
+    {
+      "spell_id": 431932,
+      "name": "Tempered Potion",
+      "kind": "combat_potion",
+      "name_zh": "淬火药水",
+      "item_ids": [
+        212263,
+        212264,
+        212265,
+        212327,
+        212910,
+        212911,
+        212912,
+        212969,
+        212970,
+        212971
+      ]
+    },
+    {
+      "spell_id": 1295247,
+      "name": "Concentrated Silvermoon Health Potion",
+      "kind": "health_potion",
+      "name_zh": "浓缩银月城生命药水",
+      "item_ids": [
+        271883,
+        271884,
+        274773
+      ]
+    },
+    {
+      "spell_id": 1234768,
+      "name": "Silvermoon Health Potion",
+      "kind": "health_potion",
+      "name_zh": "银月城生命药水",
+      "item_ids": [
+        241304,
+        241305,
+        245918,
+        245919,
+        246136
+      ]
+    },
+    {
+      "spell_id": 1262857,
+      "name": "Potent Healing Potion",
+      "kind": "health_potion",
+      "name_zh": "强效治疗药水",
+      "item_ids": [
+        258138
+      ]
+    },
+    {
+      "spell_id": 1236648,
+      "name": "Lightfused Mana Potion",
+      "kind": "mana_potion",
+      "name_zh": "光注法力药水",
+      "item_ids": [
+        241300,
+        241301,
+        245916,
+        245917,
+        246135
+      ]
+    },
+    {
+      "spell_id": 6262,
+      "name": "Healthstone",
+      "kind": "healthstone",
+      "name_zh": "治疗石",
+      "item_ids": [
+        5512
+      ]
+    },
+    {
+      "spell_id": 452930,
+      "name": "Demonic Healthstone",
+      "kind": "healthstone",
+      "name_zh": "恶魔治疗石",
+      "item_ids": [
+        224464
+      ]
+    }
   ],
   "name_patterns": [
-    { "contains": "Healthstone", "kind": "healthstone" },
-    { "contains": "Health Potion", "kind": "health_potion" },
-    { "contains": "Healing Potion", "kind": "health_potion" },
-    { "contains": "Mana Potion", "kind": "mana_potion" }
-  ]
+    {
+      "contains": "Healthstone",
+      "kind": "healthstone"
+    },
+    {
+      "contains": "Health Potion",
+      "kind": "health_potion"
+    },
+    {
+      "contains": "Healing Potion",
+      "kind": "health_potion"
+    },
+    {
+      "contains": "Mana Potion",
+      "kind": "mana_potion"
+    }
+  ],
+  "db2_build": "12.1.7.71423"
 }

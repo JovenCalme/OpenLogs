@@ -99,7 +99,7 @@ export function CastsAndBuffs({ detail }: { detail: PlayerDetail }) {
                         : null;
                     return (
                       <li key={row.spellId} className="pcb-row">
-                        <span className="pcb-label">
+                        <span className="pcb-label" data-spell-id={row.spellId} data-spell-name={name(row.spellId)}>
                           <GameIcon name={name(row.spellId)} icon={spellIcon(row.spellId)} size={18} />
                           {spellLink(row)}
                         </span>
@@ -111,9 +111,9 @@ export function CastsAndBuffs({ detail }: { detail: PlayerDetail }) {
                             const label = t('player.castAt', { spell: name(row.spellId), time: formatEventTime(time) });
                             // Two casts can share a millisecond: the index keeps the keys apart.
                             const key = `${time}-${i}`;
-                            if (dots) return <span key={key} className="pcb-dot" style={{ left: `${at.leftPct}%` }} title={label} />;
+                            if (dots) return <span key={key} className="pcb-dot" style={{ left: `${at.leftPct}%` }} data-spell-id={row.spellId} data-spell-name={name(row.spellId)} data-spell-context={label} />;
                             return (
-                              <span key={key} className="pcb-cast" style={{ left: `${at.leftPct}%` }} title={label}>
+                              <span key={key} className="pcb-cast" style={{ left: `${at.leftPct}%` }} data-spell-id={row.spellId} data-spell-name={name(row.spellId)} data-spell-context={label}>
                                 <GameIcon name={name(row.spellId)} icon={spellIcon(row.spellId)} label={label} />
                               </span>
                             );
@@ -137,7 +137,7 @@ export function CastsAndBuffs({ detail }: { detail: PlayerDetail }) {
                     const color = buffColor(row.kind, classColour);
                     return (
                       <li key={`${row.spellId}-${row.source}`} className="pcb-row">
-                        <span className="pcb-label">
+                        <span className="pcb-label" data-spell-id={row.spellId} data-spell-name={name(row.spellId)}>
                           <GameIcon name={name(row.spellId)} icon={spellIcon(row.spellId)} size={18} />
                           <span className="pcb-name">{name(row.spellId)}</span>
                           {external && <span className="pcb-source">{t('player.buffFrom', { name: source?.name ?? '?' })}</span>}

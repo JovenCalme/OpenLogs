@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "encounter_id": 727,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Shadowfury 45270 damage from the Shadow Image uses 10 yd, with a separate 11 yd stun radius. The image's cast success supplies its first position; the 500 ms display presents the impact at that position. Conflagration 45342 uses 8 yd for its victim-centered 46768 damage and the log supplies the actual aura interval. Shadow Nova 45329 has no target in the logged casts, so no projected ground placement is assigned.",
+  "effects": [
+    {
+      "spell_ids": [45270],
+      "name": "暗影之怒",
+      "trigger": "cast",
+      "anchor": "caster_at_cast",
+      "radius_yd": 10,
+      "shape": {
+        "type": "circle"
+      },
+      "duration": {
+        "type": "fixed",
+        "ms": 500
+      },
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [45270]
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [45342],
+      "name": "燃烧",
+      "trigger": "aura_applied",
+      "anchor": "follows_target",
+      "radius_yd": 8,
+      "shape": {
+        "type": "circle"
+      },
+      "duration": {
+        "type": "until_aura_end",
+        "max_ms": 10100
+      },
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [46768],
+        "tick_window_ms": 1000
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

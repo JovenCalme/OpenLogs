@@ -15,6 +15,7 @@ import { applyUiScale, effectiveScale } from './uiScale';
 
 export function App() {
   const refreshRecent = useApp((s) => s.refreshRecent);
+  const loadLogDirectories = useApp((s) => s.loadLogDirectories);
   const openLog = useApp((s) => s.openLog);
   const error = useApp((s) => s.error);
   const dismissError = useApp((s) => s.dismissError);
@@ -30,10 +31,11 @@ export function App() {
 
   useEffect(() => {
     void refreshRecent();
+    void loadLogDirectories();
     const dropLogsDeletedMeanwhile = () => void refreshRecent();
     window.addEventListener('focus', dropLogsDeletedMeanwhile);
     return () => window.removeEventListener('focus', dropLogsDeletedMeanwhile);
-  }, [refreshRecent]);
+  }, [refreshRecent, loadLogDirectories]);
 
   useEffect(() => {
     applyTheme(theme, themeMode);

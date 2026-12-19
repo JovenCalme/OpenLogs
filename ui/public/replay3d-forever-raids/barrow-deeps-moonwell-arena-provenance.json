@@ -1,0 +1,70 @@
+{
+  "product": "wowf",
+  "locale": "zhCN",
+  "build": "1.60.1.71346",
+  "raidMapId": 3052,
+  "encounterId": 3483,
+  "wmoFileDataId": 7556031,
+  "wmoGroupFileDataId": 7584207,
+  "wmoGroupIndex": 3,
+  "wmoGroupName": "moonwell",
+  "wmoExportSha256": "d5ea5d09273cbd478d0a98866067e7c306d37dd1b076cbcddc9b6a44e53a6c22",
+  "source": "Installed Chinese client WMO and materials. Additional material PNGs exported from the same local CASC by Lycheedev 4.0.6.",
+  "projection": "North-up; image x increases east, image y increases south. Combat log x is north and y is west.",
+  "bounds": [
+    -685.0,
+    948.0,
+    -555.0,
+    1078.0
+  ],
+  "logBounds": {
+    "minX": 948.0,
+    "maxX": 1078.0,
+    "minY": 555.0,
+    "maxY": 685.0
+  },
+  "image": "replay3d-forever-raids/barrow-deeps-moonwell-arena.webp",
+  "anchorLogXYZ": [
+    1013,
+    620,
+    659.707
+  ],
+  "anchorErrorYd": 6.1e-05,
+  "materialSha256": {
+    "127706": "72f904ab2fd7506e8cb992a6b777b9317a0f2bdbd47b113680ef8e43492a020b",
+    "127707": "b5af139c0a36f14055a5728acdb8cb1d6d74f31d4b2be153d94b642e45dab9f2",
+    "127819": "f610357e0c0f44ba06d9ad59578ce3f0905d7084740d657c26af6bbbc9e678e8",
+    "127938": "c6737521c317a0a4caceb15b18e4bd0cc2249064a0149af7212ecc5605d437be",
+    "127941": "cb7b99cdd4a02ae9576d7a3c9b2e131e8ab621ed2b1b202b7cd53761f82895f5",
+    "128536": "00fb6b741c1b0e28b391c7c96ed0461371e52150119fdf81ced5e1929dd040c6",
+    "128537": "1e2511bbd7f18378bab8d53586cb8e2ee011b4f5e3c5b2564db0f491ff2b6b1b",
+    "128538": "286ec5ec42aab4fd4108f57ac5c23284b3a6c95f17afcefa3e3b66561816c5f6",
+    "128540": "f5662718ed44e8b59237d71c9b7a42f78a10e847018246fd5ba281055e1bd586",
+    "128617": "40f1df5c36911dd1251b32bf307ff4d46287f653f3cd417b860f534238ca52c3",
+    "129017": "b21546a90eaa90b7f12d575e6bb343c22018f4bd848abb2f1dcecfbf7403d4e5",
+    "129034": "b1f772d09be9436445b3e268cffe9789a153863f2470f3f81c3481bea84e504b",
+    "129039": "502c324a126fe5a3bb0d65e9e72cdddf957e8ab34f4b9f01feb6328f55648d36",
+    "129040": "9525ae0779bd78ec712b11c1aafe88fccc27bcd5424dc126ae9e0f51c48a8749",
+    "129334": "cea01c30ebadc05c36eccb78861c868c90f8dc64353692e74a041a11a2ac11b2",
+    "129335": "ba9776b9778410be3a2ff95d1f15f7bce6a77302e935892f370435a2c2cd81d4",
+    "130239": "2cbffb4555357d811d492a7aee99fe05a088415b094c5b0ff790838d419b5d05"
+  },
+  "imageSha256": "40cae299841bcf16528b436b60f23b129f27023395f127e385e924248ce35262",
+  "vertices": 1387,
+  "triangles": 2189,
+  "floorTriangles": 1159,
+  "texels": 1871663,
+  "verifiedReplay": {
+    "coverage": {
+      "player": {
+        "positions": 177,
+        "onFloor": 173
+      },
+      "boss": {
+        "positions": 20,
+        "onFloor": 20
+      }
+    },
+    "limitation": "The combat log has planar coordinates and no measured elevation."
+  }
+}

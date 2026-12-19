@@ -1,7 +1,8 @@
-import { type CSSProperties, Fragment, type ReactNode, type Ref, useState } from 'react';
+import { type CSSProperties, type ReactNode, type Ref, useState } from 'react';
 import type { Breakdown, BreakdownRow, Dimension, GroupedRow } from '../../api/types';
 import { formatScaled, formatShare } from '../../i18n/format';
 import { type MessageKey, t } from '../../i18n/i18n';
+import { localizeSpecName } from '../../i18n/specNames';
 import { spellIcon } from '../../icons';
 import { focusedPlayer, type MetricTab, useApp } from '../../store';
 import { GameIcon, MonogramTile } from '../GameIcon';
@@ -10,7 +11,7 @@ import { NoMatch } from '../filters/NoMatch';
 import { ReportPickers } from '../filters/ReportPickers';
 import { RowsMenu } from '../filters/RowsMenu';
 import { captionOf } from '../filters/sides';
-import { classColor } from '../overview/players';
+import { classColor, gameClassColor } from '../overview/players';
 import { AbsorbMarks, absorbNote } from './absorbMarks';
 import { PlayerIcon } from './PlayerName';
 import { RankedHead, SideActions } from './ReportParts';
@@ -114,19 +115,25 @@ export function BreakdownPanel(props: Props) {
     return <MonogramTile name={rowLabel(row)} size={size} />;
   };
 
+  const damageClassFill = (row: BreakdownRow) => {
+    const token = playerOf(row)?.classToken;
+    return tab === 'damage' && row.amount > 0 && token ? gameClassColor(token, 'var(--faint)') : undefined;
+  };
+
   const plainFill = (row: BreakdownRow, barPct: number) => {
     const player = playerOf(row);
+    const fillColor = tab === 'damage' ? damageClassFill(row) : player && classColor(player.classToken);
     return (
       <span
-        style={player ? { width: barWidth(barPct), background: classColor(player.classToken) } : { width: barWidth(barPct) }}
-        className={player ? undefined : 'bar-fill-normal'}
+        style={{ width: barWidth(barPct), background: fillColor }}
+        className={fillColor ? (tab === 'damage' ? 'bar-fill-class' : undefined) : 'bar-fill-normal'}
         title={absorbNote(row, tab)}
       >
         <AbsorbMarks amount={row.amount} absorbed={row.absorbed} healAbsorbed={row.healAbsorbed} />
       </span>
     );
   };
-  const selectedSpec = selected ? playerOf(selected)?.specName : null;
+  const selectedSpec = localizeSpecName(selected ? playerOf(selected)?.specName : null);
 
   const name = (row: BreakdownRow) => {
     const player = playerOf(row);
@@ -158,7 +165,7 @@ export function BreakdownPanel(props: Props) {
           <NoMatch nothing={t(NOTHING_LOGGED[tab])} />
         ) : (
           <div className="scroll-x">
-            <div className="report-rows" style={grid} role="group" aria-label={t('breakdown.rowsOf', { title })}>
+            <div className="report-rows breakdown-rows" data-metric={tab} style={grid} role="group" aria-label={t('breakdown.rowsOf', { title })}>
               <RankedHead
                 columns={[
                   { label: t('report.rank') },
@@ -193,7 +200,7 @@ export function BreakdownPanel(props: Props) {
                     <span className="num rrow-rank">{index + 1}</span>
                     {/* A mouse shortcut for the side panel's buttons: a control inside the row button would be nested interactive content. */}
                     <span
-                      className={onName ? (opensPlayer ? 'rrow-name rrow-name-link opens-player' : 'rrow-name rrow-name-link') : 'rrow-name'}
+                      className={onName ? (opensPlayer ? 'rrow-name rrow-name-link opens-player' : 'rrow-name rrow-name-link') : 'rrow-name'} data-spell-id={row.key.kind === 'ability' && !preview ? row.spellId : undefined} data-spell-name={rowLabel(row)}
                       onClick={
                         onName
                           ? (event) => {
@@ -214,11 +221,19 @@ export function BreakdownPanel(props: Props) {
                       </span>
                       <span className="rrow-total num">{total?.(row, amount) ?? amount}</span>
                     </span>
-                    <span className="num rrow-end">{formatScaled(row.perSecond)}</span>
-                    {columns.map((column) => (
-                      <Fragment key={column.label}>{column.render(row)}</Fragment>
-                    ))}
-                    <span className="num rrow-share">{formatShare(row.share * 100)}</span>
+                    <span className="rrow-metrics">
+                      <span className="rrow-metric" data-label={unit}>
+                        <span className="num rrow-end">{formatScaled(row.perSecond)}</span>
+                      </span>
+                      {columns.map((column) => (
+                        <span className="rrow-metric" data-label={column.label} key={column.label}>
+                          {column.render(row)}
+                        </span>
+                      ))}
+                      <span className="rrow-metric" data-label={t('report.share')}>
+                        <span className="num rrow-share">{formatShare(row.share * 100)}</span>
+                      </span>
+                    </span>
                   </button>
                 );
               })}
@@ -265,7 +280,7 @@ export function BreakdownPanel(props: Props) {
               ))}
             </div>
           )}
-          {split ? <SplitList tab={tab} rows={split.rows} icon={icon} name={name} /> : <p className="muted side-empty">{t('breakdown.nothingLeft')}</p>}
+          {split ? <SplitList tab={tab} rows={split.rows} icon={icon} name={name} classFill={damageClassFill} /> : <p className="muted side-empty">{t('breakdown.nothingLeft')}</p>}
           {sideExtras?.(selected)}
         </aside>
       )}
@@ -278,6 +293,7 @@ interface SplitListProps {
   rows: BreakdownRow[];
   icon: (row: BreakdownRow) => ReactNode;
   name: (row: BreakdownRow) => ReactNode;
+  classFill: (row: BreakdownRow) => string | undefined;
 }
 
 function sideFill(row: BreakdownRow): string {
@@ -285,7 +301,7 @@ function sideFill(row: BreakdownRow): string {
   return row.key.kind === 'ability' && row.key.rowKind === 'support' ? 'bar-fill-support' : 'bar-fill-normal';
 }
 
-function SplitList({ tab, rows, icon, name }: SplitListProps) {
+function SplitList({ tab, rows, icon, name, classFill }: SplitListProps) {
   const shown = rows.slice(0, SIDE_ROWS);
   const rest = rows.slice(SIDE_ROWS);
   const restAmount = rest.reduce((sum, r) => sum + r.amount, 0);
@@ -298,7 +314,7 @@ function SplitList({ tab, rows, icon, name }: SplitListProps) {
           <span className="side-cell">
             <span className="side-label">{name(row)}</span>
             <span className="bar bar-thin" aria-hidden="true">
-              <span className={sideFill(row)} style={{ width: barWidth((Math.abs(row.amount) / top) * 100) }} title={absorbNote(row, tab)}>
+              <span className={sideFill(row)} style={{ width: barWidth((Math.abs(row.amount) / top) * 100), background: classFill(row) }} title={absorbNote(row, tab)}>
                 <AbsorbMarks amount={row.amount} absorbed={row.absorbed} healAbsorbed={row.healAbsorbed} />
               </span>
             </span>

@@ -1,10 +1,13 @@
 import { type Engine, workerEngine } from '../engine/engine';
 import { channelSpellsJson, dungeonsJson, spellClassesJson, talentTreesJson } from '../gameData';
 import { t } from '../i18n/i18n';
+import { spellNameGameOf } from '../currentGame';
+import { loadLocalizedSpellNames } from '../spellLocalization';
 import { browserDatabase, type Database } from './db';
+import type { DirectoryLog } from './logDirectories';
 import { fileGone, fileMissing, type LogSource, reopenHandle } from './logSource';
 import type { DataGame } from './types';
-import { type RecentRecord, recentRecords, rememberLog } from './recent';
+import { type RecentRecord, mergeRecentDuplicates, rememberDirectoryLogs, rememberLog } from './recent';
 import type {
   Attribution,
   AuraKind,
@@ -32,6 +35,8 @@ import type {
   SetupTable,
   PullComparison,
   QuickOverview,
+  RaidBurstsReport,
+  RaidBuffEvidence,
   SetCommand,
   SetProgress,
   RecentLog,
@@ -47,6 +52,8 @@ const CHUNK_BYTES = 8 << 20;
 /** Logs whose index is kept, so they open again without being read. */
 const MAX_STORED_INDEXES = 20;
 const FOLLOW_STORE_INTERVAL_MS = 60_000;
+
+export type IndexMode = 'reuse' | 'rebuild';
 
 interface StoredIndex {
   key: string;
@@ -143,7 +150,7 @@ export function createClient({ engine: getEngine, dungeons, channelSpells, spell
 
   /** Evicts first, so a full quota does not keep the newest index out. */
   async function storeIndex(key: string, json: string) {
-    const uses = await db.all<IndexUse>('indexes-used');
+    const uses = (await db.all<IndexUse>('indexes-used')).filter((use) => use.key !== key);
     uses.sort((a, b) => b.usedAtUnixMs - a.usedAtUnixMs);
     for (const stale of uses.slice(MAX_STORED_INDEXES - 1)) await dropIndex(stale.key);
     await db.put('indexes', { key, json } satisfies StoredIndex);
@@ -169,16 +176,18 @@ export function createClient({ engine: getEngine, dungeons, channelSpells, spell
     source: LogSource,
     onProgress: (bytesRead: number, totalBytes: number) => void,
     superseded: () => boolean,
+    mode: IndexMode,
   ): Promise<{ view: LogView; key: string; followedBytes: number }> {
     const engine = getEngine();
     await loadTable('dungeons', dungeons, (json) => engine.setDungeons(json));
     const key = await indexKey(engine, source);
-    const stored = await quietly(() => db.get<StoredIndex>('indexes', key));
+    // A manual rebuild replaces this entry only after the full file has been read.
+    const stored = mode === 'reuse' ? await quietly(() => db.get<StoredIndex>('indexes', key)) : undefined;
     if (stored) {
       const view = await quietly(() => engine.restoreIndex(stored.json, source.id, source.name, source.size));
       if (view) {
         await quietly(() => useIndex(key));
-        await loadSpellTables(engine, view.dataGame);
+        await Promise.all([loadSpellTables(engine, view.dataGame), loadLocalizedSpellNames(spellNameGameOf(view))]);
         return { view, key, followedBytes: 0 };
       }
     }
@@ -196,7 +205,7 @@ export function createClient({ engine: getEngine, dungeons, channelSpells, spell
     const view = await engine.finishIndex(source.id, source.name, source.size);
     const json = await engine.indexJson();
     await quietly(() => storeIndex(key, json));
-    await loadSpellTables(engine, view.dataGame);
+    await Promise.all([loadSpellTables(engine, view.dataGame), loadLocalizedSpellNames(spellNameGameOf(view))]);
     return { view, key, followedBytes: source.size };
   }
 
@@ -294,7 +303,7 @@ export function createClient({ engine: getEngine, dungeons, channelSpells, spell
       if (key !== storedKey) await dropIndex(storedKey);
       // Removed from the list while the index was being stored.
       if (log.forgotten) return dropIndex(key);
-      await rememberLog(db, source, view, at);
+      await rememberLog(db, source, view, at, () => log.forgotten);
     });
   }
 
@@ -309,27 +318,28 @@ export function createClient({ engine: getEngine, dungeons, channelSpells, spell
       current?.source.id === logId && current.source.refresh !== undefined && current.engineRestarts === getEngine().restarts(),
     pullSet,
     /** A later call supersedes an open that is still reading; it fails without reading on. */
-    openLog: (source: LogSource, onProgress: (bytesRead: number, totalBytes: number) => void = () => {}) => {
+    openLog: (source: LogSource, onProgress: (bytesRead: number, totalBytes: number) => void = () => {}, mode: IndexMode = 'reuse') => {
       const open = ++latestOpen;
       const pending = { logId: source.id, forgotten: false };
       openings.add(pending);
       return serial(async () => {
         current = null;
         try {
-          const { view, key, followedBytes } = await index(source, onProgress, () => open !== latestOpen);
+          const { view, key, followedBytes } = await index(source, onProgress, () => open !== latestOpen, mode);
           const { forgotten } = pending;
           current = { source, open, engineRestarts: getEngine().restarts(), followedBytes, followed: false, storedKey: key, lastStoredAtMs: null, forgotten };
           if (forgotten) await quietly(() => dropIndex(key));
           // Only real combat logs are remembered.
-          else if (view.logVersion !== null) await quietly(() => rememberLog(db, source, view, now()));
+          else if (view.logVersion !== null) await quietly(() => rememberLog(db, source, view, now(), () => pending.forgotten));
           return view;
         } finally {
           openings.delete(pending);
         }
       });
     },
-    recentLogs: async (): Promise<RecentLog[]> => {
-      const records = await recentRecords(db);
+    addDirectoryLogs: (files: DirectoryLog[]) => serial(() => rememberDirectoryLogs(db, files, now, current?.source.id)),
+    recentLogs: (): Promise<RecentLog[]> => serial(async () => {
+      const records = await mergeRecentDuplicates(db, current?.source.id);
       const gone = await Promise.all(records.map((record) => record.handle !== undefined && fileGone(record.handle)));
       await Promise.all(records.filter((_, i) => gone[i]).map((record) => quietly(() => unlist(record.id))));
       return records.filter((_, i) => !gone[i]).map((record) => ({
@@ -340,14 +350,15 @@ export function createClient({ engine: getEngine, dungeons, channelSpells, spell
         startUnixMs: record.startUnixMs,
         pullCount: record.pullCount,
         openedAtUnixMs: record.openedAtUnixMs,
+        game: record.game ?? (record.directoryGame ? { kind: record.directoryGame } : undefined),
         exists: record.handle !== undefined,
       }));
-    },
+    }),
     reopenRecent: async (id: string): Promise<LogSource> => {
       const record = await db.get<RecentRecord>('recent', id);
       if (!record) throw 'This log is no longer in the recent list.';
       try {
-        return await reopenHandle(record.handle);
+        return await reopenHandle(record.handle, record.id, record.directoryGame);
       } catch (err) {
         if (!fileMissing(err)) throw err;
         await quietly(() => unlist(id));
@@ -357,6 +368,10 @@ export function createClient({ engine: getEngine, dungeons, channelSpells, spell
     removeRecent: forgetLog,
     quickOverview: (logId: string, fightIndex: number, filter: ReportFilter | null) =>
       report<QuickOverview>(logId, [fightIndex], 'quick_overview', { fightIndex, filter }),
+    raidBursts: (logId: string, fightIndex: number) =>
+      report<RaidBurstsReport>(logId, [fightIndex], 'raid_bursts', { fightIndex }),
+    raidBuffEvidence: (logId: string, fightIndex: number, spellIds: number[]) =>
+      report<RaidBuffEvidence>(logId, [fightIndex], 'raid_buff_evidence', { fightIndex, spellIds }),
     damageDoneReport: pull<DamageReport>('damage_done_report'),
     healingReport: pull<HealingReport>('healing_report'),
     damageTakenReport: pull<DamageTakenReport>('damage_taken_report'),

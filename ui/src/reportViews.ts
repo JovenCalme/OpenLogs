@@ -6,6 +6,7 @@ import type { FightTab } from './store';
 /** The views each tab has; the first is its default. */
 export const VIEWS: Record<FightTab, ReportView[]> = {
   overview: ['table'],
+  diagnosis: ['table'],
   damage: ['table', 'timeline', 'events'],
   healing: ['table', 'timeline', 'events'],
   taken: ['table', 'timeline', 'events'],

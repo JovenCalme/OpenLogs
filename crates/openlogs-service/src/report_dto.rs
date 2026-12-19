@@ -229,6 +229,7 @@ pub struct PlayerDamageDto {
 pub struct DamageReportDto {
     pub duration_ms: u64,
     pub total: u64,
+    pub raid_vehicle_damage: u64,
     pub players: Vec<PlayerDamageDto>,
     /// The raid's largest enemy groups in the range, largest first: the bars' colours.
     pub color_groups: Vec<String>,
@@ -487,6 +488,7 @@ pub fn damage_report_dto(fight: &Fight, report: &DamageReport) -> DamageReportDt
     DamageReportDto {
         duration_ms: report.duration_ms,
         total: report.total,
+        raid_vehicle_damage: report.raid_vehicle_damage,
         players,
         color_groups: report.color_groups.clone(),
         roster,
@@ -682,6 +684,7 @@ mod death_cutoff_tests {
             kind: EventKind::Died { unconscious: false },
             source_logged_hostile: false,
             target_logged_hostile: false,
+            source_logged_raid_vehicle: false,
             unit_hp: None,
         };
         let pull = fight(

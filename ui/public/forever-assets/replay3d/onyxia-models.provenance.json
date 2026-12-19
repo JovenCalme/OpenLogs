@@ -1,0 +1,57 @@
+{
+  "build": "1.60.1.71346",
+  "modelUnits": "yards",
+  "binding": "Public same-product NPC display, checked against local CreatureDisplayInfo, CreatureModelData and native CASC mesh bounds.",
+  "models": {
+    "10184": {
+      "name": "Onyxia",
+      "source": "https://db.icy-veins.com/api/catalog/wowf/npc/10184",
+      "displayId": 8570,
+      "modelDataId": 1551,
+      "modelFileDataId": 123465,
+      "npcScale": 1,
+      "displayScale": 1.8,
+      "modelScale": 1,
+      "nativeBindMinZ": -2.784243106842041,
+      "nativeBindMaxZ": 19.84597396850586,
+      "replayHeight": 40.734,
+      "normalizedPositionsVerified": 1690
+    },
+    "11262": {
+      "name": "Onyxian Whelp",
+      "source": "https://db.icy-veins.com/api/catalog/wowf/npc/11262",
+      "displayId": 397,
+      "modelDataId": 6,
+      "modelFileDataId": 123610,
+      "textureFileDataId": 123611,
+      "npcScale": 1,
+      "displayScale": 1.5,
+      "modelScale": 1,
+      "nativeBindMinZ": 0.9541507363319397,
+      "nativeBindMaxZ": 2.2765953540802,
+      "replayHeight": 1.984
+    },
+    "10161": {
+      "name": "Rookery Whelp",
+      "source": "https://db.icy-veins.com/api/catalog/wowf/npc/10161",
+      "sharedDisplayWith": 11262,
+      "displayId": 397,
+      "npcScale": 1,
+      "displayScale": 1.5,
+      "modelScale": 1,
+      "replayHeight": 1.984
+    },
+    "12129": {
+      "name": "Onyxian Warder",
+      "source": "https://db.icy-veins.com/api/catalog/wowf/npc/12129",
+      "sharedDisplayWith": 9568,
+      "displayId": 8711,
+      "modelDataId": 1031,
+      "modelFileDataId": 123544,
+      "npcScale": 1,
+      "displayScale": 2,
+      "modelScale": 1,
+      "replayHeight": 6.733
+    }
+  }
+}

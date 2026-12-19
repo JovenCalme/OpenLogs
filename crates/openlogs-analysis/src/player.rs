@@ -1,6 +1,9 @@
 use std::collections::{HashMap, HashSet};
 
-use openlogs_gamedata::{CooldownCategory, CooldownSpell, Curated, PlayerCooldownKind};
+use openlogs_gamedata::{
+    ConsumableEvent, CooldownCategory, CooldownSpell, Curated, PlayerCooldownKind,
+};
+use openlogs_index::GameFlavor;
 
 use crate::actors::{ActorId, ActorKind, NOBODY};
 use crate::auras::{aura_intervals, merged, union_ms};
@@ -20,7 +23,10 @@ use crate::reports::{
 use crate::resources::power_series;
 use crate::scope::Scope;
 use crate::timeline::healing_amount;
-use crate::usage::{ConsumableUse, DeathContext, consumable_uses, death_context, defensive_uses};
+use crate::usage::{
+    ConsumableUse, DeathContext, consumable_kind, consumable_uses, consumables_for, death_context,
+    defensive_uses, major_buff, major_cooldowns,
+};
 
 /// Step of the player's damage or healing over time.
 pub const SERIES_STEP_MS: u32 = 5_000;
@@ -364,6 +370,13 @@ const FALLBACK_ROTATION_ROWS: usize = 6;
 /// … cast at least this often in the range.
 const FALLBACK_MIN_CASTS: usize = 3;
 
+fn uses_retail_player_catalogue(fight: &Fight) -> bool {
+    !matches!(
+        fight.flavor,
+        Some(GameFlavor::Forever | GameFlavor::Titan | GameFlavor::Pandaria)
+    )
+}
+
 /// A spell that can stand for the rotation: no consumable, curated proc or curated movement or
 /// utility spell (Hover, Charge, …: the `utility` entries of the player-page catalogue).
 fn is_rotation_candidate(
@@ -372,14 +385,15 @@ fn is_rotation_candidate(
     spell: SpellId,
     spec: Option<u32>,
 ) -> bool {
-    let name = fight
-        .spells
-        .get(&spell)
-        .map_or("", |info| info.name.as_str());
     let utility = spec
+        .filter(|_| uses_retail_player_catalogue(fight))
         .and_then(|spec_id| curated.player_cooldown(spell, spec_id))
         .is_some_and(|entry| entry.kind == PlayerCooldownKind::Utility);
-    !curated.is_proc(spell) && !utility && curated.consumable_kind(spell, name).is_none()
+    !curated.is_proc(spell)
+        && !utility
+        && consumables_for(fight, curated)
+            .and_then(|list| consumable_kind(fight, curated, list, spell, ConsumableEvent::Cast))
+            .is_none()
 }
 
 fn cast_rows(
@@ -391,15 +405,24 @@ fn cast_rows(
     index: &AbilityIndex,
 ) -> Vec<CastRow> {
     let spec = fight.actors.get(player).spec_id;
-    let catalogue = spec.is_some_and(|spec_id| curated.has_rotation_entries(spec_id));
+    let use_retail = uses_retail_player_catalogue(fight);
+    let catalogue = use_retail && spec.is_some_and(|spec_id| curated.has_rotation_entries(spec_id));
+    let major = major_cooldowns(fight, curated);
     // Major cooldowns, then the spec's rotational cooldowns, then shields and defensives.
     let kind = |spell: SpellId| -> Option<CastKind> {
-        if curated.cooldown(spell, spec).is_some() {
-            return Some(CastKind::Major);
+        if let Some(cooldown) = major.cooldown(spell, spec) {
+            return Some(
+                if cooldown.category == CooldownCategory::PersonalDefensive {
+                    CastKind::Defensive
+                } else {
+                    CastKind::Major
+                },
+            );
         }
         let spec_id = spec?;
-        match curated
-            .player_cooldown(spell, spec_id)
+        match use_retail
+            .then(|| curated.player_cooldown(spell, spec_id))
+            .flatten()
             .map(|entry| entry.kind)
         {
             Some(PlayerCooldownKind::Rotation) => Some(CastKind::Rotation),
@@ -451,7 +474,7 @@ fn cast_rows(
             None => list.push(CastRow {
                 spell: event.spell,
                 kind,
-                duration_ms: curated
+                duration_ms: major
                     .cooldown(event.spell, spec)
                     .map_or(0, |c| c.duration_s * 1_000),
                 times: vec![event.t],
@@ -573,11 +596,15 @@ fn summon_spell(fight: &Fight, player: ActorId, pet_name: &str) -> Option<SpellI
         .map(|e| e.spell)
 }
 
-fn lust_or(cooldown: &CooldownSpell, other: BuffKind) -> BuffKind {
-    if cooldown.category == CooldownCategory::Bloodlust {
-        BuffKind::Lust
-    } else {
-        other
+fn major_buff_kind(cooldown: &CooldownSpell, own: bool) -> Option<BuffKind> {
+    match cooldown.category {
+        CooldownCategory::Bloodlust => Some(BuffKind::Lust),
+        CooldownCategory::PersonalDefensive => own.then_some(BuffKind::Defensive),
+        _ => Some(if own {
+            BuffKind::Cooldown
+        } else {
+            BuffKind::External
+        }),
     }
 }
 
@@ -590,16 +617,21 @@ fn buff_kind(
     spell: SpellId,
     source: ActorId,
 ) -> Option<BuffKind> {
-    if matches!(spell, EBON_MIGHT | PRESCIENCE) {
+    let use_retail = uses_retail_player_catalogue(fight);
+    if use_retail && matches!(spell, EBON_MIGHT | PRESCIENCE) {
         return Some(BuffKind::Aug);
     }
+    let major = major_cooldowns(fight, curated);
     if source != player {
-        return curated
+        return major
             .cooldown(spell, fight.actors.get(source).spec_id)
-            .map(|cd| lust_or(cd, BuffKind::External));
+            .and_then(|cd| major_buff_kind(cd, false));
     }
     let spec = fight.actors.get(player).spec_id;
-    if let Some(entry) = spec.and_then(|spec_id| curated.player_cooldown(spell, spec_id)) {
+    if let Some(entry) = spec
+        .filter(|_| use_retail)
+        .and_then(|spec_id| curated.player_cooldown(spell, spec_id))
+    {
         return match entry.kind {
             PlayerCooldownKind::Proc => Some(BuffKind::Proc),
             PlayerCooldownKind::Shield => Some(BuffKind::Shield),
@@ -607,11 +639,7 @@ fn buff_kind(
             PlayerCooldownKind::Rotation | PlayerCooldownKind::Utility => None,
         };
     }
-    let name = fight.spells.get(&spell).map(|info| info.name.as_str())?;
-    curated
-        .cooldown(spell, spec)
-        .or_else(|| curated.cooldown_named(name, spec))
-        .map(|cd| lust_or(cd, BuffKind::Cooldown))
+    major_buff(fight, curated, spell, spec).and_then(|cd| major_buff_kind(cd, true))
 }
 
 /// Curated buffs on the player, by kind, then by uptime.

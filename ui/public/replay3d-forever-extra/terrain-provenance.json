@@ -1,0 +1,2363 @@
+[
+  {
+    "instanceId": 209,
+    "name": "祖尔法拉克",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-209-terrain",
+    "topDownBounds": [
+      -1600.0,
+      -1066.666667,
+      0.0,
+      2666.666667
+    ],
+    "encounters": [
+      593,
+      594,
+      595,
+      596,
+      597,
+      598,
+      599,
+      600
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 791169,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      768,
+      1792
+    ],
+    "nativeTiles": [
+      {
+        "a": 29,
+        "b": 27,
+        "rootAdtFileDataId": 791170,
+        "textureFileDataId": 209802,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 29,
+        "b": 28,
+        "rootAdtFileDataId": 791175,
+        "textureFileDataId": 209803,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 29,
+        "b": 29,
+        "rootAdtFileDataId": 791180,
+        "textureFileDataId": 209804,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 29,
+        "b": 30,
+        "rootAdtFileDataId": 791185,
+        "textureFileDataId": 209805,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 29,
+        "b": 31,
+        "rootAdtFileDataId": 791190,
+        "textureFileDataId": 209806,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 29,
+        "b": 32,
+        "rootAdtFileDataId": 791195,
+        "textureFileDataId": 209807,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 29,
+        "b": 33,
+        "rootAdtFileDataId": 791200,
+        "textureFileDataId": 209808,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 30,
+        "b": 27,
+        "rootAdtFileDataId": 791205,
+        "textureFileDataId": 209809,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 28,
+        "rootAdtFileDataId": 791210,
+        "textureFileDataId": 209810,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 29,
+        "rootAdtFileDataId": 791215,
+        "textureFileDataId": 209811,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 30,
+        "rootAdtFileDataId": 791220,
+        "textureFileDataId": 209812,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 31,
+        "rootAdtFileDataId": 791225,
+        "textureFileDataId": 209813,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 30,
+        "b": 32,
+        "rootAdtFileDataId": 791230,
+        "textureFileDataId": 209814,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 33,
+        "rootAdtFileDataId": 791235,
+        "textureFileDataId": 209815,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 31,
+        "b": 27,
+        "rootAdtFileDataId": 791240,
+        "textureFileDataId": 209816,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 28,
+        "rootAdtFileDataId": 791245,
+        "textureFileDataId": 209817,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 29,
+        "rootAdtFileDataId": 791250,
+        "textureFileDataId": 209818,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 30,
+        "rootAdtFileDataId": 791255,
+        "textureFileDataId": 209819,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 31,
+        "rootAdtFileDataId": 791260,
+        "textureFileDataId": 209820,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 32,
+        "rootAdtFileDataId": 791265,
+        "textureFileDataId": 209821,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 33,
+        "rootAdtFileDataId": 791270,
+        "textureFileDataId": 209822,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      }
+    ],
+    "totalWdtTiles": 21,
+    "maxAdtAnchorErrorYd": 0.000651041666628771,
+    "textureSha256": "a0a9d06abdcb265e36d31371b88699f3fc41630070eaa39a41851c7bb45d9fde",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  },
+  {
+    "instanceId": 309,
+    "name": "祖尔格拉布",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-309-terrain",
+    "topDownBounds": [
+      533.333333,
+      -13333.333333,
+      3200.0,
+      -10666.666667
+    ],
+    "encounters": [
+      784,
+      785,
+      786,
+      787,
+      788,
+      789,
+      790,
+      791,
+      792,
+      793
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 791432,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      1280,
+      1280
+    ],
+    "nativeTiles": [
+      {
+        "a": 33,
+        "b": 52,
+        "rootAdtFileDataId": 791433,
+        "textureFileDataId": 250210,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 33,
+        "b": 53,
+        "rootAdtFileDataId": 791438,
+        "textureFileDataId": 250211,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 33,
+        "b": 54,
+        "rootAdtFileDataId": 791443,
+        "textureFileDataId": 250212,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 33,
+        "b": 55,
+        "rootAdtFileDataId": 791448,
+        "textureFileDataId": 250213,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 33,
+        "b": 56,
+        "rootAdtFileDataId": 791453,
+        "textureFileDataId": 250214,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 34,
+        "b": 52,
+        "rootAdtFileDataId": 791458,
+        "textureFileDataId": 250215,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 34,
+        "b": 53,
+        "rootAdtFileDataId": 791463,
+        "textureFileDataId": 250216,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416667424579
+      },
+      {
+        "a": 34,
+        "b": 54,
+        "rootAdtFileDataId": 791468,
+        "textureFileDataId": 250217,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 34,
+        "b": 55,
+        "rootAdtFileDataId": 791473,
+        "textureFileDataId": 250218,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 34,
+        "b": 56,
+        "rootAdtFileDataId": 791478,
+        "textureFileDataId": 250219,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416667424579
+      },
+      {
+        "a": 35,
+        "b": 52,
+        "rootAdtFileDataId": 791483,
+        "textureFileDataId": 250220,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 35,
+        "b": 53,
+        "rootAdtFileDataId": 791488,
+        "textureFileDataId": 250221,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 35,
+        "b": 54,
+        "rootAdtFileDataId": 791493,
+        "textureFileDataId": 250222,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 35,
+        "b": 55,
+        "rootAdtFileDataId": 791498,
+        "textureFileDataId": 250223,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 35,
+        "b": 56,
+        "rootAdtFileDataId": 791503,
+        "textureFileDataId": 250224,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 36,
+        "b": 52,
+        "rootAdtFileDataId": 791508,
+        "textureFileDataId": 250225,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 36,
+        "b": 53,
+        "rootAdtFileDataId": 791513,
+        "textureFileDataId": 250226,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 36,
+        "b": 54,
+        "rootAdtFileDataId": 791518,
+        "textureFileDataId": 250227,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 36,
+        "b": 55,
+        "rootAdtFileDataId": 791523,
+        "textureFileDataId": 250228,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 36,
+        "b": 56,
+        "rootAdtFileDataId": 791528,
+        "textureFileDataId": 250229,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 37,
+        "b": 52,
+        "rootAdtFileDataId": 791533,
+        "textureFileDataId": 250230,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 37,
+        "b": 53,
+        "rootAdtFileDataId": 791538,
+        "textureFileDataId": 250231,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 37,
+        "b": 54,
+        "rootAdtFileDataId": 791543,
+        "textureFileDataId": 250232,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 37,
+        "b": 55,
+        "rootAdtFileDataId": 791548,
+        "textureFileDataId": 250233,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 37,
+        "b": 56,
+        "rootAdtFileDataId": 791553,
+        "textureFileDataId": 250234,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      }
+    ],
+    "totalWdtTiles": 25,
+    "maxAdtAnchorErrorYd": 0.0013020833339396631,
+    "textureSha256": "408c1a57f132eadb35c2418d3dab375e7a1046fe8ac5f77b6af694b7bf59895c",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  },
+  {
+    "instanceId": 509,
+    "name": "安其拉废墟",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-509-terrain",
+    "topDownBounds": [
+      -3200.0,
+      -10666.666667,
+      -533.333333,
+      -7466.666667
+    ],
+    "encounters": [
+      718,
+      719,
+      720,
+      721,
+      722,
+      723
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 775637,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      1280,
+      1536
+    ],
+    "nativeTiles": [
+      {
+        "a": 26,
+        "b": 48,
+        "rootAdtFileDataId": 775648,
+        "textureFileDataId": 2203630,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 27,
+        "b": 46,
+        "rootAdtFileDataId": 775678,
+        "textureFileDataId": 204150,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 27,
+        "b": 47,
+        "rootAdtFileDataId": 775683,
+        "textureFileDataId": 204151,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 27,
+        "b": 48,
+        "rootAdtFileDataId": 775688,
+        "textureFileDataId": 204152,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 27,
+        "b": 49,
+        "rootAdtFileDataId": 775693,
+        "textureFileDataId": 204153,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 27,
+        "b": 50,
+        "rootAdtFileDataId": 775698,
+        "textureFileDataId": 204154,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 27,
+        "b": 51,
+        "rootAdtFileDataId": 775703,
+        "textureFileDataId": 204155,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 28,
+        "b": 46,
+        "rootAdtFileDataId": 775718,
+        "textureFileDataId": 204158,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 28,
+        "b": 47,
+        "rootAdtFileDataId": 775723,
+        "textureFileDataId": 204159,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 9.094947017729282e-13
+      },
+      {
+        "a": 28,
+        "b": 48,
+        "rootAdtFileDataId": 775728,
+        "textureFileDataId": 204160,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 28,
+        "b": 49,
+        "rootAdtFileDataId": 775733,
+        "textureFileDataId": 204161,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 28,
+        "b": 50,
+        "rootAdtFileDataId": 775738,
+        "textureFileDataId": 204162,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 28,
+        "b": 51,
+        "rootAdtFileDataId": 775743,
+        "textureFileDataId": 204163,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 29,
+        "b": 46,
+        "rootAdtFileDataId": 775758,
+        "textureFileDataId": 204166,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 29,
+        "b": 47,
+        "rootAdtFileDataId": 775763,
+        "textureFileDataId": 204167,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 9.094947017729282e-13
+      },
+      {
+        "a": 29,
+        "b": 48,
+        "rootAdtFileDataId": 775768,
+        "textureFileDataId": 204168,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 29,
+        "b": 49,
+        "rootAdtFileDataId": 775773,
+        "textureFileDataId": 204169,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 29,
+        "b": 50,
+        "rootAdtFileDataId": 775778,
+        "textureFileDataId": 204170,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 29,
+        "b": 51,
+        "rootAdtFileDataId": 775783,
+        "textureFileDataId": 204171,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 30,
+        "b": 46,
+        "rootAdtFileDataId": 775798,
+        "textureFileDataId": 204174,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 30,
+        "b": 47,
+        "rootAdtFileDataId": 775803,
+        "textureFileDataId": 204175,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 48,
+        "rootAdtFileDataId": 775808,
+        "textureFileDataId": 204176,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 49,
+        "rootAdtFileDataId": 775813,
+        "textureFileDataId": 204177,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 30,
+        "b": 50,
+        "rootAdtFileDataId": 775818,
+        "textureFileDataId": 204178,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 51,
+        "rootAdtFileDataId": 775823,
+        "textureFileDataId": 204179,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      }
+    ],
+    "totalWdtTiles": 40,
+    "maxAdtAnchorErrorYd": 0.0013020833339396631,
+    "textureSha256": "e9644d637f3553d8bf19f6db5908c4f65fcdf0f834e624b121518e493dbc8c92",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  },
+  {
+    "instanceId": 2784,
+    "name": "屠魔峡谷",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-2784-terrain",
+    "topDownBounds": [
+      2133.333333,
+      1066.666667,
+      3733.333333,
+      2666.666667
+    ],
+    "encounters": [
+      3023,
+      3024,
+      3028,
+      3029,
+      3030,
+      3031,
+      3080
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 5900942,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      768,
+      768
+    ],
+    "nativeTiles": [
+      {
+        "a": 36,
+        "b": 27,
+        "rootAdtFileDataId": 5901617,
+        "textureFileDataId": 6438738,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 36,
+        "b": 28,
+        "rootAdtFileDataId": 5901635,
+        "textureFileDataId": 6438744,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 36,
+        "b": 29,
+        "rootAdtFileDataId": 5901653,
+        "textureFileDataId": 6438748,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 37,
+        "b": 27,
+        "rootAdtFileDataId": 5901623,
+        "textureFileDataId": 6438736,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 37,
+        "b": 28,
+        "rootAdtFileDataId": 5901641,
+        "textureFileDataId": 6438740,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 37,
+        "b": 29,
+        "rootAdtFileDataId": 5901659,
+        "textureFileDataId": 6438746,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 38,
+        "b": 27,
+        "rootAdtFileDataId": 5901629,
+        "textureFileDataId": 6438734,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 38,
+        "b": 28,
+        "rootAdtFileDataId": 5901647,
+        "textureFileDataId": 6438742,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 38,
+        "b": 29,
+        "rootAdtFileDataId": 5901665,
+        "textureFileDataId": 6438750,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      }
+    ],
+    "totalWdtTiles": 9,
+    "maxAdtAnchorErrorYd": 0.0006510416669698316,
+    "textureSha256": "259cb85222bd9bd2bad910dbdac09f0b40eb3054cb12f4924ace97f5e18e0dca",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  },
+  {
+    "instanceId": 2959,
+    "name": "达拉然城",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-2959-terrain",
+    "topDownBounds": [
+      -1600.0,
+      -1066.666667,
+      1066.666667,
+      1600.0
+    ],
+    "encounters": [
+      3298,
+      3299,
+      3300,
+      3301,
+      3302,
+      3303,
+      3310,
+      3311,
+      3312
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 6982267,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      1280,
+      1280
+    ],
+    "nativeTiles": [
+      {
+        "a": 29,
+        "b": 29,
+        "rootAdtFileDataId": 6982995,
+        "textureFileDataId": 6982334,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 29,
+        "b": 30,
+        "rootAdtFileDataId": 6983020,
+        "textureFileDataId": 6982341,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 29,
+        "b": 31,
+        "rootAdtFileDataId": 6983045,
+        "textureFileDataId": 6982349,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 29,
+        "b": 32,
+        "rootAdtFileDataId": 6983070,
+        "textureFileDataId": 6982449,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 29,
+        "b": 33,
+        "rootAdtFileDataId": 6983095,
+        "textureFileDataId": 6982455,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 30,
+        "b": 29,
+        "rootAdtFileDataId": 6983000,
+        "textureFileDataId": 6982339,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 30,
+        "rootAdtFileDataId": 6983025,
+        "textureFileDataId": 6982343,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 31,
+        "rootAdtFileDataId": 6983050,
+        "textureFileDataId": 6982351,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 30,
+        "b": 32,
+        "rootAdtFileDataId": 6983075,
+        "textureFileDataId": 6982451,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 33,
+        "rootAdtFileDataId": 6983100,
+        "textureFileDataId": 6982459,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 31,
+        "b": 29,
+        "rootAdtFileDataId": 6983005,
+        "textureFileDataId": 6982336,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 30,
+        "rootAdtFileDataId": 6983030,
+        "textureFileDataId": 6982345,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 31,
+        "rootAdtFileDataId": 6983055,
+        "textureFileDataId": 6982347,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 32,
+        "rootAdtFileDataId": 6983080,
+        "textureFileDataId": 6982453,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 33,
+        "rootAdtFileDataId": 6983105,
+        "textureFileDataId": 6982465,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 32,
+        "b": 29,
+        "rootAdtFileDataId": 6983010,
+        "textureFileDataId": 6982403,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 32,
+        "b": 30,
+        "rootAdtFileDataId": 6983035,
+        "textureFileDataId": 6982401,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 32,
+        "b": 31,
+        "rootAdtFileDataId": 6983060,
+        "textureFileDataId": 6982407,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 32,
+        "b": 32,
+        "rootAdtFileDataId": 6983085,
+        "textureFileDataId": 6982497,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 32,
+        "b": 33,
+        "rootAdtFileDataId": 6983110,
+        "textureFileDataId": 6982493,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 33,
+        "b": 29,
+        "rootAdtFileDataId": 6983015,
+        "textureFileDataId": 6982405,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 33,
+        "b": 30,
+        "rootAdtFileDataId": 6983040,
+        "textureFileDataId": 6982409,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 33,
+        "b": 31,
+        "rootAdtFileDataId": 6983065,
+        "textureFileDataId": 6982411,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 33,
+        "b": 32,
+        "rootAdtFileDataId": 6983090,
+        "textureFileDataId": 6982495,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 33,
+        "b": 33,
+        "rootAdtFileDataId": 6983115,
+        "textureFileDataId": 6982507,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      }
+    ],
+    "totalWdtTiles": 25,
+    "maxAdtAnchorErrorYd": 0.000651041666628771,
+    "textureSha256": "4baa1e7c7d154872870eadb45c5f7219f8747514ba90c49db38bd461bc49fb30",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  },
+  {
+    "instanceId": 2974,
+    "name": "黑喉要塞",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-2974-terrain",
+    "topDownBounds": [
+      -4266.666667,
+      2133.333333,
+      -1600.0,
+      4266.666667
+    ],
+    "encounters": [
+      3315,
+      3316,
+      3322,
+      3323,
+      3327,
+      3334,
+      3336
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 7011642,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      1280,
+      1024
+    ],
+    "nativeTiles": [
+      {
+        "a": 24,
+        "b": 24,
+        "rootAdtFileDataId": 7011728,
+        "textureFileDataId": 7011944,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 24,
+        "b": 25,
+        "rootAdtFileDataId": 7011758,
+        "textureFileDataId": 7011948,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 24,
+        "b": 26,
+        "rootAdtFileDataId": 7011788,
+        "textureFileDataId": 7011950,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 25,
+        "b": 24,
+        "rootAdtFileDataId": 7011734,
+        "textureFileDataId": 7011942,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 25,
+        "b": 25,
+        "rootAdtFileDataId": 7011764,
+        "textureFileDataId": 7011966,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 25,
+        "b": 26,
+        "rootAdtFileDataId": 7011794,
+        "textureFileDataId": 7011952,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 25,
+        "b": 27,
+        "rootAdtFileDataId": 7011824,
+        "textureFileDataId": 7011823,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 26,
+        "b": 24,
+        "rootAdtFileDataId": 7011740,
+        "textureFileDataId": 7011946,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 26,
+        "b": 25,
+        "rootAdtFileDataId": 7011770,
+        "textureFileDataId": 7011964,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 26,
+        "b": 26,
+        "rootAdtFileDataId": 7011800,
+        "textureFileDataId": 7011954,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 26,
+        "b": 27,
+        "rootAdtFileDataId": 7011830,
+        "textureFileDataId": 7011829,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 27,
+        "b": 24,
+        "rootAdtFileDataId": 7011746,
+        "textureFileDataId": 7012002,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 27,
+        "b": 25,
+        "rootAdtFileDataId": 7011776,
+        "textureFileDataId": 7012004,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 27,
+        "b": 26,
+        "rootAdtFileDataId": 7011806,
+        "textureFileDataId": 7012010,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 27,
+        "b": 27,
+        "rootAdtFileDataId": 7011836,
+        "textureFileDataId": 7011835,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 28,
+        "b": 24,
+        "rootAdtFileDataId": 7011752,
+        "textureFileDataId": 7011751,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 28,
+        "b": 25,
+        "rootAdtFileDataId": 7011782,
+        "textureFileDataId": 7011781,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 28,
+        "b": 26,
+        "rootAdtFileDataId": 7011812,
+        "textureFileDataId": 7011811,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      }
+    ],
+    "totalWdtTiles": 25,
+    "maxAdtAnchorErrorYd": 0.00032552083303016843,
+    "textureSha256": "69ad19d2817b085a275de910fab69cfcc9e3f962f1b41dd59ed435a407e3a5a0",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  },
+  {
+    "instanceId": 2998,
+    "name": "挖掘场：湿地",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-2998-terrain",
+    "topDownBounds": [
+      533.333333,
+      -5333.333333,
+      4266.666667,
+      -2666.666667
+    ],
+    "encounters": [
+      3480,
+      3481,
+      3482,
+      3644
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 7252920,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      1792,
+      1280
+    ],
+    "nativeTiles": [
+      {
+        "a": 33,
+        "b": 37,
+        "rootAdtFileDataId": 7473984,
+        "textureFileDataId": 7473414,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 33,
+        "b": 38,
+        "rootAdtFileDataId": 7474009,
+        "textureFileDataId": 7473416,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 34,
+        "b": 37,
+        "rootAdtFileDataId": 7473989,
+        "textureFileDataId": 7473448,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 34,
+        "b": 38,
+        "rootAdtFileDataId": 7288570,
+        "textureFileDataId": 7287278,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416667424579
+      },
+      {
+        "a": 34,
+        "b": 39,
+        "rootAdtFileDataId": 7288585,
+        "textureFileDataId": 7287284,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416667424579
+      },
+      {
+        "a": 34,
+        "b": 40,
+        "rootAdtFileDataId": 7288600,
+        "textureFileDataId": 7287290,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 35,
+        "b": 37,
+        "rootAdtFileDataId": 7473994,
+        "textureFileDataId": 7473466,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 35,
+        "b": 38,
+        "rootAdtFileDataId": 7288575,
+        "textureFileDataId": 7287280,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 35,
+        "b": 39,
+        "rootAdtFileDataId": 7288590,
+        "textureFileDataId": 7287286,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 35,
+        "b": 40,
+        "rootAdtFileDataId": 7288605,
+        "textureFileDataId": 7287292,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 35,
+        "b": 41,
+        "rootAdtFileDataId": 7474049,
+        "textureFileDataId": 7473509,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 36,
+        "b": 37,
+        "rootAdtFileDataId": 7473999,
+        "textureFileDataId": 7473468,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 36,
+        "b": 38,
+        "rootAdtFileDataId": 7288580,
+        "textureFileDataId": 7287282,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 36,
+        "b": 39,
+        "rootAdtFileDataId": 7288595,
+        "textureFileDataId": 7287288,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 36,
+        "b": 40,
+        "rootAdtFileDataId": 7288610,
+        "textureFileDataId": 7287294,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 37,
+        "b": 37,
+        "rootAdtFileDataId": 7474004,
+        "textureFileDataId": 7473470,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 37,
+        "b": 38,
+        "rootAdtFileDataId": 7474014,
+        "textureFileDataId": 7473480,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 37,
+        "b": 39,
+        "rootAdtFileDataId": 7474024,
+        "textureFileDataId": 7473494,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 37,
+        "b": 40,
+        "rootAdtFileDataId": 7474034,
+        "textureFileDataId": 7473496,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 37,
+        "b": 41,
+        "rootAdtFileDataId": 7474059,
+        "textureFileDataId": 7473486,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 38,
+        "b": 37,
+        "rootAdtFileDataId": 7475571,
+        "textureFileDataId": 7474503,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 38,
+        "b": 38,
+        "rootAdtFileDataId": 7475581,
+        "textureFileDataId": 7474507,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 38,
+        "b": 39,
+        "rootAdtFileDataId": 7475591,
+        "textureFileDataId": 7474535,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 38,
+        "b": 40,
+        "rootAdtFileDataId": 7475601,
+        "textureFileDataId": 7474539,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 38,
+        "b": 41,
+        "rootAdtFileDataId": 7475611,
+        "textureFileDataId": 7474543,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 39,
+        "b": 37,
+        "rootAdtFileDataId": 7475576,
+        "textureFileDataId": 7474505,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 39,
+        "b": 38,
+        "rootAdtFileDataId": 7475586,
+        "textureFileDataId": 7474509,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 39,
+        "b": 39,
+        "rootAdtFileDataId": 7475596,
+        "textureFileDataId": 7474537,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 39,
+        "b": 40,
+        "rootAdtFileDataId": 7475606,
+        "textureFileDataId": 7474541,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 39,
+        "b": 41,
+        "rootAdtFileDataId": 7475616,
+        "textureFileDataId": 7474545,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      }
+    ],
+    "totalWdtTiles": 39,
+    "maxAdtAnchorErrorYd": 0.0006510416669698316,
+    "textureSha256": "1a279372f61ed3081815ab70e1bdf2c1d8947790df7486eccdf18692164049fa",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  },
+  {
+    "instanceId": 2999,
+    "name": "洛丹伦废墟",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-2999-terrain",
+    "topDownBounds": [
+      -1066.666667,
+      1066.666667,
+      533.333333,
+      2666.666667
+    ],
+    "encounters": [
+      3353,
+      3354,
+      3355,
+      3357,
+      3408,
+      3411,
+      3412
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 7255103,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      768,
+      768
+    ],
+    "nativeTiles": [
+      {
+        "a": 30,
+        "b": 27,
+        "rootAdtFileDataId": 7255713,
+        "textureFileDataId": 7275452,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 28,
+        "rootAdtFileDataId": 7255731,
+        "textureFileDataId": 7275458,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 30,
+        "b": 29,
+        "rootAdtFileDataId": 7255749,
+        "textureFileDataId": 7275464,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 31,
+        "b": 27,
+        "rootAdtFileDataId": 7255719,
+        "textureFileDataId": 7275454,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 28,
+        "rootAdtFileDataId": 7255737,
+        "textureFileDataId": 7275460,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 29,
+        "rootAdtFileDataId": 7255755,
+        "textureFileDataId": 7275466,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 32,
+        "b": 27,
+        "rootAdtFileDataId": 7255725,
+        "textureFileDataId": 7275456,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 32,
+        "b": 28,
+        "rootAdtFileDataId": 7255743,
+        "textureFileDataId": 7275462,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 32,
+        "b": 29,
+        "rootAdtFileDataId": 7255761,
+        "textureFileDataId": 7275468,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      }
+    ],
+    "totalWdtTiles": 9,
+    "maxAdtAnchorErrorYd": 0.000651041666628771,
+    "textureSha256": "6a2607f33cd35f946c4a327931bf7aeda0c91cd817ffd246e449b7e451c6efa8",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  },
+  {
+    "instanceId": 3001,
+    "name": "塑造者之台",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-3001-terrain",
+    "topDownBounds": [
+      0.0,
+      -6933.333333,
+      2133.333333,
+      -4800.0
+    ],
+    "encounters": [
+      3498,
+      3499,
+      3500,
+      3501,
+      3502,
+      3503,
+      3504,
+      3505,
+      3507,
+      3597,
+      3600
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 7278158,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      1024,
+      1024
+    ],
+    "nativeTiles": [
+      {
+        "a": 32,
+        "b": 41,
+        "rootAdtFileDataId": 7637533,
+        "textureFileDataId": 7636505,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 32,
+        "b": 42,
+        "rootAdtFileDataId": 7525548,
+        "textureFileDataId": 7525275,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 32,
+        "b": 43,
+        "rootAdtFileDataId": 7525553,
+        "textureFileDataId": 7525277,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 33,
+        "b": 42,
+        "rootAdtFileDataId": 7352874,
+        "textureFileDataId": 7352832,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 33,
+        "b": 43,
+        "rootAdtFileDataId": 7352889,
+        "textureFileDataId": 7352838,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 33,
+        "b": 44,
+        "rootAdtFileDataId": 7352904,
+        "textureFileDataId": 7352844,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 34,
+        "b": 42,
+        "rootAdtFileDataId": 7352879,
+        "textureFileDataId": 7352834,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416667424579
+      },
+      {
+        "a": 34,
+        "b": 43,
+        "rootAdtFileDataId": 7352894,
+        "textureFileDataId": 7352840,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 34,
+        "b": 44,
+        "rootAdtFileDataId": 7352909,
+        "textureFileDataId": 7352846,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416667424579
+      },
+      {
+        "a": 35,
+        "b": 42,
+        "rootAdtFileDataId": 7352884,
+        "textureFileDataId": 7352836,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 35,
+        "b": 43,
+        "rootAdtFileDataId": 7352899,
+        "textureFileDataId": 7352842,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 35,
+        "b": 44,
+        "rootAdtFileDataId": 7352914,
+        "textureFileDataId": 7352848,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      }
+    ],
+    "totalWdtTiles": 12,
+    "maxAdtAnchorErrorYd": 0.0006510416669698316,
+    "textureSha256": "0e5f2959eccb443421f5789f90b94453373f9ca7f8c296b4479d04008f9fba62",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  },
+  {
+    "instanceId": 3039,
+    "name": "克罗多克要塞",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-3039-terrain",
+    "topDownBounds": [
+      3200.0,
+      -8000.0,
+      5333.333333,
+      -6400.0
+    ],
+    "encounters": [
+      3449,
+      3450,
+      3451,
+      3452,
+      3453
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 7540069,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      1024,
+      768
+    ],
+    "nativeTiles": [
+      {
+        "a": 38,
+        "b": 44,
+        "rootAdtFileDataId": 7540372,
+        "textureFileDataId": 7540133,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 38,
+        "b": 45,
+        "rootAdtFileDataId": 7540392,
+        "textureFileDataId": 7540141,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 38,
+        "b": 46,
+        "rootAdtFileDataId": 7540412,
+        "textureFileDataId": 7540149,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 39,
+        "b": 44,
+        "rootAdtFileDataId": 7540377,
+        "textureFileDataId": 7540135,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 39,
+        "b": 45,
+        "rootAdtFileDataId": 7540397,
+        "textureFileDataId": 7540143,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 39,
+        "b": 46,
+        "rootAdtFileDataId": 7540417,
+        "textureFileDataId": 7540151,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 40,
+        "b": 44,
+        "rootAdtFileDataId": 7540382,
+        "textureFileDataId": 7540137,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 40,
+        "b": 45,
+        "rootAdtFileDataId": 7540402,
+        "textureFileDataId": 7540145,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 40,
+        "b": 46,
+        "rootAdtFileDataId": 7540422,
+        "textureFileDataId": 7540153,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      },
+      {
+        "a": 41,
+        "b": 44,
+        "rootAdtFileDataId": 7540387,
+        "textureFileDataId": 7540139,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 41,
+        "b": 45,
+        "rootAdtFileDataId": 7540407,
+        "textureFileDataId": 7540147,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 41,
+        "b": 46,
+        "rootAdtFileDataId": 7540427,
+        "textureFileDataId": 7540155,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416669698316
+      }
+    ],
+    "totalWdtTiles": 12,
+    "maxAdtAnchorErrorYd": 0.0006510416669698316,
+    "textureSha256": "72adb0655a444c5c59babf1f562be8358c6bb5247fc60b169b07be5018e23143",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  },
+  {
+    "instanceId": 3065,
+    "name": "领主大厅",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-3065-terrain",
+    "topDownBounds": [
+      -533.333333,
+      -533.333333,
+      533.333333,
+      1066.666667
+    ],
+    "encounters": [
+      3493,
+      3494,
+      3495,
+      3496
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 7713294,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      512,
+      768
+    ],
+    "nativeTiles": [
+      {
+        "a": 31,
+        "b": 31,
+        "rootAdtFileDataId": 7726141,
+        "textureFileDataId": 7726140,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 31,
+        "b": 32,
+        "rootAdtFileDataId": 7726195,
+        "textureFileDataId": 7726194,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 32,
+        "b": 30,
+        "rootAdtFileDataId": 7726093,
+        "textureFileDataId": 7726092,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0003255208332575421
+      },
+      {
+        "a": 32,
+        "b": 31,
+        "rootAdtFileDataId": 7726147,
+        "textureFileDataId": 7726146,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.000651041666628771
+      },
+      {
+        "a": 32,
+        "b": 32,
+        "rootAdtFileDataId": 7726201,
+        "textureFileDataId": 7726200,
+        "kind": "minimapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      }
+    ],
+    "totalWdtTiles": 81,
+    "maxAdtAnchorErrorYd": 0.0006510416667424579,
+    "textureSha256": "4483a6a3b0800a955731d2f2992d7970e7709bacae4cb08927c85871f1d9c33a",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  },
+  {
+    "instanceId": 2970,
+    "name": "沉没之城",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-2970-terrain",
+    "topDownBounds": [
+      -4266.666667,
+      -14400.0,
+      -1066.666667,
+      -12266.666667
+    ],
+    "encounters": [
+      3474,
+      3475,
+      3476,
+      3478,
+      3479,
+      3511
+    ],
+    "coverage": "terrain",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 6992746,
+    "projection": "North-up. X is east. Y is north. Combat log X is north. Combat log Y is west.",
+    "textureSize": [
+      1536,
+      1024
+    ],
+    "nativeTiles": [
+      {
+        "a": 24,
+        "b": 56,
+        "rootAdtFileDataId": 7653533,
+        "textureFileDataId": 7653158,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 24,
+        "b": 57,
+        "rootAdtFileDataId": 7653538,
+        "textureFileDataId": 7653160,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 24,
+        "b": 58,
+        "rootAdtFileDataId": 7653543,
+        "textureFileDataId": 7653162,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 25,
+        "b": 55,
+        "rootAdtFileDataId": 7558241,
+        "textureFileDataId": 7557559,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 25,
+        "b": 56,
+        "rootAdtFileDataId": 7558266,
+        "textureFileDataId": 7557565,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 25,
+        "b": 57,
+        "rootAdtFileDataId": 7558291,
+        "textureFileDataId": 7557571,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 25,
+        "b": 58,
+        "rootAdtFileDataId": 7558316,
+        "textureFileDataId": 7557577,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 26,
+        "b": 55,
+        "rootAdtFileDataId": 7558246,
+        "textureFileDataId": 7557561,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 26,
+        "b": 56,
+        "rootAdtFileDataId": 7558271,
+        "textureFileDataId": 7557567,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 26,
+        "b": 57,
+        "rootAdtFileDataId": 7558296,
+        "textureFileDataId": 7557573,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 26,
+        "b": 58,
+        "rootAdtFileDataId": 7558321,
+        "textureFileDataId": 7557579,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 27,
+        "b": 55,
+        "rootAdtFileDataId": 7558251,
+        "textureFileDataId": 7557563,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 27,
+        "b": 56,
+        "rootAdtFileDataId": 7558276,
+        "textureFileDataId": 7557569,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.00032552083303016843
+      },
+      {
+        "a": 27,
+        "b": 57,
+        "rootAdtFileDataId": 7558301,
+        "textureFileDataId": 7557575,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 27,
+        "b": 58,
+        "rootAdtFileDataId": 7558326,
+        "textureFileDataId": 7557581,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 28,
+        "b": 55,
+        "rootAdtFileDataId": 7558256,
+        "textureFileDataId": 7557615,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 28,
+        "b": 56,
+        "rootAdtFileDataId": 7558281,
+        "textureFileDataId": 7557619,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 28,
+        "b": 57,
+        "rootAdtFileDataId": 7558306,
+        "textureFileDataId": 7557623,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      },
+      {
+        "a": 28,
+        "b": 58,
+        "rootAdtFileDataId": 7558331,
+        "textureFileDataId": 7557627,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 29,
+        "b": 55,
+        "rootAdtFileDataId": 7558261,
+        "textureFileDataId": 7557617,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0006510416678793263
+      },
+      {
+        "a": 29,
+        "b": 56,
+        "rootAdtFileDataId": 7558286,
+        "textureFileDataId": 7557621,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0
+      },
+      {
+        "a": 29,
+        "b": 57,
+        "rootAdtFileDataId": 7558311,
+        "textureFileDataId": 7557625,
+        "kind": "mapTexture",
+        "chunkAnchors": 256,
+        "maxCoordinateErrorYd": 0.0013020833339396631
+      }
+    ],
+    "totalWdtTiles": 24,
+    "maxAdtAnchorErrorYd": 0.0013020833339396631,
+    "textureSha256": "ddd7b0f8eb628d8ea244e2b0a279b413d8f261d790c071da1ab02a952b2d00e1",
+    "limitation": "Native terrain minimap. Interiors, WMO floors, and alternative phases are not mapped. No matching encounter log provided."
+  }
+]

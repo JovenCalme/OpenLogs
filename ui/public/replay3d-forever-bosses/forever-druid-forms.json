@@ -1,0 +1,106 @@
+{
+  "892": {
+    "mesh": "druid-892",
+    "texture": "druid-892",
+    "size": 1.543,
+    "displayId": 892,
+    "modelFileDataId": 123682,
+    "textureFileDataIds": [
+      123684
+    ],
+    "clientBuild": "1.60.1.71427",
+    "form": "cat",
+    "selectionSource": "Forever 71427 SpellShapeshiftForm"
+  },
+  "918": {
+    "mesh": "druid-918",
+    "texture": "druid-918",
+    "size": 1.138,
+    "displayId": 918,
+    "modelFileDataId": 126171,
+    "textureFileDataIds": [
+      126187
+    ],
+    "clientBuild": "1.60.1.71427",
+    "form": "travel",
+    "selectionSource": "Forever 71427 SpellShapeshiftForm"
+  },
+  "2281": {
+    "mesh": "druid-2281",
+    "texture": "druid-2281",
+    "size": 2.021,
+    "displayId": 2281,
+    "modelFileDataId": 7581815,
+    "textureFileDataIds": [
+      7645390
+    ],
+    "clientBuild": "1.60.1.71427",
+    "form": "bear",
+    "selectionSource": "Forever 71427 SpellShapeshiftForm"
+  },
+  "2289": {
+    "mesh": "druid-2289",
+    "texture": "druid-2289",
+    "size": 2.351,
+    "displayId": 2289,
+    "modelFileDataId": 123680,
+    "textureFileDataIds": [
+      305430
+    ],
+    "clientBuild": "1.60.1.71427",
+    "form": "bear",
+    "selectionSource": "Forever 71427 ChrCustomizationDisplayInfo/Choice/Req or classic Horde display, verified in CreatureDisplayInfo"
+  },
+  "2428": {
+    "mesh": "druid-2428",
+    "texture": "druid-2428",
+    "size": 1.412,
+    "displayId": 2428,
+    "modelFileDataId": 125835,
+    "textureFileDataIds": [
+      125836
+    ],
+    "clientBuild": "1.60.1.71427",
+    "form": "aquatic",
+    "selectionSource": "Forever 71427 SpellShapeshiftForm"
+  },
+  "8571": {
+    "mesh": "druid-8571",
+    "texture": "druid-8571",
+    "size": 1.715,
+    "displayId": 8571,
+    "modelFileDataId": 123688,
+    "textureFileDataIds": [
+      123689
+    ],
+    "clientBuild": "1.60.1.71427",
+    "form": "cat",
+    "selectionSource": "Forever 71427 ChrCustomizationDisplayInfo/Choice/Req or classic Horde display, verified in CreatureDisplayInfo"
+  },
+  "15374": {
+    "mesh": "druid-15374",
+    "texture": "druid-15374",
+    "size": 3.6,
+    "displayId": 15374,
+    "modelFileDataId": 7581777,
+    "textureFileDataIds": [
+      7515068
+    ],
+    "clientBuild": "1.60.1.71427",
+    "form": "moonkin",
+    "selectionSource": "Forever 71427 SpellShapeshiftForm"
+  },
+  "15375": {
+    "mesh": "druid-15375",
+    "texture": "druid-15375",
+    "size": 3.29,
+    "displayId": 15375,
+    "modelFileDataId": 7581785,
+    "textureFileDataIds": [
+      7633670
+    ],
+    "clientBuild": "1.60.1.71427",
+    "form": "moonkin",
+    "selectionSource": "Classic Horde display, verified in Forever 71427 CreatureDisplayInfo"
+  }
+}

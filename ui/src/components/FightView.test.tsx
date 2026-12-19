@@ -62,6 +62,13 @@ describe('FightView', () => {
 
     overviewTab.focus();
     await userEvent.keyboard('{ArrowRight}');
+    const diagnosis = screen.getByRole('tab', { name: 'Raid review' });
+    expect(diagnosis).toHaveFocus();
+    expect(diagnosis).toHaveAttribute('aria-selected', 'true');
+    const review = screen.getByRole('region', { name: 'Boss defeated' });
+    expect(review).toHaveTextContent('Defeated at 7:58.6 · 2 player deaths recorded.');
+    expect(within(review).getByRole('region', { name: 'First player death' })).toHaveTextContent('Wendel');
+    await userEvent.keyboard('{ArrowRight}');
     const damage = screen.getByRole('tab', { name: 'Damage Done' });
     expect(damage).toHaveFocus();
     expect(damage).toHaveAttribute('aria-selected', 'true');

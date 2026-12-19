@@ -23,6 +23,7 @@ function matches(option: FilterOption, query: string): boolean {
   const q = query.toLowerCase();
   return (
     optionLabel(option).toLowerCase().includes(q) ||
+    option.name.toLowerCase().includes(q) ||
     String(option.npcId ?? '').startsWith(q) ||
     option.variants.some((v) => String(v.spellId).startsWith(q))
   );

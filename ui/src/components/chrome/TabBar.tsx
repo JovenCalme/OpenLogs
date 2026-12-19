@@ -1,6 +1,7 @@
 import { type KeyboardEvent, type ReactNode, useId, useRef } from 'react';
 import { useFocusRequest } from '../../hooks/useFocusRequest';
 import { t } from '../../i18n/i18n';
+import { isDungeonContext } from '../../pulls/groupPulls';
 import { type FightTab, replayOffered, tabOffered, useApp } from '../../store';
 import { TABS, type TabEntry } from './fightTabs';
 
@@ -19,9 +20,10 @@ function nextTab(tabs: TabEntry[], current: FightTab, key: string): FightTab | n
 }
 
 const replayIcon = (
-  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-    <rect x="1.5" y="4" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.4" />
-    <path d="M10.5 7 L14.5 4.8 V11.2 L10.5 9 Z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none"
+    stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 10a9.25 9.25 0 1 1 1.2 7M3 5.5V10h4.5" />
+    <path d="m10.5 8.5 5.5 3.5-5.5 3.5z" fill="currentColor" strokeWidth="1.25" />
   </svg>
 );
 
@@ -33,9 +35,11 @@ export function TabBar({ lead }: { lead?: ReactNode }) {
   const tab = useApp((s) => s.tab);
   const log = useApp((s) => s.log);
   const view = useApp((s) => s.view);
+  const row = view.kind === 'fight' ? log?.fights.find((fight) => fight.index === view.fightIndex) : undefined;
+  const dungeon = row !== undefined && log?.dataGame === 'forever' && isDungeonContext(row, log.fights);
   const withReplay = useApp(replayOffered);
-  const tabs = withReplay || view.kind === 'set' ? TABS : TABS_WITHOUT_REPLAY;
   const offered = (entry: FightTab) => tabOffered({ log, view }, entry);
+  const tabs = (withReplay || view.kind === 'set' ? TABS : TABS_WITHOUT_REPLAY).filter(({ tab }) => tab !== 'diagnosis' || offered(tab));
   const setTab = useApp((s) => s.setTab);
   const tabRefs = useRef<Map<FightTab, HTMLButtonElement>>(new Map());
   const reasonId = useId();
@@ -62,6 +66,7 @@ export function TabBar({ lead }: { lead?: ReactNode }) {
           const selected = entry.tab === tab;
           const replay = entry.tab === 'replay';
           const disabled = !offered(entry.tab);
+          const label = t(entry.tab === 'diagnosis' && dungeon ? 'tabs.dungeonDiagnosis' : entry.key);
           return (
             <button
               key={entry.key}
@@ -81,8 +86,7 @@ export function TabBar({ lead }: { lead?: ReactNode }) {
               tabIndex={entry.tab === tab ? 0 : -1}
               onClick={() => !disabled && select(entry.tab)}
             >
-              {replay && replayIcon}
-              {t(entry.key)}
+              {replay ? <span className="replay-action">{replayIcon}{label}</span> : label}
             </button>
           );
         })}

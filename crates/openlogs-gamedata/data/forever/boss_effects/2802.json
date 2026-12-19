@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "encounter_id": 2802,
+  "note": "Forever zhCN 1.60.1.71427 effective DB2. Persistent area SpellEffect 695840 uses SpellRadius 8 (5 yd). SpellMisc 328381 uses SpellDuration 18 (20 s). The nil-source cast groups first aura applications; they estimate the cloud centre.",
+  "effects": [
+    {
+      "spell_ids": [
+        17742
+      ],
+      "name": "Disease Cloud",
+      "trigger": "cast",
+      "anchor": "estimated_from_affected",
+      "shape": {
+        "type": "circle"
+      },
+      "radius_yd": 5,
+      "duration": {
+        "type": "fixed",
+        "ms": 20000
+      },
+      "evidence": {
+        "aura_ids": [
+          17742
+        ],
+        "hit_ids": [
+          17742
+        ],
+        "tick_window_ms": 1000
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

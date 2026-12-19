@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "encounter_id": 3337,
+  "note": "Bandalar. Installed Forever zhCN 1.60.1.71346: Wild Slash 1250494, SpellEffect 1254602, cone target 24 and SpellRadius 18 (15 yd), SpellTargetRestrictions cone angle 60 degrees. The opening-night guide identifies the frontal cone. Its replay window and heading come from the recorded cast. https://classicwowforever.com/boss-guides/bandalar/",
+  "effects": [
+    {
+      "spell_ids": [1250494], "name": "Wild Slash", "trigger": "cast_start", "anchor": "caster_at_cast",
+      "shape": { "type": "cone", "angle_deg": 60, "direction": "caster_facing_during_cast" },
+      "radius_yd": 15, "duration": { "type": "until_cast_end" },
+      "evidence": { "aura_ids": [], "hit_ids": [1250494] },
+      "kind": "harmful", "category": "boss_mechanic"
+    }
+  ]
+}

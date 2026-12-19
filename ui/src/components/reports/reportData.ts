@@ -2,6 +2,7 @@ import type { AbilityRow, PlayerRef } from '../../api/types';
 import { namedIcon, spellIcon } from '../../icons';
 import { ENVIRONMENT_ICON, MELEE_ICON } from '../../imagePaths';
 import { t } from '../../i18n/i18n';
+import { localizedSpellLabel } from '../../spellLocalization';
 
 export type SpellNames = Record<string, { name: string }>;
 
@@ -23,13 +24,12 @@ export function sourceLabel(hit: { sourceName: string | null; environmental: boo
 }
 
 export function reportSpellName(spells: SpellNames, spellId: number): string {
-  if (spellId === 0) return t('overview.melee');
-  return spells[String(spellId)]?.name ?? t('overview.unknownSpell', { id: spellId });
+  return localizedSpellLabel(spellId, spells[spellId]?.name);
 }
 
 /** An ability row's name: the pet row by its pet (`pets`: how many it merges), unmatched support by what it is. */
 export function abilityRowLabel(row: AbilityRow, spells: SpellNames, pets: number): string {
-  if (row.kind === 'pet') return t('player.petGroup', { name: row.actorName, count: pets });
+  if (row.kind === 'pet') return pets === 1 ? row.actorName : t('player.petGroup', { name: row.actorName, count: pets });
   if (row.kind === 'unmatched') return t('report.unmatchedHits');
   return reportSpellName(spells, row.spellId);
 }

@@ -1,23 +1,32 @@
 import { type RefObject, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import type { EffectInstance, ReplayData } from '../../api/types';
+import { classicVehicleScene } from '../../classicRaidData';
 import { t } from '../../i18n/i18n';
 import { type IconRef, iconSrc } from '../../icons';
 import { iconTables, loadIconTables, subscribeIconTables } from '../../gameData';
 import { useApp } from '../../store';
-import { pressGesture, wheelZoomFactor } from '../views/zoomGeometry';
-import { type Camera, fitCamera, panCamera, pinchCamera, zoomAt } from './camera';
+import { pressGesture } from '../views/zoomGeometry';
+import { type Camera, fitCamera, panCamera, pinchCamera, replayWheelZoom, zoomAt } from './camera';
 import { effectsAt } from './effects';
 import { unitLabel } from './hudIndex';
+import { type StageMapRegion, shownFloor } from './mapArt';
 import { replayNow } from './ReplayControls';
+import { foreverBackdrop, sceneEnvironment, scenePhaseRegion } from './scene3dAssets';
 import { type StageColors, readStageColors } from './stageColors';
-import { STAGE_PAD_PX, type StageIndex, drawStage, effectsOnStage, hitUnit, indexStage, onOtherFloor, placeUnit, placeUnits, stageImage, stageImageFailed } from './stageDraw';
+import { mapSpellEffects } from './stageSpellEffects';
+import { STAGE_PAD_PX, type StageIndex, drawStage, effectsOnStage, hitUnit, indexStage, onOtherFloor, onStageRegion, placeUnit, placeUnits, stageImage, stageImageFailed } from './stageDraw';
 
-const LINE_PX = 16;
 const PAGE_PX = 800;
 /** Wheel events this close together are one turn: notches past a zoom limit must not scroll the page. */
 const WHEEL_TURN_MS = 250;
 const KEY_ZOOM = 1.25;
 const EMPTY_CAMERA: Camera = { cx: 0, cy: 0, scale: 4 };
+
+export interface ReplayCameraControls {
+  zoomIn(): void;
+  zoomOut(): void;
+  fit(): void;
+}
 
 type Point = { x: number; y: number };
 type StageNotes = { otherFloor: string[]; mapUnavailable: boolean };
@@ -26,11 +35,36 @@ const notesKey = ({ otherFloor, mapUnavailable }: StageNotes) => JSON.stringify(
 const mapArtTable = () => iconTables().mapArt;
 
 /** The top-down map: units at their logged positions with the effects up. Wheel or pinch zooms, a drag pans, a double click fits, a click selects. */
-export function ReplayStage({ data, highlight, selectedEffect = null }: { data: ReplayData; highlight: number[] | null; selectedEffect?: EffectInstance | null }) {
+export function ReplayStage({ data, highlight, selectedEffect = null, cameraControls, floor }: { data: ReplayData; highlight: number[] | null; selectedEffect?: EffectInstance | null; cameraControls?: RefObject<ReplayCameraControls | null>; floor?: number }) {
   const host = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const game = useApp((s) => s.log?.game?.kind ?? s.log?.dataGame ?? 'retail');
+  const forever = game === 'forever';
   const mapArt = useSyncExternalStore(subscribeIconTables, mapArtTable);
-  const index = useMemo(() => indexStage(data, mapArt), [data, mapArt]);
+  const sceneFloor = useMemo(() => floor ?? shownFloor(data, forever ? null : mapArt), [data, floor, forever, mapArt]);
+  const phaseAt = useMemo(() => scenePhaseRegion(data, game, sceneFloor), [data, game, sceneFloor]);
+  const phase = useApp((s) => phaseAt?.(s.replay.time));
+  const region = useMemo((): StageMapRegion | undefined => {
+    if (!phaseAt) return undefined;
+    const scene = sceneEnvironment(data, game, sceneFloor, phase);
+    if (!scene?.bounds) return undefined;
+    const [west, south, east, north] = scene.bounds;
+    return {
+      bounds: { minX: south, maxX: north, minY: -east, maxY: -west },
+      alternate: scene.phaseRegion === true,
+      imageUrl: scene.topDown ? `${scene.root}${scene.topDown}.webp` : undefined,
+    };
+  }, [data, game, sceneFloor, phaseAt, phase]);
+  const index = useMemo(() => {
+    const stage = indexStage(data, forever ? null : mapArt, classicVehicleScene(game, data.encounterId, data.instanceId), false, floor, region);
+    if (forever) {
+      const backdrop = foreverBackdrop(data, sceneFloor);
+      if (backdrop) stage.stageMap = { ...stage.stageMap, ...backdrop };
+    }
+    return stage;
+  }, [data, forever, game, mapArt, floor, region, sceneFloor]);
+  const gridFallback = forever && !index.stageMap.imageUrl;
+  const showOverview = useApp((s) => s.replay.layers.map) && index.stageMap.overview;
   const [notes, setNotes] = useState(NO_NOTES);
   const highlighted = useRef<ReadonlySet<number> | null>(null);
   const pickedEffect = useRef<EffectInstance | null>(null);
@@ -50,14 +84,16 @@ export function ReplayStage({ data, highlight, selectedEffect = null }: { data: 
 
   useEffect(() => {
     if (!host.current || !canvas.current) return;
-    const stage = mountStage(host.current, canvas.current, data, index, { highlight: highlighted, selectedEffect: pickedEffect }, setNotes);
+    const stage = mountStage(host.current, canvas.current, data, index, game, { highlight: highlighted, selectedEffect: pickedEffect }, setNotes);
     invalidate.current = stage.invalidate;
+    if (cameraControls) cameraControls.current = stage.controls;
     return () => {
       invalidate.current = () => {};
+      if (cameraControls) cameraControls.current = null;
       stage.dispose();
       setNotes(NO_NOTES);
     };
-  }, [data, index]);
+  }, [data, index, game, cameraControls]);
 
   const otherFloorNames = notes.otherFloor.join(t('replay.separator'));
   return (
@@ -65,7 +101,7 @@ export function ReplayStage({ data, highlight, selectedEffect = null }: { data: 
       <div ref={host} className="replay-stage" role="application" aria-roledescription={t('replay.stageRole')} aria-label={t('replay.stage')} tabIndex={0}>
         <canvas ref={canvas} />
       </div>
-      {(notes.otherFloor.length > 0 || notes.mapUnavailable) && (
+      {(notes.otherFloor.length > 0 || notes.mapUnavailable || gridFallback || showOverview) && (
         <div className="hud-notes">
           {notes.otherFloor.length > 0 && (
             <span
@@ -79,6 +115,8 @@ export function ReplayStage({ data, highlight, selectedEffect = null }: { data: 
             </span>
           )}
           {notes.mapUnavailable && <span className="hud-note">{t('replay.mapUnavailable')}</span>}
+          {showOverview && !notes.mapUnavailable && <span className="hud-note">{t('replay.mapOverview')}</span>}
+          {gridFallback && <span className="hud-note">{t('replay.mapGridFallback')}</span>}
         </div>
       )}
     </>
@@ -91,6 +129,7 @@ function mountStage(
   canvas: HTMLCanvasElement,
   data: ReplayData,
   index: StageIndex,
+  game: string,
   picks: { highlight: RefObject<ReadonlySet<number> | null>; selectedEffect: RefObject<EffectInstance | null> },
   onNotes: (notes: StageNotes) => void,
 ) {
@@ -116,6 +155,7 @@ function mountStage(
   const invalidate = () => {
     dirty = true;
   };
+  const spellEffects = ctx ? mapSpellEffects(data, index, game, invalidate) : null;
 
   const resize = (width: number, height: number): boolean => {
     const ratio = window.devicePixelRatio || 1;
@@ -141,7 +181,7 @@ function mountStage(
     const { selected, follow } = useApp.getState().replay;
     const followed = follow && selected !== null ? index.byActor.get(selected) : undefined;
     const at = followed && !onOtherFloor(index, followed, now) && placeUnit(followed, now);
-    if (at) cam = { ...cam, cx: at.x, cy: at.y };
+    if (at && onStageRegion(index, at)) cam = { ...cam, cx: at.x, cy: at.y };
     return cam;
   };
 
@@ -185,6 +225,8 @@ function mountStage(
       highlight: picks.highlight.current,
       hover: hovered,
       effects: replay.layers.effects ? effectsOnStage(index, effectsAt(data, now), now) : [],
+      drawSpells: spellEffects ? () => spellEffects.draw(ctx, view, w, h, now,
+        side => side === 'boss' ? replay.layers.bossEffects : replay.layers.playerEffects) : undefined,
       selectedEffect: picks.selectedEffect.current,
       image,
       mapArt,
@@ -195,7 +237,7 @@ function mountStage(
 
   const drawNow = () => {
     if (!colors || themeKey() !== colorsKey) {
-      colors = readStageColors(root);
+      colors = readStageColors(root, true);
       colorsKey = themeKey();
     }
     dirty = false;
@@ -288,10 +330,9 @@ function mountStage(
 
   const wheel = (event: WheelEvent) => {
     if (event.deltaY === 0) return;
-    const unit = event.deltaMode === 1 ? LINE_PX : event.deltaMode === 2 ? PAGE_PX : 1;
     const at = local(event);
     const current = camera(replayNow());
-    const next = zoomAt(current, 1 / wheelZoomFactor(event.deltaY * unit), at.x, at.y, w, h);
+    const next = zoomAt(current, replayWheelZoom(event, PAGE_PX), at.x, at.y, w, h);
     const turning = event.timeStamp < wheelTurnUntil;
     // A fresh turn that cannot zoom any further leaves a plain wheel to the page; Ctrl + wheel stays here so it cannot resize the UI.
     if (!turning && next.scale === current.scale && !(event.ctrlKey || event.metaKey)) return;
@@ -300,26 +341,30 @@ function mountStage(
     moveCamera(next);
   };
 
-  const refit = (event: MouseEvent) => {
-    event.preventDefault();
+  const fitView = () => {
+    const { replay, setReplayFollow } = useApp.getState();
+    if (replay.follow) setReplayFollow(false);
     cam = fit();
     userMoved = false;
     dirty = true;
+  };
+  const zoomCentre = (factor: number) => moveCamera(zoomAt(camera(replayNow()), factor, w / 2, h / 2, w, h));
+  const refit = (event: MouseEvent) => {
+    event.preventDefault();
+    fitView();
   };
 
   const key = (event: KeyboardEvent) => {
     if (event.ctrlKey || event.altKey || event.metaKey) return;
     if (event.key === '0') {
       event.preventDefault();
-      cam = fit();
-      userMoved = false;
-      dirty = true;
+      fitView();
       return;
     }
     const factor = event.key === '+' || event.key === '=' ? KEY_ZOOM : event.key === '-' ? 1 / KEY_ZOOM : null;
     if (factor === null) return;
     event.preventDefault();
-    moveCamera(zoomAt(camera(replayNow()), factor, w / 2, h / 2, w, h));
+    zoomCentre(factor);
   };
 
   const box = element.getBoundingClientRect();
@@ -347,7 +392,9 @@ function mountStage(
 
   return {
     invalidate,
+    controls: { zoomIn: () => zoomCentre(KEY_ZOOM), zoomOut: () => zoomCentre(1 / KEY_ZOOM), fit: fitView },
     dispose() {
+      spellEffects?.dispose();
       cancelAnimationFrame(frameId);
       observer?.disconnect();
       unsubscribe();

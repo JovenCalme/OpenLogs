@@ -27,6 +27,7 @@ pub fn fight(actors: Actors, mut events: Vec<Event>) -> Fight {
     Fight {
         kind: FightKind::Pull,
         encounter_id: 3492,
+        instance_id: 3004,
         name: "Ula'tek".into(),
         difficulty: 15,
         outcome: Outcome::Wipe,
@@ -71,6 +72,7 @@ pub fn damage_event(
         spell,
         kind: EventKind::Damage(Damage {
             via: DamageVia::Spell,
+            single_target: false,
             amount,
             overkill: 0,
             school: 1,
@@ -84,6 +86,7 @@ pub fn damage_event(
         }),
         source_logged_hostile: false,
         target_logged_hostile: true,
+        source_logged_raid_vehicle: false,
         unit_hp: None,
     }
 }
@@ -105,6 +108,7 @@ pub fn heal_event(t: i32, source: ActorId, target: ActorId, spell: SpellId, amou
         }),
         source_logged_hostile: false,
         target_logged_hostile: false,
+        source_logged_raid_vehicle: false,
         unit_hp: None,
     }
 }

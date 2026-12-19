@@ -9,7 +9,7 @@
       return fallback;
     }
   }
-  var theme = read('theme', ['slate', 'bark'], 'slate');
+  var theme = read('theme', ['linear', 'apple', 'wise', 'nvidia', 'kraken', 'voltagent', 'ferrari', 'slate', 'bark'], 'linear');
   var mode = read('themeMode', ['system', 'light', 'dark'], 'dark');
   if (mode === 'system') {
     var dark = !window.matchMedia || window.matchMedia('(prefers-color-scheme: dark)').matches;

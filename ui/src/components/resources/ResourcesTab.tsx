@@ -3,6 +3,7 @@ import type { PowerTrack, ResourcesReport } from '../../api/types';
 import { spellIcon } from '../../icons';
 import { formatPercent, formatScaled, formatShare } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
+import { localizeSpecName } from '../../i18n/specNames';
 import { focusedPlayer, useApp } from '../../store';
 import { TimeAxis } from '../detail/TimeAxis';
 import { GameIcon, MonogramTile } from '../GameIcon';
@@ -18,6 +19,7 @@ import { GroupToggle } from './GroupToggle';
 import { formatCapTime, powerName } from './powerNames';
 import { powerColour, resourcePaths } from './resourceGeometry';
 import { memberLabel, nameGroups, orderUnits, toggled, type UnitFacts } from './unitOrder';
+import { ReportScroll } from '../reports/ReportScroll';
 
 type UnitResources = ResourcesReport['units'][number];
 
@@ -85,7 +87,7 @@ export function ResourcesTab({ report }: { report: ResourcesReport }) {
           <span className="plink-name" style={ref ? { color: classColor(ref.classToken) } : undefined}>
             {name}
           </span>
-          <span className="plink-sub">{[ref?.specName, u.tracks.map((tr) => powerName(tr.powerType)).join(', ')].filter(Boolean).join(' · ')}</span>
+          <span className="plink-sub">{[localizeSpecName(ref?.specName), u.tracks.map((tr) => powerName(tr.powerType)).join(', ')].filter(Boolean).join(' · ')}</span>
         </span>
         <span className="num plink-value">{primary?.avgPct != null ? formatShare(primary.avgPct) : '—'}</span>
       </button>
@@ -143,7 +145,7 @@ export function ResourcesTab({ report }: { report: ResourcesReport }) {
               <span className="res-title-suffix">{t('resources.titleSuffix')}</span>
             </h2>
             <span className="side-sub">
-              {[selectedRef?.specName, t('resources.trackCount', { count: selected.tracks.length })].filter(Boolean).join(' · ')}
+              {[localizeSpecName(selectedRef?.specName), t('resources.trackCount', { count: selected.tracks.length })].filter(Boolean).join(' · ')}
             </span>
           </div>
           <div className="report-head-tools">
@@ -245,7 +247,7 @@ function ResourceTrack({
         <TimeAxis startMs={report.startMs} endMs={report.endMs} />
       </div>
       {track.gains.length > 0 && (
-        <div className="scroll-x">
+        <ReportScroll label={t('resources.gainsOf', { power: name })}>
           <div className="res-gains" role="table" aria-label={t('resources.gainsOf', { power: name })}>
             <div role="row" className="res-gain res-gain-head">
               <span role="columnheader">
@@ -262,7 +264,7 @@ function ResourceTrack({
               </span>
             </div>
             {track.gains.map((g) => (
-              <div key={g.spellId} role="row" className="res-gain">
+              <div key={g.spellId} role="row" className="res-gain" data-spell-id={g.spellId} data-spell-name={spellName(g.spellId)}>
                 <span role="cell">
                   <GameIcon name={spellName(g.spellId)} icon={spellIcon(g.spellId)} size={22} />
                 </span>
@@ -281,7 +283,7 @@ function ResourceTrack({
               </div>
             ))}
           </div>
-        </div>
+        </ReportScroll>
       )}
     </section>
   );

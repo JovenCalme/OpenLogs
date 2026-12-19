@@ -5,7 +5,7 @@ import { useApp } from '../../store';
 import { GameIcon } from '../GameIcon';
 import { PlayerName } from '../reports/PlayerName';
 import type { ConsumableColumn } from './consumableModel';
-import { consumableColumns, consumableLegend, rosterHalves } from './consumableModel';
+import { consumableColumns, consumableLegend, consumableName, rosterHalves } from './consumableModel';
 import { sortedRoster, spellName, usedAtLabel } from './players';
 
 export function ConsumablesPanel({ overview }: { overview: QuickOverview }) {
@@ -26,7 +26,7 @@ export function ConsumablesPanel({ overview }: { overview: QuickOverview }) {
         {legend.length > 0 && (
           <ul className="plain cons-legend" aria-label={t('consumables.legend')}>
             {legend.map((item) => (
-              <li key={item.kind}>
+              <li key={item.kind} data-spell-id={item.spellId} data-spell-name={item.name}>
                 <GameIcon name={item.name} icon={spellIcon(item.spellId)} size={18} />
                 {item.name}
               </li>
@@ -79,12 +79,15 @@ function Cell({ overview, column, uses, inRange }: { overview: QuickOverview; co
   if (uses.length > 0) {
     return (
       <span role="cell">
-        {uses.map((use) => (
-          <span key={use.t} className="tchip">
-            <GameIcon name={spellName(overview, use.spellId)} icon={spellIcon(use.spellId)} size={18} />
-            {usedAtLabel(use.t)}
-          </span>
-        ))}
+        {uses.map((use) => {
+          const name = consumableName(use.kind, use.spellId, spellName(overview, use.spellId));
+          return (
+            <span key={use.t + '-' + use.spellId} title={name} className="tchip" data-spell-id={use.spellId} data-spell-name={name}>
+              <GameIcon name={name} icon={spellIcon(use.spellId)} size={18} />
+              {usedAtLabel(use.t)}
+            </span>
+          );
+        })}
       </span>
     );
   }

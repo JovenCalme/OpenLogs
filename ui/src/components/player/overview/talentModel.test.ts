@@ -44,14 +44,14 @@ describe('placeTrees', () => {
     const { trees } = placeTrees(layout, [pick(1, 10), pick(3, 30, 2), pick(3, 31, 1), pick(4, 40)], 'retail', SPACING, NODE);
     expect(trees.map((placed) => placed.points)).toEqual([4, 1]);
     const tiered = trees[0].nodes.find((placed) => placed.id === 3);
-    expect(tiered).toMatchObject({ rank: 3, maxRank: 3, chosen: true, name: 'Deeper Roots' });
+    expect(tiered).toMatchObject({ rank: 3, maxRank: 3, chosen: true, name: 'Deeper Roots', entryId: 31 });
   });
 
   it('choice_node_shows_the_picked_side', () => {
     const { trees } = placeTrees(layout, [pick(5, 51)], 'retail', SPACING, NODE);
-    expect(trees[1].nodes.find((placed) => placed.id === 5)).toMatchObject({ kind: 'choice', name: 'Bramble Ward', rank: 1, chosen: true });
+    expect(trees[1].nodes.find((placed) => placed.id === 5)).toMatchObject({ kind: 'choice', name: 'Bramble Ward', rank: 1, chosen: true, entryId: 51 });
     const { trees: unpicked } = placeTrees(layout, [], 'retail', SPACING, NODE);
-    expect(unpicked[1].nodes.find((placed) => placed.id === 5)).toMatchObject({ name: 'Briar Lash', rank: 0, chosen: false });
+    expect(unpicked[1].nodes.find((placed) => placed.id === 5)).toMatchObject({ name: 'Briar Lash', rank: 0, chosen: false, entryId: 50 });
   });
 
   it('only_the_hero_tree_with_picks_is_drawn', () => {

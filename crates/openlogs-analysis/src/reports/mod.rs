@@ -15,6 +15,35 @@ pub mod damage;
 pub mod healing;
 pub mod taken;
 
+/// Whole-pull, as-logged player totals without materializing ability or target breakdowns.
+pub fn pull_throughput(fight: &Fight) -> HashMap<ActorId, (u64, u64)> {
+    let mut totals = HashMap::<_, (u64, u64)>::new();
+    let mut healing_costs = HashMap::<_, u64>::new();
+    for event in fight.events.iter().filter(|event| event.t >= 0) {
+        if let Some(Share::Own { player, amount, .. }) =
+            damage_share(fight, event, Overkill::Excluded)
+        {
+            totals.entry(player).or_default().0 += amount;
+        }
+        match healing_share(fight, event) {
+            Some(Share::Own { player, amount, .. }) => {
+                totals.entry(player).or_default().1 += amount
+            }
+            Some(Share::Cost { player, amount, .. }) => {
+                *healing_costs.entry(player).or_default() += amount
+            }
+            _ => {}
+        }
+    }
+    for (player, costs) in healing_costs {
+        if let Some((_, healing)) = totals.get_mut(&player) {
+            *healing = healing.saturating_sub(costs);
+        }
+    }
+    totals.retain(|&player, _| fight.actors.get(player).kind == crate::actors::ActorKind::Player);
+    totals
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum RowKind {
     /// Cast by the player.

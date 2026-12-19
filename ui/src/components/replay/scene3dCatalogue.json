@@ -1,0 +1,4165 @@
+{
+  "forever": {
+    "bosses": {
+      "89": {
+        "mesh": "pet-131450",
+        "texture": "pet-131450",
+        "size": 4.603,
+        "directory": "replay3d-forever-bosses"
+      },
+      "113": {
+        "mesh": "pet-138616",
+        "texture": "pet-138616",
+        "size": 1.32,
+        "directory": "replay3d-forever-bosses"
+      },
+      "299": {
+        "mesh": "pet-447",
+        "texture": "pet-447",
+        "size": 1.309,
+        "directory": "replay3d-forever-bosses"
+      },
+      "416": {
+        "mesh": "pet-148118",
+        "texture": "pet-148118",
+        "size": 1.136,
+        "directory": "replay3d-forever-bosses"
+      },
+      "417": {
+        "mesh": "pet-850",
+        "texture": "pet-850",
+        "size": 1.946,
+        "directory": "replay3d-forever-bosses"
+      },
+      "428": {
+        "mesh": "pet-490",
+        "texture": "pet-490",
+        "size": 0.95,
+        "directory": "replay3d-forever-bosses"
+      },
+      "510": {
+        "mesh": "pet-525",
+        "texture": "pet-525",
+        "size": 2.154,
+        "directory": "replay3d-forever-bosses"
+      },
+      "731": {
+        "mesh": "pet-616",
+        "texture": "pet-616",
+        "size": 2.134,
+        "directory": "replay3d-forever-bosses"
+      },
+      "830": {
+        "mesh": "pet-342",
+        "texture": "pet-342",
+        "size": 0.972,
+        "directory": "replay3d-forever-bosses"
+      },
+      "1015": {
+        "mesh": "pet-138620",
+        "texture": "pet-138620",
+        "size": 1.999,
+        "directory": "replay3d-forever-bosses"
+      },
+      "1150": {
+        "mesh": "pet-1039",
+        "texture": "pet-1039",
+        "size": 1.207,
+        "directory": "replay3d-forever-bosses"
+      },
+      "1512": {
+        "mesh": "pet-4732",
+        "texture": "pet-4732",
+        "size": 0.605,
+        "directory": "replay3d-forever-bosses"
+      },
+      "1853": {
+        "mesh": "model-5e45a7fd3ed2",
+        "texture": "skin-11070",
+        "size": 3.037,
+        "directory": "replay3d-forever-bosses"
+      },
+      "1860": {
+        "mesh": "pet-1132",
+        "texture": "pet-1132",
+        "size": 2.684,
+        "directory": "replay3d-forever-bosses"
+      },
+      "1863": {
+        "mesh": "pet-4162",
+        "texture": "pet-4162",
+        "size": 2.009,
+        "directory": "replay3d-forever-bosses"
+      },
+      "1964": {
+        "mesh": "pet-864",
+        "texture": "pet-864",
+        "size": 3.321,
+        "directory": "replay3d-forever-bosses"
+      },
+      "1996": {
+        "mesh": "pet-4877",
+        "texture": "pet-4877",
+        "size": 1.363,
+        "directory": "replay3d-forever-bosses"
+      },
+      "1998": {
+        "mesh": "pet-760",
+        "texture": "pet-760",
+        "size": 0.886,
+        "directory": "replay3d-forever-bosses"
+      },
+      "2042": {
+        "mesh": "pet-6805",
+        "texture": "pet-6805",
+        "size": 1.209,
+        "directory": "replay3d-forever-bosses"
+      },
+      "2110": {
+        "mesh": "summon-1141",
+        "texture": "summon-1141",
+        "size": 0.242,
+        "directory": "replay3d-forever-bosses"
+      },
+      "2408": {
+        "mesh": "pet-1244",
+        "texture": "pet-1244",
+        "size": 2.404,
+        "directory": "replay3d-forever-bosses"
+      },
+      "2523": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "2630": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "2674": {
+        "mesh": "pet-1555",
+        "texture": "pet-1555",
+        "size": 2.583,
+        "directory": "replay3d-forever-bosses"
+      },
+      "2830": {
+        "mesh": "pet-1105",
+        "texture": "pet-1105",
+        "size": 1.456,
+        "directory": "replay3d-forever-bosses"
+      },
+      "2850": {
+        "mesh": "pet-6082",
+        "texture": "pet-6082",
+        "size": 2.134,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3243": {
+        "mesh": "pet-1973",
+        "texture": "pet-1973",
+        "size": 1.712,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3245": {
+        "mesh": "pet-6076",
+        "texture": "pet-6076",
+        "size": 4.373,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3249": {
+        "mesh": "pet-1974",
+        "texture": "pet-1974",
+        "size": 7.156,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3527": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3573": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3579": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3902": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3903": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3904": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3906": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3907": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3908": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3909": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3911": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3912": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3913": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "3968": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "4075": {
+        "mesh": "add-1141",
+        "texture": "add-1141",
+        "size": 0.242,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5422": {
+        "mesh": "pet-2414",
+        "texture": "pet-2414",
+        "size": 1.544,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5806": {
+        "mesh": "pet-9590",
+        "texture": "pet-9590",
+        "size": 3.321,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5807": {
+        "mesh": "pet-1973",
+        "texture": "pet-1973",
+        "size": 1.712,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5828": {
+        "mesh": "pet-4424",
+        "texture": "pet-4424",
+        "size": 1.969,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5873": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5874": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5879": {
+        "mesh": "pet-4683",
+        "texture": "pet-4683",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5913": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5919": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5920": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5921": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5922": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5923": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5924": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5925": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5926": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5927": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5929": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "5950": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "6012": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "6110": {
+        "mesh": "pet-4683",
+        "texture": "pet-4683",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "6111": {
+        "mesh": "pet-4683",
+        "texture": "pet-4683",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "6112": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7366": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7367": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7368": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7380": {
+        "mesh": "pet-5585",
+        "texture": "pet-5585",
+        "size": 0.385,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7398": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7399": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7400": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7402": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7403": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7412": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7413": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7414": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7415": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7416": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7423": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7424": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7425": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7444": {
+        "mesh": "pet-865",
+        "texture": "pet-865",
+        "size": 2.436,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7464": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7465": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7466": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7467": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7468": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7469": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7483": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7484": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7486": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7487": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7544": {
+        "mesh": "pet-6290",
+        "texture": "pet-6290",
+        "size": 0.661,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7844": {
+        "mesh": "pet-4683",
+        "texture": "pet-4683",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "7845": {
+        "mesh": "pet-4683",
+        "texture": "pet-4683",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "8477": {
+        "mesh": "add-7846",
+        "texture": "add-7846",
+        "size": 1.752,
+        "directory": "replay3d-forever-bosses"
+      },
+      "8776": {
+        "mesh": "pet-694",
+        "texture": "pet-694",
+        "size": 1.322,
+        "directory": "replay3d-forever-bosses"
+      },
+      "8996": {
+        "mesh": "pet-1132",
+        "texture": "pet-1132",
+        "size": 2.684,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9045": {
+        "mesh": "add-8898",
+        "texture": "add-8898",
+        "size": 2.862,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9097": {
+        "mesh": "add-9629",
+        "texture": "add-9629",
+        "size": 2.862,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9098": {
+        "mesh": "add-9618",
+        "texture": "add-9618",
+        "size": 2.776,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9196": {
+        "mesh": "model-6fea2b93b648",
+        "texture": "skin-11565",
+        "size": 7.793,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9236": {
+        "mesh": "model-eab701d3d849",
+        "texture": "skin-9732",
+        "size": 2.879,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9237": {
+        "mesh": "model-45a9f1c3dbee",
+        "texture": "skin-9733",
+        "size": 3.353,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9257": {
+        "mesh": "add-9609",
+        "texture": "add-9609",
+        "size": 2.776,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9258": {
+        "mesh": "add-9637",
+        "texture": "add-9637",
+        "size": 2.776,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9416": {
+        "mesh": "add-11420",
+        "texture": "add-11420",
+        "size": 2.155,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9568": {
+        "mesh": "model-10b557e736cf",
+        "texture": "skin-8711",
+        "size": 6.733,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9687": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9688": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9689": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9692": {
+        "mesh": "add-9602",
+        "texture": "add-9602",
+        "size": 2.776,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9693": {
+        "mesh": "add-9625",
+        "texture": "add-9625",
+        "size": 2.776,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9696": {
+        "mesh": "add-741",
+        "texture": "add-741",
+        "size": 2.155,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9716": {
+        "mesh": "add-9617",
+        "texture": "add-9617",
+        "size": 2.776,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9736": {
+        "mesh": "model-3ba58e4a9ca1",
+        "texture": "skin-9738",
+        "size": 2.776,
+        "directory": "replay3d-forever-bosses"
+      },
+      "9816": {
+        "mesh": "model-1f98d2cff64a",
+        "texture": "skin-143803",
+        "size": 2.516,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10161": {
+        "mesh": "onyxia-whelp",
+        "texture": "onyxia-whelp",
+        "size": 1.984
+      },
+      "10162": {
+        "mesh": "summon-9472",
+        "texture": "summon-9472",
+        "size": 3.037,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10184": {
+        "mesh": "onyxia",
+        "texture": "onyxia",
+        "size": 40.734,
+        "encounters": [
+          1084
+        ]
+      },
+      "10220": {
+        "mesh": "model-9d61b380ba4e",
+        "texture": "skin-9567",
+        "size": 3.747,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10221": {
+        "mesh": "add-138640",
+        "texture": "add-138640",
+        "size": 1.799,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10264": {
+        "mesh": "model-10b557e736cf",
+        "texture": "skin-9581",
+        "size": 5.891,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10268": {
+        "mesh": "model-9d61b380ba4e",
+        "texture": "skin-9564",
+        "size": 5.62,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10339": {
+        "mesh": "model-05bcef04473e",
+        "texture": "skin-9806",
+        "size": 8.215,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10363": {
+        "mesh": "drakkisath",
+        "texture": "drakkisath",
+        "size": 4,
+        "encounters": [
+          3069
+        ]
+      },
+      "10366": {
+        "mesh": "add-9753",
+        "texture": "add-9753",
+        "size": 4.208,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10374": {
+        "mesh": "add-9755",
+        "texture": "add-9755",
+        "size": 2.451,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10393": {
+        "mesh": "model-f6629a610b55",
+        "texture": "skin-2606",
+        "size": 3.423,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10400": {
+        "mesh": "add-10539",
+        "texture": "add-10539",
+        "size": 2.025,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10405": {
+        "mesh": "add-559",
+        "texture": "add-559",
+        "size": 2.486,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10406": {
+        "mesh": "add-10626",
+        "texture": "add-10626",
+        "size": 2.81,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10412": {
+        "mesh": "add-6841",
+        "texture": "add-6841",
+        "size": 3.715,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10413": {
+        "mesh": "add-9758",
+        "texture": "add-9758",
+        "size": 3.715,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10429": {
+        "mesh": "model-ec5550ae8ad5",
+        "texture": "skin-9778",
+        "size": 2.776,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10430": {
+        "mesh": "model-a3314f6bbda9",
+        "texture": "skin-10193",
+        "size": 14.169,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10432": {
+        "mesh": "model-f6629a610b55",
+        "texture": "skin-2606",
+        "size": 3.423,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10433": {
+        "mesh": "model-7a816c3e3f09",
+        "texture": "skin-10248",
+        "size": 2.994,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10435": {
+        "mesh": "model-af4599897ae3",
+        "texture": "skin-10433",
+        "size": 3.251,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10436": {
+        "mesh": "model-1e6d647f83f0",
+        "texture": "skin-10698",
+        "size": 5.062,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10437": {
+        "mesh": "model-b27894acee40",
+        "texture": "skin-9793",
+        "size": 4.643,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10438": {
+        "mesh": "model-659439497775",
+        "texture": "skin-10546",
+        "size": 2.025,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10439": {
+        "mesh": "model-aa355fc5c489",
+        "texture": "skin-12818",
+        "size": 7.015,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10440": {
+        "mesh": "model-511840f3d9b3",
+        "texture": "skin-10729",
+        "size": 4.599,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10441": {
+        "mesh": "add-1141",
+        "texture": "add-1141",
+        "size": 0.242,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10464": {
+        "mesh": "add-8782",
+        "texture": "add-8782",
+        "size": 4.387,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10467": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10469": {
+        "mesh": "add-11148",
+        "texture": "add-11148",
+        "size": 1.909,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10471": {
+        "mesh": "add-11145",
+        "texture": "add-11145",
+        "size": 1.909,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10472": {
+        "mesh": "add-11125",
+        "texture": "add-11125",
+        "size": 1.909,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10475": {
+        "mesh": "add-11134",
+        "texture": "add-11134",
+        "size": 1.909,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10478": {
+        "mesh": "add-9788",
+        "texture": "add-9788",
+        "size": 2.68,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10480": {
+        "mesh": "add-10972",
+        "texture": "add-10972",
+        "size": 2.552,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10481": {
+        "mesh": "add-10975",
+        "texture": "add-10975",
+        "size": 3.204,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10482": {
+        "mesh": "pet-7550",
+        "texture": "pet-7550",
+        "size": 2.062,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10485": {
+        "mesh": "add-7550",
+        "texture": "add-7550",
+        "size": 2.062,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10486": {
+        "mesh": "add-7847",
+        "texture": "add-7847",
+        "size": 3.249,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10488": {
+        "mesh": "add-12074",
+        "texture": "add-12074",
+        "size": 2.332,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10489": {
+        "mesh": "add-7848",
+        "texture": "add-7848",
+        "size": 2.816,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10491": {
+        "mesh": "add-11397",
+        "texture": "add-11397",
+        "size": 2.624,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10495": {
+        "mesh": "add-519",
+        "texture": "add-519",
+        "size": 2.486,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10502": {
+        "mesh": "model-76f94a2a6a75",
+        "texture": "skin-11835",
+        "size": 2.386,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10503": {
+        "mesh": "model-d86217bec4e5",
+        "texture": "skin-11073",
+        "size": 2.386,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10504": {
+        "mesh": "model-50677c93cf45",
+        "texture": "skin-11072",
+        "size": 3.543,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10505": {
+        "mesh": "model-3003176b90b1",
+        "texture": "skin-11069",
+        "size": 1.981,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10506": {
+        "mesh": "model-cc4131659d72",
+        "texture": "skin-143673",
+        "size": 3.878,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10507": {
+        "mesh": "model-af4599897ae3",
+        "texture": "skin-10433",
+        "size": 3.251,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10508": {
+        "mesh": "model-78eb27396d8a",
+        "texture": "skin-7919",
+        "size": 6.041,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10516": {
+        "mesh": "model-76049abde190",
+        "texture": "skin-10771",
+        "size": 3.049,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10557": {
+        "mesh": "pet-4589",
+        "texture": "pet-4589",
+        "size": 3.651,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10558": {
+        "mesh": "model-64e649b4bdd3",
+        "texture": "skin-10482",
+        "size": 2.025,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10577": {
+        "mesh": "add-10005",
+        "texture": "add-10005",
+        "size": 0.492,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10584": {
+        "mesh": "model-6fea2b93b648",
+        "texture": "skin-11583",
+        "size": 8.235,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10596": {
+        "mesh": "model-e6b58674e3fa",
+        "texture": "skin-9929",
+        "size": 3.431,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10656": {
+        "mesh": "pet-850",
+        "texture": "pet-850",
+        "size": 1.946,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10697": {
+        "mesh": "add-10029",
+        "texture": "add-10029",
+        "size": 1.023,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10799": {
+        "mesh": "pet-763",
+        "texture": "pet-763",
+        "size": 1.698,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10808": {
+        "mesh": "model-d660b6ae295f",
+        "texture": "skin-571",
+        "size": 3.242,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10809": {
+        "mesh": "model-cc4131659d72",
+        "texture": "skin-7856",
+        "size": 5.041,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10811": {
+        "mesh": "model-a7ec5ee1a482",
+        "texture": "skin-10544",
+        "size": 2.025,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10812": {
+        "mesh": "model-6295efde861d",
+        "texture": "skin-10545",
+        "size": 2.025,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10813": {
+        "mesh": "model-355119677781",
+        "texture": "skin-10691",
+        "size": 9.658,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10814": {
+        "mesh": "summon-10116",
+        "texture": "summon-10116",
+        "size": 4.865,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10876": {
+        "mesh": "add-10031",
+        "texture": "add-10031",
+        "size": 0.784,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10899": {
+        "mesh": "model-4214e1374dd3",
+        "texture": "skin-10222",
+        "size": 3.007,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10901": {
+        "mesh": "model-2ff786b15e61",
+        "texture": "skin-11492",
+        "size": 3.738,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10928": {
+        "mesh": "pet-4162",
+        "texture": "pet-4162",
+        "size": 2.009,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10955": {
+        "mesh": "pet-4606",
+        "texture": "pet-4606",
+        "size": 1.774,
+        "directory": "replay3d-forever-bosses"
+      },
+      "10997": {
+        "mesh": "model-6295efde861d",
+        "texture": "skin-10674",
+        "size": 2.025,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11032": {
+        "mesh": "model-0f56676993c1",
+        "texture": "skin-10458",
+        "size": 2.025,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11058": {
+        "mesh": "model-17ab108288df",
+        "texture": "skin-10475",
+        "size": 2.303,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11100": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11101": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11120": {
+        "mesh": "model-1549f213b4e1",
+        "texture": "skin-10637",
+        "size": 2.025,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11121": {
+        "mesh": "model-a50f90bf6550",
+        "texture": "skin-775",
+        "size": 3.249,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11143": {
+        "mesh": "model-5b343eabd311",
+        "texture": "skin-10669",
+        "size": 2.43,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11197": {
+        "mesh": "add-7550",
+        "texture": "add-7550",
+        "size": 2.062,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11258": {
+        "mesh": "pet-7550",
+        "texture": "pet-7550",
+        "size": 2.062,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11261": {
+        "mesh": "model-0f56676993c1",
+        "texture": "skin-10901",
+        "size": 2.025,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11262": {
+        "mesh": "onyxia-whelp",
+        "texture": "onyxia-whelp",
+        "size": 1.984
+      },
+      "11263": {
+        "mesh": "pet-3942",
+        "texture": "pet-3942",
+        "size": 2.389,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11439": {
+        "mesh": "add-11073",
+        "texture": "add-11073",
+        "size": 2.386,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11598": {
+        "mesh": "add-533",
+        "texture": "add-533",
+        "size": 2.816,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11622": {
+        "mesh": "model-ff612275ae4c",
+        "texture": "skin-12073",
+        "size": 3.73,
+        "directory": "replay3d-forever-bosses"
+      },
+      "11859": {
+        "mesh": "pet-1912",
+        "texture": "pet-1912",
+        "size": 5.062,
+        "directory": "replay3d-forever-bosses"
+      },
+      "12129": {
+        "mesh": "model-10b557e736cf",
+        "texture": "skin-8711",
+        "size": 6.733,
+        "directory": "replay3d-forever-bosses"
+      },
+      "12426": {
+        "mesh": "pet-1555",
+        "texture": "pet-1555",
+        "size": 2.583,
+        "directory": "replay3d-forever-bosses"
+      },
+      "12922": {
+        "mesh": "pet-4449",
+        "texture": "pet-4449",
+        "size": 1.136,
+        "directory": "replay3d-forever-bosses"
+      },
+      "13321": {
+        "mesh": "summon-901",
+        "texture": "summon-901",
+        "size": 0.262,
+        "directory": "replay3d-forever-bosses"
+      },
+      "14385": {
+        "mesh": "pet-1912",
+        "texture": "pet-1912",
+        "size": 5.062,
+        "directory": "replay3d-forever-bosses"
+      },
+      "15304": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      },
+      "15463": {
+        "mesh": "pet-4590",
+        "texture": "pet-4590",
+        "size": 3.252,
+        "directory": "replay3d-forever-bosses"
+      },
+      "15464": {
+        "mesh": "pet-4588",
+        "texture": "pet-4588",
+        "size": 3.467,
+        "directory": "replay3d-forever-bosses"
+      },
+      "16042": {
+        "mesh": "model-f107101eaa55",
+        "texture": "skin-14308",
+        "size": 10.462,
+        "directory": "replay3d-forever-bosses"
+      },
+      "16066": {
+        "mesh": "add-15982",
+        "texture": "add-15982",
+        "size": 2.025,
+        "directory": "replay3d-forever-bosses"
+      },
+      "16080": {
+        "mesh": "model-bdde4c3d39f2",
+        "texture": "skin-15997",
+        "size": 3.635,
+        "directory": "replay3d-forever-bosses"
+      },
+      "16101": {
+        "mesh": "boss-extra-16018",
+        "texture": "boss-extra-16018",
+        "size": 2.28,
+        "encounters": [
+          3760
+        ],
+        "directory": "replay3d-forever-bosses"
+      },
+      "16102": {
+        "mesh": "model-56fc42f31708",
+        "texture": "skin-16003",
+        "size": 2.764,
+        "directory": "replay3d-forever-bosses"
+      },
+      "16118": {
+        "mesh": "model-08ff94c4090f",
+        "texture": "skin-16020",
+        "size": 8.878,
+        "directory": "replay3d-forever-bosses"
+      },
+      "16119": {
+        "mesh": "add-158",
+        "texture": "add-158",
+        "size": 2.166,
+        "directory": "replay3d-forever-bosses"
+      },
+      "16120": {
+        "mesh": "add-11397",
+        "texture": "add-11397",
+        "size": 2.624,
+        "directory": "replay3d-forever-bosses"
+      },
+      "41938": {
+        "mesh": "pet-30753",
+        "texture": "pet-30753",
+        "size": 2.62,
+        "directory": "replay3d-forever-bosses"
+      },
+      "41940": {
+        "mesh": "pet-30736",
+        "texture": "pet-30736",
+        "size": 2.608,
+        "directory": "replay3d-forever-bosses"
+      },
+      "42605": {
+        "mesh": "pet-30754",
+        "texture": "pet-30754",
+        "size": 2.624,
+        "directory": "replay3d-forever-bosses"
+      },
+      "165189": {
+        "mesh": "pet-9567",
+        "texture": "pet-9567",
+        "size": 1.873,
+        "directory": "replay3d-forever-bosses"
+      },
+      "185317": {
+        "mesh": "pet-105317",
+        "texture": "pet-105317",
+        "size": 7.036,
+        "directory": "replay3d-forever-bosses"
+      },
+      "213450": {
+        "mesh": "pet-119909",
+        "texture": "pet-119909",
+        "size": 4.453,
+        "directory": "replay3d-forever-bosses"
+      },
+      "230834": {
+        "mesh": "pet-120330",
+        "texture": "pet-120330",
+        "size": 14.052,
+        "directory": "replay3d-forever-bosses"
+      },
+      "243011": {
+        "mesh": "pet-129116",
+        "texture": "pet-129116",
+        "size": 5.984,
+        "directory": "replay3d-forever-bosses"
+      },
+      "247033": {
+        "mesh": "pet-130234",
+        "texture": "pet-130234",
+        "size": 1.135,
+        "directory": "replay3d-forever-bosses"
+      },
+      "249787": {
+        "mesh": "hyjal-249787",
+        "texture": "hyjal-249787",
+        "size": 4,
+        "encounters": [
+          3341
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-249787-portrait",
+        "portraitFor": 3341
+      },
+      "249790": {
+        "mesh": "hyjal-249790",
+        "texture": "hyjal-249790",
+        "size": 12.656,
+        "encounters": [
+          3337
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-249790-portrait",
+        "portraitFor": 3337
+      },
+      "250070": {
+        "mesh": "hyjal-250070",
+        "texture": "hyjal-250070",
+        "size": 18.004,
+        "encounters": [
+          3338
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250070-portrait",
+        "portraitFor": 3338
+      },
+      "250074": {
+        "mesh": "hyjal-250074",
+        "texture": "hyjal-250074",
+        "size": 4.564,
+        "encounters": [
+          3343
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250074-portrait",
+        "portraitFor": 3343
+      },
+      "250075": {
+        "mesh": "hyjal-250075",
+        "texture": "hyjal-250075",
+        "size": 17.883,
+        "encounters": [
+          3345
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250075-portrait",
+        "portraitFor": 3345
+      },
+      "250076": {
+        "mesh": "hyjal-250076",
+        "texture": "hyjal-250076",
+        "size": 19.189,
+        "encounters": [
+          3344
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250076-portrait",
+        "portraitFor": 3344
+      },
+      "250077": {
+        "mesh": "hyjal-250077",
+        "texture": "hyjal-250077",
+        "size": 7.396,
+        "encounters": [
+          3346
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250077-portrait",
+        "portraitFor": 3346
+      },
+      "250078": {
+        "mesh": "hyjal-250078",
+        "texture": "hyjal-250078",
+        "size": 75.535,
+        "encounters": [
+          3348
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250078-portrait",
+        "portraitFor": 3348
+      },
+      "250079": {
+        "mesh": "hyjal-250079",
+        "texture": "hyjal-250079",
+        "size": 6.033,
+        "encounters": [
+          3349
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250079-portrait",
+        "portraitFor": 3349
+      },
+      "250080": {
+        "mesh": "boss-extra-136166",
+        "texture": "boss-extra-136166",
+        "size": 23.936,
+        "encounters": [
+          3339
+        ],
+        "directory": "replay3d-forever-bosses"
+      },
+      "250081": {
+        "mesh": "boss-extra-136165",
+        "texture": "boss-extra-136165",
+        "size": 4.854,
+        "encounters": [
+          3339
+        ],
+        "directory": "replay3d-forever-bosses"
+      },
+      "250082": {
+        "mesh": "hyjal-250082",
+        "texture": "hyjal-250082",
+        "size": 4.17,
+        "encounters": [
+          3347
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250082-portrait",
+        "portraitFor": 3347
+      },
+      "250083": {
+        "mesh": "hyjal-250083",
+        "texture": "hyjal-250083",
+        "size": 3.894,
+        "encounters": [
+          3341,
+          3347
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250083-portrait"
+      },
+      "250084": {
+        "mesh": "hyjal-250084",
+        "texture": "hyjal-250084",
+        "size": 4.912,
+        "encounters": [
+          3341,
+          3347
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250084-portrait"
+      },
+      "250085": {
+        "mesh": "hyjal-250085",
+        "texture": "hyjal-250085",
+        "size": 3.656,
+        "encounters": [
+          3347
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250085-portrait"
+      },
+      "253861": {
+        "mesh": "hyjal-253861",
+        "texture": "hyjal-253861",
+        "size": 4.656,
+        "encounters": [
+          3341,
+          3342
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-253861-portrait",
+        "portraitFor": 3342
+      },
+      "254472": {
+        "mesh": "hyjal-250077",
+        "texture": "hyjal-250077",
+        "size": 11.094,
+        "encounters": [
+          3345
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-250077-portrait"
+      },
+      "256654": {
+        "mesh": "summon-125159",
+        "texture": "summon-125159",
+        "size": 4.338,
+        "directory": "replay3d-forever-bosses",
+        "additive": true
+      },
+      "256746": {
+        "mesh": "summon-139780",
+        "texture": "summon-139780",
+        "size": 4.035,
+        "directory": "replay3d-forever-bosses"
+      },
+      "257495": {
+        "mesh": "summon-140156",
+        "texture": "summon-140156",
+        "size": 9.002,
+        "directory": "replay3d-forever-bosses"
+      },
+      "257638": {
+        "mesh": "hyjal-257638",
+        "texture": "hyjal-257638",
+        "size": 4.569,
+        "encounters": [
+          3340
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "hyjal-257638-portrait",
+        "portraitFor": 3340
+      },
+      "259866": {
+        "mesh": "barrow-259866",
+        "texture": "barrow-259866",
+        "size": 15.878,
+        "encounters": [
+          3483
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "barrow-259866-portrait",
+        "portraitFor": 3483
+      },
+      "259867": {
+        "mesh": "barrow-259867",
+        "texture": "barrow-259867",
+        "size": 17.157,
+        "encounters": [
+          3491
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "barrow-259867-portrait",
+        "portraitFor": 3491
+      },
+      "259902": {
+        "mesh": "barrow-259902",
+        "texture": "barrow-259902",
+        "size": 7.611,
+        "encounters": [
+          3489
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "barrow-259902-portrait",
+        "portraitFor": 3489
+      },
+      "259904": {
+        "mesh": "barrow-259904",
+        "texture": "barrow-259904",
+        "size": 9.923,
+        "encounters": [
+          3486
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "barrow-259904-portrait",
+        "portraitFor": 3486
+      },
+      "259905": {
+        "mesh": "barrow-259905",
+        "texture": "barrow-259905",
+        "size": 8.795,
+        "encounters": [
+          3485
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "barrow-259905-portrait",
+        "portraitFor": 3485
+      },
+      "259906": {
+        "mesh": "boss-extra-2834",
+        "texture": "boss-extra-2834",
+        "size": 4.52,
+        "encounters": [
+          3485
+        ],
+        "directory": "replay3d-forever-bosses"
+      },
+      "259907": {
+        "mesh": "barrow-259907",
+        "texture": "barrow-259907",
+        "size": 23.473,
+        "encounters": [
+          3484
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "barrow-259907-portrait",
+        "portraitFor": 3484
+      },
+      "259911": {
+        "mesh": "barrow-259911",
+        "texture": "barrow-259911",
+        "size": 4.927,
+        "encounters": [
+          3487
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "barrow-259911-portrait",
+        "portraitFor": 3487
+      },
+      "259912": {
+        "mesh": "barrow-259912",
+        "texture": "barrow-259912",
+        "size": 4.534,
+        "encounters": [
+          3490
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "barrow-259912-portrait",
+        "portraitFor": 3490
+      },
+      "259913": {
+        "mesh": "boss-extra-144614",
+        "texture": "boss-extra-144614",
+        "size": 18.709,
+        "encounters": [
+          3488
+        ],
+        "directory": "replay3d-forever-bosses"
+      },
+      "260433": {
+        "mesh": "summon-142421",
+        "texture": "summon-142421",
+        "size": 13.667,
+        "directory": "replay3d-forever-bosses"
+      },
+      "261790": {
+        "mesh": "boss-extra-142976",
+        "texture": "boss-extra-142976",
+        "size": 6.298,
+        "encounters": [
+          3339
+        ],
+        "directory": "replay3d-forever-bosses"
+      },
+      "264341": {
+        "mesh": "add-144107",
+        "texture": "add-144107",
+        "size": 2.814,
+        "directory": "replay3d-forever-bosses"
+      },
+      "264570": {
+        "mesh": "pet-145457",
+        "texture": "pet-145457",
+        "size": 2.427,
+        "directory": "replay3d-forever-bosses"
+      },
+      "264850": {
+        "mesh": "pet-145187",
+        "texture": "pet-145187",
+        "size": 0.616,
+        "directory": "replay3d-forever-bosses"
+      },
+      "264891": {
+        "mesh": "summon-144303",
+        "texture": "summon-144303",
+        "size": 3.069,
+        "directory": "replay3d-forever-bosses"
+      },
+      "265648": {
+        "mesh": "add-144567",
+        "texture": "add-144567",
+        "size": 7.935,
+        "directory": "replay3d-forever-bosses"
+      },
+      "265713": {
+        "mesh": "summon-16109",
+        "texture": "summon-16109",
+        "size": 6.834,
+        "directory": "replay3d-forever-bosses"
+      },
+      "266345": {
+        "mesh": "summon-144791",
+        "texture": "summon-144791",
+        "size": 0.196,
+        "directory": "replay3d-forever-bosses"
+      },
+      "266735": {
+        "mesh": "pet-144879",
+        "texture": "pet-144879",
+        "size": 0.409,
+        "directory": "replay3d-forever-bosses"
+      },
+      "267484": {
+        "mesh": "summon-4588",
+        "texture": "summon-4588",
+        "size": 7.8,
+        "directory": "replay3d-forever-bosses"
+      },
+      "267487": {
+        "mesh": "summon-145640",
+        "texture": "summon-145640",
+        "size": 7.316,
+        "directory": "replay3d-forever-bosses"
+      },
+      "267488": {
+        "mesh": "summon-4587",
+        "texture": "summon-4587",
+        "size": 7.909,
+        "directory": "replay3d-forever-bosses"
+      },
+      "267489": {
+        "mesh": "summon-4590",
+        "texture": "summon-4590",
+        "size": 7.316,
+        "directory": "replay3d-forever-bosses"
+      },
+      "267629": {
+        "mesh": "summon-171",
+        "texture": "summon-171",
+        "size": 2.101,
+        "directory": "replay3d-forever-bosses"
+      },
+      "271308": {
+        "mesh": "barrow-259902",
+        "texture": "barrow-271308",
+        "size": 13.32,
+        "encounters": [
+          3489
+        ],
+        "directory": "replay3d-forever-raid-bosses",
+        "portrait": "barrow-271308-portrait"
+      },
+      "271411": {
+        "mesh": "pet-2007",
+        "texture": "pet-2007",
+        "size": 4.118,
+        "directory": "replay3d-forever-bosses"
+      },
+      "271412": {
+        "mesh": "summon-2687",
+        "texture": "summon-2687",
+        "size": 4.942,
+        "directory": "replay3d-forever-bosses"
+      },
+      "271419": {
+        "mesh": "pet-144394",
+        "texture": "pet-144394",
+        "size": 1.023,
+        "directory": "replay3d-forever-bosses"
+      },
+      "272329": {
+        "mesh": "pet-146954",
+        "texture": "pet-146954",
+        "size": 0.7,
+        "directory": "replay3d-forever-bosses"
+      },
+      "276138": {
+        "mesh": "pet-143840",
+        "texture": "pet-143840",
+        "size": 1.152,
+        "directory": "replay3d-forever-bosses"
+      },
+      "276809": {
+        "mesh": "pet-148738",
+        "texture": "pet-148738",
+        "size": 0.506,
+        "directory": "replay3d-forever-bosses",
+        "additive": true
+      },
+      "277993": {
+        "mesh": "pet-4587",
+        "texture": "pet-4587",
+        "size": 3.515,
+        "directory": "replay3d-forever-bosses"
+      }
+    },
+    "maps": [
+      {
+        "instanceId": 249,
+        "encounters": [
+          1084
+        ],
+        "mesh": "onyxias-lair",
+        "texture": "onyxias-lair",
+        "surface": "onyxias-lair-floor",
+        "elevationOffset": 87,
+        "topDown": "onyxias-lair",
+        "topDownBounds": [
+          -26.08415,
+          -218.80514,
+          284.42513,
+          63.21815
+        ]
+      },
+      {
+        "instanceId": 229,
+        "encounters": [
+          267
+        ],
+        "mesh": "blackrock-267",
+        "texture": "blackrock-267",
+        "topDown": "blackrock-267",
+        "topDownBounds": [
+          293.94,
+          -68.16,
+          360.56,
+          -9.2
+        ]
+      },
+      {
+        "instanceId": 229,
+        "encounters": [
+          268
+        ],
+        "mesh": "blackrock-268",
+        "texture": "blackrock-268",
+        "topDown": "blackrock-268",
+        "topDownBounds": [
+          466.98,
+          -128.72,
+          493.64,
+          -84.49
+        ]
+      },
+      {
+        "instanceId": 229,
+        "encounters": [
+          269
+        ],
+        "mesh": "blackrock-269",
+        "texture": "blackrock-269",
+        "topDown": "blackrock-269",
+        "topDownBounds": [
+          443,
+          -30.43,
+          467.98,
+          -7.04
+        ]
+      },
+      {
+        "instanceId": 229,
+        "encounters": [
+          270
+        ],
+        "mesh": "blackrock-270",
+        "texture": "blackrock-270",
+        "topDown": "blackrock-270",
+        "topDownBounds": [
+          497.07,
+          -155.81,
+          578.28,
+          -97.73
+        ]
+      },
+      {
+        "instanceId": 229,
+        "encounters": [
+          272
+        ],
+        "mesh": "blackrock-272",
+        "texture": "blackrock-272",
+        "topDown": "blackrock-272",
+        "topDownBounds": [
+          444.56,
+          -214.48,
+          491.72,
+          -180.09
+        ]
+      },
+      {
+        "instanceId": 229,
+        "encounters": [
+          273,
+          274
+        ],
+        "mesh": "blackrock-274",
+        "texture": "blackrock-274",
+        "topDown": "blackrock-274",
+        "topDownBounds": [
+          306.43,
+          -206.2,
+          356.8,
+          -176.83
+        ]
+      },
+      {
+        "instanceId": 229,
+        "encounters": [
+          275
+        ],
+        "mesh": "blackrock-275",
+        "texture": "blackrock-275",
+        "topDown": "blackrock-275",
+        "topDownBounds": [
+          438.54999,
+          -90.21,
+          540.47001,
+          -2.71
+        ]
+      },
+      {
+        "instanceId": 229,
+        "encounters": [
+          3062
+        ],
+        "mesh": "blackrock-3062",
+        "texture": "blackrock-3062",
+        "topDown": "blackrock-3062",
+        "topDownBounds": [
+          228,
+          112,
+          290,
+          177
+        ]
+      },
+      {
+        "instanceId": 229,
+        "encounters": [
+          3063
+        ],
+        "mesh": "blackrock-3063",
+        "texture": "blackrock-3063",
+        "topDown": "blackrock-3063",
+        "topDownBounds": [
+          385,
+          108,
+          456,
+          223
+        ]
+      },
+      {
+        "instanceId": 229,
+        "encounters": [
+          3068,
+          3070
+        ],
+        "mesh": "blackrock-3068",
+        "texture": "blackrock-3068",
+        "topDown": "blackrock-3068",
+        "topDownBounds": [
+          439,
+          3,
+          582,
+          149
+        ]
+      },
+      {
+        "instanceId": 229,
+        "encounters": [
+          3069
+        ],
+        "mesh": "blackrock-3069",
+        "texture": "blackrock-3069",
+        "topDown": "blackrock-3069",
+        "topDownBounds": [
+          247,
+          -23,
+          501,
+          55
+        ]
+      },
+      {
+        "instanceId": 329,
+        "encounters": [
+          479
+        ],
+        "mesh": "forever-329-479",
+        "texture": "forever-329-479",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-329-479",
+        "topDownBounds": [
+          3642.75,
+          3782.34,
+          3788.75,
+          3928.34
+        ]
+      },
+      {
+        "instanceId": 329,
+        "encounters": [
+          480
+        ],
+        "mesh": "forever-329-480",
+        "texture": "forever-329-480",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-329-480",
+        "topDownBounds": [
+          3455.84,
+          3781.98,
+          3601.84,
+          3927.98
+        ]
+      },
+      {
+        "instanceId": 329,
+        "encounters": [
+          481
+        ],
+        "mesh": "forever-329-481",
+        "texture": "forever-329-481",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-329-481",
+        "topDownBounds": [
+          3574.78,
+          3962.81,
+          3720.78,
+          4108.81
+        ]
+      },
+      {
+        "instanceId": 329,
+        "encounters": [
+          482
+        ],
+        "mesh": "forever-329-482",
+        "texture": "forever-329-482",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-329-482",
+        "topDownBounds": [
+          3546.14,
+          3590.23,
+          3692.14,
+          3736.23
+        ]
+      },
+      {
+        "instanceId": 329,
+        "encounters": [
+          484
+        ],
+        "mesh": "forever-329-484",
+        "texture": "forever-329-484",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-329-484",
+        "topDownBounds": [
+          3263.31,
+          3962.83,
+          3409.31,
+          4108.83
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2804
+        ],
+        "mesh": "forever-289-2804",
+        "texture": "forever-289-2804",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2804",
+        "topDownBounds": [
+          -125.633,
+          216.223,
+          -21.633,
+          320.223
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2811
+        ],
+        "mesh": "forever-289-2811",
+        "texture": "forever-289-2811",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2811",
+        "topDownBounds": [
+          -223.676,
+          85.145,
+          -119.676,
+          189.145
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2809,
+          2813
+        ],
+        "mesh": "forever-289-2809",
+        "texture": "forever-289-2809",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2809",
+        "topDownBounds": [
+          -168.22,
+          98.368,
+          -64.22,
+          202.368
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2810,
+          3055
+        ],
+        "mesh": "forever-289-2810",
+        "texture": "forever-289-2810",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2810",
+        "topDownBounds": [
+          -193.28401,
+          -77.1079,
+          -89.28399,
+          26.8921
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2806
+        ],
+        "mesh": "forever-289-2806",
+        "texture": "forever-289-2806",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2806",
+        "topDownBounds": [
+          -52.90345,
+          213.956,
+          51.09658,
+          317.956
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2807
+        ],
+        "mesh": "forever-289-2807",
+        "texture": "forever-289-2807",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2807",
+        "topDownBounds": [
+          39.02314,
+          126.724,
+          143.0233,
+          230.724
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2812
+        ],
+        "mesh": "forever-289-2812",
+        "texture": "forever-289-2812",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2812",
+        "topDownBounds": [
+          -50.32248,
+          51.30499,
+          53.67752,
+          155.305
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2808
+        ],
+        "mesh": "forever-289-2808",
+        "texture": "forever-289-2808",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2808",
+        "topDownBounds": [
+          -53.33365,
+          222.877,
+          50.66633,
+          326.877
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2802
+        ],
+        "mesh": "forever-289-2802",
+        "texture": "forever-289-2802",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2802",
+        "topDownBounds": [
+          43.43708,
+          130.246,
+          147.43714,
+          234.246
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2803
+        ],
+        "mesh": "forever-289-2803",
+        "texture": "forever-289-2803",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2803",
+        "topDownBounds": [
+          -50.03961,
+          34.6634,
+          53.96039,
+          138.6634
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2801
+        ],
+        "mesh": "forever-289-2801",
+        "texture": "forever-289-2801",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2801",
+        "topDownBounds": [
+          -46.57142,
+          128.771,
+          57.42863,
+          232.771
+        ]
+      },
+      {
+        "instanceId": 289,
+        "encounters": [
+          2805
+        ],
+        "mesh": "forever-289-2805",
+        "texture": "forever-289-2805",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-289-2805",
+        "topDownBounds": [
+          -145.47,
+          257.65,
+          -41.47,
+          361.65
+        ]
+      },
+      {
+        "instanceId": 329,
+        "encounters": [
+          483
+        ],
+        "mesh": "forever-329-483",
+        "texture": "forever-329-483",
+        "directory": "replay3d-extended-maps",
+        "elevationOffset": 0,
+        "topDown": "forever-329-483",
+        "topDownBounds": [
+          3317.246,
+          3959.843,
+          3463.246,
+          4105.843
+        ]
+      },
+      {
+        "instanceId": 3052,
+        "encounters": [
+          3483,
+          3484,
+          3485,
+          3486,
+          3487,
+          3488,
+          3489,
+          3490,
+          3491
+        ],
+        "mesh": "barrow-deeps",
+        "texture": "barrow-deeps",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -39.2,
+          341.5,
+          90.8,
+          471.5
+        ],
+        "topDown": "barrow-deeps-shaman-top-down",
+        "topDownBounds": [
+          -90,
+          322,
+          74,
+          486
+        ]
+      },
+      {
+        "instanceId": 3052,
+        "encounters": [
+          3483,
+          3484,
+          3485,
+          3486,
+          3487,
+          3488,
+          3489,
+          3490,
+          3491
+        ],
+        "mesh": "barrow-deeps-moonwell",
+        "texture": "barrow-deeps-moonwell",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -599.687,
+          980.606,
+          -390.701,
+          1226.606
+        ],
+        "topDown": "barrow-deeps-moonwell",
+        "topDownBounds": [
+          -599.687,
+          980.606,
+          -353.687,
+          1226.606
+        ]
+      },
+      {
+        "instanceId": 3052,
+        "encounters": [
+          3489
+        ],
+        "mesh": "barrow-deeps-spider-cave",
+        "texture": "barrow-deeps-spider-cave",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -378,
+          1103,
+          -200,
+          1281
+        ],
+        "topDown": "barrow-deeps-spider-cave",
+        "topDownBounds": [
+          -378,
+          1103,
+          -200,
+          1281
+        ]
+      },
+      {
+        "instanceId": 3052,
+        "encounters": [
+          3483,
+          3484,
+          3485,
+          3486,
+          3487,
+          3488,
+          3489,
+          3490,
+          3491
+        ],
+        "mesh": "barrow-deeps-ice-cave",
+        "texture": "barrow-deeps-ice-cave",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -509.311,
+          604.588,
+          -193.311,
+          892.545
+        ],
+        "topDown": "barrow-deeps-ice-cave",
+        "topDownBounds": [
+          -509.311,
+          582.2,
+          -193.311,
+          898.2
+        ]
+      },
+      {
+        "instanceId": 3052,
+        "encounters": [
+          3483,
+          3484,
+          3485,
+          3486,
+          3487,
+          3488,
+          3489,
+          3490,
+          3491
+        ],
+        "mesh": "barrow-deeps-boss-005",
+        "texture": "barrow-deeps-boss-005",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          69.356,
+          532.711,
+          158.866,
+          617.291
+        ],
+        "topDown": "barrow-deeps-boss-005",
+        "topDownBounds": [
+          62.616,
+          525.474,
+          172.616,
+          635.474
+        ]
+      },
+      {
+        "instanceId": 3052,
+        "encounters": [
+          3483,
+          3484,
+          3485,
+          3486,
+          3487,
+          3488,
+          3489,
+          3490,
+          3491
+        ],
+        "mesh": "barrow-deeps-boss-006",
+        "texture": "barrow-deeps-boss-006",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          388.802,
+          1276.024,
+          505.493,
+          1391.734
+        ],
+        "topDown": "barrow-deeps-boss-006",
+        "topDownBounds": [
+          382.134,
+          1270.689,
+          510.134,
+          1398.689
+        ]
+      },
+      {
+        "instanceId": 3052,
+        "encounters": [
+          3483,
+          3484,
+          3485,
+          3486,
+          3487,
+          3488,
+          3489,
+          3490,
+          3491
+        ],
+        "mesh": "barrow-deeps-boss-007",
+        "texture": "barrow-deeps-boss-007",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          41.222,
+          923.351,
+          159.535,
+          1041.659
+        ],
+        "topDown": "barrow-deeps-boss-007",
+        "topDownBounds": [
+          35.709,
+          916.246,
+          165.709,
+          1046.246
+        ]
+      },
+      {
+        "instanceId": 3052,
+        "encounters": [
+          3483,
+          3484,
+          3485,
+          3486,
+          3487,
+          3488,
+          3489,
+          3490,
+          3491
+        ],
+        "mesh": "barrow-deeps-last-boss",
+        "texture": "barrow-deeps-last-boss",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          386.122,
+          984.102,
+          508.685,
+          1106.424
+        ],
+        "topDown": "barrow-deeps-last-boss",
+        "topDownBounds": [
+          378.386,
+          984.102,
+          518.386,
+          1124.102
+        ]
+      },
+      {
+        "instanceId": 2981,
+        "encounters": [
+          3337,
+          3338,
+          3339,
+          3340,
+          3341,
+          3342,
+          3343,
+          3344,
+          3345,
+          3346,
+          3347,
+          3348,
+          3349
+        ],
+        "mesh": "hyjal-summit",
+        "texture": "hyjal-summit",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -6400,
+          -5866.667317708333,
+          -3733.3336588541665,
+          -4266.666015625
+        ],
+        "minGroundZ": -40,
+        "topDown": "hyjal-summit-top-down",
+        "topDownBounds": [
+          -6400,
+          -5866.667,
+          -3733.333,
+          -4266.667
+        ]
+      },
+      {
+        "instanceId": 2981,
+        "encounters": [
+          3337,
+          3338,
+          3339,
+          3340,
+          3341,
+          3342,
+          3343,
+          3344,
+          3345,
+          3346,
+          3347,
+          3348,
+          3349
+        ],
+        "mesh": "hyjal-summit-crown",
+        "texture": "hyjal-summit-crown",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -14366.483413,
+          -4835.924877,
+          -14214.483413,
+          -4683.924877
+        ],
+        "minGroundZ": 901.56,
+        "topDown": "hyjal-summit-crown",
+        "topDownBounds": [
+          -14366.484,
+          -4835.925,
+          -14214.484,
+          -4683.925
+        ]
+      },
+      {
+        "instanceId": 2981,
+        "encounters": [
+          3337,
+          3338,
+          3339,
+          3340,
+          3341,
+          3342,
+          3343,
+          3344,
+          3345,
+          3346,
+          3347,
+          3348,
+          3349
+        ],
+        "mesh": "hyjal-summit-verdant",
+        "texture": "hyjal-summit-verdant",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -17066.666015625,
+          -15999.999348958334,
+          -13866.666666666666,
+          -14933.33203125
+        ],
+        "topDown": "hyjal-summit-verdant-top-down",
+        "topDownBounds": [
+          -17066.667,
+          -16000,
+          -13866.667,
+          -14933.333
+        ]
+      },
+      {
+        "instanceId": 3052,
+        "encounters": [
+          3484
+        ],
+        "mesh": "barrow-deeps-amethrax",
+        "texture": "barrow-deeps-amethrax",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -118,
+          678,
+          74,
+          870
+        ],
+        "topDown": "barrow-deeps-amethrax",
+        "topDownBounds": [
+          -118,
+          678,
+          74,
+          870
+        ]
+      },
+      {
+        "instanceId": 3052,
+        "encounters": [
+          3483
+        ],
+        "mesh": "barrow-deeps-moonwell-arena",
+        "texture": "barrow-deeps-moonwell-arena",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -685,
+          948,
+          -555,
+          1078
+        ],
+        "topDown": "barrow-deeps-moonwell-arena",
+        "topDownBounds": [
+          -685,
+          948,
+          -555,
+          1078
+        ]
+      },
+      {
+        "instanceId": 2981,
+        "encounters": [
+          3337
+        ],
+        "mesh": "hyjal-bandalar",
+        "texture": "hyjal-bandalar",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -4938.05,
+          -5118.55,
+          -4802.05,
+          -4982.55
+        ],
+        "topDown": "hyjal-bandalar",
+        "topDownBounds": [
+          -4938.05,
+          -5118.55,
+          -4802.05,
+          -4982.55
+        ]
+      },
+      {
+        "instanceId": 2981,
+        "encounters": [
+          3345
+        ],
+        "mesh": "hyjal-gharalis",
+        "texture": "hyjal-gharalis",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -4496.064128,
+          -4997.981771,
+          -4320.064128,
+          -4821.981771
+        ],
+        "topDown": "hyjal-gharalis",
+        "topDownBounds": [
+          -4496.064128,
+          -4997.981771,
+          -4320.064128,
+          -4821.981771
+        ]
+      },
+      {
+        "instanceId": 2981,
+        "encounters": [
+          3346
+        ],
+        "mesh": "hyjal-kathris",
+        "texture": "hyjal-kathris",
+        "directory": "replay3d-forever-raids",
+        "bounds": [
+          -3836,
+          -5436,
+          -3660,
+          -5260
+        ],
+        "topDown": "hyjal-kathris",
+        "topDownBounds": [
+          -3836,
+          -5436,
+          -3660,
+          -5260
+        ]
+      }
+    ],
+    "backdrops": [
+      {
+        "instanceId": 230,
+        "topDown": "forever-230-interior",
+        "bounds": [
+          -267.258362,
+          256.671539,
+          849.648254,
+          1488.648682
+        ],
+        "coverage": "overview",
+        "encounters": [
+          227,
+          228,
+          229,
+          230,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          241,
+          242,
+          243,
+          244,
+          2789,
+          2790,
+          2791,
+          3758
+        ]
+      },
+      {
+        "instanceId": 349,
+        "topDown": "forever-349-interior",
+        "bounds": [
+          -295.332001,
+          -163.862381,
+          812.611206,
+          1169.096069
+        ],
+        "coverage": "overview",
+        "encounters": [
+          422,
+          423,
+          424,
+          425,
+          426,
+          427,
+          428,
+          429
+        ]
+      },
+      {
+        "instanceId": 34,
+        "topDown": "forever-34-interior",
+        "bounds": [
+          -153.793442,
+          -10.108546,
+          152.302063,
+          199.270981
+        ],
+        "coverage": "interior",
+        "encounters": [
+          2756,
+          2757,
+          2758,
+          2759,
+          2760
+        ]
+      },
+      {
+        "instanceId": 389,
+        "topDown": "forever-389-interior",
+        "bounds": [
+          -277.351288,
+          -418.258209,
+          110.472816,
+          102.405609
+        ],
+        "coverage": "overview",
+        "encounters": [
+          2732,
+          2733,
+          2734,
+          2735
+        ]
+      },
+      {
+        "instanceId": 409,
+        "topDown": "forever-409-interior",
+        "bounds": [
+          273.865021,
+          498.528259,
+          1256.95752,
+          1335.027344
+        ],
+        "coverage": "overview",
+        "encounters": [
+          663,
+          664,
+          665,
+          666,
+          667,
+          668,
+          669,
+          670,
+          671,
+          672,
+          3018
+        ]
+      },
+      {
+        "instanceId": 43,
+        "topDown": "forever-43-interior",
+        "bounds": [
+          -540.351196,
+          -389.880096,
+          371.750092,
+          189.476151
+        ],
+        "coverage": "overview",
+        "encounters": [
+          585,
+          586,
+          587,
+          588,
+          589,
+          590,
+          591,
+          592
+        ]
+      },
+      {
+        "instanceId": 48,
+        "topDown": "forever-48-interior",
+        "bounds": [
+          -425.939453,
+          -887.630127,
+          494.150452,
+          -76.440109
+        ],
+        "coverage": "overview",
+        "encounters": [
+          2694,
+          2697,
+          2699,
+          2704,
+          2710,
+          2761,
+          2762,
+          2763,
+          2764,
+          2765,
+          2766,
+          2767,
+          2825,
+          2891,
+          2910,
+          2911,
+          2912,
+          2913,
+          2914,
+          2915,
+          2916
+        ]
+      },
+      {
+        "instanceId": 70,
+        "topDown": "forever-70-interior",
+        "bounds": [
+          -468.305939,
+          -373.444733,
+          71.736,
+          186.278519
+        ],
+        "coverage": "overview",
+        "encounters": [
+          547,
+          548,
+          549,
+          551,
+          552,
+          553,
+          554,
+          1887
+        ]
+      },
+      {
+        "instanceId": 90,
+        "topDown": "forever-90-interior",
+        "bounds": [
+          -758.133118,
+          -915.971985,
+          142.866425,
+          -198.916138
+        ],
+        "coverage": "overview",
+        "encounters": [
+          2768,
+          2769,
+          2770,
+          2771,
+          2772,
+          2899,
+          2925,
+          2927,
+          2928,
+          2935,
+          2940
+        ]
+      },
+      {
+        "instanceId": 109,
+        "topDown": "forever-109-interior",
+        "bounds": [
+          -326.035797,
+          -710.491272,
+          135.581863,
+          -243.788895
+        ],
+        "coverage": "overview",
+        "encounters": [
+          486,
+          487,
+          488,
+          490,
+          491,
+          492,
+          493,
+          2814,
+          2952,
+          2953,
+          2954,
+          2955,
+          2956,
+          2957,
+          2958,
+          2959,
+          3582,
+          3583,
+          3584,
+          3585,
+          3586,
+          3587,
+          3588,
+          3589
+        ]
+      },
+      {
+        "instanceId": 429,
+        "topDown": "forever-429-interior",
+        "bounds": [
+          -974.500122,
+          -389.70462,
+          873.317017,
+          929.730164
+        ],
+        "coverage": "overview",
+        "encounters": [
+          343,
+          344,
+          345,
+          346,
+          347,
+          348,
+          349,
+          350,
+          361,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          368,
+          2792,
+          2793,
+          2794,
+          3759
+        ]
+      },
+      {
+        "instanceId": 33,
+        "topDown": "forever-33-interior",
+        "bounds": [
+          -2336.152057,
+          -311.428606,
+          -2056.25759,
+          -63.571976
+        ],
+        "coverage": "overview",
+        "encounters": [
+          2748,
+          2749,
+          2750,
+          2751,
+          2752,
+          2753,
+          2754,
+          2755
+        ]
+      },
+      {
+        "instanceId": 36,
+        "topDown": "forever-36-interior",
+        "bounds": [
+          339.704596,
+          -319.050559,
+          1051.258352,
+          21.065763
+        ],
+        "coverage": "overview",
+        "encounters": [
+          2741,
+          2742,
+          2743,
+          2744,
+          2745,
+          2746,
+          2747,
+          3676
+        ]
+      },
+      {
+        "instanceId": 47,
+        "topDown": "forever-47-interior",
+        "bounds": [
+          -2100.300953,
+          1881.872822,
+          -1332.916099,
+          2315.110003
+        ],
+        "coverage": "overview",
+        "encounters": [
+          2773,
+          2774,
+          2775,
+          2776,
+          2777,
+          2778
+        ]
+      },
+      {
+        "instanceId": 129,
+        "topDown": "forever-129-interior",
+        "bounds": [
+          -1281.908442,
+          2274.819377,
+          -611.857646,
+          2631.647731
+        ],
+        "coverage": "overview",
+        "encounters": [
+          2780,
+          2781,
+          2782,
+          2783,
+          2784,
+          2785
+        ]
+      },
+      {
+        "instanceId": 189,
+        "topDown": "forever-189-interior",
+        "bounds": [
+          -1540.542765,
+          109.423567,
+          460.800924,
+          2032.147837
+        ],
+        "coverage": "overview",
+        "encounters": [
+          444,
+          446,
+          447,
+          448,
+          449,
+          450,
+          2779
+        ]
+      },
+      {
+        "instanceId": 2875,
+        "topDown": "forever-2875-interior",
+        "bounds": [
+          1381.259359,
+          -11272.921376,
+          1847.107739,
+          -10976.891181
+        ],
+        "coverage": "overview",
+        "encounters": [
+          3141,
+          3143,
+          3144,
+          3145,
+          3146,
+          3152,
+          3168,
+          3169,
+          3170,
+          3171,
+          3172
+        ]
+      },
+      {
+        "instanceId": 2994,
+        "topDown": "forever-2994-interior",
+        "bounds": [
+          -3013.782023,
+          -8930.349874,
+          -2789.99808,
+          -8716.234426
+        ],
+        "coverage": "interior",
+        "encounters": [
+          3403,
+          3409,
+          3410,
+          3415,
+          3418
+        ]
+      },
+      {
+        "instanceId": 469,
+        "topDown": "forever-469-interior",
+        "bounds": [
+          844.739117,
+          -7841.788552,
+          1317.302032,
+          -7307.541625
+        ],
+        "coverage": "overview",
+        "encounters": [
+          610,
+          611,
+          612,
+          613,
+          614,
+          615,
+          616,
+          617
+        ]
+      },
+      {
+        "instanceId": 531,
+        "topDown": "forever-531-interior",
+        "bounds": [
+          -2248.825756,
+          -9349.507498,
+          -809.256311,
+          -7861.026468
+        ],
+        "coverage": "overview",
+        "encounters": [
+          709,
+          710,
+          711,
+          712,
+          713,
+          714,
+          715,
+          716,
+          717
+        ]
+      },
+      {
+        "instanceId": 533,
+        "topDown": "forever-533-interior",
+        "bounds": [
+          2865.880086,
+          2436.411662,
+          4068.499593,
+          3566.056498
+        ],
+        "coverage": "overview",
+        "encounters": [
+          1107,
+          1108,
+          1109,
+          1110,
+          1111,
+          1112,
+          1113,
+          1114,
+          1115,
+          1116,
+          1117,
+          1118,
+          1119,
+          1120,
+          1121
+        ]
+      },
+      {
+        "instanceId": 2921,
+        "topDown": "forever-2921-interior",
+        "bounds": [
+          2865.880086,
+          2436.411662,
+          4068.499593,
+          3566.056498
+        ],
+        "coverage": "overview",
+        "encounters": [
+          3296
+        ]
+      },
+      {
+        "instanceId": 229,
+        "topDown": "forever-229-runs",
+        "bounds": [
+          -128.892731,
+          -229.80069,
+          594.557739,
+          337.370026
+        ],
+        "coverage": "overview",
+        "encounters": [
+          267,
+          268,
+          269,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          3062,
+          3063,
+          3068,
+          3069,
+          3070,
+          3761
+        ]
+      },
+      {
+        "instanceId": 289,
+        "topDown": "forever-289-runs",
+        "bounds": [
+          -207.917804,
+          -62.107553,
+          104.199525,
+          339.840376
+        ],
+        "coverage": "overview",
+        "encounters": [
+          2801,
+          2802,
+          2803,
+          2804,
+          2805,
+          2806,
+          2807,
+          2808,
+          2809,
+          2810,
+          2811,
+          2812,
+          2813,
+          3055
+        ]
+      },
+      {
+        "instanceId": 329,
+        "topDown": "forever-329-runs",
+        "bounds": [
+          2925.306142,
+          3276.763392,
+          3804.334524,
+          4152.424235
+        ],
+        "coverage": "overview",
+        "encounters": [
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480,
+          481,
+          482,
+          483,
+          484,
+          2795,
+          2796,
+          2797,
+          2798,
+          2799,
+          2800,
+          3760
+        ]
+      },
+      {
+        "instanceId": 209,
+        "topDown": "forever-209-terrain",
+        "bounds": [
+          -1600,
+          -1066.666667,
+          0,
+          2666.666667
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          593,
+          594,
+          595,
+          596,
+          597,
+          598,
+          599,
+          600
+        ],
+        "tiles": [
+          1883,
+          1884,
+          1885,
+          1886,
+          1887,
+          1888,
+          1889,
+          1947,
+          1948,
+          1949,
+          1950,
+          1951,
+          1952,
+          1953,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017
+        ]
+      },
+      {
+        "instanceId": 309,
+        "topDown": "forever-309-terrain",
+        "bounds": [
+          533.333333,
+          -13333.333333,
+          3200,
+          -10666.666667
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          784,
+          785,
+          786,
+          787,
+          788,
+          789,
+          790,
+          791,
+          792,
+          793
+        ],
+        "tiles": [
+          2164,
+          2165,
+          2166,
+          2167,
+          2168,
+          2228,
+          2229,
+          2230,
+          2231,
+          2232,
+          2292,
+          2293,
+          2294,
+          2295,
+          2296,
+          2356,
+          2357,
+          2358,
+          2359,
+          2360,
+          2420,
+          2421,
+          2422,
+          2423,
+          2424
+        ]
+      },
+      {
+        "instanceId": 509,
+        "topDown": "forever-509-terrain",
+        "bounds": [
+          -3200,
+          -10666.666667,
+          -533.333333,
+          -7466.666667
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          718,
+          719,
+          720,
+          721,
+          722,
+          723
+        ],
+        "tiles": [
+          1712,
+          1774,
+          1775,
+          1776,
+          1777,
+          1778,
+          1779,
+          1838,
+          1839,
+          1840,
+          1841,
+          1842,
+          1843,
+          1902,
+          1903,
+          1904,
+          1905,
+          1906,
+          1907,
+          1966,
+          1967,
+          1968,
+          1969,
+          1970,
+          1971
+        ]
+      },
+      {
+        "instanceId": 2784,
+        "topDown": "forever-2784-terrain",
+        "bounds": [
+          2133.333333,
+          1066.666667,
+          3733.333333,
+          2666.666667
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          3023,
+          3024,
+          3028,
+          3029,
+          3030,
+          3031,
+          3080
+        ],
+        "tiles": [
+          2331,
+          2332,
+          2333,
+          2395,
+          2396,
+          2397,
+          2459,
+          2460,
+          2461
+        ]
+      },
+      {
+        "instanceId": 2959,
+        "topDown": "forever-2959-terrain",
+        "bounds": [
+          -1600,
+          -1066.666667,
+          1066.666667,
+          1600
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          3298,
+          3299,
+          3300,
+          3301,
+          3302,
+          3303,
+          3310,
+          3311,
+          3312
+        ],
+        "tiles": [
+          1885,
+          1886,
+          1887,
+          1888,
+          1889,
+          1949,
+          1950,
+          1951,
+          1952,
+          1953,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2077,
+          2078,
+          2079,
+          2080,
+          2081,
+          2141,
+          2142,
+          2143,
+          2144,
+          2145
+        ]
+      },
+      {
+        "instanceId": 2974,
+        "topDown": "forever-2974-terrain",
+        "bounds": [
+          -4266.666667,
+          2133.333333,
+          -1600,
+          4266.666667
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          3315,
+          3316,
+          3322,
+          3323,
+          3327,
+          3334,
+          3336
+        ],
+        "tiles": [
+          1560,
+          1561,
+          1562,
+          1624,
+          1625,
+          1626,
+          1627,
+          1688,
+          1689,
+          1690,
+          1691,
+          1752,
+          1753,
+          1754,
+          1755,
+          1816,
+          1817,
+          1818
+        ]
+      },
+      {
+        "instanceId": 2998,
+        "topDown": "forever-2998-terrain",
+        "bounds": [
+          533.333333,
+          -5333.333333,
+          4266.666667,
+          -2666.666667
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          3480,
+          3481,
+          3482,
+          3644
+        ],
+        "tiles": [
+          2149,
+          2150,
+          2213,
+          2214,
+          2215,
+          2216,
+          2277,
+          2278,
+          2279,
+          2280,
+          2281,
+          2341,
+          2342,
+          2343,
+          2344,
+          2405,
+          2406,
+          2407,
+          2408,
+          2409,
+          2469,
+          2470,
+          2471,
+          2472,
+          2473,
+          2533,
+          2534,
+          2535,
+          2536,
+          2537
+        ]
+      },
+      {
+        "instanceId": 2999,
+        "topDown": "forever-2999-terrain",
+        "bounds": [
+          -1066.666667,
+          1066.666667,
+          533.333333,
+          2666.666667
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          3353,
+          3354,
+          3355,
+          3357,
+          3408,
+          3411,
+          3412
+        ],
+        "tiles": [
+          1947,
+          1948,
+          1949,
+          2011,
+          2012,
+          2013,
+          2075,
+          2076,
+          2077
+        ]
+      },
+      {
+        "instanceId": 3001,
+        "topDown": "forever-3001-terrain",
+        "bounds": [
+          0,
+          -6933.333333,
+          2133.333333,
+          -4800
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          3498,
+          3499,
+          3500,
+          3501,
+          3502,
+          3503,
+          3504,
+          3505,
+          3507,
+          3597,
+          3600
+        ],
+        "tiles": [
+          2089,
+          2090,
+          2091,
+          2154,
+          2155,
+          2156,
+          2218,
+          2219,
+          2220,
+          2282,
+          2283,
+          2284
+        ]
+      },
+      {
+        "instanceId": 3039,
+        "topDown": "forever-3039-terrain",
+        "bounds": [
+          3200,
+          -8000,
+          5333.333333,
+          -6400
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          3449,
+          3450,
+          3451,
+          3452,
+          3453
+        ],
+        "tiles": [
+          2476,
+          2477,
+          2478,
+          2540,
+          2541,
+          2542,
+          2604,
+          2605,
+          2606,
+          2668,
+          2669,
+          2670
+        ]
+      },
+      {
+        "instanceId": 3065,
+        "topDown": "forever-3065-terrain",
+        "bounds": [
+          -533.333333,
+          -533.333333,
+          533.333333,
+          1066.666667
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          3493,
+          3494,
+          3495,
+          3496
+        ],
+        "tiles": [
+          2015,
+          2016,
+          2078,
+          2079,
+          2080
+        ]
+      },
+      {
+        "instanceId": 2970,
+        "topDown": "forever-2970-terrain",
+        "bounds": [
+          -4266.666667,
+          -14400,
+          -1066.666667,
+          -12266.666667
+        ],
+        "coverage": "terrain",
+        "encounters": [
+          3474,
+          3475,
+          3476,
+          3478,
+          3479,
+          3511
+        ],
+        "tiles": [
+          1592,
+          1593,
+          1594,
+          1655,
+          1656,
+          1657,
+          1658,
+          1719,
+          1720,
+          1721,
+          1722,
+          1783,
+          1784,
+          1785,
+          1786,
+          1847,
+          1848,
+          1849,
+          1850,
+          1911,
+          1912,
+          1913
+        ]
+      }
+    ],
+    "forms": {
+      "892": {
+        "mesh": "druid-892",
+        "texture": "druid-892",
+        "size": 1.543,
+        "directory": "replay3d-forever-bosses"
+      },
+      "918": {
+        "mesh": "druid-918",
+        "texture": "druid-918",
+        "size": 1.138,
+        "directory": "replay3d-forever-bosses"
+      },
+      "2281": {
+        "mesh": "druid-2281",
+        "texture": "druid-2281",
+        "size": 2.021,
+        "directory": "replay3d-forever-bosses"
+      },
+      "2289": {
+        "mesh": "druid-2289",
+        "texture": "druid-2289",
+        "size": 2.351,
+        "directory": "replay3d-forever-bosses"
+      },
+      "2428": {
+        "mesh": "druid-2428",
+        "texture": "druid-2428",
+        "size": 1.412,
+        "directory": "replay3d-forever-bosses"
+      },
+      "8571": {
+        "mesh": "druid-8571",
+        "texture": "druid-8571",
+        "size": 1.715,
+        "directory": "replay3d-forever-bosses"
+      },
+      "15374": {
+        "mesh": "druid-15374",
+        "texture": "druid-15374",
+        "size": 3.6,
+        "directory": "replay3d-forever-bosses"
+      },
+      "15375": {
+        "mesh": "druid-15375",
+        "texture": "druid-15375",
+        "size": 3.29,
+        "directory": "replay3d-forever-bosses"
+      }
+    }
+  },
+  "retail": {
+    "bosses": {
+      "257347": {
+        "mesh": "abyss-sszorak",
+        "texture": "abyss-sszorak",
+        "size": 28.638,
+        "nameplateHeight": 0.53,
+        "encounters": [
+          3420
+        ],
+        "directory": "replay3d-retail"
+      },
+      "257361": {
+        "mesh": "abyss-vexhul",
+        "texture": "abyss-vexhul",
+        "size": 47.4,
+        "encounters": [
+          3421
+        ],
+        "directory": "replay3d-retail"
+      },
+      "257368": {
+        "mesh": "abyss-vexhul",
+        "texture": "abyss-ithraz",
+        "size": 47.4,
+        "encounters": [
+          3421
+        ],
+        "directory": "replay3d-retail"
+      },
+      "257758": {
+        "mesh": "abyss-ulatek",
+        "texture": "abyss-ulatek",
+        "size": 40.471,
+        "encounters": [
+          3492
+        ],
+        "directory": "replay3d-retail"
+      },
+      "257911": {
+        "mesh": "abyss-zuljan",
+        "texture": "abyss-zuljan",
+        "size": 13.391,
+        "encounters": [
+          3429
+        ],
+        "directory": "replay3d-retail"
+      },
+      "258557": {
+        "mesh": "entombed-sentinel",
+        "texture": "entombed-breath",
+        "size": 9.032,
+        "encounters": [
+          3445
+        ],
+        "directory": "replay3d-retail"
+      },
+      "258558": {
+        "mesh": "entombed-sentinel",
+        "texture": "entombed-blood",
+        "size": 9.032,
+        "encounters": [
+          3445
+        ],
+        "directory": "replay3d-retail"
+      },
+      "259181": {
+        "mesh": "abyss-vashnik",
+        "texture": "abyss-vashnik",
+        "size": 6.981,
+        "encounters": [
+          3455
+        ],
+        "directory": "replay3d-retail"
+      },
+      "259854": {
+        "mesh": "abyss-malacrass",
+        "texture": "abyss-malacrass",
+        "size": 6.177,
+        "encounters": [
+          3429
+        ],
+        "directory": "replay3d-retail"
+      },
+      "259927": {
+        "mesh": "abyss-nekzali",
+        "texture": "abyss-nekzali",
+        "size": 11.208,
+        "encounters": [
+          3470
+        ],
+        "directory": "replay3d-retail"
+      },
+      "261584": {
+        "mesh": "abyss-morzahi",
+        "texture": "abyss-morzahi",
+        "size": 9.838,
+        "encounters": [
+          3497
+        ],
+        "directory": "replay3d-retail"
+      },
+      "261835": {
+        "mesh": "abyss-native-261835",
+        "texture": "abyss-native-nema-epu-gebbo",
+        "size": 7.789,
+        "encounters": [
+          3497
+        ],
+        "directory": "replay3d-retail"
+      },
+      "261843": {
+        "mesh": "abyss-native-261843",
+        "texture": "abyss-native-nema-epu-gebbo",
+        "size": 7.789,
+        "encounters": [
+          3497
+        ],
+        "directory": "replay3d-retail"
+      },
+      "261848": {
+        "mesh": "abyss-native-261848",
+        "texture": "abyss-native-nema-epu-gebbo",
+        "size": 8.609,
+        "encounters": [
+          3497
+        ],
+        "directory": "replay3d-retail"
+      },
+      "263050": {
+        "mesh": "abyss-echo-of-jawae",
+        "texture": "abyss-echo-of-jawae",
+        "size": 7.56,
+        "encounters": [
+          3470
+        ],
+        "directory": "replay3d-retail"
+      }
+    },
+    "maps": [
+      {
+        "instanceId": 3004,
+        "uiMapId": 2608,
+        "encounters": [
+          3445
+        ],
+        "mesh": "entombed-sentinels",
+        "texture": "entombed-sentinels",
+        "directory": "replay3d-retail"
+      },
+      {
+        "instanceId": 3004,
+        "uiMapId": 2606,
+        "encounters": [
+          3470
+        ],
+        "mesh": "abyss-room-nekzali",
+        "texture": "abyss-room-nekzali",
+        "minGroundZ": -6,
+        "directory": "replay3d-retail"
+      },
+      {
+        "instanceId": 3004,
+        "uiMapId": 2608,
+        "encounters": [
+          3455
+        ],
+        "mesh": "abyss-room-vashnik",
+        "texture": "abyss-room-vashnik",
+        "directory": "replay3d-retail"
+      },
+      {
+        "instanceId": 3004,
+        "uiMapId": 2609,
+        "encounters": [
+          3497
+        ],
+        "mesh": "abyss-room-explorers",
+        "texture": "abyss-room-explorers",
+        "directory": "replay3d-retail"
+      },
+      {
+        "instanceId": 3004,
+        "uiMapId": 2609,
+        "encounters": [
+          3420
+        ],
+        "mesh": "abyss-room-sszorak",
+        "texture": "abyss-room-sszorak",
+        "directory": "replay3d-retail"
+      },
+      {
+        "instanceId": 3004,
+        "uiMapId": 2607,
+        "encounters": [
+          3421
+        ],
+        "mesh": "abyss-room-twin-fangs",
+        "texture": "abyss-room-twin-fangs",
+        "directory": "replay3d-retail"
+      },
+      {
+        "instanceId": 3004,
+        "uiMapId": 2610,
+        "encounters": [
+          3429
+        ],
+        "mesh": "abyss-room-coiled-altar",
+        "texture": "abyss-room-coiled-altar",
+        "directory": "replay3d-retail"
+      },
+      {
+        "instanceId": 3004,
+        "uiMapId": 2610,
+        "encounters": [
+          3492
+        ],
+        "mesh": "abyss-room-ulatek",
+        "texture": "abyss-room-ulatek",
+        "directory": "replay3d-retail"
+      }
+    ]
+  }
+}

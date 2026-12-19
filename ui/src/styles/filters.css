@@ -62,6 +62,30 @@
 .options-row:has(input:disabled) { cursor: default; opacity: 0.5; }
 .options-row:has(input:disabled):hover { background: none; }
 .rows-pop { width: 240px; }
+.picker-pop:popover-open,
+.rows-pop:popover-open {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+.picker-pop:popover-open {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.picker-pop:popover-open > :not(.picker-list) { flex: none; }
+.picker-pop:popover-open .picker-list { min-height: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .picker-pop:popover-open,
+  .rows-pop:popover-open {
+    animation: report-popover-in 150ms ease-out;
+  }
+  @keyframes report-popover-in {
+    from { opacity: 0; }
+  }
+}
 .opt { display: block; width: 100%; padding: 8px; border: 0; border-radius: 7px; background: transparent; color: var(--text); font: 500 13px var(--font-text); text-align: left; cursor: pointer; }
 .opt:hover:not(:disabled) { background: var(--tile); }
 .opt.on { color: var(--accent-hover); }

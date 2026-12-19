@@ -1,10 +1,10 @@
-use std::collections::HashSet;
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 use openlogs_gamedata::{ConsumableKind, CooldownCategory, Curated};
 
 use crate::actors::ActorId;
 use crate::deaths::{Death, deaths};
-use crate::fight::{EventKind, Fight, SpellId, listed_player};
+use crate::fight::{AuraAction, DamageVia, EventKind, Fight, FightKind, SpellId, listed_player};
 use crate::filter::{Attribution, Overkill, ReportFilter};
 use crate::phases::fight_phases;
 use crate::timeline::{
@@ -51,14 +51,33 @@ pub struct OverviewTimeline {
 pub struct OverviewMarkers {
     pub deaths: Vec<(i32, ActorId)>,
     pub bloodlust: Vec<(i32, ActorId, SpellId)>,
+    pub first_hit: Option<OpeningHit>,
     /// Cast starts of boss units.
     pub boss_casts: Vec<(i32, SpellId)>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct OpeningHit {
+    pub t: i32,
+    pub player: ActorId,
+    pub target: ActorId,
+    pub spell: SpellId,
+    pub pet: bool,
 }
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct DeathReport {
     pub death: Death,
     pub context: Vec<DeathContext>,
+}
+
+/// Spells whose logged source is an enemy NPC inside an encounter window.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct EncounterSpellSource {
+    pub encounter_id: u32,
+    pub npc_id: u32,
+    pub name: String,
+    pub spell_ids: Vec<SpellId>,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -68,6 +87,8 @@ pub struct QuickOverview {
     pub deaths: Vec<DeathReport>,
     pub consumables: Vec<ConsumableUse>,
     pub cooldowns: Vec<CooldownUse>,
+    pub boss_spell_ids: Vec<SpellId>,
+    pub encounter_spell_sources: Vec<EncounterSpellSource>,
 }
 
 pub fn quick_overview(fight: &Fight, curated: &Curated) -> QuickOverview {
@@ -99,6 +120,19 @@ pub fn quick_overview_in(fight: &Fight, curated: &Curated, filter: &ReportFilter
     let boss_set: HashSet<ActorId> = bosses.iter().copied().collect();
     let boss_hp = boss_hp_series(fight, &bosses, BOSS_HP_STEP_MS);
     let phases = fight_phases(fight, curated, &boss_hp, BOSS_HP_STEP_MS);
+    let mut boss_casts = Vec::new();
+    let mut boss_spell_ids = BTreeSet::new();
+    for event in &fight.events {
+        if event.t < 0 || !boss_set.contains(&event.source) {
+            continue;
+        }
+        if matches!(event.kind, EventKind::CastStart) {
+            boss_casts.push((event.t, event.spell));
+        }
+        if event.spell > 0 {
+            boss_spell_ids.insert(event.spell);
+        }
+    }
     let markers = OverviewMarkers {
         deaths: all_deaths.iter().map(|d| (d.t, d.player)).collect(),
         bloodlust: all_cooldowns
@@ -106,14 +140,8 @@ pub fn quick_overview_in(fight: &Fight, curated: &Curated, filter: &ReportFilter
             .filter(|c| c.category == CooldownCategory::Bloodlust)
             .map(|c| (c.t, c.player, c.spell))
             .collect(),
-        boss_casts: fight
-            .events
-            .iter()
-            .filter(|e| {
-                e.t >= 0 && matches!(e.kind, EventKind::CastStart) && boss_set.contains(&e.source)
-            })
-            .map(|e| (e.t, e.spell))
-            .collect(),
+        first_hit: opening_hit(fight),
+        boss_casts,
     };
     let timeline = OverviewTimeline {
         boss_hp_step_ms: BOSS_HP_STEP_MS,
@@ -169,7 +197,101 @@ pub fn quick_overview_in(fight: &Fight, curated: &Curated, filter: &ReportFilter
         deaths,
         consumables,
         cooldowns,
+        boss_spell_ids: boss_spell_ids.into_iter().collect(),
+        encounter_spell_sources: encounter_spell_sources(fight),
     }
+}
+
+fn encounter_spell_sources(fight: &Fight) -> Vec<EncounterSpellSource> {
+    if fight.kind == FightKind::Combat || (fight.encounter_id == 0 && fight.encounters.is_empty()) {
+        return Vec::new();
+    }
+    let mut sources = BTreeMap::<(u32, u32), (String, BTreeSet<SpellId>)>::new();
+    for event in &fight.events {
+        if event.t < 0
+            || i64::from(event.t) > fight.duration_ms as i64
+            || event.spell == 0
+            || matches!(
+                event.kind,
+                EventKind::Aura {
+                    action: AuraAction::Removed
+                        | AuraAction::RemovedDose
+                        | AuraAction::Broken
+                        | AuraAction::BrokenSpell,
+                    ..
+                } | EventKind::HealAbsorbed(_)
+            )
+            || !fight.actors.is_unowned_npc(event.source)
+            || !fight.source_against_raid(event)
+        {
+            continue;
+        }
+        let encounter_id = if fight.kind == FightKind::Run {
+            let mut matching = fight
+                .encounters
+                .iter()
+                .filter(|window| window.start_ms <= event.t && event.t <= window.end_ms);
+            let (Some(window), None) = (matching.next(), matching.next()) else {
+                continue;
+            };
+            window.encounter_id
+        } else {
+            fight.encounter_id
+        };
+        if encounter_id == 0 {
+            continue;
+        }
+        let actor = fight.actors.get(event.source);
+        let Some(npc_id) = actor.npc_id().filter(|id| *id > 0) else {
+            continue;
+        };
+        let (_, spells) = sources
+            .entry((encounter_id, npc_id))
+            .or_insert_with(|| (actor.name.clone().unwrap_or_default(), BTreeSet::new()));
+        spells.insert(event.spell);
+    }
+    sources
+        .into_iter()
+        .map(
+            |((encounter_id, npc_id), (name, spells))| EncounterSpellSource {
+                encounter_id,
+                npc_id,
+                name,
+                spell_ids: spells.into_iter().collect(),
+            },
+        )
+        .collect()
+}
+
+fn opening_hit(fight: &Fight) -> Option<OpeningHit> {
+    fight
+        .events
+        .iter()
+        .skip_while(|event| event.t < 0)
+        .take_while(|event| i64::from(event.t) <= fight.duration_ms as i64)
+        .find_map(|event| {
+            let EventKind::Damage(damage) = event.kind else {
+                return None;
+            };
+            if !matches!(
+                damage.via,
+                DamageVia::Spell | DamageVia::Range | DamageVia::Swing | DamageVia::SwingLanded
+            ) || damage.amount == 0
+                || !credited_as_damage_done(&damage)
+                || !hits_enemy(fight, event)
+                || fight.source_against_raid(event)
+            {
+                return None;
+            }
+            let player = fight.actors.credited_player(event.source)?;
+            Some(OpeningHit {
+                t: event.t,
+                player,
+                target: event.target,
+                spell: event.spell,
+                pet: player != event.source,
+            })
+        })
 }
 
 fn raid_damage(fight: &Fight, in_range: impl Fn(i32) -> bool, overkill: Overkill) -> u64 {

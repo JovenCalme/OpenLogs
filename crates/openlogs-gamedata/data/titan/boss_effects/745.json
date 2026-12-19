@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "encounter_id": 745,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Scorch 63474 channels for 3000 ms. Its 63473 damage uses a 30 yd, 60 degree cone. Stationary NPC 33221 casts 63476 from the scorched ground. Its 63475 damage uses a separate 13 yd radius. The provided log has no emitter despawn, so the ground ends on its last observed event.",
+  "effects": [
+    {
+      "spell_ids": [63474], "name": "灼烧",
+      "trigger": "cast", "anchor": "caster_at_cast", "radius_yd": 30,
+      "shape": { "type": "cone", "angle_deg": 60 },
+      "duration": { "type": "fixed", "ms": 3000 },
+      "evidence": { "aura_ids": [], "hit_ids": [63473], "tick_window_ms": 500 },
+      "kind": "harmful", "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [63476], "name": "灼烧地面",
+      "trigger": "cast", "anchor": "caster_at_cast", "radius_yd": 13,
+      "duration": { "type": "until_caster_gone" }, "approximate": true,
+      "evidence": { "aura_ids": [], "hit_ids": [63475], "tick_window_ms": 1000 },
+      "kind": "harmful", "category": "boss_mechanic"
+    }
+  ]
+}

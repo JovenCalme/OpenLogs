@@ -10,8 +10,9 @@ import { afterCutTitle } from '../reports/CutoffShade';
 import { AttributionToggle } from '../reports/AttributionToggle';
 import { CompareChart } from './CompareChart';
 import { CompareDeaths } from './CompareDeaths';
+import { CompareDelta } from './CompareDelta';
 import { ComparePlayers } from './ComparePlayers';
-import { durationDelta, kpiRows, phaseRows } from './compareData';
+import { durationChange, durationDelta, kpiRows, phaseRows } from './compareData';
 
 const startLabel = (ms: number | null) => (ms === null ? '—' : formatEventTime(ms));
 
@@ -79,20 +80,22 @@ export function PullComparisonView({ row }: { row: FightRow }) {
 function PullCard({ pull, side }: { pull: PullView; side: 'a' | 'b' }) {
   const label = t('compare.pull', { n: pull.n });
   return (
-    <div role="group" aria-label={label} className="panel panel-pad cmp-pull">
+    <div role="group" aria-label={label} className={`panel panel-pad cmp-pull cmp-side-${side}`}>
       <span className={`cmp-swatch cmp-swatch-${side}`} aria-hidden="true" />
       <h2 className="h2">{label}</h2>
       <span className={`chip ${PULL_CHIP[pull.status]}`}>{t(`status.${pull.status}`)}</span>
-      <span className="num">{formatDuration(pull.durationMs)}</span>
-      <span className="muted">{t('fight.bossHp', { percent: bossHpLabel(pull) })}</span>
+      <div className="cmp-pull-details">
+        <span className="num">{formatDuration(pull.durationMs)}</span>
+        <span className="muted">{t('fight.bossHp', { percent: bossHpLabel(pull) })}</span>
+      </div>
     </div>
   );
 }
 
-function PhaseStart({ startMs, afterCut }: { startMs: number | null; afterCut: string | undefined }) {
+function PhaseStart({ startMs, afterCut, side }: { startMs: number | null; afterCut: string | undefined; side: 'a' | 'b' }) {
   return (
-    <td className={afterCut ? 'r num text-muted' : 'r num'} title={afterCut}>
-      {startLabel(startMs)}
+    <td className={`r num cmp-side-${side}`} title={afterCut}>
+      <span className={afterCut || startMs === null ? 'text-muted' : undefined}>{startLabel(startMs)}</span>
     </td>
   );
 }
@@ -113,22 +116,22 @@ function ComparisonBody({ data, nA, nB }: { data: PullComparison; nA: number; nB
             {t('overview.kpis')}
           </h2>
         </div>
-        <table className="ctable rtable" aria-labelledby="cmp-kpis-title">
+        <table className="ctable rtable cmp-table cmp-summary-table" aria-labelledby="cmp-kpis-title">
           <thead>
             <tr>
               <th scope="col" className="cap">{t('compare.figure')}</th>
-              <th scope="col" className="cap r">{labelA}</th>
-              <th scope="col" className="cap r">{labelB}</th>
-              <th scope="col" className="cap r">{t('compare.difference')}</th>
+              <th scope="col" className="cap r cmp-side-a">{labelA}</th>
+              <th scope="col" className="cap r cmp-side-b">{labelB}</th>
+              <th scope="col" className="cap r cmp-difference">{t('compare.difference')}</th>
             </tr>
           </thead>
           <tbody>
             {kpiRows(data.a.overview.kpis, data.b.overview.kpis).map((kpi) => (
               <tr key={kpi.label}>
                 <th scope="row">{t(kpi.label)}</th>
-                <td className="r num">{kpi.a}</td>
-                <td className="r num">{kpi.b}</td>
-                <td className="r num">{kpi.delta}</td>
+                <td className="r num cmp-side-a">{kpi.a}</td>
+                <td className="r num cmp-side-b">{kpi.b}</td>
+                <td className="r num cmp-difference"><CompareDelta text={kpi.delta} change={kpi.change} preferred={kpi.preferred} /></td>
               </tr>
             ))}
           </tbody>
@@ -144,13 +147,13 @@ function ComparisonBody({ data, nA, nB }: { data: PullComparison; nA: number; nB
         {phases.length === 0 ? (
           <p className="muted pad">{t('compare.noPhases')}</p>
         ) : (
-          <table className="ctable rtable" aria-labelledby="cmp-phases-title">
+          <table className="ctable rtable cmp-table cmp-summary-table" aria-labelledby="cmp-phases-title">
             <thead>
               <tr>
                 <th scope="col" className="cap">{t('compare.phase')}</th>
-                <th scope="col" className="cap r">{labelA}</th>
-                <th scope="col" className="cap r">{labelB}</th>
-                <th scope="col" className="cap r">{t('compare.difference')}</th>
+                <th scope="col" className="cap r cmp-side-a">{labelA}</th>
+                <th scope="col" className="cap r cmp-side-b">{labelB}</th>
+                <th scope="col" className="cap r cmp-difference">{t('compare.difference')}</th>
               </tr>
             </thead>
             <tbody>
@@ -160,9 +163,13 @@ function ComparisonBody({ data, nA, nB }: { data: PullComparison; nA: number; nB
                 return (
                   <tr key={label}>
                     <th scope="row">{label}</th>
-                    <PhaseStart startMs={a} afterCut={afterA} />
-                    <PhaseStart startMs={b} afterCut={afterB} />
-                    <td className="r num">{a !== null && b !== null && !afterA && !afterB ? durationDelta(a, b) : '—'}</td>
+                    <PhaseStart startMs={a} afterCut={afterA} side="a" />
+                    <PhaseStart startMs={b} afterCut={afterB} side="b" />
+                    <td className="r num cmp-difference">
+                      {a !== null && b !== null && !afterA && !afterB
+                        ? <CompareDelta text={durationDelta(a, b)} change={durationChange(a, b)} />
+                        : <CompareDelta text="—" change={null} />}
+                    </td>
                   </tr>
                 );
               })}

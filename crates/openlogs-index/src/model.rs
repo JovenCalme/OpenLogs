@@ -3,8 +3,11 @@ use std::collections::{BTreeMap, BTreeSet};
 use openlogs_parser::Timestamp;
 use serde::{Deserialize, Serialize};
 
+use crate::forever_dungeons::{BLACKROCK_SPIRE, BlackrockSpireWing, NORMAL_DUNGEON, name_for_map};
+
 /// Bumped whenever the index layout or its rules change; invalidates cached indexes.
-pub const INDEX_FORMAT_VERSION: u32 = 21;
+/// v30 rebuilds Forever preparation after out-of-order encounter-end events.
+pub const INDEX_FORMAT_VERSION: u32 = 31;
 /// The combat log format this tool is built and tested against.
 pub const SUPPORTED_LOG_VERSION: u32 = 22;
 /// Lookback before `ENCOUNTER_START` that belongs to a fight (pre-pots, pre-casts).
@@ -30,13 +33,14 @@ pub const LEAD_MAX_MICROS: i64 = 1_000_000;
 /// enemies kept. NPC GUIDs are per spawn, so a forgotten one rarely comes back.
 pub const DEAD_ENEMY_MEMORY_MICROS: i64 = 60_000_000;
 
-/// The game a log comes from, by the `PROJECT_ID` of its header. Only retail is fully
-/// supported; the others are read with retail's rules.
+/// The game a log comes from. A Forever 1.60 header may omit `PROJECT_ID`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum GameFlavor {
     Retail,
     ClassicEra,
     Forever,
+    Titan,
+    Pandaria,
     Other(u32),
 }
 
@@ -46,8 +50,32 @@ impl GameFlavor {
             1 => Self::Retail,
             2 => Self::ClassicEra,
             18 => Self::Forever,
+            19 => Self::Pandaria,
             other => Self::Other(other),
         }
+    }
+
+    pub fn from_log_header(project_id: Option<u32>, build: &str) -> Option<Self> {
+        let version = build.split('.').map(str::parse::<u32>);
+        if let Ok(version) = version.collect::<Result<Vec<_>, _>>() {
+            match version.as_slice() {
+                [3, 80, _, ..] => return Some(Self::Titan),
+                [5, 5, _, ..] => return Some(Self::Pandaria),
+                _ => {}
+            }
+        }
+        if let Some(id) = project_id {
+            return Some(Self::from_project_id(id));
+        }
+        let mut version = build.split('.');
+        let forever = version.next() == Some("1")
+            && version.next() == Some("60")
+            && version
+                .by_ref()
+                .take(2)
+                .all(|part| !part.is_empty() && part.bytes().all(|byte| byte.is_ascii_digit()))
+            && version.next().is_none();
+        forever.then_some(Self::Forever)
     }
 
     pub fn name(self) -> String {
@@ -55,11 +83,13 @@ impl GameFlavor {
             Self::Retail => "Retail".to_string(),
             Self::ClassicEra => "Classic Era".to_string(),
             Self::Forever => "Forever".to_string(),
+            Self::Titan => "Titan Reforge".to_string(),
+            Self::Pandaria => "Mists of Pandaria Classic".to_string(),
             Self::Other(id) => format!("Project {id}"),
         }
     }
 
-    /// [`Self::name`], or "Unknown game" for a header without a `PROJECT_ID`.
+    /// [`Self::name`], or "Unknown game" when the header does not identify it.
     pub fn describe(flavor: Option<Self>) -> String {
         flavor.map_or_else(|| "Unknown game".to_string(), Self::name)
     }
@@ -81,19 +111,80 @@ impl GameFlavor {
     }
 }
 
-/// The games with game data of their own: spell tables, and Forever's talent trees.
+/// Forever raids introduced in 1.60.1, keyed by their instance map IDs.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ForeverRaid {
+    BarrowDeeps,
+    HyjalSummit,
+    OnyxiasLair,
+}
+
+impl ForeverRaid {
+    pub const fn from_map_id(map_id: u32) -> Option<Self> {
+        match map_id {
+            3052 => Some(Self::BarrowDeeps),
+            2981 => Some(Self::HyjalSummit),
+            249 => Some(Self::OnyxiasLair),
+            _ => None,
+        }
+    }
+
+    pub(crate) fn map_for_zone(name: &str) -> Option<u32> {
+        match name {
+            "深穴" | "The Barrow Deeps" | "Barrow Deeps" => Some(3052),
+            "海加尔峰" | "Hyjal Summit" => Some(2981),
+            "奥妮克希亚的巢穴" | "Onyxia's Lair" => Some(249),
+            _ => None,
+        }
+    }
+
+    pub const fn group_size(self) -> u32 {
+        match self {
+            Self::BarrowDeeps => 10,
+            Self::HyjalSummit => 20,
+            Self::OnyxiasLair => 40,
+        }
+    }
+
+    pub const fn encounter_count(self) -> u32 {
+        match self {
+            Self::BarrowDeeps => 8,
+            Self::HyjalSummit => 13,
+            Self::OnyxiasLair => 1,
+        }
+    }
+
+    pub(crate) const fn from_location(map_id: u32, encounter_id: u32) -> Option<Self> {
+        if map_id != 0 {
+            return Self::from_map_id(map_id);
+        }
+        // DungeonEncounter, Forever 1.60.1.71346. Barrow Deeps includes an extra encounter at 3488.
+        match encounter_id {
+            3483..=3491 => Some(Self::BarrowDeeps),
+            3337..=3349 => Some(Self::HyjalSummit),
+            1084 => Some(Self::OnyxiasLair),
+            _ => None,
+        }
+    }
+}
+
+/// Game data namespaces. A missing table stays empty for that client.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum DataGame {
     Retail,
     Forever,
+    Titan,
+    Pandaria,
 }
 
 impl DataGame {
-    /// Forever has its own game data; every other game reads retail's.
     pub fn of(flavor: Option<GameFlavor>) -> Self {
         match flavor {
             Some(GameFlavor::Forever) => Self::Forever,
+            Some(GameFlavor::Titan) => Self::Titan,
+            Some(GameFlavor::Pandaria) => Self::Pandaria,
             _ => Self::Retail,
         }
     }
@@ -102,6 +193,8 @@ impl DataGame {
         match name {
             "retail" => Ok(Self::Retail),
             "forever" => Ok(Self::Forever),
+            "titan" => Ok(Self::Titan),
+            "pandaria" => Ok(Self::Pandaria),
             _ => Err(format!("No game data for the game {name}")),
         }
     }
@@ -120,7 +213,7 @@ pub struct LogIndex {
     pub format_version: u32,
     pub log_version: Option<u32>,
     pub build: Option<String>,
-    /// `None` for headers without a `PROJECT_ID`.
+    /// `None` when neither the log header nor an encounter identifies a game.
     pub flavor: Option<GameFlavor>,
     pub advanced_logging: bool,
     pub line_count: u64,
@@ -205,12 +298,16 @@ impl LogIndex {
 pub struct FightSummary {
     /// 1-based position of the start line in the file; a run comes before its boss pulls.
     pub index: u32,
+    #[serde(default)]
+    pub log_version: Option<u32>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub flavor: Option<GameFlavor>,
     pub encounter_id: u32,
     pub name: String,
     pub difficulty: u32,
     pub group_size: u32,
     pub instance_id: u32,
-    /// Zone of the last `ZONE_CHANGE` before the start line, if any; a run's dungeon.
+    /// Zone of the last matching `ZONE_CHANGE` before the start line, if any; a run's dungeon.
     pub zone: Option<String>,
     /// For a Mythic+ run: `Kill` = completed (`CHALLENGE_MODE_END` after a killed last boss
     /// pull), `Wipe` = not completed (any other end, or a logged time of 0), `Incomplete` = no
@@ -234,9 +331,12 @@ pub struct FightSummary {
     pub run: Option<RunKind>,
     /// `index` of the run this boss or combat pull belongs to.
     pub run_index: Option<u32>,
-    /// World markers active at the start line, sorted by marker; empty for runs.
+    /// World markers active in this instance at the start line, sorted by slot.
     #[serde(default)]
     pub world_markers: Vec<WorldMarker>,
+    /// Recorder's last MAP_CHANGE in this instance at the start line.
+    #[serde(default)]
+    pub start_map: Option<MapBounds>,
     /// Bounds of every map the log wrote before the start line (latest wins), sorted by
     /// map ID; empty for runs.
     #[serde(default)]
@@ -256,6 +356,8 @@ pub struct WorldMarker {
     pub marker: u8,
     pub x: f32,
     pub y: f32,
+    #[serde(default)]
+    pub ui_map_id: Option<u32>,
 }
 
 /// World-coordinate extent of a UI map, from `MAP_CHANGE`.
@@ -268,7 +370,69 @@ pub struct MapBounds {
     pub max_y: f32,
 }
 
+impl WorldMarker {
+    /// Placement lines contain world coordinates and an instance, but no floor or Z.
+    /// Use the recorder's floor only when its logged bounds support those coordinates.
+    pub fn from_placement(marker: u8, x: f32, y: f32, floor: Option<MapBounds>) -> Option<Self> {
+        if marker > 7 || !x.is_finite() || !y.is_finite() {
+            return None;
+        }
+        let ui_map_id = floor
+            .filter(|map| {
+                map.ui_map_id != 0
+                    && map.min_x < map.max_x
+                    && map.min_y < map.max_y
+                    && (map.min_x..=map.max_x).contains(&x)
+                    && (map.min_y..=map.max_y).contains(&y)
+            })
+            .map(|map| map.ui_map_id);
+        Some(Self {
+            marker,
+            x,
+            y,
+            ui_map_id,
+        })
+    }
+}
+
 impl FightSummary {
+    /// Blackrock Spire's wing, when positively identified by its encounter or zone.
+    pub fn blackrock_spire_wing(&self) -> Option<BlackrockSpireWing> {
+        if self.instance_id != BLACKROCK_SPIRE {
+            return None;
+        }
+        BlackrockSpireWing::from_encounter(self.encounter_id)
+            .or_else(|| {
+                if self.is_run() {
+                    BlackrockSpireWing::from_zone(&self.name)
+                } else {
+                    None
+                }
+            })
+            .or_else(|| self.zone.as_deref().and_then(BlackrockSpireWing::from_zone))
+    }
+
+    /// The nominal capacity of a normal Forever dungeon, distinct from the logged group size.
+    pub fn forever_dungeon_group_size(&self) -> Option<u32> {
+        if self.difficulty != NORMAL_DUNGEON {
+            return None;
+        }
+        if self.instance_id == BLACKROCK_SPIRE {
+            self.blackrock_spire_wing()
+                .map(BlackrockSpireWing::group_size)
+        } else {
+            name_for_map(self.instance_id).map(|_| 5)
+        }
+    }
+
+    /// The Forever raid containing this pull, when the log identifies it.
+    pub fn forever_raid(&self, flavor: Option<GameFlavor>) -> Option<ForeverRaid> {
+        if flavor != Some(GameFlavor::Forever) || self.is_run() {
+            return None;
+        }
+        ForeverRaid::from_location(self.instance_id, self.encounter_id)
+    }
+
     /// Whether this entry is a whole run rather than a pull.
     pub fn is_run(&self) -> bool {
         self.run.is_some()
@@ -347,6 +511,23 @@ pub struct RosterEntry {
     /// Forever only. Forms taken long before a pull leave no line inside it.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub bear_form: bool,
+    /// A natural flask observed before this Forever boss pull and still within its duration.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub forever_flask: Option<u32>,
+    /// Timed buffs with unexpired applications observed before this Forever boss pull.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub forever_timed_buffs: Vec<u32>,
+    /// Observed pre-pull raid buffs, kept separately from consumable evidence.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub forever_raid_buffs: Vec<OpeningRaidBuff>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct OpeningRaidBuff {
+    pub spell_id: u32,
+    pub source_guid: String,
+    /// Maximum unexpired duration at this pull's opening.
+    pub remaining_ms: u32,
 }
 
 /// Display name of a difficulty ID; `None` for unknown IDs, which are shown raw.
@@ -362,4 +543,24 @@ pub fn difficulty_label(id: u32) -> Option<&'static str> {
         17 => Some("LFR"),
         _ => None,
     }
+}
+
+/// Classic clients have some of the same difficulty IDs as modern Retail with
+/// different meanings. Resolve the active client's labels first.
+pub fn difficulty_label_for(flavor: Option<GameFlavor>, id: u32) -> Option<&'static str> {
+    if matches!(flavor, Some(GameFlavor::Titan | GameFlavor::Pandaria)) {
+        match id {
+            3 | 175 => return Some("10-player"),
+            4 | 176 => return Some("25-player"),
+            5 | 193 => return Some("10-player Heroic"),
+            6 | 194 => return Some("25-player Heroic"),
+            7 if flavor == Some(GameFlavor::Pandaria) => return Some("LFR"),
+            9 => return Some("40-player"),
+            14 if flavor == Some(GameFlavor::Pandaria) => return Some("Flexible"),
+            148 => return Some("20-player"),
+            244 if flavor == Some(GameFlavor::Titan) => return Some("25-player Titan Reforge"),
+            _ => {}
+        }
+    }
+    difficulty_label(id)
 }

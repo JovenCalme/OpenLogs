@@ -1,0 +1,211 @@
+{
+  "checked": "2026-12-15",
+  "source": "https://forever.warcraftlogs.com/zone/reports?zone=3000",
+  "scope": "Observed replay background IDs only. Multi-wing dungeons share an instance. Links ending in fight=last can change. World coordinates are from the game client and separate log fixtures.",
+  "entries": [
+    {
+      "zone": "Hall of Thanes",
+      "instanceId": 3065,
+      "replayImage": 3065000,
+      "report": "https://forever.warcraftlogs.com/reports/BDA6wPKh9CVgHfQ7?fight=last&view=replay"
+    },
+    {
+      "zone": "Ragefire Chasm",
+      "instanceId": 389,
+      "replayImage": 389000,
+      "report": "https://forever.warcraftlogs.com/reports/xW7VTFaz3nR2jqfb?fight=22&view=replay"
+    },
+    {
+      "zone": "Ruins of Lordaeron",
+      "instanceId": 2999,
+      "replayImage": 2999000,
+      "report": "https://forever.warcraftlogs.com/reports/xW7VTFaz3nR2jqfb?fight=26&view=replay"
+    },
+    {
+      "zone": "Wailing Caverns",
+      "instanceId": 43,
+      "replayImage": 43000,
+      "report": "https://forever.warcraftlogs.com/reports/W1Gk7vd29tH6Fnwx?fight=1&view=replay"
+    },
+    {
+      "zone": "Deadmines",
+      "instanceId": 36,
+      "replayImage": 36000,
+      "report": "https://forever.warcraftlogs.com/reports/VvQmjPMZkRKrd1nx?fight=1&view=replay"
+    },
+    {
+      "zone": "Shadowfang Keep",
+      "instanceId": 33,
+      "replayImage": 33000,
+      "report": "https://forever.warcraftlogs.com/reports/FH61Y3A4NvMKa9Qm?fight=1&view=replay"
+    },
+    {
+      "zone": "Stockades",
+      "instanceId": 34,
+      "replayImage": 34000,
+      "report": "https://forever.warcraftlogs.com/reports/BXzr1Y296LfRaGh4?fight=1&view=replay"
+    },
+    {
+      "zone": "Excavation Site: Wetlands",
+      "instanceId": 2998,
+      "replayImage": 2998000,
+      "report": "https://forever.warcraftlogs.com/reports/7Zp4bGPJfyA6Cjkn?fight=40&view=replay"
+    },
+    {
+      "zone": "Blackfathom Deeps",
+      "instanceId": 48,
+      "replayImage": 48000,
+      "report": "https://forever.warcraftlogs.com/reports/pBPRkNmJ4CLT2Z8a?fight=1&view=replay"
+    },
+    {
+      "zone": "City of Dalaran",
+      "instanceId": 2959,
+      "replayImage": 2959000,
+      "report": "https://forever.warcraftlogs.com/reports/dAX4HqpTGbKMNPQg?fight=13&view=replay"
+    },
+    {
+      "zone": "Graveyard",
+      "instanceId": 189,
+      "replayImage": 189000,
+      "report": "https://forever.warcraftlogs.com/reports/HypbTd468V2jDCKf?fight=1&view=replay"
+    },
+    {
+      "zone": "Gnomeregan",
+      "instanceId": 90,
+      "replayImage": 90000,
+      "report": "https://forever.warcraftlogs.com/reports/dAX4HqpTGbKMNPQg?fight=1&view=replay"
+    },
+    {
+      "zone": "Library",
+      "instanceId": 189,
+      "replayImage": 189001,
+      "report": "https://forever.warcraftlogs.com/reports/6wHFrCMNBPYhjA7Q?fight=last&view=replay"
+    },
+    {
+      "zone": "Razorfen Kraul",
+      "instanceId": 47,
+      "replayImage": 47000,
+      "report": "https://forever.warcraftlogs.com/reports/n6xZTHPm1vb9KpLf?fight=5&view=replay"
+    },
+    {
+      "zone": "The Drowned City",
+      "instanceId": 2970,
+      "replayImage": 2970000,
+      "report": "https://forever.warcraftlogs.com/reports/3dynGQJxCK4BXjDW?fight=1&view=replay"
+    },
+    {
+      "zone": "Armory",
+      "instanceId": 189,
+      "replayImage": 189002,
+      "report": "https://forever.warcraftlogs.com/reports/k76KHW1NhpPmVLxj?fight=4&view=replay"
+    },
+    {
+      "zone": "Cathedral",
+      "instanceId": 189,
+      "replayImage": 189003,
+      "report": "https://forever.warcraftlogs.com/reports/k76KHW1NhpPmVLxj?fight=last&view=replay"
+    },
+    {
+      "zone": "Razorfen Downs",
+      "instanceId": 129,
+      "replayImage": 129000,
+      "report": "https://forever.warcraftlogs.com/reports/1TjtvbD2rZh3GWRJ?fight=last&view=replay"
+    },
+    {
+      "zone": "Krol'dok Stronghold",
+      "instanceId": 3039,
+      "replayImage": 3039000,
+      "report": "https://forever.warcraftlogs.com/reports/Y1V9BhvXJR28d7NF?fight=2&view=replay"
+    },
+    {
+      "zone": "Uldaman",
+      "instanceId": 70,
+      "replayImage": 70000,
+      "report": "https://forever.warcraftlogs.com/reports/BhvYRxTMCr1F2tqW?fight=12&view=replay"
+    },
+    {
+      "zone": "Zul'Farrak",
+      "instanceId": 209,
+      "replayImage": 209000,
+      "report": "https://forever.warcraftlogs.com/reports/1mQ48waXvTcnr7Ad?fight=1&view=replay"
+    },
+    {
+      "zone": "Maraudon",
+      "instanceId": 349,
+      "replayImage": 349000,
+      "report": "https://forever.warcraftlogs.com/reports/1qXyn48f2HhJAF6d?fight=3&view=replay"
+    },
+    {
+      "zone": "Alcaz Prison",
+      "instanceId": 2994,
+      "replayImage": 2994000,
+      "report": "https://forever.warcraftlogs.com/reports/GbqLVnZ6BmAxYf1k?fight=1&view=replay"
+    },
+    {
+      "zone": "Sunken Temple",
+      "instanceId": 109,
+      "replayImage": 109000,
+      "report": "https://forever.warcraftlogs.com/reports/3rRfNJt4L62xpVkM?fight=1&view=replay"
+    },
+    {
+      "zone": "Blackrock Depths",
+      "instanceId": 230,
+      "replayImage": 230000,
+      "report": "https://forever.warcraftlogs.com/reports/w9JfXK1arDApmMWC?fight=1&view=replay"
+    },
+    {
+      "zone": "Lower Blackrock Spire",
+      "instanceId": 229,
+      "replayImage": 229000,
+      "report": "https://forever.warcraftlogs.com/reports/L4VmkTXgQzAHBPjc?fight=6&view=replay"
+    },
+    {
+      "zone": "Upper Blackrock Spire",
+      "instanceId": 229,
+      "replayImage": 229001,
+      "report": "https://forever.warcraftlogs.com/reports/f9tACrg4vjV7QPRG?fight=7&view=replay"
+    },
+    {
+      "zone": "Dire Maul - East",
+      "instanceId": 429,
+      "replayImage": 429002,
+      "report": "https://forever.warcraftlogs.com/reports/BDJj1TdXtrnPR6zy?fight=1&view=replay"
+    },
+    {
+      "zone": "Dire Maul - West",
+      "instanceId": 429,
+      "replayImage": 429001,
+      "report": "https://forever.warcraftlogs.com/reports/7gbnaMj1Z4pkmt3r?fight=1&view=replay"
+    },
+    {
+      "zone": "Dire Maul - North",
+      "instanceId": 429,
+      "replayImage": 429000,
+      "report": "https://forever.warcraftlogs.com/reports/YfdcpCky4QF97VPn?fight=5&view=replay"
+    },
+    {
+      "zone": "Blackmaw Hold",
+      "instanceId": 2974,
+      "replayImage": 2974000,
+      "report": "https://forever.warcraftlogs.com/reports/xW7VTFaz3nR2jqfb?fight=5&view=replay"
+    },
+    {
+      "zone": "The Shaper's Terrace",
+      "instanceId": 3001,
+      "replayImage": 3001000,
+      "report": "https://forever.warcraftlogs.com/reports/xW7VTFaz3nR2jqfb?fight=1&view=replay"
+    },
+    {
+      "zone": "Scholomance",
+      "instanceId": 289,
+      "replayImage": 289000,
+      "report": "https://forever.warcraftlogs.com/reports/L4VmkTXgQzAHBPjc?fight=2&view=replay"
+    },
+    {
+      "zone": "Stratholme",
+      "instanceId": 329,
+      "replayImage": 329000,
+      "report": "https://forever.warcraftlogs.com/reports/L4VmkTXgQzAHBPjc?fight=1&view=replay"
+    }
+  ]
+}

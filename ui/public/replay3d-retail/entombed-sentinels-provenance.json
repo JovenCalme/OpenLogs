@@ -1,0 +1,49 @@
+{
+  "encounterId": 3445,
+  "mapId": 3004,
+  "uiMapId": 2608,
+  "source": {
+    "product": "retail",
+    "locale": "zhCN",
+    "clientBuild": "12.1.7.71319",
+    "combatLogBuild": "12.1.5",
+    "journalEncounterId": 2874,
+    "uiMapArtId": 2104,
+    "uiMapArtPixels": [1002, 668],
+    "uiMapAssignmentId": 69564,
+    "uiMapWorldBounds": { "minNorth": 265, "maxNorth": 885, "minWest": -802.5, "maxWest": 127.5 },
+    "wdtFileDataId": 7296601,
+    "adtWmoPlacement": {
+      "id": 65937803,
+      "position": [17066.666015625, 500, 17066.666015625],
+      "rotation": [0, 0, 0],
+      "scale": 1024
+    },
+    "wmoFileDataId": 7287227,
+    "wmoAreaGroupId": 79326,
+    "wmoGroups": [77, 78, 79, 80],
+    "wmoGroupFileDataIds": [7736575, 7736576, 7736577, 7736578],
+    "bakedTextureFileDataIds": [5688801, 5873321, 5911645, 6051504, 6078685, 6156479, 6214299, 7316478, 7391216, 7391218, 7391224, 7644297, 7949620, 8017074]
+  },
+  "assets": {
+    "mesh": "entombed-sentinels.json",
+    "texture": "entombed-sentinels.webp",
+    "texturePixels": [2048, 2048],
+    "vertices": 8353,
+    "triangles": 13629,
+    "walkableTriangles": 6452,
+    "worldBounds": { "minEast": 280, "maxEast": 451, "minNorth": 627, "maxNorth": 792 },
+    "coordinateSystem": "X east equals negative combat-log Y, Y north equals combat-log X, Z is local WMO height plus 42.2 yards. Apply no additional scene offset.",
+    "textureMethod": "Native WMO vertex UVs and local CASC BLP diffuse textures, sampled into one 2048-pixel top-down albedo. Competitive materials use their first diffuse layer, as in wow.export OBJ. The export clips the roof and tall walls, removes editor/collision materials, and omits client lighting.",
+    "meshMethod": "The six candidate room WMO groups came from Retail UiMapAssignment and WMOAreaTable. The combat room matches VenomWing01 and its three split subgroups. Keep upward walkable faces and nearby low walls. The included floorIndices references the walkable subset."
+  },
+  "validation": {
+    "log": "WoWCombatLog-103126_131407.txt, fourth attempt, final kill",
+    "sourceEncounterStartLine": 594571,
+    "playerPositionSamples": 83288,
+    "playerPositionSamplesIntersectingWalkableGeometry": 83200,
+    "bossPositionSamples": 52304,
+    "bossPositionSamplesIntersectingWalkableGeometry": 52304,
+    "method": "Cast vertical rays at the observed combat coordinates rounded to 0.1 yard, using the packed walkable triangles and weighting identical points by occurrence. Heights are inferred from the geometry because combat logs expose only ground-plane coordinates."
+  }
+}

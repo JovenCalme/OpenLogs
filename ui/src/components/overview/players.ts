@@ -1,6 +1,7 @@
 import type { PlayerRef, QuickOverview, Role } from '../../api/types';
 import { formatEventTime } from '../../i18n/format';
 import { type MessageKey, t } from '../../i18n/i18n';
+import { localizedSpellLabel } from '../../spellLocalization';
 
 export const ROLE_ORDER: (Role | null)[] = ['tank', 'healer', 'damage', null];
 
@@ -8,13 +9,16 @@ export function classColor(token: string | null): string {
   return token ? `var(--class-${token.toLowerCase()})` : 'var(--text)';
 }
 
+export function gameClassColor(token: string | null, fallback: string): string {
+  return token ? `var(--wow-class-${token.toLowerCase()}, ${fallback})` : fallback;
+}
+
 export function playerIndex(overview: QuickOverview): Map<number, PlayerRef> {
   return new Map(overview.players.map((player) => [player.actorId, player]));
 }
 
 export function spellName(source: Pick<QuickOverview, 'spells'>, spellId: number): string {
-  if (spellId === 0) return t('overview.melee');
-  return source.spells[String(spellId)]?.name ?? t('overview.unknownSpell', { id: spellId });
+  return localizedSpellLabel(spellId, source.spells[spellId]?.name);
 }
 
 export function roleTitleKey(role: Role | null): MessageKey {

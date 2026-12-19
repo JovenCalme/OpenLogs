@@ -1,3 +1,5 @@
+import type { WclRef } from './wcl';
+
 /** Mirrors the DTOs of `crates/openlogs-service` (serde camelCase). Times are zone-less log wall-clock values sent as Unix ms. */
 /** `ended`: a combat pull that went quiet without a kill or a wipe. */
 export type Outcome = 'kill' | 'wipe' | 'incomplete' | 'ended';
@@ -9,11 +11,13 @@ export interface BossProgress {
   total: number;
 }
 
-/** The game a log comes from (mirrors `GameDto`). */
-/** The games with game data of their own; every other game reads retail's. */
-export type DataGame = 'retail' | 'forever';
+/** The game data namespace, independent of the combat log's format version. */
+export type DataGame = 'retail' | 'forever' | 'titan' | 'pandaria';
 
-export type Game = { kind: 'retail' } | { kind: 'classicEra' } | { kind: 'forever' } | { kind: 'other'; projectId: number };
+/** The game a log comes from (mirrors `GameDto`). */
+export type Game = { kind: DataGame | 'classicEra' } | { kind: 'other'; projectId: number };
+
+export type LogDirectoryGame = DataGame;
 
 /** A completed key against its time limits (mirrors `TimerDto`). */
 export type KeyTimer = { kind: 'inTime'; upgrades: number } | { kind: 'overTime' };
@@ -23,6 +27,9 @@ export interface RunInfo {
   /** Set for a Mythic+ run. */
   key: KeyInfo | null;
   instanceId: number;
+  /** The official group finder size, separate from the players observed in the log. */
+  groupSize?: number;
+  blackrockSpireWing?: 'upper' | 'lower';
   /** Bosses with a killed boss pull in the run, each counted once. */
   killedBosses: number;
   /** The log is still being written inside the run, so the row changes as it grows. */
@@ -51,6 +58,12 @@ export interface CombatInfo {
   enemyCount: number;
 }
 
+export interface ForeverRaidInfo {
+  kind: 'barrowDeeps' | 'hyjalSummit' | 'onyxiasLair';
+  groupSize: number;
+  encounterCount: number;
+}
+
 /** A boss pull, a combat pull when `combat` is set, or a whole run when `run` is set; all open by `index`. */
 export interface FightRow {
   index: number;
@@ -70,10 +83,11 @@ export interface FightRow {
   /** Log index of the run this boss or combat pull belongs to. */
   runIndex: number | null;
   combat: CombatInfo | null;
+  raid?: ForeverRaidInfo;
 }
 
 export interface LogView {
-  /** Identifies the log across sessions: its file name. */
+  /** Identifies the log across sessions. */
   id: string;
   fileName: string;
   sizeBytes: number;
@@ -100,14 +114,17 @@ export interface RecentLog {
   sizeBytes: number;
   zone: string | null;
   startUnixMs: number | null;
-  pullCount: number;
+  /** Null until a file found in a configured directory is opened. */
+  pullCount: number | null;
   openedAtUnixMs: number;
+  game?: Game | null;
   /** False when the browser cannot open the log again without the user choosing its file. */
   exists: boolean;
+  online?: WclRef;
 }
 
 export type ConsumableKind = 'combat_potion' | 'health_potion' | 'healthstone' | 'mana_potion';
-export type CooldownCategory = 'offensive' | 'raid_defensive' | 'bloodlust';
+export type CooldownCategory = 'offensive' | 'raid_defensive' | 'personal_defensive' | 'bloodlust';
 
 export interface Kpis {
   players: number;
@@ -133,6 +150,7 @@ export interface Phase {
 }
 
 export interface TimelineMarkers {
+  firstHit?: { t: number; player: number; targetName: string; spellId: number; pet: boolean } | null;
   deaths: { t: number; player: number }[];
   bloodlust: { t: number; player: number; spellId: number }[];
   bossCasts: { t: number; spellId: number }[];
@@ -186,7 +204,7 @@ export type ContextState = 'used' | 'on_cooldown' | 'available' | 'never_used';
 
 export interface ContextEntry {
   item: ContextItem;
-  /** The stone or potion used, else the item's representative spell; the defensive's spell. */
+  /** Observed spell or representative. Zero means no specific item, including shared cooldowns. */
   spellId: number;
   state: ContextState;
   /** Time of the use for `used` and `on_cooldown`. */
@@ -204,8 +222,14 @@ export interface DeathEntry {
   healingTaken5s: number;
   hpBeforePct: number | null;
   resurrectedAt: number | null;
+  deadUntil?: number | null;
   context: ContextEntry[];
 }
+
+export type DeathSignal = Pick<DeathEntry, 'player' | 't' | 'resurrectedAt' | 'deadUntil'> & {
+  killingBlow: Pick<Hit, 'spellId' | 'environmental'> | null;
+  damageLast5s: Pick<DeathEntry['damageLast5s'][number], 'spellId' | 'environmental'>[];
+};
 
 export interface ConsumableEntry {
   player: number;
@@ -223,12 +247,35 @@ export interface CooldownEntry {
 }
 
 /** Mirrors `crates/openlogs-service/src/overview_dto.rs`. */
+export interface PreparationSnapshot {
+  priorFlask?: number;
+  priorTimedBuffs?: number[];
+  player: number;
+  atMs: number | null;
+  auraIds: number[] | null;
+  weapons: { slot: 'mainHand' | 'offHand'; itemId: number; temporaryEnchantId: number }[] | null;
+  intervals: { spellId: number; startMs: number; endMs: number }[];
+}
+
+export interface PreparationPull {
+  durationMs: number;
+  players: PreparationSnapshot[];
+}
+
 export interface QuickOverview {
+  preparation?: PreparationPull[];
   kpis: Kpis;
   timeline: OverviewTimeline;
   players: PlayerRef[];
   /** Spell names by ID (JSON object keys are strings). */
   spells: Record<string, { name: string }>;
+  bossSpellIds?: number[];
+  encounterSpellSources?: {
+    encounterId: number;
+    npcId: number;
+    name: string;
+    spellIds: number[];
+  }[];
   deaths: DeathEntry[];
   consumables: ConsumableEntry[];
   cooldowns: CooldownEntry[];
@@ -276,6 +323,7 @@ export interface PullSet {
   fights: number[];
 }
 export type SetCommand =
+  | { command: 'raid_overview'; args: Record<string, never> }
   | { command: 'quick_overview'; args: { filter: ReportFilter | null } }
   | { command: 'damage_done_report' | 'healing_report' | 'damage_taken_report'; args: { filter: ReportFilter } }
   | { command: 'deaths_report'; args: { filter: ReportFilter; scope: Scope } }
@@ -293,10 +341,40 @@ export interface SetPull {
   pullDurationMs: number;
   bossHpStepMs: number;
   bossHp: (number | null)[];
+  deathSignals?: DeathSignal[];
 }
 export interface SetOverview {
   overview: QuickOverview;
   pulls: SetPull[];
+}
+
+export interface RaidLogPull {
+  fightIndex: number;
+  durationMs: number;
+  playerCount: number;
+  deathCount: number;
+  damageDone?: number;
+  healingDone?: number;
+  deaths: DeathSignal[];
+  firstDeath: DeathEntry | null;
+  firstDeathEvents?: RecapEvent[];
+  bursts?: RaidLogBurst[];
+}
+
+export interface RaidLogBurst {
+  spellId: number;
+  sourceName: string | null;
+  startMs: number;
+  endMs: number;
+  damage: number;
+  playerCount: number;
+  followingDeaths: number;
+  directDeaths: number;
+}
+
+export interface RaidLogOverview extends Pick<QuickOverview, 'spells'> {
+  pulls: RaidLogPull[];
+  members: { player: PlayerRef; deaths: number; damageDone?: number; healingDone?: number }[];
 }
 
 export interface SetDeathsPull {
@@ -530,6 +608,7 @@ export interface PlayerDamage {
 
 export interface DamageReport extends ReportBase {
   players: PlayerDamage[];
+  raidVehicleDamage?: number;
   /** The raid's largest enemy groups in the range, largest first: the bars' colours. */
   colorGroups: string[];
 }
@@ -747,6 +826,49 @@ export interface UnitLife {
   firstHit: number;
   lastHit: number;
   death: number | null;
+  firstFocusedHit?: number | null;
+  focusByPlayer?: { player: number; firstFocusedHit: number }[];
+}
+
+export interface RaidBurst {
+  spellId: number;
+  sourceName: string | null;
+  startMs: number;
+  endMs: number;
+  damage: number;
+  absorbed: number;
+  hits: number;
+  players: number[];
+  deaths: number[];
+  healthSamples: number;
+  averageDamagePct: number | null;
+  maxDamagePct: number | null;
+}
+
+export interface RaidBurstsReport extends Pick<QuickOverview, 'spells'> {
+  windowMs: number;
+  deathWindowMs: number;
+  minPlayers: number;
+  totalBursts: number;
+  bursts: RaidBurst[];
+  roster: PlayerRef[];
+}
+
+export interface RaidBuffEvidence {
+  durationMs: number;
+  players: {
+    actor: number;
+    name: string;
+    classId: number | null;
+    role: string;
+    /** Damage school bit masks, as logged. */
+    damage: { school: number; amount: number }[];
+    alive: [number, number][];
+    subgroup?: number | null;
+  }[];
+  bosses: { actor: number; name: string; active: [number, number][]; damageTaken: number }[];
+  auras: { spellId: number; target: number; source: number; startMs: number; endMs: number; stacks?: { t: number; count: number }[]; estimated?: boolean }[];
+  casts: { spellId: number; source: number }[];
 }
 
 export interface TargetDetail {
@@ -1226,6 +1348,10 @@ export type ReplayUnitKind = 'player' | 'pet' | 'boss' | 'add';
 
 export interface ReplayUnit {
   actor: number;
+  /** Template ID from a Creature, Vehicle or Pet GUID, when present. */
+  npcId?: number;
+  /** Chassis of a separately logged, mounted vehicle accessory. */
+  vehicleParent?: number;
   name: string;
   kind: ReplayUnitKind;
   specId: number | null;
@@ -1294,7 +1420,33 @@ export interface ReplayCast {
   startMs: number;
   /** Equals `startMs` for an instant cast. */
   endMs: number;
+  /** Timestamp of the logged cast success when a channel continues beyond it. */
+  launchMs?: number;
   outcome: ReplayCastOutcome;
+  school?: number;
+}
+
+export interface ReplayWeaponHit {
+  t: number;
+  source: number;
+  target: number;
+  ranged: boolean;
+  missed: boolean;
+}
+
+export interface ReplaySpellImpactTrack {
+  source: number;
+  spellId: number;
+  school: number;
+  periodic: boolean;
+  helpful: boolean;
+  t: number[];
+  target: number[];
+}
+
+export interface ReplaySwingTrack {
+  actor: number;
+  t: number[];
 }
 
 export interface ReplayStackChange {
@@ -1330,6 +1482,7 @@ export interface ReplayRaidMarker {
 
 export interface ReplayWorldMarker {
   marker: number;
+  uiMapId?: number | null;
   x: number;
   y: number;
   startMs: number;
@@ -1348,7 +1501,12 @@ export type EffectKind = 'beneficial' | 'harmful';
 export type EffectCategory = 'raid_cd' | 'heal' | 'boss_mechanic';
 
 /** A logged ground position, or the unit the effect moves with. */
-export type EffectAnchor = { type: 'ground'; x: number; y: number } | { type: 'unit'; actor: number };
+export type EffectAnchor = { type: 'ground'; x: number; y: number; uiMapId?: number } | { type: 'unit'; actor: number };
+export type EffectShape =
+  | { type: 'circle' }
+  | { type: 'cone'; angleDeg: number }
+  | { type: 'line'; widthYd: number }
+  | { type: 'annulus'; innerRadiusYd: number };
 
 export interface AffectedSpan {
   actor: number;
@@ -1360,12 +1518,21 @@ export interface EffectInstance {
   name: string;
   spellId: number;
   caster: number;
+  target?: number | null;
   /** `null`: the log places it nowhere; it is only listed. */
   anchor: EffectAnchor | null;
   radiusYd: number;
+  hitSpellIds?: number[];
+  shape?: EffectShape;
+  /** Radians in log coordinates. Null for a directional footprint with no logged heading. */
+  facing?: number | null;
+  /** Read the caster's timestamped heading during the telegraph. */
+  tracksFacing?: boolean;
+  /** True when the effect's terminating cast or impact was seen in the log. */
+  endsWithImpact?: boolean;
   startMs: number;
   endMs: number;
-  /** The anchor is the centre of the first recipients, not a logged position. */
+  /** The anchor or footprint dimensions are estimated. */
   estimated: boolean;
   kind: EffectKind;
   category: EffectCategory;
@@ -1377,6 +1544,9 @@ export interface EffectInstance {
 
 export interface ReplayData {
   encounterId: number;
+  difficulty?: number;
+  /** Instance Map ID. Each track's `map` column has the separate UI floor ID. */
+  instanceId?: number;
   advancedLogging: boolean;
   durationMs: number;
   roster: PlayerRef[];
@@ -1387,6 +1557,10 @@ export interface ReplayData {
   power: ReplayPowerTrack[];
   targets: ReplayTargetTrack[];
   casts: ReplayCast[];
+  /** Auto-attack times for positioned units. Older replay bundles can omit them. */
+  swings?: ReplaySwingTrack[];
+  weaponHits?: ReplayWeaponHit[];
+  spellImpacts?: ReplaySpellImpactTrack[];
   auras: ReplayAura[];
   raidMarkers: ReplayRaidMarker[];
   worldMarkers: ReplayWorldMarker[];
@@ -1426,6 +1600,8 @@ export interface MeterData {
 
 export interface MapArtEntry {
   zone: number;
+  /** Original floor art assembled from the active client's CASC tiles. */
+  localImage?: string;
   /** `null` when the map has no floor number. */
   floor: number | null;
   raid: boolean;
@@ -1501,6 +1677,8 @@ export interface GearItem {
   itemLevel: number;
   /** The permanent, temporary and third enchant as logged; 0 for none. */
   enchantIds: [number, number, number];
+  /** Item bonus IDs in their logged order. */
+  bonusIds?: number[];
   gems: GearGem[];
 }
 
@@ -1511,7 +1689,7 @@ export interface TalentPick {
 }
 
 export interface Setup {
-  game: DataGame;
+  game: 'retail' | 'forever';
   /** Retail: the spec ID; Forever: the class ID; the key into the talent layouts. */
   layoutKey: number | null;
   snapshot: SetupSnapshot;

@@ -219,6 +219,9 @@ impl OpenCombat {
                 talent_set: None,
                 snapshot: None,
                 bear_form: false,
+                forever_flask: None,
+                forever_timed_buffs: Vec::new(),
+                forever_raid_buffs: Vec::new(),
             });
         }
     }

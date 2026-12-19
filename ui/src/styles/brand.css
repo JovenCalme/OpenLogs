@@ -1,3 +1,55 @@
+.brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-width: 0;
+}
+.edition-credit {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  max-width: 100%;
+}
+.edition-signature {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+.edition-tagline {
+  color: var(--muted);
+  font-size: clamp(11px, 3.3vw, 13px);
+  line-height: 1.25;
+}
+.edition-author {
+  color: var(--kill-text);
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.edition-name {
+  display: flex;
+  align-items: center;
+  gap: 0.28em;
+  padding-inline: clamp(7px, 1.4vw, 12px);
+  border: 1px solid var(--accent-tint-line);
+  border-radius: 6px;
+  background: var(--accent-tint-soft);
+  color: var(--accent);
+  font-size: clamp(20px, 6vw, 30px);
+  font-weight: 750;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.edition-version {
+  font-size: 0.75em;
+  font-variant-numeric: tabular-nums;
+}
+
 /* The wordmark: Fraunces with the beaver and the log mark as its two "o". */
 .wordmark {
   display: inline-block;

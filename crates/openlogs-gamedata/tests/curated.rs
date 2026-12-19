@@ -5,8 +5,8 @@ use openlogs_gamedata::{
     ARENA_FRAMES_DIR, ArenaFrame, BOSS_EFFECTS_DIR, CONSUMABLES_FILE, ConsumableKind,
     CooldownCategory, Curated, ENEMY_DEBUFFS_FILE, EffectAnchor, EffectCategory, EffectDuration,
     EffectKind, EffectTrigger, EnemyDebuffKind, LOCKOUT_DEBUFFS_FILE, MAJOR_CDS_FILE, PHASES_DIR,
-    PROCS_FILE, PhaseTrigger, PlayerCooldownKind, RAID_EFFECTS_FILE, RAID_FRAME_AURAS_FILE, class,
-    spec,
+    PROCS_FILE, PhaseTrigger, PlayerCooldownKind, RAID_EFFECTS_FILE, RAID_FRAME_AURAS_FILE,
+    ReplayEffectGame, class, spec,
 };
 
 fn boss_effects_json(encounter_id: u32, name: &str) -> String {
@@ -17,6 +17,39 @@ fn boss_effects_json(encounter_id: u32, name: &str) -> String {
                "evidence": {{ "aura_ids": [], "hit_ids": [8] }},
                "kind": "harmful", "category": "boss_mechanic" }} ] }}"#
     )
+}
+
+#[test]
+fn forever_potions_distinguish_rage_from_mana_and_exclude_crafting() {
+    let curated = Curated::bundled();
+    let potions = &curated.forever_consumables;
+    for id in [6612, 6613, 17528, 1251948] {
+        assert_eq!(potions.entry(id).unwrap().kind, ConsumableKind::CombatPotion);
+    }
+    for id in [437, 11903, 17531, 1312702] {
+        assert_eq!(potions.entry(id).unwrap().kind, ConsumableKind::ManaPotion);
+    }
+    for id in [439, 441, 17534, 1312698] {
+        assert_eq!(potions.entry(id).unwrap().kind, ConsumableKind::HealthPotion);
+    }
+    for id in [7934, 1244431, 1244433, 1245250] {
+        assert!(potions.entry(id).is_none());
+    }
+}
+
+#[test]
+fn forever_uses_the_item_cooldown_category_for_oil_and_demon_slaying() {
+    let curated = Curated::bundled();
+    let potions = &curated.forever_consumables;
+    let oil = potions.entry(11350).unwrap();
+    assert_eq!(oil.kind, ConsumableKind::CombatPotion);
+    assert_eq!(oil.shares_potion_cooldown, Some(false));
+    assert_eq!(oil.cooldown_s, Some(3));
+    for id in [11406, 1252559, 1252554, 1251940, 17528, 17531] {
+        let potion = potions.entry(id).unwrap();
+        assert!(potion.shares_potion_cooldown.unwrap_or(potions.shared_potion_cooldown));
+        assert_eq!(potion.cooldown_s.unwrap_or(potions.potion_cooldown_s), 120);
+    }
 }
 
 #[test]
@@ -296,7 +329,7 @@ fn effect_catalog_loads_with_defaults() {
               "evidence": { "aura_ids": [4], "hit_ids": [] },
               "kind": "beneficial", "category": "raid_cd" },
             { "spell_ids": [5], "name": "Burst", "trigger": "aura_applied", "anchor": "follows_target",
-              "radius_yd": 3.5, "duration": { "type": "until_aura_end", "after_ms": 2500 },
+              "radius_yd": 3.5, "duration": { "type": "until_aura_end", "after_ms": 2500, "max_ms": 8000 },
               "evidence": { "aura_ids": [], "hit_ids": [6] },
               "kind": "harmful", "category": "boss_mechanic" } ] }"#,
     )
@@ -316,11 +349,17 @@ fn effect_catalog_loads_with_defaults() {
     assert_eq!(totem.evidence.tick_window_ms, 1000);
     assert_eq!(
         mastery.duration,
-        EffectDuration::UntilAuraEnd { after_ms: 0 }
+        EffectDuration::UntilAuraEnd {
+            after_ms: 0,
+            max_ms: None,
+        }
     );
     assert_eq!(
         burst.duration,
-        EffectDuration::UntilAuraEnd { after_ms: 2500 }
+        EffectDuration::UntilAuraEnd {
+            after_ms: 2500,
+            max_ms: Some(8000),
+        }
     );
 }
 
@@ -343,6 +382,7 @@ fn an_invalid_boss_effects_file_warns_and_is_ignored() {
     let names: Vec<_> = curated
         .boss_effects
         .iter()
+        .filter(|boss| boss.encounter_id == 3455)
         .flat_map(|boss| boss.effects.iter().map(|e| e.name.as_str()))
         .collect();
     assert_eq!(names, ["Froth"]);
@@ -369,10 +409,34 @@ fn effects_for_combines_raid_and_encounter_effects() {
 }
 
 #[test]
+fn replay_effects_keep_client_and_difficulty_namespaces_separate() {
+    let curated = Curated::bundled();
+    let has = |game, encounter, difficulty, spell| {
+        curated
+            .replay_effects(game, encounter, difficulty)
+            .any(|effect| effect.spell_ids.contains(&spell))
+    };
+    assert!(has(ReplayEffectGame::Pandaria, 1623, 5, 144969));
+    assert!(!has(ReplayEffectGame::Pandaria, 1623, 6, 144969));
+    assert!(!has(ReplayEffectGame::Titan, 1623, 5, 144969));
+    assert!(has(ReplayEffectGame::Titan, 746, 244, 64021));
+    assert!(!has(ReplayEffectGame::Retail, 746, 244, 64021));
+    assert!(has(ReplayEffectGame::Forever, 3487, 0, 1295651));
+    assert!(!has(ReplayEffectGame::Retail, 3487, 0, 1295651));
+    assert!(!has(ReplayEffectGame::Pandaria, 1623, 5, 98008));
+    assert!(has(ReplayEffectGame::Retail, 1623, 5, 98008));
+}
+
+#[test]
 fn bundled_boss_effects_load_for_their_encounter() {
     let curated = Curated::bundled();
     let boss: Vec<_> = curated
-        .effects_for(3455)
+        .boss_effects
+        .iter()
+        .find(|boss| boss.encounter_id == 3455)
+        .unwrap()
+        .effects
+        .iter()
         .filter(|e| e.category == EffectCategory::BossMechanic)
         .map(|e| (e.name.as_str(), e.kind, e.radius_yd))
         .collect();
@@ -495,4 +559,55 @@ fn an_arena_frame_without_a_positive_size_warns_and_is_ignored() {
         "{:?}",
         curated.warnings
     );
+}
+
+#[test]
+fn forever_major_cooldowns_cover_the_nine_classes_without_duplicate_casts() {
+    let curated = Curated::bundled();
+    let mut ids = std::collections::HashSet::new();
+    let mut classes = std::collections::BTreeSet::new();
+    for entry in &curated.forever_cooldowns.cooldowns {
+        assert!(
+            entry.spell_id > 0 && ids.insert(entry.spell_id),
+            "{}",
+            entry.name
+        );
+        assert!(!entry.name.is_empty());
+        classes.insert(entry.class_id);
+    }
+    for id in [1, 2, 3, 4, 5, 7, 8, 9, 11] {
+        assert!(classes.contains(&id), "missing class {id}");
+    }
+}
+
+#[test]
+fn titan_major_cooldowns_cover_all_ten_classes_and_allow_unknown_specs() {
+    let curated = Curated::bundled();
+    let list = &curated.titan_cooldowns;
+    let mut ids = std::collections::HashSet::new();
+    let mut classes = std::collections::BTreeSet::new();
+    for cd in &list.cooldowns {
+        assert!(cd.spell_id > 0 && ids.insert(cd.spell_id), "{}", cd.name);
+        assert_eq!(list.cooldown(cd.spell_id, Some(0)), Some(cd));
+        classes.insert(cd.class_id);
+    }
+    for class in [1, 2, 3, 4, 5, 6, 7, 8, 9, 11] {
+        assert!(classes.contains(&class), "missing class {class}");
+    }
+}
+
+#[test]
+fn pandaria_major_cooldowns_cover_all_eleven_classes_and_allow_unknown_specs() {
+    let curated = Curated::bundled();
+    let list = &curated.pandaria_cooldowns;
+    let mut ids = std::collections::HashSet::new();
+    let mut classes = std::collections::BTreeSet::new();
+    for cd in &list.cooldowns {
+        assert!(cd.spell_id > 0 && ids.insert(cd.spell_id), "{}", cd.name);
+        assert_eq!(list.cooldown(cd.spell_id, Some(0)), Some(cd));
+        classes.insert(cd.class_id);
+    }
+    for class in 1..=11 {
+        assert!(classes.contains(&class), "missing class {class}");
+    }
 }

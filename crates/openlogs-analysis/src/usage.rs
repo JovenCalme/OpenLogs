@@ -1,8 +1,12 @@
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
-use openlogs_gamedata::{ConsumableKind, CooldownCategory, Curated};
+use openlogs_gamedata::{
+    ConsumableEvent, ConsumableKind, ConsumableList, CooldownCategory, Curated,
+};
+use openlogs_index::GameFlavor;
+use openlogs_parser::AuraAction;
 
-use crate::actors::ActorId;
+use crate::actors::{ActorId, ActorKind};
 use crate::deaths::Death;
 use crate::fight::{EventKind, Fight, SpellId};
 
@@ -90,11 +94,37 @@ fn spec_of(fight: &Fight, player: ActorId) -> Option<u32> {
 }
 
 pub fn consumable_uses(fight: &Fight, curated: &Curated) -> Vec<ConsumableUse> {
-    player_casts(fight)
-        .filter_map(|(t, player, spell)| {
-            let kind = curated.consumable_kind(spell, spell_name(fight, spell))?;
+    let Some(list) = consumables_for(fight, curated) else {
+        return Vec::new();
+    };
+    let mut logged = HashSet::new();
+    fight
+        .events
+        .iter()
+        .filter_map(|event| {
+            let source = event.source;
+            let signal = match event.kind {
+                EventKind::CastSuccess => ConsumableEvent::Cast,
+                EventKind::Heal(heal) if !heal.periodic && source == event.target => {
+                    ConsumableEvent::Heal
+                }
+                EventKind::Energize(_) if source == event.target => ConsumableEvent::Energize,
+                EventKind::Aura {
+                    action: AuraAction::Applied,
+                    ..
+                } if source == event.target => ConsumableEvent::Aura,
+                _ => return None,
+            };
+            if fight.actors.get(source).kind != ActorKind::Player {
+                return None;
+            }
+            let (t, spell) = (event.t, event.spell);
+            let kind = consumable_kind(fight, curated, list, spell, signal)?;
+            if !logged.insert((t, source, spell)) {
+                return None;
+            }
             Some(ConsumableUse {
-                player,
+                player: source,
                 t,
                 spell,
                 kind,
@@ -103,11 +133,112 @@ pub fn consumable_uses(fight: &Fight, curated: &Curated) -> Vec<ConsumableUse> {
         .collect()
 }
 
+pub(crate) fn consumable_kind(
+    fight: &Fight,
+    curated: &Curated,
+    list: &ConsumableList,
+    spell: SpellId,
+    signal: ConsumableEvent,
+) -> Option<ConsumableKind> {
+    let kind = list.kind(spell, spell_name(fight, spell), signal)?;
+    // Older retail name patterns can describe an Infinite Realm item too. An
+    // explicit retail entry may still identify an ID used in both clients.
+    if matches!(fight.flavor, None | Some(GameFlavor::Retail))
+        && list.entry(spell).is_none()
+        && curated.forever_consumables.entry(spell).is_some()
+    {
+        return None;
+    }
+    Some(kind)
+}
+
+/// The consumable table of the log's client, without borrowing another client's IDs.
+pub fn consumables_for<'a>(fight: &Fight, curated: &'a Curated) -> Option<&'a ConsumableList> {
+    match fight.flavor {
+        None | Some(GameFlavor::Retail) => Some(&curated.consumables),
+        Some(GameFlavor::Forever) => Some(&curated.forever_consumables),
+        _ => None,
+    }
+}
+
+fn consumable_cooldown(list: &ConsumableList, used: &ConsumableUse) -> i32 {
+    let seconds = list
+        .entry(used.spell)
+        .and_then(|entry| entry.cooldown_s)
+        .unwrap_or(if used.kind == ConsumableKind::Healthstone {
+            list.healthstone_cooldown_s
+        } else {
+            list.potion_cooldown_s
+        });
+    i32::try_from(seconds.saturating_mul(1_000)).unwrap_or(i32::MAX)
+}
+
+/// The live shared potion cooldown, when it was caused by a different kind of potion.
+pub(crate) fn shared_potion_block(
+    list: &ConsumableList,
+    death: &Death,
+    uses: &[ConsumableUse],
+    kind: ConsumableKind,
+) -> Option<i32> {
+    uses.iter()
+        .filter(|used| {
+            used.player == death.player
+                && used.kind != ConsumableKind::Healthstone
+                && used.t <= death.t
+                && list
+                    .entry(used.spell)
+                    .and_then(|item| item.shares_potion_cooldown)
+                    .unwrap_or(list.shared_potion_cooldown)
+                && death.t - used.t < consumable_cooldown(list, used)
+        })
+        .max_by_key(|used| used.t)
+        .filter(|used| used.kind != kind)
+        .map(|used| used.t)
+}
+
+pub(crate) fn major_cooldowns<'a>(
+    fight: &Fight,
+    curated: &'a Curated,
+) -> &'a openlogs_gamedata::CooldownList {
+    match fight.flavor {
+        Some(GameFlavor::Forever) => &curated.forever_cooldowns,
+        Some(GameFlavor::Titan) => &curated.titan_cooldowns,
+        Some(GameFlavor::Pandaria) => &curated.pandaria_cooldowns,
+        _ => &curated.cooldowns,
+    }
+}
+
+/// Buffs can differ from the cast ID. Never reinterpret a known retail-only
+/// cast by its shared English name (e.g. Arcane Surge) on other clients.
+pub(crate) fn major_buff<'a>(
+    fight: &Fight,
+    curated: &'a Curated,
+    spell: SpellId,
+    spec: Option<u32>,
+) -> Option<&'a openlogs_gamedata::CooldownSpell> {
+    let list = major_cooldowns(fight, curated);
+    list.cooldown(spell, spec).or_else(|| {
+        if matches!(
+            fight.flavor,
+            Some(GameFlavor::Forever | GameFlavor::Titan | GameFlavor::Pandaria)
+        ) && curated
+            .cooldowns
+            .cooldowns
+            .iter()
+            .any(|cd| cd.spell_id == spell)
+        {
+            return None;
+        }
+        list.cooldown_named(&fight.spells.get(&spell)?.name, spec)
+    })
+}
+
 pub fn cooldown_uses(fight: &Fight, curated: &Curated) -> Vec<CooldownUse> {
+    let list = major_cooldowns(fight, curated);
     let mut last: HashMap<(ActorId, &str), i32> = HashMap::new();
     let mut uses = Vec::new();
     for (t, player, spell) in player_casts(fight) {
-        let Some(entry) = curated.cooldown(spell, spec_of(fight, player)) else {
+        let Some(entry) = list.cooldown(spell, spec_of(fight, player)) else {
             continue;
         };
         let key = (player, entry.name.as_str());
@@ -164,42 +295,53 @@ pub fn death_context(
     };
     let mut context = Vec::new();
 
-    let has_warlock = fight
-        .actors
-        .players()
-        .any(|actor| actor.spec_class() == Some(WARLOCK_CLASS_ID));
-    // Stones outlast the warlock who made them: anyone using one shows the raid had them.
-    let stones_in_raid = consumables
-        .iter()
-        .any(|u| u.kind == ConsumableKind::Healthstone);
-    let last_stone = mine(Some(ConsumableKind::Healthstone)).max_by_key(|u| u.t);
-    if has_warlock || stones_in_raid {
-        let cooldown = curated.consumables.healthstone_cooldown_s as i32 * 1_000;
-        context.push(DeathContext {
-            item: ContextItem::Healthstone,
-            state: state(last_stone.map(|u| u.t), death.t, cooldown),
-            spell: last_stone.map(|u| u.spell),
-        });
-    }
+    if let Some(list) = consumables_for(fight, curated) {
+        let has_warlock = fight
+            .actors
+            .players()
+            .any(|actor| actor.class() == Some(WARLOCK_CLASS_ID));
+        // Stones outlast the warlock who made them: anyone using one shows the raid had them.
+        let stones_in_raid = consumables
+            .iter()
+            .any(|u| u.t <= death.t && u.kind == ConsumableKind::Healthstone);
+        let last_stone = mine(Some(ConsumableKind::Healthstone)).max_by_key(|u| u.t);
+        if has_warlock || stones_in_raid {
+            let cooldown = last_stone.map_or(0, |used| consumable_cooldown(list, used));
+            context.push(DeathContext {
+                item: ContextItem::Healthstone,
+                state: state(last_stone.map(|u| u.t), death.t, cooldown),
+                spell: last_stone.map(|u| u.spell),
+            });
+        }
 
-    // Each potion kind runs its own cooldown: in 12.x logs a health potion follows a combat
-    // potion within 90 s, so combat and mana potions do not block it.
-    let potion_cooldown = curated.consumables.potion_cooldown_s as i32 * 1_000;
-    let last_health_potion = mine(Some(ConsumableKind::HealthPotion)).max_by_key(|u| u.t);
-    context.push(DeathContext {
-        item: ContextItem::HealthPotion,
-        state: state(last_health_potion.map(|u| u.t), death.t, potion_cooldown),
-        spell: last_health_potion.map(|u| u.spell),
-    });
-    // The combat potion of the current window: shown while its cooldown runs.
-    if let Some(potion) = mine(Some(ConsumableKind::CombatPotion)).max_by_key(|u| u.t)
-        && death.t - potion.t < potion_cooldown
-    {
+        let last_health_potion = mine(Some(ConsumableKind::HealthPotion)).max_by_key(|u| u.t);
+        let other_block =
+            shared_potion_block(list, death, consumables, ConsumableKind::HealthPotion);
+        let health_cooldown = last_health_potion.map_or(0, |used| consumable_cooldown(list, used));
         context.push(DeathContext {
-            item: ContextItem::CombatPotion,
-            state: state(Some(potion.t), death.t, potion_cooldown),
-            spell: Some(potion.spell),
+            item: ContextItem::HealthPotion,
+            state: other_block.map_or_else(
+                || state(last_health_potion.map(|u| u.t), death.t, health_cooldown),
+                |used_at| ContextState::OnCooldown { used_at },
+            ),
+            spell: if other_block.is_none() {
+                last_health_potion.map(|u| u.spell)
+            } else {
+                None
+            },
         });
+        // The combat potion of the current window: shown while its cooldown runs.
+        if let Some(potion) = mine(Some(ConsumableKind::CombatPotion))
+            .filter(|u| death.t - u.t < consumable_cooldown(list, u))
+            .max_by_key(|u| u.t)
+            && shared_potion_block(list, death, consumables, ConsumableKind::CombatPotion).is_none()
+        {
+            context.push(DeathContext {
+                item: ContextItem::CombatPotion,
+                state: state(Some(potion.t), death.t, consumable_cooldown(list, potion)),
+                spell: Some(potion.spell),
+            });
+        }
     }
 
     if let Some(spec_id) = spec_of(fight, player) {

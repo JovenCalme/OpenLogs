@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "encounter_id": 3345,
+  "note": "Forever zhCN 1.60.1.71427 effective DB2. SpellEffect 1274599 creates area trigger 40322 at the impact point. Radius 10 yd is from damage radius 13 (SpellEffect 1274597), not the unavailable area trigger shape. Duration 40 s is from SpellMisc 816666 and SpellDuration 64. The log only records hit locations, so the circle is approximate.",
+  "effects": [
+    {
+      "spell_ids": [
+        1263733
+      ],
+      "name": "Rotting Spit",
+      "trigger": "impact",
+      "anchor": "estimated_from_affected",
+      "shape": {
+        "type": "circle"
+      },
+      "radius_yd": 10,
+      "duration": {
+        "type": "fixed",
+        "ms": 40000
+      },
+      "evidence": {
+        "aura_ids": [
+          1263738
+        ],
+        "hit_ids": [
+          1263733,
+          1263738
+        ],
+        "tick_window_ms": 1000
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic",
+      "approximate": true
+    }
+  ]
+}

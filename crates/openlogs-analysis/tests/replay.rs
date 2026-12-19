@@ -5,8 +5,10 @@ use openlogs_analysis::{
     NO_SPELL, NOBODY, Replay, ReplayCast, ReplayCastOutcome, ReplayDeath, ReplayPowerTrack,
     ReplayUnit, SpellId, StackChange, TargetTrack, Track, UnitKind, quick_overview, replay,
 };
-use openlogs_gamedata::{ArenaFrame, ChannelSpells, Curated, SpellClasses};
-use openlogs_index::MapBounds;
+use openlogs_gamedata::{
+    ArenaFrame, ChannelSpells, CooldownCategory, CooldownSpell, Curated, SpellClasses,
+};
+use openlogs_index::{GameFlavor, MapBounds};
 use support::{ARENA_MAP, FightBuilder, HOSTILE_FLAGS, MELEE, PET_FLAGS, damage, heal};
 
 const PAIN_SUPPRESSION: SpellId = 33206;
@@ -77,6 +79,119 @@ fn tracks_are_columnar_per_unit_and_sorted() {
 }
 
 #[test]
+fn spell_contacts_include_enemy_hits_and_source_less_damage_without_inventing_a_cast() {
+    let mut b = FightBuilder::new(20_000);
+    let player = b.player("Player-1", "Ilvaren", 62);
+    let boss = boss(&mut b);
+    let spell = b.spell(18435, "Flame Breath");
+    let hit = EventKind::Damage(damage(DamageVia::Spell, 500, 0));
+    let tick = EventKind::Damage(damage(DamageVia::Periodic, 100, 0));
+    b.position(0, boss, 0.0, 0.0)
+        .position(0, player, 3.0, 0.0)
+        .push(1_000, boss, player, spell, hit)
+        .push(1_000, boss, player, spell, hit)
+        .push(2_000, boss, player, spell, tick)
+        .push(3_000, NOBODY, player, spell, hit);
+
+    let replay = replay_of(&b.build());
+    assert!(replay.casts.is_empty());
+    assert_eq!(replay.spell_impacts.len(), 3);
+    for (source, time, periodic) in [
+        (NOBODY, 3_000, false),
+        (boss, 1_000, false),
+        (boss, 2_000, true),
+    ] {
+        let track = replay
+            .spell_impacts
+            .iter()
+            .find(|track| track.source == source && track.periodic == periodic)
+            .unwrap();
+        assert_eq!(track.spell, spell);
+        assert_eq!(track.t, [time]);
+        assert_eq!(track.target, [player]);
+    }
+}
+
+#[test]
+fn player_spell_contacts_keep_observed_damage_heals_and_owned_pet_hits() {
+    let mut b = FightBuilder::new(20_000);
+    let mage = b.player("Player-1", "Ilvaren", 63);
+    let priest = b.player("Player-2", "Somra", 257);
+    let absent = b.player("Player-3", "Lianra", 254);
+    let boss = boss(&mut b);
+    let pet = b.unit("Pet-0-1-1-1-1-0000000001", "Elemental", PET_FLAGS);
+    let unowned = b.unit("Pet-0-1-1-1-2-0000000002", "Guardian", PET_FLAGS);
+    b.fight.actors.set_owner(pet, mage);
+    let fire = b.spell(133, "Fireball");
+    let frost = b.spell(31707, "Waterbolt");
+    let prayer = b.spell(139, "Renew");
+    let shoot = b.spell(75, "Auto Shot");
+    b.fight.spells.get_mut(&prayer).unwrap().school = 2;
+    let hit = EventKind::Damage(damage(DamageVia::Spell, 500, 0));
+    let fire_tick = EventKind::Damage(damage(DamageVia::Periodic, 100, 0));
+    let healing = heal(4_000, 3_000);
+    let healing_tick = openlogs_analysis::Heal {
+        periodic: true,
+        ..healing
+    };
+    b.position(0, boss, 0.0, 0.0)
+        .position(0, mage, 3.0, 0.0)
+        .position(0, priest, 0.0, 4.0)
+        .position(0, pet, 3.0, 2.0)
+        .position(0, unowned, 0.0, 2.0)
+        .push(1_000, mage, boss, fire, hit)
+        .push(1_000, mage, unowned, fire, hit)
+        .push(1_000, mage, boss, fire, hit)
+        .push(1_100, pet, boss, frost, hit)
+        .push(1_200, unowned, boss, frost, hit)
+        .push(1_300, absent, boss, fire, hit)
+        .push(1_400, mage, absent, fire, hit)
+        .push(1_500, priest, mage, prayer, EventKind::Heal(healing))
+        .push(1_700, priest, mage, prayer, EventKind::Heal(healing_tick))
+        .push(2_000, mage, boss, fire, fire_tick)
+        .push(2_200, priest, boss, shoot, hit)
+        .push(
+            2_400,
+            priest,
+            boss,
+            shoot,
+            EventKind::Damage(damage(DamageVia::Range, 500, 0)),
+        );
+
+    let replay = replay_of(&b.build());
+    assert!(replay.casts.is_empty());
+    assert_eq!(replay.spell_impacts.len(), 5);
+    for (source, spell, periodic, helpful, times, targets) in [
+        (
+            mage,
+            fire,
+            false,
+            false,
+            vec![1_000, 1_000],
+            vec![boss, unowned],
+        ),
+        (mage, fire, true, false, vec![2_000], vec![boss]),
+        (pet, frost, false, false, vec![1_100], vec![boss]),
+        (priest, prayer, false, true, vec![1_500], vec![mage]),
+        (priest, prayer, true, true, vec![1_700], vec![mage]),
+    ] {
+        let track = replay
+            .spell_impacts
+            .iter()
+            .find(|track| {
+                track.source == source && track.spell == spell && track.periodic == periodic
+            })
+            .expect("expected logged contact track");
+        assert_eq!(track.helpful, helpful);
+        assert_eq!(track.t, times);
+        assert_eq!(track.target, targets);
+        assert!(!helpful || track.school == 2);
+    }
+    assert_eq!(replay.weapon_hits.len(), 2);
+    assert!(replay.weapon_hits.iter().all(|hit| hit.ranged));
+}
+
+#[test]
 fn a_track_starts_with_its_last_sample_before_the_pull() {
     let mut b = FightBuilder::new(60_000);
     let mage = b.player("Player-1", "Ilvaren", 62);
@@ -88,6 +203,65 @@ fn a_track_starts_with_its_last_sample_before_the_pull() {
 
     assert_eq!(replay.tracks[0].t, vec![-300, 500]);
     assert_eq!(replay.tracks[0].x, vec![2.0, 3.0]);
+}
+
+#[test]
+fn replay_keeps_only_positioned_actor_swing_times() {
+    let mut b = FightBuilder::new(60_000);
+    let warrior = b.player("Player-1", "Ilvaren", 71);
+    let priest = b.player("Player-2", "Somra", 256);
+    let boss = boss(&mut b);
+    b.position(100, warrior, 1.0, 2.0)
+        .position(100, boss, 3.0, 4.0)
+        .push(
+            -100,
+            warrior,
+            boss,
+            MELEE,
+            EventKind::Damage(damage(DamageVia::Swing, 100, 0)),
+        )
+        .push(
+            200,
+            warrior,
+            boss,
+            MELEE,
+            EventKind::Damage(damage(DamageVia::Swing, 100, 0)),
+        )
+        .push(
+            200,
+            warrior,
+            boss,
+            MELEE,
+            EventKind::Damage(damage(DamageVia::Swing, 200, 0)),
+        )
+        .push(
+            300,
+            priest,
+            boss,
+            MELEE,
+            EventKind::Damage(damage(DamageVia::Swing, 100, 0)),
+        )
+        .push(
+            400,
+            warrior,
+            boss,
+            116,
+            EventKind::Damage(damage(DamageVia::Spell, 100, 0)),
+        )
+        .push(
+            600,
+            boss,
+            warrior,
+            MELEE,
+            EventKind::Damage(damage(DamageVia::SwingLanded, 100, 0)),
+        );
+
+    let replay = replay_of(&b.build());
+
+    assert_eq!(
+        replay.swings,
+        [(warrior, vec![200]), (boss, vec![600])].into()
+    );
 }
 
 #[test]
@@ -144,6 +318,28 @@ fn units_are_classified_and_adds_numbered_per_name() {
             },
         ]
     );
+}
+
+#[test]
+fn a_boss_summon_stays_an_add_when_its_last_flags_are_neutral() {
+    let mut b = FightBuilder::new(20_000);
+    let player = b.player("Player-1", "Ilvaren", 62);
+    let boss = boss(&mut b);
+    let guid = "Creature-0-1-1-1-263050-0000000002";
+    let echo = b.unit(guid, "Echo of Jawae", HOSTILE_FLAGS);
+    b.fight.actors.set_owner(echo, boss);
+    b.unit(guid, "Echo of Jawae", HOSTILE_FLAGS);
+    b.unit(guid, "Echo of Jawae", NEUTRAL_FLAGS);
+    b.hit(1_000, player, boss, 116, 50_000, (950_000, 1_000_000))
+        .hit(1_500, player, echo, 116, 1_000, (99_000, 100_000))
+        .position(1_000, boss, 0.0, 0.0)
+        .position(1_500, echo, 2.0, 0.0);
+
+    let replay = replay_of(&b.build());
+    let echo = replay.units.iter().find(|unit| unit.actor == echo).unwrap();
+    assert_eq!(echo.kind, UnitKind::Add);
+    assert_eq!(echo.owner, Some(boss));
+    assert_eq!(echo.add_number, Some(1));
 }
 
 #[test]
@@ -208,6 +404,7 @@ fn boss_cast_bar_spans_start_to_success_and_interrupts_are_marked() {
         target,
         start_ms,
         end_ms,
+        launch_ms: None,
         outcome,
     };
     assert_eq!(
@@ -261,6 +458,7 @@ fn a_channel_lasts_until_its_aura_ends() {
             target: Some(boss),
             start_ms: 10_000,
             end_ms: 11_200,
+            launch_ms: Some(10_000),
             outcome: ReplayCastOutcome::Completed,
         }]
     );
@@ -303,6 +501,7 @@ fn tick_casts_of_a_channel_are_not_cast_bars() {
             target: Some(priest),
             start_ms: 10_000,
             end_ms: 14_000,
+            launch_ms: Some(10_000),
             outcome: ReplayCastOutcome::Completed,
         }]
     );
@@ -968,6 +1167,46 @@ fn a_defensive_buff_is_cooldown() {
             (ARCANE_INTELLECT, AuraCategory::Other, Some(mage)),
             (ICE_BLOCK, AuraCategory::Cooldown, Some(mage)),
         ]
+    );
+}
+
+#[test]
+fn forever_replay_uses_the_local_personal_defensive_for_the_raid_frame() {
+    let mut curated = Curated::bundled();
+    let forever_wall = 2_000_001;
+    curated.forever_cooldowns.cooldowns.push(CooldownSpell {
+        spell_id: forever_wall,
+        name: "Forever Wall".to_string(),
+        class_id: 8,
+        specs: vec![],
+        category: CooldownCategory::PersonalDefensive,
+        duration_s: 10,
+    });
+    let mut b = FightBuilder::new(60_000);
+    b.fight.flavor = Some(GameFlavor::Forever);
+    let mage = b.player("Player-1", "Ilvaren", 62);
+    apply_aura(&mut b, mage, mage, forever_wall, AuraType::Buff);
+    apply_aura(&mut b, mage, mage, 365350, AuraType::Buff);
+    let fight = b.build();
+    let result = replay(
+        &fight,
+        &curated,
+        &ChannelSpells::default(),
+        &spell_classes(&[365350], &[]),
+    );
+    let wall = result
+        .auras
+        .iter()
+        .find(|a| a.spell == forever_wall)
+        .unwrap();
+    assert_eq!(
+        (wall.category, wall.raid_frame),
+        (AuraCategory::Cooldown, Some(20))
+    );
+    let retail = result.auras.iter().find(|a| a.spell == 365350).unwrap();
+    assert_eq!(
+        (retail.category, retail.raid_frame),
+        (AuraCategory::Other, None)
     );
 }
 

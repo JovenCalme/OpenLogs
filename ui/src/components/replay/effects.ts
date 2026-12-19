@@ -1,10 +1,14 @@
-import type { EffectInstance, ReplayData, ReplayDeath, ReplayTrack } from '../../api/types';
+import type { EffectInstance, ReplayData, ReplayDeath, ReplayTrack, ReplayUnitKind } from '../../api/types';
+import { formatYards } from '../../i18n/format';
+import { t } from '../../i18n/i18n';
+import { localizedSpellLabel } from '../../spellLocalization';
 import { deathAt, groupBy, placementAt } from './playback';
 
 /** `center.stale`: the anchor unit's position is held, so the effect fades like the unit. */
 export type EffectState = {
   effect: EffectInstance;
   center: { x: number; y: number; stale: boolean } | null;
+  facing?: number | null;
   affected: number[];
   missing: number[];
 };
@@ -24,6 +28,36 @@ interface EffectIndex {
 }
 
 const indexes = new WeakMap<ReplayData, EffectIndex>();
+
+export type EffectSide = 'player' | 'boss';
+export const playerEffectSource = (kind: ReplayUnitKind | undefined) => kind === 'player' || kind === 'pet';
+
+export function effectSide(effect: EffectInstance, caster: ReplayUnitKind | undefined): EffectSide {
+  if (effect.category === 'boss_mechanic') return 'boss';
+  return playerEffectSource(caster) || caster === undefined ? 'player' : 'boss';
+}
+
+// Rotting Spit and Disease Cloud are persistent hazards. Only draw the
+// footprint when the effect resolver has supplied a position.
+export function isPoisonPool(effect: EffectInstance): boolean {
+  return effect.kind === 'harmful' && (effect.spellId === 1263733 || effect.spellId === 17742);
+}
+
+export function effectMissingDirection(effect: EffectInstance, facing = effect.facing): boolean {
+  return (effect.shape?.type === 'cone' || effect.shape?.type === 'line') && !Number.isFinite(facing);
+}
+
+export function effectAreaLabel(effect: EffectInstance): string {
+  const name = localizedSpellLabel(effect.spellId, effect.name);
+  if (!(effect.radiusYd > 0)) return t('replay.effectAreaUnknown', { name });
+  const outer = formatYards(effect.radiusYd);
+  const shape = effect.shape;
+  let size = outer;
+  if (shape?.type === 'cone') size = t('replay.effectConeSize', { angle: shape.angleDeg, radius: outer });
+  if (shape?.type === 'line') size = t('replay.effectLineSize', { radius: outer, width: formatYards(shape.widthYd) });
+  if (shape?.type === 'annulus') size = t('replay.effectAnnulusSize', { inner: formatYards(shape.innerRadiusYd), outer });
+  return t(effect.estimated ? 'replay.effectAreaEstimated' : 'replay.effectArea', { name, radius: size });
+}
 
 function indexEffects(data: ReplayData): EffectIndex {
   const cached = indexes.get(data);
@@ -75,7 +109,20 @@ function stateAt(index: EffectIndex, effect: EffectInstance, t: number): EffectS
           return at !== null && !at.dead;
         })
       : [];
-  return { effect, center: center(index, effect, t), affected: [...reached], missing };
+  return { effect, ...poseAt(index, effect, t), affected: [...reached], missing };
+}
+
+function poseAt(index: EffectIndex, effect: EffectInstance, t: number) {
+  let facing = effect.facing;
+  if (effect.tracksFacing) {
+    const caster = placed(index, effect.caster, t);
+    facing = caster && !caster.stale && !caster.dead ? caster.facing : null;
+  }
+  return { center: center(index, effect, t), facing };
+}
+
+export function effectPoseAt(data: ReplayData, effect: EffectInstance, t: number) {
+  return poseAt(indexEffects(data), effect, t);
 }
 
 /**

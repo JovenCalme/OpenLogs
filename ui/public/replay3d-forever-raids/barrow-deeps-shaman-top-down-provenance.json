@@ -1,0 +1,64 @@
+{
+  "product": "wowf",
+  "locale": "zhCN",
+  "build": "1.60.1.71346",
+  "raidMapId": 3052,
+  "encounterId": 3486,
+  "wmoFileDataId": 7556031,
+  "wmoGroupFileDataId": 7584227,
+  "wmoGroupFileDataIds": [
+    7584227
+  ],
+  "wmoGroupIndex": 23,
+  "wmoGroupName": "shaman",
+  "wmoExportSha256": "d5ea5d09273cbd478d0a98866067e7c306d37dd1b076cbcddc9b6a44e53a6c22",
+  "source": "Installed Chinese client WMO and materials. Additional material PNGs exported from the same local CASC by Lycheedev 4.0.6.",
+  "projection": "North-up; image x increases east, image y increases south. Combat log x is north and y is west.",
+  "bounds": [
+    -90.0,
+    322.0,
+    74.0,
+    486.0
+  ],
+  "logBounds": {
+    "minX": 322.0,
+    "maxX": 486.0,
+    "minY": -74.0,
+    "maxY": 90.0
+  },
+  "image": "replay3d-forever-raids/barrow-deeps-shaman-top-down.webp",
+  "anchorLogXYZ": [
+    404,
+    8,
+    638.59
+  ],
+  "anchorErrorYd": 0.000422,
+  "materialSha256": {
+    "127771": "a41fea5459a613d7f9cf7010e3f1d0587e81d161931efe5edb1203bc101c19f0",
+    "127772": "9544b9954d3d37abf01f841abfa45cfeb40d795dff24373901bebfff84a879a5",
+    "129759": "e91a383f1800dd26fbb99afc839b1d55103133f4f964abc267982642b1af006b",
+    "130270": "a76ada103d6fd40907614d3f75b378ba722c9f64512f76db41b480a8c01e0a78",
+    "2392221": "e8ad7405d5dcc097086ad1465701baae5a45e000fc96825c4d35e13dd7c2aafe",
+    "7349008": "4d25b48c3e8d176b978c3df69f496a0a9bcffa58250ed88e67ea8cf01fa10c67",
+    "7474833": "5e48f547a3734b925d6724ac058f30b153b8bc3081d0f7214c9defb498529c9a"
+  },
+  "imageSha256": "36f33f41f8149464bedca93603cc8e52a98dc3c23964285bce568b4447c1e14e",
+  "vertices": 810,
+  "triangles": 1138,
+  "floorTriangles": 366,
+  "texels": 1102787,
+  "verifiedReplay": {
+    "coverage": {
+      "player": {
+        "positions": 219,
+        "onFloor": 216
+      },
+      "boss": {
+        "positions": 25,
+        "onFloor": 25
+      }
+    },
+    "sampledOnly": true,
+    "limitation": "The combat log has planar coordinates and no measured elevation."
+  }
+}

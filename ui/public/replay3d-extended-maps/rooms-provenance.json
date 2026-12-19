@@ -1,0 +1,762 @@
+{
+  "build": "1.60.1.71346",
+  "product": "forever",
+  "texturePixels": [
+    2048,
+    2048
+  ],
+  "selection": "Roofless rooms around confirmed encounter anchors. Anchors are independently verified against the primary client WMO floor. No XY/Z positions were present in the supplied 1.60.1 ordinary combat logs.",
+  "axis": "east=-combat log Y, north=combat log X, Z=native elevation. 0 runtime placement offset.",
+  "source": {
+    "scholomance": {
+      "mapId": 289,
+      "wdt": 790713,
+      "wmo": 111490,
+      "placement": 455528,
+      "objectAdtReadErrors": 3,
+      "primaryReadableWmoGroups": 22,
+      "primaryWmoGroups": 22
+    },
+    "stratholme": {
+      "mapId": 329,
+      "wdt": 791063,
+      "wmo": 7956013,
+      "placement": 476047,
+      "objectAdtReadErrors": 2,
+      "primaryReadableWmoGroups": 72,
+      "primaryWmoGroups": 76
+    },
+    "coordinates": "https://github.com/cmangos/classic-db/blob/master/Full_DB/ClassicDB_1_12_1_z2815.sql.gz",
+    "scripts": [
+      "https://raw.githubusercontent.com/cmangos/mangos-classic/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/scholomance/scholomance.h",
+      "https://raw.githubusercontent.com/cmangos/mangos-classic/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/stratholme/stratholme.h"
+    ],
+    "kormokAlias": "https://www.wowhead.com/forever/dungeon-journal/scholomance/kormok"
+  },
+  "rooms": [
+    {
+      "encounters": [
+        479
+      ],
+      "mapId": 329,
+      "wmo": 7956013,
+      "placement": 476047,
+      "anchor": [
+        3855.34,
+        -3715.75,
+        148.175
+      ],
+      "npcId": 10436,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 73,
+      "height": 8,
+      "depth": 11,
+      "tolerance": 0.4,
+      "asset": "forever-329-479",
+      "anchorErrorYd": 0.0836,
+      "materials": [
+        127851,
+        127853,
+        127975,
+        128746,
+        128747,
+        129228,
+        129229,
+        129230,
+        129231,
+        129235,
+        129237,
+        129385,
+        129387,
+        129388,
+        129389,
+        129390,
+        129391,
+        129880,
+        129882,
+        130036,
+        130037,
+        130038,
+        130039,
+        130040,
+        130041,
+        130141,
+        8542251
+      ],
+      "vertices": 2953,
+      "triangles": 3856,
+      "floorTriangles": 1288,
+      "texels": 2829129
+    },
+    {
+      "encounters": [
+        480
+      ],
+      "mapId": 329,
+      "wmo": 7956013,
+      "placement": 476047,
+      "anchor": [
+        3854.98,
+        -3528.84,
+        144.293
+      ],
+      "npcId": 10437,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 73,
+      "height": 8,
+      "depth": 11,
+      "tolerance": 0.4,
+      "asset": "forever-329-480",
+      "anchorErrorYd": 0.083,
+      "materials": [
+        127537,
+        127851,
+        127853,
+        127975,
+        128746,
+        129228,
+        129229,
+        129230,
+        129231,
+        129235,
+        129237,
+        129387,
+        129388,
+        129389,
+        129390,
+        129391,
+        129880,
+        129882,
+        130037,
+        130038,
+        130039,
+        130040,
+        130041,
+        130141,
+        8542251
+      ],
+      "vertices": 3386,
+      "triangles": 4454,
+      "floorTriangles": 1491,
+      "texels": 2805641
+    },
+    {
+      "encounters": [
+        481
+      ],
+      "mapId": 329,
+      "wmo": 7956013,
+      "placement": 476047,
+      "anchor": [
+        4035.81,
+        -3647.78,
+        135.738
+      ],
+      "npcId": 10438,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 73,
+      "height": 8,
+      "depth": 11,
+      "tolerance": 0.4,
+      "asset": "forever-329-481",
+      "anchorErrorYd": 0.0832,
+      "materials": [
+        127851,
+        127853,
+        127975,
+        128746,
+        128747,
+        129228,
+        129229,
+        129230,
+        129231,
+        129235,
+        129237,
+        129385,
+        129387,
+        129388,
+        129389,
+        129390,
+        129391,
+        129880,
+        129882,
+        130036,
+        130037,
+        130038,
+        130039,
+        130040,
+        130041,
+        130141,
+        8542251
+      ],
+      "vertices": 2769,
+      "triangles": 3496,
+      "floorTriangles": 1171,
+      "texels": 2643000
+    },
+    {
+      "encounters": [
+        482
+      ],
+      "mapId": 329,
+      "wmo": 7956013,
+      "placement": 476047,
+      "anchor": [
+        3663.23,
+        -3619.14,
+        137.984
+      ],
+      "npcId": 10435,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 73,
+      "height": 8,
+      "depth": 11,
+      "tolerance": 0.4,
+      "asset": "forever-329-482",
+      "anchorErrorYd": 0.0835,
+      "materials": [
+        127975,
+        128746,
+        128747,
+        129388,
+        129389,
+        129390,
+        129391,
+        130036,
+        130037,
+        130039,
+        130040,
+        130041,
+        130141,
+        8542251
+      ],
+      "vertices": 2481,
+      "triangles": 3746,
+      "floorTriangles": 1278,
+      "texels": 1995841
+    },
+    {
+      "encounters": [
+        484
+      ],
+      "mapId": 329,
+      "wmo": 7956013,
+      "placement": 476047,
+      "anchor": [
+        4035.83,
+        -3336.31,
+        115.144
+      ],
+      "npcId": 10440,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 73,
+      "height": 8,
+      "depth": 11,
+      "tolerance": 0.4,
+      "asset": "forever-329-484",
+      "anchorErrorYd": 0.0836,
+      "materials": [
+        127537,
+        127851,
+        127975,
+        128369,
+        129228,
+        129233,
+        129235,
+        129388,
+        129389,
+        129390,
+        129391,
+        129880,
+        129881,
+        130037,
+        130040,
+        130041,
+        8542251
+      ],
+      "vertices": 4313,
+      "triangles": 6733,
+      "floorTriangles": 2661,
+      "texels": 2451270
+    },
+    {
+      "encounters": [
+        2804
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        268.223,
+        73.633,
+        95.9245
+      ],
+      "npcId": 10503,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2804",
+      "anchorErrorYd": 0.0833,
+      "materials": [
+        127089,
+        127105,
+        127109,
+        127751
+      ],
+      "vertices": 1340,
+      "triangles": 2183,
+      "floorTriangles": 621,
+      "texels": 1067374
+    },
+    {
+      "encounters": [
+        2811
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        137.145,
+        171.676,
+        95.9664
+      ],
+      "npcId": 11622,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2811",
+      "anchorErrorYd": 0.0831,
+      "materials": [
+        127105,
+        127108,
+        127760,
+        127761,
+        127762,
+        128885,
+        129749
+      ],
+      "vertices": 894,
+      "triangles": 1539,
+      "floorTriangles": 1143,
+      "texels": 2061391
+    },
+    {
+      "encounters": [
+        2809,
+        2813
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        150.368,
+        116.22,
+        104.661
+      ],
+      "npcId": 10433,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2809",
+      "anchorErrorYd": 0.0833,
+      "materials": [
+        127104,
+        127105,
+        127106,
+        127107,
+        127108,
+        127109,
+        127751,
+        127760,
+        127761,
+        127762,
+        127815,
+        127877,
+        128885,
+        129104,
+        129749
+      ],
+      "vertices": 3057,
+      "triangles": 4650,
+      "floorTriangles": 2327,
+      "texels": 3181555
+    },
+    {
+      "encounters": [
+        2810,
+        3055
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        -25.1079,
+        141.284,
+        83.9083
+      ],
+      "npcId": 10508,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2810",
+      "anchorErrorYd": 0.0577,
+      "materials": [
+        127104,
+        127109,
+        127751,
+        127815,
+        128885
+      ],
+      "vertices": 804,
+      "triangles": 1418,
+      "floorTriangles": 780,
+      "texels": 1448766
+    },
+    {
+      "encounters": [
+        2806
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        265.956,
+        0.903429,
+        75.3334
+      ],
+      "npcId": 10502,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2806",
+      "anchorErrorYd": 0.0834,
+      "materials": [
+        127089,
+        127104,
+        127105,
+        127109,
+        127710,
+        127762,
+        127815,
+        128885,
+        197203,
+        197204
+      ],
+      "vertices": 727,
+      "triangles": 1207,
+      "floorTriangles": 546,
+      "texels": 526931
+    },
+    {
+      "encounters": [
+        2807
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        178.724,
+        -91.0232,
+        70.8568
+      ],
+      "npcId": 10504,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2807",
+      "anchorErrorYd": 0.0833,
+      "materials": [
+        127089,
+        127105,
+        127710,
+        127762,
+        127815,
+        128885
+      ],
+      "vertices": 692,
+      "triangles": 1076,
+      "floorTriangles": 485,
+      "texels": 630819
+    },
+    {
+      "encounters": [
+        2812
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        103.305,
+        -1.67752,
+        75.2183
+      ],
+      "npcId": 10507,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2812",
+      "anchorErrorYd": 0.1549,
+      "materials": [
+        127089,
+        127105,
+        127108,
+        127710,
+        127730,
+        127760,
+        127762,
+        128885
+      ],
+      "vertices": 1068,
+      "triangles": 1814,
+      "floorTriangles": 876,
+      "texels": 950903
+    },
+    {
+      "encounters": [
+        2808
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        274.877,
+        1.33366,
+        85.3117
+      ],
+      "npcId": 10901,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2808",
+      "anchorErrorYd": 0.0834,
+      "materials": [
+        127089,
+        127104,
+        127105,
+        127108,
+        127747,
+        127761,
+        127762,
+        128885,
+        197203,
+        197204
+      ],
+      "vertices": 1132,
+      "triangles": 1712,
+      "floorTriangles": 654,
+      "texels": 681632
+    },
+    {
+      "encounters": [
+        2802
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        182.246,
+        -95.4371,
+        85.3117
+      ],
+      "npcId": 11261,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2802",
+      "anchorErrorYd": 0.0833,
+      "materials": [
+        127089,
+        127104,
+        127105,
+        127747,
+        127761,
+        127762,
+        128885,
+        197203,
+        197204
+      ],
+      "vertices": 1008,
+      "triangles": 1541,
+      "floorTriangles": 635,
+      "texels": 775566
+    },
+    {
+      "encounters": [
+        2803
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        86.6634,
+        -1.96039,
+        85.3117
+      ],
+      "npcId": 10505,
+      "anchorSource": "CMaNGOS creature row",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2803",
+      "anchorErrorYd": 0.0833,
+      "materials": [
+        127089,
+        127104,
+        127108,
+        127747,
+        127762,
+        128885
+      ],
+      "vertices": 2269,
+      "triangles": 3784,
+      "floorTriangles": 1262,
+      "texels": 533037
+    },
+    {
+      "encounters": [
+        2801
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        180.771,
+        -5.4286,
+        75.5702
+      ],
+      "npcId": 1853,
+      "anchorSource": "CMaNGOS aGandlingSpawnLocs[0]",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2801",
+      "anchorErrorYd": 0.0833,
+      "materials": [
+        127089,
+        127104,
+        127105,
+        127108,
+        127109,
+        127209,
+        127710,
+        127730,
+        127762,
+        127815,
+        128885,
+        197203,
+        197204
+      ],
+      "vertices": 2156,
+      "triangles": 3293,
+      "floorTriangles": 796,
+      "texels": 1543600
+    },
+    {
+      "encounters": [
+        2805
+      ],
+      "mapId": 289,
+      "wmo": 111490,
+      "placement": 455528,
+      "anchor": [
+        309.65,
+        93.47,
+        101.66
+      ],
+      "npcId": 10506,
+      "anchorSource": "ClassicDB dbscripts_on_go_use 2890009",
+      "radius": 52,
+      "height": 5.5,
+      "depth": 6,
+      "tolerance": 0.4,
+      "asset": "forever-289-2805",
+      "anchorErrorYd": 0.0006,
+      "materials": [
+        127089,
+        127103,
+        127104,
+        127105,
+        127108,
+        127109,
+        127751,
+        127815,
+        127877,
+        128885
+      ],
+      "vertices": 1789,
+      "triangles": 2857,
+      "floorTriangles": 782,
+      "texels": 960532
+    },
+    {
+      "encounters": [
+        483
+      ],
+      "mapId": 329,
+      "wmo": 7956013,
+      "placement": 476047,
+      "anchor": [
+        4032.843,
+        -3390.246,
+        119.732
+      ],
+      "npcId": 10439,
+      "anchorSource": "CMaNGOS stratholmeLocation[3]",
+      "radius": 73,
+      "height": 8,
+      "depth": 11,
+      "tolerance": 0.4,
+      "asset": "forever-329-483",
+      "anchorErrorYd": 0.0074,
+      "materials": [
+        127397,
+        127537,
+        127851,
+        127975,
+        128369,
+        129228,
+        129232,
+        129233,
+        129235,
+        129387,
+        129388,
+        129389,
+        129390,
+        129391,
+        129880,
+        129881,
+        130037,
+        130038,
+        130039,
+        130040,
+        130041,
+        130141,
+        8542251
+      ],
+      "vertices": 6461,
+      "triangles": 9721,
+      "floorTriangles": 3483,
+      "texels": 3640988
+    }
+  ]
+}

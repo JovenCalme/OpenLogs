@@ -5,7 +5,8 @@ use openlogs_analysis::{
     DamageVia, Dimension, EventKind, Metric, NO_SPELL, NOBODY, Overkill, ReportFilter, RowKind,
     Scope, ScopeMetric, UnitRef, breakdown, player_detail,
 };
-use openlogs_gamedata::Curated;
+use openlogs_gamedata::{CooldownCategory, CooldownSpell, Curated};
+use openlogs_index::GameFlavor;
 use support::{FightBuilder, HOSTILE_FLAGS, damage, heal};
 
 const AUG: Attribution = Attribution::Augmented;
@@ -198,6 +199,60 @@ fn cast_rows_order_major_cooldowns_rotation_then_defensives() {
             (235450, 0, vec![1_000]),
             (414658, 0, vec![9_000])
         ]
+    );
+}
+
+#[test]
+fn forever_cast_and_buff_rows_use_the_client_cooldowns() {
+    let mut curated = Curated::bundled();
+    let wall = 2_000_001;
+    let aura = 2_000_002;
+    curated.forever_cooldowns.cooldowns.push(CooldownSpell {
+        spell_id: wall,
+        name: "Forever Wall".to_string(),
+        class_id: 8,
+        specs: vec![],
+        category: CooldownCategory::PersonalDefensive,
+        duration_s: 10,
+    });
+    let mut r = raid();
+    r.b.fight.flavor = Some(GameFlavor::Forever);
+    for (spell, name) in [
+        (wall, "Forever Wall"),
+        (aura, "Forever Wall"),
+        (365350, "Arcane Surge"),
+    ] {
+        r.b.spell(spell, name);
+    }
+    r.b.push(1_000, r.mage, NOBODY, wall, EventKind::CastSuccess);
+    r.b.push(1_002, r.mage, NOBODY, 365350, EventKind::CastSuccess);
+    buff(&mut r.b, r.mage, r.mage, aura, 1_100, 11_100);
+    buff(&mut r.b, r.mage, r.mage, 365350, 1_100, 11_100);
+    let fight = r.b.build();
+    let detail = player_detail(
+        &fight,
+        &curated,
+        r.mage,
+        Metric::Damage,
+        &whole(AUG),
+        &Scope::default(),
+    )
+    .unwrap();
+    assert_eq!(
+        detail
+            .cast_rows
+            .iter()
+            .map(|row| (row.spell, row.kind, row.duration_ms))
+            .collect::<Vec<_>>(),
+        [(wall, CastKind::Defensive, 10_000)]
+    );
+    assert_eq!(
+        detail
+            .buff_rows
+            .iter()
+            .map(|row| (row.spell, row.kind))
+            .collect::<Vec<_>>(),
+        [(aura, BuffKind::Defensive)]
     );
 }
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ReplayAura, ReplayCast, ReplayTrack } from '../../api/types';
 import type { HudIndex } from './hudIndex';
-import { aurasAt, castAt, healthAt, placementAt, powerAt, stacksAt, targetAt } from './playback';
+import { aurasAt, castAt, floorAt, healthAt, placementAt, powerAt, stacksAt, targetAt } from './playback';
 
 const track = (t: number[], x: number[], y: number[] = x.map(() => 0)): ReplayTrack => ({ actor: 1, t, x, y, facing: x.map(() => 0), map: x.map(() => 2001) });
 
@@ -27,6 +27,25 @@ describe('placement', () => {
 
   it('interpolates a gap of exactly 2 s without fading', () => {
     expect(placementAt(track([0, 2000], [0, 20]), 1000)).toMatchObject({ x: 10, stale: false });
+  });
+
+  it('holds the last position and facing until a new floor is logged', () => {
+    const changing = { ...track([0, 1000], [10, 20]), map: [567, 569], facing: [0, 1] };
+    expect(placementAt(changing, 999)).toMatchObject({ x: 10, facing: 0, stale: false });
+    expect(floorAt(changing, 999)).toBe(567);
+    expect(placementAt(changing, 1000)).toMatchObject({ x: 20, facing: 1, stale: false });
+    expect(floorAt(changing, 1000)).toBe(569);
+  });
+
+  it('jumps instantly between distant locations on the same floor', () => {
+    const teleport = track([0, 1000], [940, 83], [-5700, -8490]);
+    expect(placementAt(teleport, 500)).toMatchObject({ x: 940, y: -5700, stale: false });
+    expect(placementAt(teleport, 1000)).toMatchObject({ x: 83, y: -8490, stale: false });
+  });
+
+  it('still interpolates nearby samples when one floor is unknown', () => {
+    expect(placementAt({ ...track([0, 1000], [10, 20]), map: [0, 567] }, 500))
+      .toMatchObject({ x: 15, stale: false });
   });
 
   it('fades once the last sample is more than 2 s old', () => {

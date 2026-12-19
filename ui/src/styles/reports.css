@@ -4,10 +4,19 @@
   gap: 18px;
   align-items: flex-start;
 }
+.report-scroll-hint {
+  margin: 0;
+  padding: 8px 14px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text-soft);
+  font-size: 12px;
+}
+.report-scroll:focus-visible { outline-offset: -3px; }
 .report-main {
   flex: 999 1 640px;
   min-width: 0;
   position: relative;
+  container: metric-report / inline-size;
 }
 .report-side {
   flex: 1 1 420px;
@@ -15,16 +24,17 @@
   overflow: hidden;
 }
 .panel-head.panel-head-report {
-  flex-wrap: nowrap;
-  gap: 16px;
-  height: 42px;
-  padding: 0 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-height: 42px;
+  padding: 6px 16px;
   box-sizing: border-box;
 }
 .report-title {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 14px;
+  gap: 6px 14px;
   min-width: 0;
 }
 .report-title .h2 {
@@ -92,9 +102,60 @@
   width: 74px;
   text-align: right;
 }
+.breakdown-rows[data-metric='damage'] .rrow-total {
+  flex: 0 0 90px;
+  white-space: nowrap;
+}
 .rrow-share {
   text-align: right;
   color: var(--muted);
+}
+.rrow-metrics,
+.rrow-metric {
+  display: contents;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .breakdown-rows > button.rrow {
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+  }
+}
+@container metric-report (width < 690px) {
+  .breakdown-head .report-title {
+    gap: 6px 8px;
+  }
+  .breakdown-head .report-title .h2 {
+    flex-basis: 100%;
+  }
+  .breakdown-rows {
+    min-width: 0;
+  }
+  .breakdown-rows .rrow-head {
+    display: none;
+  }
+  .breakdown-rows > button.rrow {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .breakdown-rows .rrow-bar,
+  .rrow-metrics {
+    grid-column: 1 / -1;
+  }
+  .rrow-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+  .rrow-metric {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+  .rrow-metric::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 11px;
+  }
 }
 .bar.bar-lg {
   --track: var(--bar-track);
@@ -107,6 +168,9 @@
 }
 .rrow .bar > span {
   opacity: 0.85;
+}
+.rrow .bar > .bar-fill-class {
+  opacity: 1;
 }
 .delta-gain {
   color: var(--support-text);

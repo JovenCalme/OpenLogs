@@ -1,12 +1,15 @@
-import type { EffectInstance, MapArtTable, ReplayData, ReplayDeath, ReplayHealthTrack, ReplayRaidMarker, ReplayTrack, ReplayUnit, ReplayWorldMarker } from '../../api/types';
-import { formatFixed, formatPercent, formatSpan, formatYards } from '../../i18n/format';
+import type { EffectAnchor, EffectInstance, MapArtTable, ReplayData, ReplayDeath, ReplayHealthTrack, ReplayRaidMarker, ReplayTrack, ReplayUnit, ReplayWorldMarker } from '../../api/types';
+import type { ClassicVehicleAsset, ClassicVehicleScene } from '../../classicRaidData';
+import { formatFixed, formatPercent, formatSpan } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
 import { type IconRef, bossIcon, classIcon, specIcon } from '../../icons';
+import { nextIconUrl } from '../../imageBase';
 import { bossMonogram, initials } from '../../monogram';
+import { localizedSpellLabel } from '../../spellLocalization';
 import type { ReplayFilters, ReplayLayers } from '../../store';
 import { type Bounds, type Camera, facingOnScreen, gridStep, toScreen, toWorld } from './camera';
-import type { EffectState } from './effects';
-import { type MapBoundsYd, type StageMap, stageMap } from './mapArt';
+import { type EffectState, effectAreaLabel, effectMissingDirection, isPoisonPool } from './effects';
+import { type MapBoundsYd, type StageMap, type StageMapRegion, stageMap } from './mapArt';
 import { UNKNOWN_MAP, deathAt, floorAt, goneAfterMs, groupBy, healthAt, placementAt } from './playback';
 import type { StageColors } from './stageColors';
 import { type MarkerLook, RAID_TARGET_MARKERS, WORLD_MARKERS, traceSymbol } from './worldMarkers';
@@ -18,6 +21,7 @@ const HIT_PX = 14;
 const UNIT_PX: Record<ReplayUnit['kind'], number> = { player: 22, pet: 16, boss: 28, add: 22 };
 const WORLD_MARKER_PX = 26;
 const EFFECT_FILL_ALPHA = 0.1;
+const POISON_COLOR = '#b2ef45';
 const EFFECT_RING_GAP_PX = 4;
 const MAX_EFFECT_RINGS = 3;
 const EFFECT_LABEL_PX = 12;
@@ -27,6 +31,8 @@ const KIND_FILTER: Record<ReplayUnit['kind'], keyof Omit<ReplayFilters, 'hidden'
 
 export interface StageUnit {
   unit: ReplayUnit;
+  vehicle?: ClassicVehicleAsset;
+  hiddenVisual?: boolean;
   track: ReplayTrack;
   /** Sorted by `t`. */
   deaths: ReplayDeath[];
@@ -86,7 +92,7 @@ function unitIcon(unit: ReplayUnit, encounterId: number): IconRef | null {
 }
 
 /** The bundle's per-unit lookups and its floor, built once so the stage does not scan the whole bundle every frame. */
-export function indexStage(data: ReplayData, mapArt: MapArtTable | null): StageIndex {
+export function indexStage(data: ReplayData, mapArt: MapArtTable | null, vehicles?: ClassicVehicleScene, showAttachments = false, floor?: number, region?: StageMapRegion): StageIndex {
   const tracks = new Map(data.tracks.map((track) => [track.actor, track]));
   const health = new Map(data.health.map((track) => [track.actor, track]));
   const deaths = groupBy(data.deaths, (death) => death.actor);
@@ -94,10 +100,16 @@ export function indexStage(data: ReplayData, mapArt: MapArtTable | null): StageI
   const classTokens = new Map(data.roster.map((player) => [player.actorId, player.classToken?.toLowerCase() ?? null]));
   const units: StageUnit[] = [];
   for (const unit of data.units) {
+    const npcId = unit.npcId;
+    const vehicle = npcId === undefined ? undefined : vehicles?.units[npcId];
+    const hiddenVisual = (npcId !== undefined && vehicles?.hiddenNpcIds.includes(npcId))
+      || (vehicle?.kind === 'attachment' && (!showAttachments || unit.vehicleParent === undefined));
     const track = tracks.get(unit.actor);
     if (!track) continue;
     units.push({
       unit,
+      vehicle,
+      hiddenVisual,
       track,
       deaths: [...(deaths.get(unit.actor) ?? [])].sort((a, b) => a.t - b.t),
       raidMarkers: raidMarkers.get(unit.actor) ?? [],
@@ -114,7 +126,7 @@ export function indexStage(data: ReplayData, mapArt: MapArtTable | null): StageI
     byActor: new Map(units.map((stage) => [stage.unit.actor, stage])),
     worldMarkers: data.worldMarkers,
     bounds: stageBounds(data),
-    stageMap: stageMap(data, mapArt),
+    stageMap: stageMap(data, mapArt, floor, region),
   };
 }
 
@@ -131,12 +143,25 @@ export function onOtherFloor(index: StageIndex, stage: StageUnit, t: number): bo
   return floor !== UNKNOWN_MAP && floor !== shownFloor;
 }
 
-/** `states` without the effects anchored to a unit on another floor. */
+export function onStageRegion(index: StageIndex, point: { x: number; y: number }): boolean {
+  const bounds = index.stageMap.region;
+  return !bounds || (point.x >= bounds.minX && point.x <= bounds.maxX && point.y >= bounds.minY && point.y <= bounds.maxY);
+}
+
+export function effectAnchorOnStage(index: StageIndex, anchor: EffectAnchor | null, t: number): boolean {
+  if (anchor?.type === 'ground') {
+    const floor = anchor.uiMapId ?? UNKNOWN_MAP;
+    const shownFloor = index.stageMap.uiMapId;
+    return shownFloor === null || floor === UNKNOWN_MAP || floor === shownFloor;
+  }
+  const unit = anchor && index.byActor.get(anchor.actor);
+  return !unit || !onOtherFloor(index, unit, t);
+}
+
+/** `states` whose centres and anchor floors match the stage when known. */
 export function effectsOnStage(index: StageIndex, states: EffectState[], t: number): EffectState[] {
-  return states.filter(({ effect: { anchor } }) => {
-    const anchorUnit = anchor?.type === 'unit' ? index.byActor.get(anchor.actor) : undefined;
-    return !anchorUnit || !onOtherFloor(index, anchorUnit, t);
-  });
+  return states.filter(({ effect: { anchor }, center }) =>
+    (!center || onStageRegion(index, center)) && effectAnchorOnStage(index, anchor, t));
 }
 
 /** The units `filters` shows at `t` with their screen positions, and those it would show but are on another floor than the stage. */
@@ -145,10 +170,11 @@ export function placeUnits(index: StageIndex, t: number, filters: ReplayFilters,
   const placed: PlacedUnit[] = [];
   const otherFloor: StageUnit[] = [];
   for (const stage of index.units) {
-    if (!filters[KIND_FILTER[stage.unit.kind]] || hidden.has(stage.unit.actor)) continue;
+    const filter = stage.vehicle ? stage.vehicle.hostile ? 'adds' : 'players' : KIND_FILTER[stage.unit.kind];
+    if (stage.hiddenVisual || !filters[filter] || hidden.has(stage.unit.actor)) continue;
     const at = placeUnit(stage, t);
     if (!at) continue;
-    if (onOtherFloor(index, stage, t)) {
+    if (onOtherFloor(index, stage, t) || !onStageRegion(index, at)) {
       otherFloor.push(stage);
       continue;
     }
@@ -191,11 +217,22 @@ export function stageImage(src: string, onSettled: () => void): HTMLImageElement
   if (!image) {
     const loading = new Image();
     const settle = () => {
+      loading.removeEventListener('error', retry);
       waiting.get(src)?.forEach((listener) => listener());
       waiting.delete(src);
     };
     loading.addEventListener('load', settle, { once: true });
-    loading.addEventListener('error', settle, { once: true });
+    let current = src;
+    const retry = () => {
+      const next = nextIconUrl(current);
+      if (next) {
+        current = next;
+        loading.src = next;
+      } else {
+        settle();
+      }
+    };
+    loading.addEventListener('error', retry);
     loading.decoding = 'async';
     loading.src = src;
     images.set(src, loading);
@@ -217,6 +254,7 @@ export function stageImageFailed(src: string): boolean {
 }
 
 export interface StageFrame {
+  drawSpells?: () => void;
   w: number;
   h: number;
   t: number;
@@ -307,31 +345,33 @@ function drawSymbol(ctx: CanvasRenderingContext2D, look: MarkerLook, colors: Sta
   ctx.fill();
 }
 
+/** Recompute from intervals on seek as well as during forward playback. */
+export function worldMarkersOnStage(index: StageIndex, now: number): ReplayWorldMarker[] {
+  const floor = index.stageMap.uiMapId;
+  return index.worldMarkers.filter(marker =>
+    WORLD_MARKERS[marker.marker] && marker.startMs <= now && now < marker.endMs &&
+    (floor === null || marker.uiMapId == null || marker.uiMapId === UNKNOWN_MAP || marker.uiMapId === floor) &&
+    onStageRegion(index, marker));
+}
+
 function drawWorldMarkers(ctx: CanvasRenderingContext2D, { w, h, t: now, cam, colors, index }: StageFrame) {
   const r = WORLD_MARKER_PX / 2;
-  for (const marker of index.worldMarkers) {
+  for (const marker of worldMarkersOnStage(index, now)) {
     const look = WORLD_MARKERS[marker.marker];
-    if (!look || now < marker.startMs || now >= marker.endMs) continue;
+    const color = colors.markers[look.symbol];
     const [sx, sy] = toScreen(cam, marker.x, marker.y, w, h);
+    if (sx < -r || sy < -r || sx > w + r || sy > h + r) continue;
     ctx.save();
     ctx.beginPath();
     ctx.arc(sx, sy, r, 0, 2 * Math.PI);
-    ctx.globalAlpha = 0.1;
-    ctx.fillStyle = colors.text;
+    ctx.fillStyle = 'rgba(11, 15, 23, 0.78)';
     ctx.fill();
-    ctx.globalAlpha = 0.22;
-    ctx.strokeStyle = colors.text;
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
     ctx.stroke();
-    ctx.globalAlpha = 1;
-    drawSymbol(ctx, look, colors, sx, sy, 16);
+    drawSymbol(ctx, look, colors, sx, sy, 23);
     ctx.restore();
   }
-}
-
-function effectLabel(effect: EffectInstance): string {
-  const values = { name: effect.name, radius: formatYards(effect.radiusYd) };
-  return effect.estimated ? t('replay.effectAreaEstimated', values) : t('replay.effectArea', values);
 }
 
 /** Where the label of a circle around (`sx`, `sy`) goes: centred above it, but kept on the stage below the HUD captions while any of the circle is. */
@@ -344,20 +384,46 @@ export function effectLabelAt(sx: number, sy: number, r: number, labelW: number,
   return [clamp(sx, half, w - half), clamp(above, HUD_CAPTION_ROW_PX + EFFECT_LABEL_PAD_PX + EFFECT_LABEL_PX, h - EFFECT_LABEL_PAD_PX)];
 }
 
-/** A circle in the effect's colour with its name and radius above. */
+/** A footprint in the effect's colour with its dimensions above it. */
 function drawEffectArea(ctx: CanvasRenderingContext2D, frame: StageFrame, state: EffectState) {
-  const { effect, center } = state;
-  if (!center) return;
+  const { effect, center, facing = effect.facing } = state;
+  if (!center || effectMissingDirection(effect, facing)) return;
   const { colors, cam, w, h } = frame;
   const [sx, sy] = toScreen(cam, center.x, center.y, w, h);
-  const color = colors.effects[effect.category];
+  const poison = isPoisonPool(effect);
+  const color = poison ? POISON_COLOR : colors.effects[effect.category];
   const r = effect.radiusYd * cam.scale;
   ctx.save();
   ctx.globalAlpha = center.stale ? 0.5 : 1;
   ctx.beginPath();
-  ctx.arc(sx, sy, r, 0, 2 * Math.PI);
+  const shape = effect.shape;
+  if (shape?.type === 'line') {
+    const [dx, dy] = facingOnScreen(facing ?? 0);
+    const halfWidth = shape.widthYd * cam.scale / 2;
+    const px = -dy * halfWidth;
+    const py = dx * halfWidth;
+    ctx.moveTo(sx + px, sy + py);
+    ctx.lineTo(sx + r * dx + px, sy + r * dy + py);
+    ctx.lineTo(sx + r * dx - px, sy + r * dy - py);
+    ctx.lineTo(sx - px, sy - py);
+    ctx.closePath();
+  } else if (shape?.type === 'cone') {
+    const [dx, dy] = facingOnScreen(facing ?? 0);
+    const angle = Math.atan2(dy, dx);
+    const halfArc = shape.angleDeg * Math.PI / 360;
+    ctx.moveTo(sx, sy);
+    ctx.arc(sx, sy, r, angle - halfArc, angle + halfArc);
+    ctx.closePath();
+  } else {
+    ctx.arc(sx, sy, r, 0, 2 * Math.PI);
+    if (shape?.type === 'annulus') {
+      const inner = shape.innerRadiusYd * cam.scale;
+      ctx.moveTo(sx + inner, sy);
+      ctx.arc(sx, sy, inner, 0, 2 * Math.PI, true);
+    }
+  }
   ctx.save();
-  ctx.globalAlpha *= EFFECT_FILL_ALPHA;
+  ctx.globalAlpha *= poison ? 0.23 : EFFECT_FILL_ALPHA;
   ctx.fillStyle = color;
   ctx.fill();
   ctx.restore();
@@ -366,7 +432,7 @@ function drawEffectArea(ctx: CanvasRenderingContext2D, frame: StageFrame, state:
   ctx.lineWidth = effect === frame.selectedEffect ? 4 : 2;
   ctx.stroke();
   ctx.setLineDash([]);
-  const label = effectLabel(effect);
+  const label = effectAreaLabel(effect);
   ctx.font = font(600, EFFECT_LABEL_PX, colors.fontText);
   const [labelX, labelY] = effectLabelAt(sx, sy, r, ctx.measureText(label).width, w, h);
   ctx.textAlign = 'center';
@@ -409,7 +475,7 @@ function drawEffectRings(ctx: CanvasRenderingContext2D, frame: StageFrame, units
   const pickedFirst = [...drawn].sort((a, b) => Number(b.effect === selectedEffect) - Number(a.effect === selectedEffect));
   for (const state of pickedFirst) {
     const picked = state.effect === selectedEffect;
-    for (const actor of state.affected) ring(actor, colors.effects[state.effect.category], false, picked);
+    for (const actor of state.affected) ring(actor, isPoisonPool(state.effect) ? POISON_COLOR : colors.effects[state.effect.category], false, picked);
     for (const actor of state.missing) ring(actor, colors.effectMissing, true, picked);
   }
 }
@@ -557,7 +623,8 @@ function drawName(ctx: CanvasRenderingContext2D, frame: StageFrame, unit: Placed
 type TipLine = { text: string; color: string };
 
 function missingLine(effect: EffectInstance): string {
-  return effect.category === 'heal' ? t('replay.effectNoHeal', { name: effect.name, window: formatSpan(effect.tickWindowMs) }) : t('replay.effectNotLogged', { name: effect.name });
+  const name = localizedSpellLabel(effect.spellId, effect.name);
+  return effect.category === 'heal' ? t('replay.effectNoHeal', { name, window: formatSpan(effect.tickWindowMs) }) : t('replay.effectNotLogged', { name });
 }
 
 function tooltipLines(frame: StageFrame, unit: PlacedUnit): TipLine[] {
@@ -617,6 +684,7 @@ export function drawStage(ctx: CanvasRenderingContext2D, frame: StageFrame) {
   if (frame.layers.grid || !artShown) drawGrid(ctx, frame);
   drawScaleBar(ctx, frame);
   if (frame.layers.worldMarkers) drawWorldMarkers(ctx, frame);
+  frame.drawSpells?.();
   const drawn = frame.effects.filter((state) => state.center !== null);
   const picked = (state: EffectState) => (state.effect === frame.selectedEffect ? 1 : 0);
   for (const state of [...drawn].sort((a, b) => picked(a) - picked(b))) drawEffectArea(ctx, frame, state);

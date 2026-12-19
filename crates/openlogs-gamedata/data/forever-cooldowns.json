@@ -1,0 +1,1257 @@
+{
+  "version": 1,
+  "db2_build": "1.60.1.71427",
+  "note": "WoW Forever 1.60.1.71427 active class cooldowns. IDs, learned or talent-linked class associations, recast times and duration come from client DB2; six observed logs corroborate actual casts when available. Clan/racial abilities, pet-only spells, passive auras, quest/test actions and same-name trigger IDs are excluded. The raid_defensive grouping includes healing and group mana support.",
+  "cooldowns": [
+    {
+      "spell_id": 1719,
+      "name": "Recklessness",
+      "name_zh": "鲁莽",
+      "class_id": 1,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 15,
+      "cooldown_s": 1800
+    },
+    {
+      "spell_id": 12292,
+      "name": "Sweeping Strikes",
+      "name_zh": "横扫攻击",
+      "class_id": 1,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 20,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 12328,
+      "name": "Death Wish",
+      "name_zh": "死亡之愿",
+      "class_id": 1,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 30,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 20230,
+      "name": "Retaliation",
+      "name_zh": "反击风暴",
+      "class_id": 1,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 15,
+      "cooldown_s": 900
+    },
+    {
+      "spell_id": 1329555,
+      "name": "Reckless Swings",
+      "name_zh": "鲁莽挥击",
+      "class_id": 1,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 8,
+      "cooldown_s": 15
+    },
+    {
+      "spell_id": 871,
+      "name": "Shield Wall",
+      "name_zh": "盾墙",
+      "class_id": 1,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 12,
+      "cooldown_s": 900
+    },
+    {
+      "spell_id": 12975,
+      "name": "Last Stand",
+      "name_zh": "破釜沉舟",
+      "class_id": 1,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 20,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 18499,
+      "name": "Berserker Rage",
+      "name_zh": "狂暴之怒",
+      "class_id": 1,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 10,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 402913,
+      "name": "Enraged Regeneration",
+      "name_zh": "狂怒回复",
+      "class_id": 1,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 10,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 426490,
+      "name": "Rallying Cry",
+      "name_zh": "集结呐喊",
+      "class_id": 1,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 10,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 407788,
+      "name": "Avenging Wrath",
+      "name_zh": "复仇之怒",
+      "class_id": 2,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 20,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 1310994,
+      "name": "Swift Judgement",
+      "name_zh": "迅捷审判",
+      "class_id": 2,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 0,
+      "cooldown_s": 60
+    },
+    {
+      "spell_id": 498,
+      "name": "Divine Protection",
+      "name_zh": "圣佑术",
+      "class_id": 2,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 6,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 642,
+      "name": "Divine Shield",
+      "name_zh": "圣盾术",
+      "class_id": 2,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 10,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 1020,
+      "name": "Divine Shield",
+      "name_zh": "圣盾术",
+      "class_id": 2,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 12,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 5573,
+      "name": "Divine Protection",
+      "name_zh": "圣佑术",
+      "class_id": 2,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 8,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 1311015,
+      "name": "Templar's Bulwark",
+      "name_zh": "圣殿骑士壁垒",
+      "class_id": 2,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 8,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 633,
+      "name": "Lay on Hands",
+      "name_zh": "圣疗术",
+      "class_id": 2,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 1200
+    },
+    {
+      "spell_id": 1022,
+      "name": "Blessing of Protection",
+      "name_zh": "保护祝福",
+      "class_id": 2,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 6,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 2800,
+      "name": "Lay on Hands",
+      "name_zh": "圣疗术",
+      "class_id": 2,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 1200
+    },
+    {
+      "spell_id": 5599,
+      "name": "Blessing of Protection",
+      "name_zh": "保护祝福",
+      "class_id": 2,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 8,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 10278,
+      "name": "Blessing of Protection",
+      "name_zh": "保护祝福",
+      "class_id": 2,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 10,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 10310,
+      "name": "Lay on Hands",
+      "name_zh": "圣疗术",
+      "class_id": 2,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 1200
+    },
+    {
+      "spell_id": 19752,
+      "name": "Divine Intervention",
+      "name_zh": "神圣干涉",
+      "class_id": 2,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 3600
+    },
+    {
+      "spell_id": 20216,
+      "name": "Divine Favor",
+      "name_zh": "神恩术",
+      "class_id": 2,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 407804,
+      "name": "Divine Sacrifice",
+      "name_zh": "神圣牺牲",
+      "class_id": 2,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 10,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 3045,
+      "name": "Rapid Fire",
+      "name_zh": "急速射击",
+      "class_id": 3,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 15,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 19574,
+      "name": "Bestial Wrath",
+      "name_zh": "狂野怒火",
+      "class_id": 3,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 18,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 23989,
+      "name": "Readiness",
+      "name_zh": "准备就绪",
+      "class_id": 3,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 0,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 409379,
+      "name": "Kill Command",
+      "name_zh": "杀戮命令",
+      "class_id": 3,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 30,
+      "cooldown_s": 60
+    },
+    {
+      "spell_id": 19263,
+      "name": "Deterrence",
+      "name_zh": "威慑",
+      "class_id": 3,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 10,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 13750,
+      "name": "Adrenaline Rush",
+      "name_zh": "冲动",
+      "class_id": 4,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 15,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 13877,
+      "name": "Blade Flurry",
+      "name_zh": "剑刃乱舞",
+      "class_id": 4,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 15,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 14177,
+      "name": "Cold Blood",
+      "name_zh": "冷血",
+      "class_id": 4,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 0,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 14183,
+      "name": "Premeditation",
+      "name_zh": "预谋",
+      "class_id": 4,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 20,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 14185,
+      "name": "Preparation",
+      "name_zh": "伺机待发",
+      "class_id": 4,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 5277,
+      "name": "Evasion",
+      "name_zh": "闪避",
+      "class_id": 4,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 15,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 10060,
+      "name": "Power Infusion",
+      "name_zh": "能量灌注",
+      "class_id": 5,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 15,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 14751,
+      "name": "Inner Focus",
+      "name_zh": "心灵专注",
+      "class_id": 5,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 0,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 401977,
+      "name": "Shadowfiend",
+      "name_zh": "暗影魔",
+      "class_id": 5,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 15,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 402789,
+      "name": "Eye of the Void",
+      "name_zh": "虚空之眼",
+      "class_id": 5,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 30,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 402799,
+      "name": "Homunculi",
+      "name_zh": "裂魂魔",
+      "class_id": 5,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 120,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 2651,
+      "name": "Elune's Grace",
+      "name_zh": "艾露恩的赐福",
+      "class_id": 5,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 15,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 13908,
+      "name": "Desperate Prayer",
+      "name_zh": "绝望祷言",
+      "class_id": 5,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 19236,
+      "name": "Desperate Prayer",
+      "name_zh": "绝望祷言",
+      "class_id": 5,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 19238,
+      "name": "Desperate Prayer",
+      "name_zh": "绝望祷言",
+      "class_id": 5,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 19240,
+      "name": "Desperate Prayer",
+      "name_zh": "绝望祷言",
+      "class_id": 5,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 19241,
+      "name": "Desperate Prayer",
+      "name_zh": "绝望祷言",
+      "class_id": 5,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 19242,
+      "name": "Desperate Prayer",
+      "name_zh": "绝望祷言",
+      "class_id": 5,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 19243,
+      "name": "Desperate Prayer",
+      "name_zh": "绝望祷言",
+      "class_id": 5,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 425294,
+      "name": "Dispersion",
+      "name_zh": "消散",
+      "class_id": 5,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 6,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 724,
+      "name": "Lightwell",
+      "name_zh": "光明之泉",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 180,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 15286,
+      "name": "Vampiric Embrace",
+      "name_zh": "吸血鬼的拥抱",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 27870,
+      "name": "Lightwell",
+      "name_zh": "光明之泉",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 180,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 27871,
+      "name": "Lightwell",
+      "name_zh": "光明之泉",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 180,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 402004,
+      "name": "Pain Suppression",
+      "name_zh": "痛苦压制",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 8,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 425207,
+      "name": "Power Word: Barrier",
+      "name_zh": "真言术：障",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 10,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 1277370,
+      "name": "Divine Grace",
+      "name_zh": "神圣恩典",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 1277371,
+      "name": "Divine Grace",
+      "name_zh": "神圣恩典",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 1277372,
+      "name": "Divine Grace",
+      "name_zh": "神圣恩典",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 1277374,
+      "name": "Divine Grace",
+      "name_zh": "神圣恩典",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 1277376,
+      "name": "Divine Grace",
+      "name_zh": "神圣恩典",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 1277377,
+      "name": "Divine Grace",
+      "name_zh": "神圣恩典",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 1277378,
+      "name": "Divine Grace",
+      "name_zh": "神圣恩典",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 1277462,
+      "name": "Contingency Plan",
+      "name_zh": "应急方案",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 30,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 1277634,
+      "name": "Contingency Plan",
+      "name_zh": "应急方案",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 30,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 1277638,
+      "name": "Contingency Plan",
+      "name_zh": "应急方案",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 30,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 1277639,
+      "name": "Contingency Plan",
+      "name_zh": "应急方案",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 30,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 1277640,
+      "name": "Contingency Plan",
+      "name_zh": "应急方案",
+      "class_id": 5,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 30,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 16166,
+      "name": "Lightning Mastery",
+      "name_zh": "闪电掌握",
+      "class_id": 7,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 15,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 425336,
+      "name": "Rage of the Farseer",
+      "name_zh": "先知之怒",
+      "class_id": 7,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 25,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 16188,
+      "name": "Nature's Swiftness",
+      "name_zh": "自然迅捷",
+      "class_id": 7,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 16190,
+      "name": "Mana Tide Totem",
+      "name_zh": "法力之潮图腾",
+      "class_id": 7,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 13,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 17354,
+      "name": "Mana Tide Totem",
+      "name_zh": "法力之潮图腾",
+      "class_id": 7,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 13,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 17359,
+      "name": "Mana Tide Totem",
+      "name_zh": "法力之潮图腾",
+      "class_id": 7,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 13,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 409324,
+      "name": "Ancestral Guidance",
+      "name_zh": "先祖指引",
+      "class_id": 7,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 10,
+      "cooldown_s": 60
+    },
+    {
+      "spell_id": 1325256,
+      "name": "Mana Tide Totem",
+      "name_zh": "法力之潮图腾",
+      "class_id": 7,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 13,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 11129,
+      "name": "Combustion",
+      "name_zh": "燃烧",
+      "class_id": 8,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 0,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 12042,
+      "name": "Arcane Power",
+      "name_zh": "奥术强化",
+      "class_id": 8,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 15,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 12043,
+      "name": "Presence of Mind",
+      "name_zh": "气定神闲",
+      "class_id": 8,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 0,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 12472,
+      "name": "Cold Snap",
+      "name_zh": "急速冷却",
+      "class_id": 8,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 0,
+      "cooldown_s": 600
+    },
+    {
+      "spell_id": 425121,
+      "name": "Icy Veins",
+      "name_zh": "冰冷血脉",
+      "class_id": 8,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 20,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 425124,
+      "name": "Arcane Surge",
+      "name_zh": "奥术涌动",
+      "class_id": 8,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 8,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 440802,
+      "name": "Frozen Orb",
+      "name_zh": "寒冰宝珠",
+      "class_id": 8,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 16,
+      "cooldown_s": 60
+    },
+    {
+      "spell_id": 543,
+      "name": "Fire Ward",
+      "name_zh": "防护火焰结界",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 6143,
+      "name": "Frost Ward",
+      "name_zh": "防护冰霜结界",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 8457,
+      "name": "Fire Ward",
+      "name_zh": "防护火焰结界",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 8458,
+      "name": "Fire Ward",
+      "name_zh": "防护火焰结界",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 8461,
+      "name": "Frost Ward",
+      "name_zh": "防护冰霜结界",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 8462,
+      "name": "Frost Ward",
+      "name_zh": "防护冰霜结界",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 10177,
+      "name": "Frost Ward",
+      "name_zh": "防护冰霜结界",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 10223,
+      "name": "Fire Ward",
+      "name_zh": "防护火焰结界",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 10225,
+      "name": "Fire Ward",
+      "name_zh": "防护火焰结界",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 11426,
+      "name": "Ice Barrier",
+      "name_zh": "寒冰护体",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 60,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 11958,
+      "name": "Ice Block",
+      "name_zh": "寒冰屏障",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 10,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 13031,
+      "name": "Ice Barrier",
+      "name_zh": "寒冰护体",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 60,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 13032,
+      "name": "Ice Barrier",
+      "name_zh": "寒冰护体",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 60,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 13033,
+      "name": "Ice Barrier",
+      "name_zh": "寒冰护体",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 60,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 28609,
+      "name": "Frost Ward",
+      "name_zh": "防护冰霜结界",
+      "class_id": 8,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 401462,
+      "name": "Rewind Time",
+      "name_zh": "时光倒转",
+      "class_id": 8,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 603,
+      "name": "Bane of Doom",
+      "name_zh": "末日灾祸",
+      "class_id": 9,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 60,
+      "cooldown_s": 60
+    },
+    {
+      "spell_id": 6353,
+      "name": "Soul Fire",
+      "name_zh": "灵魂之火",
+      "class_id": 9,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 0,
+      "cooldown_s": 60
+    },
+    {
+      "spell_id": 17924,
+      "name": "Soul Fire",
+      "name_zh": "灵魂之火",
+      "class_id": 9,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 0,
+      "cooldown_s": 60
+    },
+    {
+      "spell_id": 18288,
+      "name": "Amplify Curse",
+      "name_zh": "诅咒增幅",
+      "class_id": 9,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 30,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 6229,
+      "name": "Shadow Ward",
+      "name_zh": "防护暗影结界",
+      "class_id": 9,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 6789,
+      "name": "Death Coil",
+      "name_zh": "死亡缠绕",
+      "class_id": 9,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 3,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 11739,
+      "name": "Shadow Ward",
+      "name_zh": "防护暗影结界",
+      "class_id": 9,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 11740,
+      "name": "Shadow Ward",
+      "name_zh": "防护暗影结界",
+      "class_id": 9,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 17925,
+      "name": "Death Coil",
+      "name_zh": "死亡缠绕",
+      "class_id": 9,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 3,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 17926,
+      "name": "Death Coil",
+      "name_zh": "死亡缠绕",
+      "class_id": 9,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 3,
+      "cooldown_s": 120
+    },
+    {
+      "spell_id": 28610,
+      "name": "Shadow Ward",
+      "name_zh": "防护暗影结界",
+      "class_id": 9,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 30,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 425463,
+      "name": "Demonic Grace",
+      "name_zh": "恶魔优雅",
+      "class_id": 9,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 6,
+      "cooldown_s": 20
+    },
+    {
+      "spell_id": 426195,
+      "name": "Vengeance",
+      "name_zh": "复仇",
+      "class_id": 9,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 20,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 5217,
+      "name": "Tiger's Fury",
+      "name_zh": "猛虎之怒",
+      "class_id": 11,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 6,
+      "cooldown_s": 30
+    },
+    {
+      "spell_id": 417141,
+      "name": "Berserk",
+      "name_zh": "狂暴",
+      "class_id": 11,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 15,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 439748,
+      "name": "Starfall",
+      "name_zh": "星辰坠落",
+      "class_id": 11,
+      "specs": [],
+      "category": "offensive",
+      "duration_s": 10,
+      "cooldown_s": 90
+    },
+    {
+      "spell_id": 22812,
+      "name": "Barkskin",
+      "name_zh": "树皮术",
+      "class_id": 11,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 15,
+      "cooldown_s": 60
+    },
+    {
+      "spell_id": 22842,
+      "name": "Frenzied Regeneration",
+      "name_zh": "狂暴回复",
+      "class_id": 11,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 10,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 408024,
+      "name": "Survival Instincts",
+      "name_zh": "生存本能",
+      "class_id": 11,
+      "specs": [],
+      "category": "personal_defensive",
+      "duration_s": 20,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 740,
+      "name": "Tranquility",
+      "name_zh": "宁静",
+      "class_id": 11,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 10,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 8918,
+      "name": "Tranquility",
+      "name_zh": "宁静",
+      "class_id": 11,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 10,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 9862,
+      "name": "Tranquility",
+      "name_zh": "宁静",
+      "class_id": 11,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 10,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 9863,
+      "name": "Tranquility",
+      "name_zh": "宁静",
+      "class_id": 11,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 10,
+      "cooldown_s": 300
+    },
+    {
+      "spell_id": 17116,
+      "name": "Nature's Swiftness",
+      "name_zh": "自然迅捷",
+      "class_id": 11,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 0,
+      "cooldown_s": 180
+    },
+    {
+      "spell_id": 29166,
+      "name": "Innervate",
+      "name_zh": "激活",
+      "class_id": 11,
+      "specs": [],
+      "category": "raid_defensive",
+      "duration_s": 20,
+      "cooldown_s": 360
+    }
+  ]
+}

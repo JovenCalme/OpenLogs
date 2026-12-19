@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "encounter_id": 1194,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Flame Breath 43215 uses SpellRadius 18 (15 yd) and 90 degrees. Three completed casts include impact origin/direction. Its 500 ms ground flash presents the instantaneous impact using the nominal projection. The mobile Feather Vortex lacks track samples beyond spawn, so its 4 yd circle cannot follow a recorded path.",
+  "effects": [
+    {
+      "spell_ids": [43215],
+      "name": "烈焰吐息",
+      "trigger": "cast",
+      "anchor": "caster_at_cast",
+      "radius_yd": 15,
+      "shape": {
+        "type": "cone",
+        "angle_deg": 90,
+        "direction": "caster_facing"
+      },
+      "duration": {
+        "type": "fixed",
+        "ms": 500
+      },
+      "approximate": true,
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [43215],
+        "tick_window_ms": 500
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

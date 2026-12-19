@@ -37,7 +37,7 @@ export function CompareChart({ data, labelA, labelB }: { data: PullComparison; l
     </div>
   );
   return (
-    <section className="panel" aria-labelledby="cmp-chart-title">
+    <section className="panel cmp-chart" aria-labelledby="cmp-chart-title">
       <div className="panel-head">
         <h2 id="cmp-chart-title" className="h2">
           {t('compare.overTime')}

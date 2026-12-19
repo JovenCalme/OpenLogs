@@ -1,10 +1,13 @@
 use std::fs::File;
 use std::path::Path;
 
-use openlogs_parser::{Lines, RawLine, parse_header, parse_line};
+use openlogs_parser::{
+    Lines, RawLine, parse_header, parse_line_with_version, split_fields, split_line,
+};
 
-use crate::builder::{IndexBuilder, LineSpan};
+use crate::builder::{IndexBuilder, LineSpan, forever_buff_duration};
 use crate::model::{BEAR_FORMS, LogIndex};
+use crate::raid_buffs::duration_ms as raid_buff_duration_ms;
 
 /// Events that matter to the index even outside fights. Mythic+ runs start, end and list
 /// their players between boss pulls.
@@ -46,6 +49,21 @@ fn is_bear_form_line(name: &str, text: &str) -> bool {
         && BEAR_FORMS
             .iter()
             .any(|spell| text.contains(&format!(",{spell},")))
+}
+
+/// Detect tracked timed aura events before constructing the full combat event.
+fn is_forever_timed_aura_line<'a>(name: &str, text: &'a str, fields: &mut Vec<&'a str>) -> bool {
+    matches!(
+        name,
+        "SPELL_AURA_APPLIED" | "SPELL_AURA_REFRESH" | "SPELL_AURA_REMOVED"
+    ) && (text.contains(",129374")
+        || split_line(text).ok().is_some_and(|(_, body)| {
+            split_fields(body, fields);
+            fields
+                .get(9)
+                .and_then(|id| id.parse().ok())
+                .is_some_and(|id| raid_buff_duration_ms(id).is_some() || forever_buff_duration(id).is_some())
+        }))
 }
 
 /// A longer line is no combat log line. It counts as broken instead of being kept, which bounds
@@ -160,13 +178,15 @@ impl Indexer {
                 Ok((timestamp, name))
                     if !META_EVENTS.contains(&name) && !COMBAT_PULL_EVENTS.contains(&name) =>
                 {
-                    if self.builder.tracks_bear_forms()
-                        && is_bear_form_line(name, text)
-                        && let Ok(line) = parse_line(text, fields)
-                    {
-                        self.builder.note_bear_form_line(&line);
-                    }
                     self.builder.push_skipped(span, timestamp);
+                    if self.builder.tracks_forever_auras()
+                        && (is_bear_form_line(name, text)
+                            || is_forever_timed_aura_line(name, text, fields))
+                        && let Ok(line) =
+                            parse_line_with_version(text, fields, self.builder.log_version())
+                    {
+                        self.builder.note_forever_aura_line(&line);
+                    }
                     return;
                 }
                 Ok(_) => {}
@@ -176,7 +196,7 @@ impl Indexer {
                 }
             }
         }
-        match parse_line(text, fields) {
+        match parse_line_with_version(text, fields, self.builder.log_version()) {
             Ok(line) => self.builder.push(span, text, &line),
             Err(_) => {
                 let event = parse_header(text).ok().map(|(_, name)| name);

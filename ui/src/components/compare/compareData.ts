@@ -22,6 +22,8 @@ export interface KpiRow {
   a: string;
   b: string;
   delta: string;
+  change: number | null;
+  preferred?: 'higher' | 'lower';
 }
 
 /** Start of one phase in both pulls; `null` where a pull did not have it. */
@@ -33,28 +35,32 @@ export interface PhaseRow {
 
 /** The key figures of both pulls with the difference B − A. */
 export function kpiRows(a: Kpis, b: Kpis): KpiRow[] {
-  const count = (label: MessageKey, x: number, y: number): KpiRow => ({
+  const count = (label: MessageKey, x: number, y: number, preferred?: KpiRow['preferred']): KpiRow => ({
     label,
     a: formatInteger(x),
     b: formatInteger(y),
     delta: formatSignedInteger(y - x),
+    change: y - x,
+    preferred,
   });
   const firstDeath = (kpis: Kpis) => (kpis.firstDeathMs === null ? DASH : formatEventTime(kpis.firstDeathMs));
   return [
-    { label: 'pulls.column.duration', a: formatDuration(a.durationMs), b: formatDuration(b.durationMs), delta: durationDelta(a.durationMs, b.durationMs) },
-    { label: 'kpi.raidDps', a: formatAmount(a.raidDps), b: formatAmount(b.raidDps), delta: formatSignedAmount(b.raidDps - a.raidDps) },
+    { label: 'pulls.column.duration', a: formatDuration(a.durationMs), b: formatDuration(b.durationMs), delta: durationDelta(a.durationMs, b.durationMs), change: durationChange(a.durationMs, b.durationMs) },
+    { label: 'kpi.raidDps', a: formatAmount(a.raidDps), b: formatAmount(b.raidDps), delta: formatSignedAmount(b.raidDps - a.raidDps), change: b.raidDps - a.raidDps, preferred: 'higher' },
     {
       label: 'compare.raidDamage',
       a: formatAmount(a.raidDamage),
       b: formatAmount(b.raidDamage),
       delta: formatSignedAmount(b.raidDamage - a.raidDamage),
+      change: b.raidDamage - a.raidDamage,
     },
-    count('kpi.deaths', a.deaths, b.deaths),
+    count('kpi.deaths', a.deaths, b.deaths, 'lower'),
     {
       label: 'compare.firstDeath',
       a: firstDeath(a),
       b: firstDeath(b),
       delta: a.firstDeathMs === null || b.firstDeathMs === null ? DASH : durationDelta(a.firstDeathMs, b.firstDeathMs),
+      change: a.firstDeathMs === null || b.firstDeathMs === null ? null : durationChange(a.firstDeathMs, b.firstDeathMs),
     },
     count('kpi.combatPotions', a.combatPotions, b.combatPotions),
     count('compare.healthstones', a.healthstones, b.healthstones),
@@ -67,7 +73,11 @@ export function kpiRows(a: Kpis, b: Kpis): KpiRow[] {
  * `+2:47` even when the milliseconds would round the other way.
  */
 export function durationDelta(aMs: number, bMs: number): string {
-  return formatSignedDuration((Math.floor(bMs / 1000) - Math.floor(aMs / 1000)) * 1000);
+  return formatSignedDuration(durationChange(aMs, bMs));
+}
+
+export function durationChange(aMs: number, bMs: number): number {
+  return (Math.floor(bMs / 1000) - Math.floor(aMs / 1000)) * 1000;
 }
 
 /** Phase start times of both pulls, matched by phase name, in the order of their first start. */

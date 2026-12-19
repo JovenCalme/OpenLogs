@@ -1,0 +1,1326 @@
+{
+  "source": "Local WoW client native M2 animations via WoW MCP glTF",
+  "frameRate": 24,
+  "models": {
+    "abyss-echo-of-jawae": {
+      "source": "amanitrollfemale.gltf",
+      "bytes": 431860,
+      "vertices": 8687,
+      "weightedVertices": 8687,
+      "bones": 102,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-epu": {
+      "source": "tortollanpossessed.gltf",
+      "bytes": 395870,
+      "vertices": 5308,
+      "weightedVertices": 5308,
+      "bones": 81,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-gebbo": {
+      "source": "tortollanpossessed.gltf",
+      "bytes": 422894,
+      "vertices": 5842,
+      "weightedVertices": 5842,
+      "bones": 86,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-malacrass": {
+      "source": "zandalaritroll2.gltf",
+      "bytes": 436753,
+      "vertices": 4549,
+      "weightedVertices": 4549,
+      "bones": 102,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-morzahi": {
+      "source": "amanitrollcastermale.gltf",
+      "bytes": 411073,
+      "vertices": 8909,
+      "weightedVertices": 8909,
+      "bones": 107,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-native-261835": {
+      "source": "display_144893_144893.gltf",
+      "bytes": 351408,
+      "vertices": 8678,
+      "weightedVertices": 8678,
+      "bones": 75,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-native-261843": {
+      "source": "display_144892_144892.gltf",
+      "bytes": 398318,
+      "vertices": 8016,
+      "weightedVertices": 8016,
+      "bones": 85,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-native-261848": {
+      "source": "display_144894_144894.gltf",
+      "bytes": 423522,
+      "vertices": 9330,
+      "weightedVertices": 9330,
+      "bones": 87,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-nekzali": {
+      "source": "nekzali.gltf",
+      "bytes": 430228,
+      "vertices": 9617,
+      "weightedVertices": 9617,
+      "bones": 101,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-nema": {
+      "source": "tortollanpossessed.gltf",
+      "bytes": 349934,
+      "vertices": 5532,
+      "weightedVertices": 5532,
+      "bones": 72,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-sszorak": {
+      "source": "sszorak.gltf",
+      "bytes": 175363,
+      "vertices": 5923,
+      "weightedVertices": 5923,
+      "bones": 44,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "standContactOffset": 0.48008
+    },
+    "abyss-ulatek": {
+      "source": "ulatekboss01.gltf",
+      "bytes": 1823874,
+      "vertices": 12596,
+      "weightedVertices": 12596,
+      "bones": 224,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        null,
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-vashnik": {
+      "source": "vashnik.gltf",
+      "bytes": 401877,
+      "vertices": 9040,
+      "weightedVertices": 9040,
+      "bones": 84,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-vexhul": {
+      "source": "twinfangs.gltf",
+      "bytes": 183015,
+      "vertices": 5149,
+      "weightedVertices": 5149,
+      "bones": 26,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        null,
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "abyss-zuljan": {
+      "source": "zuljansnakeman.gltf",
+      "bytes": 259497,
+      "vertices": 6956,
+      "weightedVertices": 6956,
+      "bones": 60,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "blood-elf": {
+      "source": "bloodelfmale_guard.gltf",
+      "bytes": 185003,
+      "vertices": 1214,
+      "weightedVertices": 1214,
+      "bones": 45,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "blood-elf-fighter": {
+      "source": "liadrin.gltf",
+      "bytes": 480669,
+      "vertices": 9956,
+      "weightedVertices": 9956,
+      "bones": 118,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "blood-elf-rogue": {
+      "source": "valeera.gltf",
+      "bytes": 558615,
+      "vertices": 10119,
+      "weightedVertices": 10119,
+      "bones": 134,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "caster": {
+      "source": "nightborneastronomer.gltf",
+      "bytes": 334984,
+      "vertices": 6036,
+      "weightedVertices": 6036,
+      "bones": 67,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "defender": {
+      "source": "hum_garrison_a_guard.gltf",
+      "bytes": 177224,
+      "vertices": 954,
+      "weightedVertices": 954,
+      "bones": 51,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "dracthyr": {
+      "source": "dracthyrfemale_nochar.gltf",
+      "bytes": 1461455,
+      "vertices": 9967,
+      "weightedVertices": 9967,
+      "bones": 222,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "draenei-caster": {
+      "source": "velen2.gltf",
+      "bytes": 238794,
+      "vertices": 3165,
+      "weightedVertices": 3165,
+      "bones": 59,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "drakkisath": {
+      "source": "dragonspawnoverlord.gltf",
+      "bytes": 364399,
+      "vertices": 1722,
+      "weightedVertices": 1722,
+      "bones": 81,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "dwarf": {
+      "source": "dwarfmalewarriorlight.gltf",
+      "bytes": 162660,
+      "vertices": 700,
+      "weightedVertices": 700,
+      "bones": 57,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "dwarf-fighter": {
+      "source": "magnibronzebeard.gltf",
+      "bytes": 421779,
+      "vertices": 5266,
+      "weightedVertices": 5266,
+      "bones": 108,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "entombed-sentinel": {
+      "source": "ulatekgolem.gltf",
+      "bytes": 145800,
+      "vertices": 5124,
+      "weightedVertices": 5124,
+      "bones": 42,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "fighter": {
+      "source": "orf_garrison_h_grunt.gltf",
+      "bytes": 208071,
+      "vertices": 1554,
+      "weightedVertices": 1554,
+      "bones": 53,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "gnome": {
+      "source": "mekkatorque.gltf",
+      "bytes": 358232,
+      "vertices": 7683,
+      "weightedVertices": 7683,
+      "bones": 107,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "goblin-fighter": {
+      "source": "gazlowe.gltf",
+      "bytes": 489733,
+      "vertices": 6682,
+      "weightedVertices": 6682,
+      "bones": 98,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "healer": {
+      "source": "trollpriestess.gltf",
+      "bytes": 220161,
+      "vertices": 4170,
+      "weightedVertices": 4170,
+      "bones": 55,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "human-caster": {
+      "source": "jaina3.gltf",
+      "bytes": 635118,
+      "vertices": 7409,
+      "weightedVertices": 7409,
+      "bones": 104,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-05bcef04473e": {
+      "source": "drake.gltf",
+      "bytes": 400331,
+      "vertices": 1420,
+      "weightedVertices": 1420,
+      "bones": 74,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-08ff94c4090f": {
+      "source": "ogremage.gltf",
+      "bytes": 228162,
+      "vertices": 1126,
+      "weightedVertices": 1126,
+      "bones": 50,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-0f56676993c1": {
+      "source": "humanmale_hd.gltf",
+      "bytes": 416954,
+      "vertices": 3642,
+      "weightedVertices": 3642,
+      "bones": 103,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-10b557e736cf": {
+      "source": "dragonspawnarmored.gltf",
+      "bytes": 215995,
+      "vertices": 1589,
+      "weightedVertices": 1589,
+      "bones": 59,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-1549f213b4e1": {
+      "source": "humanmale_hd.gltf",
+      "bytes": 417636,
+      "vertices": 3854,
+      "weightedVertices": 3854,
+      "bones": 103,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-1e6d647f83f0": {
+      "source": "banshee.gltf",
+      "bytes": 303701,
+      "vertices": 869,
+      "weightedVertices": 869,
+      "bones": 117,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        null
+      ]
+    },
+    "model-1f98d2cff64a": {
+      "source": "fireelemental.gltf",
+      "bytes": 187717,
+      "vertices": 489,
+      "weightedVertices": 489,
+      "bones": 44,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-2ff786b15e61": {
+      "source": "zombie.gltf",
+      "bytes": 279392,
+      "vertices": 697,
+      "weightedVertices": 697,
+      "bones": 59,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-3003176b90b1": {
+      "source": "bloodelffemale_hd.gltf",
+      "bytes": 438324,
+      "vertices": 3833,
+      "weightedVertices": 3833,
+      "bones": 103,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-355119677781": {
+      "source": "dreadlord.gltf",
+      "bytes": 280724,
+      "vertices": 1137,
+      "weightedVertices": 1137,
+      "bones": 56,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-3ba58e4a9ca1": {
+      "source": "orcmale_hd.gltf",
+      "bytes": 447350,
+      "vertices": 3473,
+      "weightedVertices": 3473,
+      "bones": 107,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-4214e1374dd3": {
+      "source": "orcmale_hd.gltf",
+      "bytes": 447451,
+      "vertices": 3582,
+      "weightedVertices": 3582,
+      "bones": 107,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-45a9f1c3dbee": {
+      "source": "trollmale_hd.gltf",
+      "bytes": 379641,
+      "vertices": 3669,
+      "weightedVertices": 3669,
+      "bones": 98,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-50677c93cf45": {
+      "source": "humanmale_hd.gltf",
+      "bytes": 391387,
+      "vertices": 3583,
+      "weightedVertices": 3583,
+      "bones": 97,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-511840f3d9b3": {
+      "source": "mounteddeathknight.gltf",
+      "bytes": 288223,
+      "vertices": 2130,
+      "weightedVertices": 2130,
+      "bones": 84,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        null,
+        null,
+        "Attack1H (ID 17 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-5b343eabd311": {
+      "source": "humanmale_hd.gltf",
+      "bytes": 392193,
+      "vertices": 3787,
+      "weightedVertices": 3787,
+      "bones": 97,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-5e45a7fd3ed2": {
+      "source": "humanmale_hd.gltf",
+      "bytes": 391863,
+      "vertices": 3585,
+      "weightedVertices": 3585,
+      "bones": 97,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-6295efde861d": {
+      "source": "humanmale_hd.gltf",
+      "bytes": 416994,
+      "vertices": 3594,
+      "weightedVertices": 3594,
+      "bones": 103,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-64e649b4bdd3": {
+      "source": "humanmale_hd.gltf",
+      "bytes": 392076,
+      "vertices": 3795,
+      "weightedVertices": 3795,
+      "bones": 97,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-659439497775": {
+      "source": "humanmale_hd.gltf",
+      "bytes": 391337,
+      "vertices": 3557,
+      "weightedVertices": 3557,
+      "bones": 97,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-6fea2b93b648": {
+      "source": "ogrewarlord.gltf",
+      "bytes": 210191,
+      "vertices": 1638,
+      "weightedVertices": 1638,
+      "bones": 45,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-76049abde190": {
+      "source": "ghost.gltf",
+      "bytes": 374813,
+      "vertices": 1016,
+      "weightedVertices": 1016,
+      "bones": 129,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        null,
+        null,
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-76f94a2a6a75": {
+      "source": "humanfemale_hd.gltf",
+      "bytes": 593647,
+      "vertices": 3713,
+      "weightedVertices": 3713,
+      "bones": 100,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-78eb27396d8a": {
+      "source": "lich.gltf",
+      "bytes": 367027,
+      "vertices": 1172,
+      "weightedVertices": 1172,
+      "bones": 98,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-9d61b380ba4e": {
+      "source": "direwolf.gltf",
+      "bytes": 100222,
+      "vertices": 690,
+      "weightedVertices": 690,
+      "bones": 30,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        null,
+        null,
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-a3314f6bbda9": {
+      "source": "felbeast.gltf",
+      "bytes": 261910,
+      "vertices": 1549,
+      "weightedVertices": 1549,
+      "bones": 55,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-a50f90bf6550": {
+      "source": "skeleton.gltf",
+      "bytes": 69379,
+      "vertices": 757,
+      "weightedVertices": 757,
+      "bones": 31,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        null,
+        null,
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-a7ec5ee1a482": {
+      "source": "humanmale_hd.gltf",
+      "bytes": 417525,
+      "vertices": 3790,
+      "weightedVertices": 3790,
+      "bones": 103,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-af4599897ae3": {
+      "source": "wight.gltf",
+      "bytes": 120868,
+      "vertices": 1132,
+      "weightedVertices": 1132,
+      "bones": 38,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        null,
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-b27894acee40": {
+      "source": "cryptfiend.gltf",
+      "bytes": 224888,
+      "vertices": 837,
+      "weightedVertices": 837,
+      "bones": 53,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-bdde4c3d39f2": {
+      "source": "taurenmale_hd.gltf",
+      "bytes": 513362,
+      "vertices": 4949,
+      "weightedVertices": 4949,
+      "bones": 121,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-cc4131659d72": {
+      "source": "gargoyle.gltf",
+      "bytes": 162935,
+      "vertices": 938,
+      "weightedVertices": 938,
+      "bones": 42,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-d660b6ae295f": {
+      "source": "ghoul.gltf",
+      "bytes": 247788,
+      "vertices": 671,
+      "weightedVertices": 671,
+      "bones": 52,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-d86217bec4e5": {
+      "source": "humanfemale_hd.gltf",
+      "bytes": 630667,
+      "vertices": 3767,
+      "weightedVertices": 3767,
+      "bones": 106,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-e6b58674e3fa": {
+      "source": "minespider.gltf",
+      "bytes": 93451,
+      "vertices": 497,
+      "weightedVertices": 497,
+      "bones": 42,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        null,
+        null,
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-eab701d3d849": {
+      "source": "trollfemale_hd.gltf",
+      "bytes": 386361,
+      "vertices": 3575,
+      "weightedVertices": 3575,
+      "bones": 95,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-ec5550ae8ad5": {
+      "source": "orcmale_hd.gltf",
+      "bytes": 465442,
+      "vertices": 3728,
+      "weightedVertices": 3728,
+      "bones": 111,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ],
+      "clientBuild": "Forever 1.60.1.71346",
+      "exportPath": "Local CASC, WoW MCP glTF driver with selected available animation IDs"
+    },
+    "model-f107101eaa55": {
+      "source": "dragonfootsoldier.gltf",
+      "bytes": 243524,
+      "vertices": 968,
+      "weightedVertices": 968,
+      "bones": 54,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-f6629a610b55": {
+      "source": "skeletonmage.gltf",
+      "bytes": 172938,
+      "vertices": 773,
+      "weightedVertices": 773,
+      "bones": 50,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "model-ff612275ae4c": {
+      "source": "bonegolem.gltf",
+      "bytes": 69883,
+      "vertices": 1349,
+      "weightedVertices": 1349,
+      "bones": 31,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        null,
+        null,
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "monk": {
+      "source": "chenstormstout.gltf",
+      "bytes": 431878,
+      "vertices": 5522,
+      "weightedVertices": 5522,
+      "bones": 104,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "night-elf-demon-hunter": {
+      "source": "illidan2.gltf",
+      "bytes": 415674,
+      "vertices": 4377,
+      "weightedVertices": 4377,
+      "bones": 87,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "night-elf-healer": {
+      "source": "tyrande2.gltf",
+      "bytes": 504820,
+      "vertices": 7249,
+      "weightedVertices": 7249,
+      "bones": 127,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "onyxia": {
+      "source": "dragononyxia.gltf",
+      "bytes": 652711,
+      "vertices": 2424,
+      "weightedVertices": 2424,
+      "bones": 104,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "orc-shaman": {
+      "source": "thrall.gltf",
+      "bytes": 471587,
+      "vertices": 10021,
+      "weightedVertices": 10021,
+      "bones": 111,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "scout": {
+      "source": "huf_garrison_a_archer.gltf",
+      "bytes": 190400,
+      "vertices": 1834,
+      "weightedVertices": 1834,
+      "bones": 40,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "spell-model-tentacle-slam": {
+      "source": "cfx_priest_tentacleslam_cast.gltf",
+      "sourceFileDataId": 6725910,
+      "build": "12.1.7.71319",
+      "animationKitId": 32840,
+      "bytes": 50484,
+      "vertices": 129,
+      "weightedVertices": 129,
+      "bones": 12,
+      "maxVertexAlignmentError": 8.1e-06,
+      "clips": [
+        null,
+        null,
+        null,
+        "Emerge (ID 224 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Submerge (ID 201 variation 0)"
+      ]
+    },
+    "tauren": {
+      "source": "bloodtotemtauren_melee.gltf",
+      "bytes": 157896,
+      "vertices": 6543,
+      "weightedVertices": 6543,
+      "bones": 37,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "troll": {
+      "source": "trollmelee.gltf",
+      "bytes": 120018,
+      "vertices": 566,
+      "weightedVertices": 566,
+      "bones": 42,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        null,
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "troll-caster": {
+      "source": "voljin.gltf",
+      "bytes": 156271,
+      "vertices": 3199,
+      "weightedVertices": 3199,
+      "bones": 45,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "undead": {
+      "source": "forsakendreadguard_m.gltf",
+      "bytes": 424489,
+      "vertices": 5544,
+      "weightedVertices": 5544,
+      "bones": 102,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "undead-caster": {
+      "source": "caliamenethil.gltf",
+      "bytes": 635414,
+      "vertices": 7281,
+      "weightedVertices": 7281,
+      "bones": 118,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "vulpera": {
+      "source": "vulperafemalepirate.gltf",
+      "bytes": 236879,
+      "vertices": 3425,
+      "weightedVertices": 3425,
+      "bones": 41,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    },
+    "worgen": {
+      "source": "genngreymaneworgen2.gltf",
+      "bytes": 279501,
+      "vertices": 6140,
+      "weightedVertices": 6140,
+      "bones": 71,
+      "clips": [
+        "Stand (ID 0 variation 0)",
+        "Run (ID 5 variation 0)",
+        "ReadySpellDirected (ID 51 variation 0)",
+        "SpellCastDirected (ID 53 variation 0)",
+        "AttackUnarmed (ID 16 variation 0)",
+        "Death (ID 1 variation 0)"
+      ]
+    }
+  }
+}

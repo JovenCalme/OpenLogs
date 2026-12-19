@@ -1,0 +1,560 @@
+{
+  "maps": [
+    {
+      "instanceId": 230,
+      "name": "黑石深渊",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-230-interior",
+      "topDownBounds": [
+        -267.258362,
+        256.671539,
+        849.648254,
+        1488.648682
+      ],
+      "encounters": [
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243,
+        244,
+        2789,
+        2790,
+        2791,
+        3758
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 349,
+      "name": "玛拉顿",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-349-interior",
+      "topDownBounds": [
+        -295.332001,
+        -163.862381,
+        812.611206,
+        1169.096069
+      ],
+      "encounters": [
+        422,
+        423,
+        424,
+        425,
+        426,
+        427,
+        428,
+        429
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 34,
+      "name": "暴风城监狱",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-34-interior",
+      "topDownBounds": [
+        -153.793442,
+        -10.108546,
+        152.302063,
+        199.270981
+      ],
+      "encounters": [
+        2756,
+        2757,
+        2758,
+        2759,
+        2760
+      ],
+      "coverage": "interior"
+    },
+    {
+      "instanceId": 389,
+      "name": "怒焰裂谷",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-389-interior",
+      "topDownBounds": [
+        -277.351288,
+        -418.258209,
+        110.472816,
+        102.405609
+      ],
+      "encounters": [
+        2732,
+        2733,
+        2734,
+        2735
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 409,
+      "name": "熔火之心",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-409-interior",
+      "topDownBounds": [
+        273.865021,
+        498.528259,
+        1256.95752,
+        1335.027344
+      ],
+      "encounters": [
+        663,
+        664,
+        665,
+        666,
+        667,
+        668,
+        669,
+        670,
+        671,
+        672,
+        3018
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 43,
+      "name": "哀嚎洞穴",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-43-interior",
+      "topDownBounds": [
+        -540.351196,
+        -389.880096,
+        371.750092,
+        189.476151
+      ],
+      "encounters": [
+        585,
+        586,
+        587,
+        588,
+        589,
+        590,
+        591,
+        592
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 48,
+      "name": "黑暗深渊",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-48-interior",
+      "topDownBounds": [
+        -425.939453,
+        -887.630127,
+        494.150452,
+        -76.440109
+      ],
+      "encounters": [
+        2694,
+        2697,
+        2699,
+        2704,
+        2710,
+        2761,
+        2762,
+        2763,
+        2764,
+        2765,
+        2766,
+        2767,
+        2825,
+        2891,
+        2910,
+        2911,
+        2912,
+        2913,
+        2914,
+        2915,
+        2916
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 70,
+      "name": "奥达曼",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-70-interior",
+      "topDownBounds": [
+        -468.305939,
+        -373.444733,
+        71.736,
+        186.278519
+      ],
+      "encounters": [
+        547,
+        548,
+        549,
+        551,
+        552,
+        553,
+        554,
+        1887
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 90,
+      "name": "诺莫瑞根",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-90-interior",
+      "topDownBounds": [
+        -758.133118,
+        -915.971985,
+        142.866425,
+        -198.916138
+      ],
+      "encounters": [
+        2768,
+        2769,
+        2770,
+        2771,
+        2772,
+        2899,
+        2925,
+        2927,
+        2928,
+        2935,
+        2940
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 109,
+      "name": "沉没的神庙",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-109-interior",
+      "topDownBounds": [
+        -326.035797,
+        -710.491272,
+        135.581863,
+        -243.788895
+      ],
+      "encounters": [
+        486,
+        487,
+        488,
+        490,
+        491,
+        492,
+        493,
+        2814,
+        2952,
+        2953,
+        2954,
+        2955,
+        2956,
+        2957,
+        2958,
+        2959,
+        3582,
+        3583,
+        3584,
+        3585,
+        3586,
+        3587,
+        3588,
+        3589
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 429,
+      "name": "厄运之槌",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-429-interior",
+      "topDownBounds": [
+        -974.500122,
+        -389.70462,
+        873.317017,
+        929.730164
+      ],
+      "encounters": [
+        343,
+        344,
+        345,
+        346,
+        347,
+        348,
+        349,
+        350,
+        361,
+        362,
+        363,
+        364,
+        365,
+        366,
+        367,
+        368,
+        2792,
+        2793,
+        2794,
+        3759
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 33,
+      "name": "影牙城堡",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-33-interior",
+      "topDownBounds": [
+        -2336.152057,
+        -311.428606,
+        -2056.25759,
+        -63.571976
+      ],
+      "encounters": [
+        2748,
+        2749,
+        2750,
+        2751,
+        2752,
+        2753,
+        2754,
+        2755
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 36,
+      "name": "死亡矿井",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-36-interior",
+      "topDownBounds": [
+        339.704596,
+        -319.050559,
+        1051.258352,
+        21.065763
+      ],
+      "encounters": [
+        2741,
+        2742,
+        2743,
+        2744,
+        2745,
+        2746,
+        2747,
+        3676
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 47,
+      "name": "剃刀沼泽",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-47-interior",
+      "topDownBounds": [
+        -2100.300953,
+        1881.872822,
+        -1332.916099,
+        2315.110003
+      ],
+      "encounters": [
+        2773,
+        2774,
+        2775,
+        2776,
+        2777,
+        2778
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 129,
+      "name": "剃刀高地",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-129-interior",
+      "topDownBounds": [
+        -1281.908442,
+        2274.819377,
+        -611.857646,
+        2631.647731
+      ],
+      "encounters": [
+        2780,
+        2781,
+        2782,
+        2783,
+        2784,
+        2785
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 189,
+      "name": "血色修道院",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-189-interior",
+      "topDownBounds": [
+        -1540.542765,
+        109.423567,
+        460.800924,
+        2032.147837
+      ],
+      "encounters": [
+        444,
+        446,
+        447,
+        448,
+        449,
+        450,
+        2779
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 2875,
+      "name": "卡拉赞墓穴",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-2875-interior",
+      "topDownBounds": [
+        1381.259359,
+        -11272.921376,
+        1847.107739,
+        -10976.891181
+      ],
+      "encounters": [
+        3141,
+        3143,
+        3144,
+        3145,
+        3146,
+        3152,
+        3168,
+        3169,
+        3170,
+        3171,
+        3172
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 2994,
+      "name": "奥卡兹监狱",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-2994-interior",
+      "topDownBounds": [
+        -3013.782023,
+        -8930.349874,
+        -2789.99808,
+        -8716.234426
+      ],
+      "encounters": [
+        3403,
+        3409,
+        3410,
+        3415,
+        3418
+      ],
+      "coverage": "interior"
+    },
+    {
+      "instanceId": 469,
+      "name": "黑翼之巢",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-469-interior",
+      "topDownBounds": [
+        844.739117,
+        -7841.788552,
+        1317.302032,
+        -7307.541625
+      ],
+      "encounters": [
+        610,
+        611,
+        612,
+        613,
+        614,
+        615,
+        616,
+        617
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 531,
+      "name": "安其拉神殿",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-531-interior",
+      "topDownBounds": [
+        -2248.825756,
+        -9349.507498,
+        -809.256311,
+        -7861.026468
+      ],
+      "encounters": [
+        709,
+        710,
+        711,
+        712,
+        713,
+        714,
+        715,
+        716,
+        717
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 533,
+      "name": "纳克萨玛斯",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-533-interior",
+      "topDownBounds": [
+        2865.880086,
+        2436.411662,
+        4068.499593,
+        3566.056498
+      ],
+      "encounters": [
+        1107,
+        1108,
+        1109,
+        1110,
+        1111,
+        1112,
+        1113,
+        1114,
+        1115,
+        1116,
+        1117,
+        1118,
+        1119,
+        1120,
+        1121
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 2921,
+      "name": "纳克萨玛斯",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-2921-interior",
+      "topDownBounds": [
+        2865.880086,
+        2436.411662,
+        4068.499593,
+        3566.056498
+      ],
+      "encounters": [
+        3296
+      ],
+      "coverage": "overview"
+    }
+  ]
+}

@@ -76,6 +76,21 @@ describe('UnitFrames', () => {
     expect(within(targetsTarget).getByRole('button', { name: /Miravel/ })).toBeInTheDocument();
   });
 
+  it('uses client class colors for allies and enemy health colors at both target depths', () => {
+    show();
+    const selected = screen.getByRole('group', { name: 'Talwyn' });
+    const target = screen.getByRole('group', { name: t('replay.targetFrame') });
+    const targetsTarget = screen.getByRole('group', { name: t('replay.targetOfTarget') });
+    const fill = (frame: HTMLElement) => frame.style.getPropertyValue('--unit-health-fill');
+    expect(fill(selected)).toBe('var(--wow-class-paladin, var(--hp-fill))');
+    expect(fill(target)).toBe('var(--hp-boss)');
+    expect(fill(targetsTarget)).toBe('var(--wow-class-priest, var(--hp-fill))');
+    expect(within(target).getByRole('meter', { name: t('replay.health') })).toHaveAttribute('aria-valuenow', '62.5');
+    expect(selected.querySelector('.hud-unit-portrait img')).toHaveAttribute('src', expect.stringContaining('ability_paladin_shieldofthetemplar'));
+    expect(targetsTarget.querySelector('.hud-unit-portrait img')).toHaveAttribute('src', expect.stringContaining('spell_holy_guardianspirit'));
+    expect(target.querySelector('.hud-unit-portrait img.boss-icon')).toBeInTheDocument();
+  });
+
   it('clicking the target frame selects it', async () => {
     show();
     await userEvent.click(within(screen.getByRole('group', { name: t('replay.targetFrame') })).getByRole('button', { name: /Gorvath the Hollow/ }));

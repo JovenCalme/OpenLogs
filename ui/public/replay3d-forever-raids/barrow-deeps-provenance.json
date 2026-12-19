@@ -1,0 +1,389 @@
+{
+  "product": "wowf",
+  "locale": "zhCN",
+  "build": "1.60.1.71346",
+  "source": "Installed Forever CASC; five original BLPs from the same China CASC build via Lycheedev 4.0.1",
+  "materialIdsFromCdn": [
+    127759,
+    128538,
+    331462,
+    331481,
+    334953
+  ],
+  "mapId": 3052,
+  "wdtFileDataId": 7642759,
+  "wmo": {
+    "fileDataId": 7556031,
+    "path": "world/wmo/autogen-names/vordanarprison/20443.wmo",
+    "groupCount": 41
+  },
+  "placementSource": {
+    "tile": [
+      31,
+      29
+    ],
+    "objAdtFileDataId": 7643175,
+    "flagDescription": "MODF flags 12 references FileDataID and applies native scale"
+  },
+  "placement": {
+    "uniqueId": 68197471,
+    "position": [
+      16799.833984375,
+      600,
+      16298.927734375
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1024,
+    "flags": 12
+  },
+  "coordinates": {
+    "mesh": [
+      "east",
+      "north",
+      "elevation"
+    ],
+    "log": [
+      "north",
+      "west",
+      "elevation (validation only)"
+    ],
+    "bounds": [
+      "eastMin",
+      "northMin",
+      "eastMax",
+      "northMax"
+    ]
+  },
+  "conversion": "Native WMO low roofless cutaways, packed using ui/scripts/pack-wmo-boss-rooms.py. The 2048² WebP is an orthographic ground atlas of the source WMO materials.",
+  "coverage": "Selected battle-room portions. Some transitions and upper floors are outside these assets. Original logs do not carry a reliable elevation for selecting WMO levels when X/Y overlap.",
+  "regions": [
+    {
+      "name": "barrow-deeps",
+      "encounters": [
+        3486
+      ],
+      "wmoGroupIndex": 23,
+      "wmoGroupFileDataId": 7584227,
+      "wmoGroupName": "shaman",
+      "bounds": [
+        -39.2,
+        341.5,
+        90.8,
+        471.5
+      ],
+      "anchorLogXYZ": [
+        406.5,
+        -25.8,
+        639.318
+      ],
+      "anchorErrorYd": 0.0004,
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "sourceTextures": [
+        127771,
+        127772,
+        129759,
+        130270,
+        2392221,
+        7349008,
+        7474833
+      ],
+      "vertices": 947,
+      "triangles": 1345,
+      "floorTriangles": 379,
+      "texels": 1768241
+    },
+    {
+      "name": "barrow-deeps-moonwell",
+      "wmoGroupIndex": 3,
+      "wmoGroupFileDataId": 7584207,
+      "wmoGroupName": "moonwell",
+      "bounds": [
+        -599.687,
+        980.606,
+        -390.701,
+        1226.606
+      ],
+      "minFloorElevation": 599.338,
+      "maxFloorElevation": 630.036,
+      "anchorLogXYZ": [
+        1103.606,
+        476.687,
+        610.036
+      ],
+      "anchorErrorYd": 0.0001,
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "sourceTextures": [
+        127702,
+        127704,
+        127706,
+        127819,
+        128536,
+        128538,
+        128652,
+        129040,
+        129042,
+        129680,
+        130239,
+        130265,
+        7897109,
+        8282382
+      ],
+      "vertices": 3205,
+      "triangles": 4685,
+      "floorTriangles": 2071,
+      "texels": 2111049
+    },
+    {
+      "name": "barrow-deeps-spider-cave",
+      "wmoGroupIndex": 6,
+      "wmoGroupFileDataId": 7584210,
+      "wmoGroupName": "SpiderCave",
+      "bounds": [
+        -346.154,
+        1152.71,
+        -223.201,
+        1277.096
+      ],
+      "minFloorElevation": 528.236,
+      "maxFloorElevation": 540.729,
+      "anchorLogXYZ": [
+        1208.769,
+        283.627,
+        529.27
+      ],
+      "anchorErrorYd": 0.0002,
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "sourceTextures": [
+        7839834,
+        7845177,
+        7897105
+      ],
+      "vertices": 249,
+      "triangles": 432,
+      "floorTriangles": 310,
+      "texels": 2421194
+    },
+    {
+      "name": "barrow-deeps-ice-cave",
+      "wmoGroupIndex": 18,
+      "wmoGroupFileDataId": 7584222,
+      "wmoGroupName": "Icecave",
+      "bounds": [
+        -509.311,
+        604.588,
+        -193.311,
+        892.545
+      ],
+      "minFloorElevation": 592.666,
+      "maxFloorElevation": 637.054,
+      "anchorLogXYZ": [
+        740.2,
+        351.311,
+        607.054
+      ],
+      "anchorErrorYd": 0.0001,
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "sourceTextures": [
+        127770,
+        127771,
+        127773,
+        127774,
+        127775,
+        128447,
+        128514,
+        128516,
+        128521,
+        128522,
+        128523,
+        129119,
+        130262,
+        130263,
+        130268,
+        130269,
+        130270,
+        130273,
+        191351,
+        235180,
+        327687,
+        327688,
+        327689,
+        327691,
+        331481,
+        334953,
+        1031577,
+        2823606
+      ],
+      "vertices": 5057,
+      "triangles": 8042,
+      "floorTriangles": 3135,
+      "texels": 2032132
+    },
+    {
+      "name": "barrow-deeps-boss-005",
+      "wmoGroupIndex": 32,
+      "wmoGroupFileDataId": 7584236,
+      "wmoGroupName": "boss005",
+      "bounds": [
+        69.356,
+        532.711,
+        158.866,
+        617.291
+      ],
+      "minFloorElevation": 523.765,
+      "maxFloorElevation": 544.79,
+      "anchorLogXYZ": [
+        580.474,
+        -117.616,
+        523.79
+      ],
+      "anchorErrorYd": 0.0001,
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "sourceTextures": [
+        127759,
+        330869,
+        330870,
+        330873,
+        330874,
+        330879,
+        330882
+      ],
+      "vertices": 793,
+      "triangles": 1290,
+      "floorTriangles": 418,
+      "texels": 2199635
+    },
+    {
+      "name": "barrow-deeps-boss-006",
+      "wmoGroupIndex": 0,
+      "wmoGroupFileDataId": 7584204,
+      "wmoGroupName": "boss006",
+      "bounds": [
+        388.802,
+        1276.024,
+        505.493,
+        1391.734
+      ],
+      "minFloorElevation": 542.157,
+      "maxFloorElevation": 560.317,
+      "anchorLogXYZ": [
+        1334.689,
+        -446.134,
+        542.317
+      ],
+      "anchorErrorYd": 0.0005,
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "sourceTextures": [
+        330869,
+        330870,
+        330871,
+        330873,
+        330874,
+        7940099,
+        7966433
+      ],
+      "vertices": 1386,
+      "triangles": 2314,
+      "floorTriangles": 1032,
+      "texels": 3225923
+    },
+    {
+      "name": "barrow-deeps-boss-007",
+      "wmoGroupIndex": 33,
+      "wmoGroupFileDataId": 7584237,
+      "wmoGroupName": "boss007",
+      "bounds": [
+        41.222,
+        923.351,
+        159.535,
+        1041.659
+      ],
+      "minFloorElevation": 523.804,
+      "maxFloorElevation": 544.869,
+      "anchorLogXYZ": [
+        981.246,
+        -100.709,
+        523.869
+      ],
+      "anchorErrorYd": 0.0003,
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "sourceTextures": [
+        127759,
+        330869,
+        330870,
+        330873,
+        330874,
+        330879,
+        330882
+      ],
+      "vertices": 1119,
+      "triangles": 1786,
+      "floorTriangles": 559,
+      "texels": 3170349
+    },
+    {
+      "name": "barrow-deeps-last-boss",
+      "wmoGroupIndex": 7,
+      "wmoGroupFileDataId": 7584211,
+      "wmoGroupName": "lastboss",
+      "bounds": [
+        386.122,
+        984.102,
+        508.685,
+        1106.424
+      ],
+      "minFloorElevation": 523.889,
+      "maxFloorElevation": 556.091,
+      "anchorLogXYZ": [
+        1054.102,
+        -448.386,
+        542.091
+      ],
+      "anchorErrorYd": 0.0003,
+      "textureSize": [
+        2048,
+        2048
+      ],
+      "sourceTextures": [
+        127759,
+        330869,
+        330870,
+        330873,
+        330874,
+        330877,
+        330882,
+        331462,
+        335026,
+        7939903
+      ],
+      "vertices": 1178,
+      "triangles": 1876,
+      "floorTriangles": 727,
+      "texels": 2109426
+    }
+  ]
+}

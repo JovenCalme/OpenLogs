@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "encounter_id": 1190,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Deafening Roar 42398 has a caster-centered 50 yd damage radius. Five logged cast-success positions and all 126 matching direct hit coordinates within 43.013 yd. Surge 42402 uses a different target-centered area, but the sample has no cast-success target.",
+  "effects": [
+    {
+      "spell_ids": [42398],
+      "name": "震耳咆哮",
+      "trigger": "cast",
+      "anchor": "caster_at_cast",
+      "radius_yd": 50,
+      "shape": {
+        "type": "circle"
+      },
+      "duration": {
+        "type": "fixed",
+        "ms": 500
+      },
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [42398],
+        "tick_window_ms": 500
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ export function PlayerOverviewView({ overview }: { overview: PlayerOverview }) {
         <>
           {setup.stats.length > 0 && <StatsStrip snapshot={setup.snapshot} stats={setup.stats} color={color} />}
           <div className="po-setup">
-            <GearPanel gear={setup.gear} game={setup.game} />
+            <GearPanel setup={setup} gear={setup.gear} game={setup.game} />
             <TalentTrees talents={setup.talents} game={setup.game} layoutKey={setup.layoutKey} color={color} />
           </div>
         </>

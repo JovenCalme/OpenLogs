@@ -3,10 +3,13 @@ use std::fs::File;
 use std::io;
 use std::path::Path;
 
-use openlogs_index::{FightSummary, LogIndex, MapBounds, Outcome, RosterEntry};
+use openlogs_index::{
+    FightSummary, GameFlavor, LogIndex, MapBounds, MarkerState, Outcome, RosterEntry,
+};
+use openlogs_parser::unit_flags::REACTION_FRIENDLY;
 use openlogs_parser::{
     CombatEvent, CombatKind, EncounterEnd, EncounterStart, Event as LogEvent, HealVia, Lines,
-    LogLine, Spell, Timestamp, parse, parse_line,
+    LogLine, Spell, Timestamp, parse, parse_line_with_version,
 };
 
 use crate::actors::{ActorId, ActorKind, Actors, NOBODY, npc_logged_friendly};
@@ -17,12 +20,33 @@ use crate::fight::{
     PositionSample, PowerSample, RunEncounter, SpellId, SpellInfo, UnitHp, WorldMarkerInterval,
 };
 use crate::granted::note_heal_grants;
-use crate::setup::Setup;
+use crate::setup::{OpeningPreparation, Setup};
 use crate::turned::logger_turned_spans;
 
 /// Loads one fight, including its prelude, from the complete log bytes.
 pub fn load_fight(data: &[u8], summary: &FightSummary) -> Fight {
-    load_fight_slice(data, 0, summary)
+    let mut fight = load_fight_slice(data, 0, summary);
+    if fight.flavor.is_none() && summary.log_version.is_some() {
+        // Indexes saved before the summary carried its game can still be read natively.
+        for raw in Lines::new(data) {
+            let Ok(text) = raw.text() else { continue };
+            if !text.contains("  COMBAT_LOG_VERSION,") {
+                continue;
+            }
+            if let Ok(LogLine {
+                event:
+                    LogEvent::CombatLogVersion {
+                        build, project_id, ..
+                    },
+                ..
+            }) = parse(text)
+            {
+                fight.flavor = GameFlavor::from_log_header(project_id, build);
+                break;
+            }
+        }
+    }
+    fight
 }
 
 /// Loads one fight from a part of the log that starts at byte `base_offset` and covers the
@@ -55,14 +79,20 @@ fn load_slice(
     };
     let start = clamp(summary.prelude_offset);
     let end = clamp(summary.end_offset).max(start);
+    let pull_offset = summary
+        .start_offset
+        .saturating_sub(base_offset + start as u64);
     let mut builder = FightBuilder::new(summary, actors, keep_positions);
     let mut fields = Vec::with_capacity(64);
     for raw in Lines::new(&data[start..end]) {
         if raw.bytes.is_empty() {
             continue;
         }
-        match raw.text().and_then(|text| parse_line(text, &mut fields)) {
-            Ok(line) => builder.push(&line),
+        match raw
+            .text()
+            .and_then(|text| parse_line_with_version(text, &mut fields, summary.log_version))
+        {
+            Ok(line) => builder.push(&line, raw.offset >= pull_offset),
             Err(_) => builder.fight.broken_lines += 1,
         }
     }
@@ -81,6 +111,18 @@ fn apply_roster(fight: &mut Fight, roster: &[RosterEntry]) {
             continue;
         };
         fight.roster.insert(id);
+        // Forever can omit flasks and elixirs from COMBATANT_INFO, even between a
+        // logged application and removal. Keep this evidence separate from
+        // the raw snapshot and never invent a measured uptime interval.
+        if fight.flavor == Some(GameFlavor::Forever)
+            && let Some(snapshot) = fight
+                .setups
+                .get_mut(&id)
+                .and_then(|setup| setup.preparation.as_mut())
+        {
+            snapshot.prior_flask = entry.forever_flask;
+            snapshot.prior_timed_buffs.clone_from(&entry.forever_timed_buffs);
+        }
         if entry.bear_form {
             fight.in_bear_form_at_start.insert(id);
         }
@@ -212,8 +254,18 @@ fn pair_landed_copies(fight: &mut Fight) -> Vec<usize> {
         }
     }
     for (copy, attacker) in pairs {
-        if let EventKind::Damage(damage) = &mut fight.events[copy].kind {
-            damage.attacker_line = u32::try_from(attacker).ok();
+        let landed_overkill = match &mut fight.events[copy].kind {
+            EventKind::Damage(damage) => {
+                damage.attacker_line = u32::try_from(attacker).ok();
+                damage.overkill
+            }
+            _ => 0,
+        };
+        // The defender's copy can carry the only overkill value for a killing blow.
+        if let EventKind::Damage(damage) = &mut fight.events[attacker].kind
+            && damage.overkill == 0
+        {
+            damage.overkill = landed_overkill.min(damage.amount);
         }
     }
     if !any_landed {
@@ -236,6 +288,8 @@ pub fn load_fight_file(path: &Path, summary: &FightSummary) -> io::Result<Fight>
 
 struct FightBuilder {
     start: Timestamp,
+    /// The actual opening log line, which can follow the summary's start offset.
+    preparation_start: Option<Timestamp>,
     fight: Fight,
     /// Last kept power sample per (player, power type).
     last_power: HashMap<(ActorId, i32), i32>,
@@ -259,6 +313,7 @@ struct FightBuilder {
     open_raid_markers: HashMap<ActorId, usize>,
     /// Index into `fight.world_markers` of each marker's interval still open.
     open_world_markers: HashMap<u8, usize>,
+    marker_state: MarkerState,
     /// Lines that logged an NPC-controlled unit friendly, for `Fight::logger_turned`.
     friendly_npc_lines: Vec<(i32, ActorId)>,
 }
@@ -267,6 +322,7 @@ impl FightBuilder {
     fn new(summary: &FightSummary, actors: Actors, keep_positions: bool) -> Self {
         Self {
             start: summary.start,
+            preparation_start: None,
             fight: Fight {
                 kind: if summary.is_run() {
                     FightKind::Run
@@ -276,6 +332,7 @@ impl FightBuilder {
                     FightKind::Pull
                 },
                 encounter_id: summary.encounter_id,
+                instance_id: summary.instance_id,
                 name: summary.name.clone(),
                 difficulty: summary.difficulty,
                 outcome: summary.outcome,
@@ -297,6 +354,7 @@ impl FightBuilder {
                         marker: marker.marker,
                         x: marker.x,
                         y: marker.y,
+                        ui_map_id: marker.ui_map_id,
                         start_ms: 0,
                         end_ms: 0,
                     })
@@ -310,7 +368,7 @@ impl FightBuilder {
                 setups: HashMap::new(),
                 in_bear_form_at_start: BTreeSet::new(),
                 roster: BTreeSet::new(),
-                flavor: None,
+                flavor: summary.flavor,
             },
             last_power: HashMap::new(),
             last_t: i32::MIN,
@@ -321,6 +379,11 @@ impl FightBuilder {
             map_samples: HashMap::new(),
             keep_positions,
             open_raid_markers: HashMap::new(),
+            marker_state: MarkerState::at_pull(
+                summary.instance_id,
+                summary.start_map,
+                &summary.world_markers,
+            ),
             open_world_markers: summary
                 .world_markers
                 .iter()
@@ -331,7 +394,7 @@ impl FightBuilder {
         }
     }
 
-    fn push(&mut self, line: &LogLine<'_>) {
+    fn push(&mut self, line: &LogLine<'_>, after_start_line: bool) {
         let t = self.relative_ms(line.timestamp);
         let run = self.fight.kind == FightKind::Run;
         match &line.event {
@@ -339,30 +402,48 @@ impl FightBuilder {
                 let id = self.fight.actors.intern_guid(info.guid);
                 self.fight.actors.set_spec(id, info.spec_id);
                 self.fight.talents.insert(id, info.talents().collect());
-                self.fight
+                let setup = self
+                    .fight
                     .setups
                     .entry(id)
                     .or_insert_with(|| Setup::of(info, t, line.timestamp));
+                // Both retail and Forever emit the opening roster as one short burst.
+                // Never backfill preparation from the index or a snapshot later in the pull.
+                if after_start_line
+                    && self
+                        .preparation_start
+                        .is_some_and(|start| (0..=100_000).contains(&(line.timestamp.0 - start.0)))
+                {
+                    setup
+                        .preparation
+                        .get_or_insert_with(|| OpeningPreparation::of(info, t));
+                }
             }
             LogEvent::Combat(event) => {
                 let converted = self.convert(t, event);
                 self.fight.events.push(converted);
             }
             // The summary already holds the markers placed before the start line.
-            LogEvent::WorldMarkerPlaced { marker, x, y, .. } if t >= 0 => {
-                self.remove_world_marker(t, *marker);
-                self.open_world_markers
-                    .insert(*marker, self.fight.world_markers.len());
-                self.fight.world_markers.push(WorldMarkerInterval {
-                    marker: *marker,
-                    x: *x,
-                    y: *y,
-                    start_ms: t,
-                    end_ms: t,
-                });
+            LogEvent::WorldMarkerPlaced {
+                instance_id,
+                marker,
+                x,
+                y,
+            } if after_start_line => {
+                self.marker_state.place(*instance_id, *marker, *x, *y);
+                self.sync_world_markers(t);
             }
-            LogEvent::WorldMarkerRemoved { marker } if t >= 0 => {
-                self.remove_world_marker(t, *marker);
+            LogEvent::WorldMarkerRemoved {
+                instance_id,
+                marker,
+            } if after_start_line => {
+                self.marker_state
+                    .remove(line.timestamp, *instance_id, *marker);
+                self.sync_world_markers(t);
+            }
+            LogEvent::ZoneChange { zone_id, .. } if after_start_line && *zone_id != 0 => {
+                self.marker_state.change_zone(line.timestamp, *zone_id);
+                self.sync_world_markers(t);
             }
             // The summary already holds the bounds written before the start line.
             LogEvent::MapChange {
@@ -372,24 +453,37 @@ impl FightBuilder {
                 max_y,
                 min_y,
                 ..
-            } if t >= 0 => self.note_map_bounds(MapBounds {
-                ui_map_id: *ui_map_id,
-                min_x: *min_x,
-                max_x: *max_x,
-                min_y: *min_y,
-                max_y: *max_y,
-            }),
+            } if after_start_line => {
+                let bounds = MapBounds {
+                    ui_map_id: *ui_map_id,
+                    min_x: *min_x,
+                    max_x: *max_x,
+                    min_y: *min_y,
+                    max_y: *max_y,
+                };
+                self.marker_state.set_floor(bounds);
+                self.note_map_bounds(bounds);
+            }
             LogEvent::EncounterStart(start) if run => self.start_encounter(t, start),
+            LogEvent::EncounterStart(start)
+                if after_start_line
+                    && self.fight.kind == FightKind::Pull
+                    && start.encounter_id == self.fight.encounter_id =>
+            {
+                self.preparation_start.get_or_insert(line.timestamp);
+            }
             LogEvent::EncounterEnd(end) if run => self.end_encounter(t, end),
             // The index ends a run's range right after an `ENCOUNTER_END` that follows its
             // END within `END_GRACE_MICROS`, so the encounter stays open until then.
             LogEvent::ChallengeModeEnd(end) if run && end.instance_id == self.instance_id => {
                 self.run_end_t.get_or_insert(self.last_t);
             }
-            LogEvent::ChallengeModeStart(start)
-                if run && self.encounter_open && start.instance_id == self.instance_id =>
-            {
-                self.resume_t.get_or_insert(self.last_t);
+            LogEvent::ChallengeModeStart(start) if run && start.instance_id == self.instance_id => {
+                if self.encounter_open {
+                    self.resume_t.get_or_insert(self.last_t);
+                } else if after_start_line {
+                    self.preparation_start.get_or_insert(line.timestamp);
+                }
             }
             _ => {}
         }
@@ -405,6 +499,11 @@ impl FightBuilder {
         for &index in self.open_world_markers.values() {
             self.fight.world_markers[index].end_ms = end_ms;
         }
+        self.fight.world_markers.retain_mut(|marker| {
+            marker.start_ms = marker.start_ms.max(0);
+            marker.end_ms = marker.end_ms.min(end_ms);
+            marker.end_ms > marker.start_ms
+        });
         self.fight
             .world_markers
             .sort_by_key(|marker| marker.start_ms);
@@ -494,9 +593,35 @@ impl FightBuilder {
         }
     }
 
-    fn remove_world_marker(&mut self, t: i32, marker: u8) {
-        if let Some(index) = self.open_world_markers.remove(&marker) {
-            self.fight.world_markers[index].end_ms = t;
+    fn sync_world_markers(&mut self, t: i32) {
+        let mut active = self.marker_state.active(self.instance_id);
+        let intervals = &mut self.fight.world_markers;
+        self.open_world_markers.retain(|slot, index| {
+            let interval = &mut intervals[*index];
+            if let Some(i) = active.iter().position(|m| {
+                m.marker == *slot
+                    && m.x == interval.x
+                    && m.y == interval.y
+                    && m.ui_map_id == interval.ui_map_id
+            }) {
+                active.swap_remove(i);
+                true
+            } else {
+                interval.end_ms = t;
+                false
+            }
+        });
+        for marker in active {
+            self.open_world_markers
+                .insert(marker.marker, intervals.len());
+            intervals.push(WorldMarkerInterval {
+                marker: marker.marker,
+                x: marker.x,
+                y: marker.y,
+                ui_map_id: marker.ui_map_id,
+                start_ms: t,
+                end_ms: t,
+            });
         }
     }
 
@@ -608,6 +733,9 @@ impl FightBuilder {
             kind,
             source_logged_hostile: event.source.is_hostile(),
             target_logged_hostile: event.target.is_hostile(),
+            source_logged_raid_vehicle: event.source.guid.starts_with("Vehicle-")
+                && event.source.in_group()
+                && event.source.flags & REACTION_FRIENDLY != 0,
             unit_hp,
         }
     }
@@ -663,6 +791,7 @@ impl FightBuilder {
         match kind {
             CombatKind::Damage(d) => EventKind::Damage(Damage {
                 via: d.via,
+                single_target: d.single_target,
                 amount: d.amount,
                 overkill: d.overkill,
                 school: d.school,

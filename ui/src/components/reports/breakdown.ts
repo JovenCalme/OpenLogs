@@ -76,12 +76,13 @@ export function abilityBreakdown(rows: AbilityRow[], ctx: BreakdownContext): Bre
   const unmatched: Entry[] = [];
   for (const row of rows) {
     const name = reportSpellName(ctx.spells, row.spellId);
+    const abilityKey = ctx.spells[row.spellId]?.name || row.spellId;
     const icon = spellIcon(row.spellId);
     if (row.kind === 'own' || row.kind === 'pet') {
       // A pet's ability merges into the own row of the same name (Eruption = own + Future Self).
-      abilities.push({ key: `own:${name}`, tone: 'normal', icon, name, note: null, noteColor: null, amount: row.amount });
+      abilities.push({ key: `own:${abilityKey}`, tone: 'normal', icon, name, note: null, noteColor: null, amount: row.amount });
     } else if (row.kind === 'support_given') {
-      abilities.push({ key: `support:${name}`, tone: 'support', icon, name, note: null, noteColor: null, amount: row.amount });
+      abilities.push({ key: `support:${abilityKey}`, tone: 'support', icon, name, note: null, noteColor: null, amount: row.amount });
     } else {
       unmatched.push({ key: 'unmatched', tone: 'negative', icon: null, name: t('report.unmatchedHits'), note: null, noteColor: null, amount: row.amount });
     }

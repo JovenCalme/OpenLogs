@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "encounter_id": 1595,
+  "difficulty_ids": [6],
+  "note": "Pandaria zhCN 5.5.4.71317. Arc Sweep damage 142815 is a 40 yd, 60 degree cone. The 143805 marker is logged immediately after 142826 with the sector heading. Damage follows the marker by 3967–4045 ms and some positions disagree with that bearing, so the shown direction is estimated. Displaced Energy radius 8 yd comes from blast 142928, which the raw log records 0–85 ms after the aura ends. Seismic Slam 142849 is 5 yd; the logged 142851 cast omits the selected target.",
+  "effects": [
+    {
+      "spell_ids": [143805], "name": "圆弧斩",
+      "trigger": "cast", "anchor": "caster_at_cast", "radius_yd": 40,
+      "shape": { "type": "cone", "angle_deg": 60 },
+      "duration": { "type": "fixed", "ms": 4100 }, "approximate": true,
+      "evidence": { "aura_ids": [], "hit_ids": [142815], "tick_window_ms": 500 },
+      "kind": "harmful", "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [142913], "name": "散逸能量（爆发）",
+      "trigger": "aura_applied", "anchor": "follows_target", "radius_yd": 8,
+      "duration": { "type": "until_aura_end", "after_ms": 100, "max_ms": 9200 },
+      "evidence": { "aura_ids": [], "hit_ids": [142928], "tick_window_ms": 500 },
+      "kind": "harmful", "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [142851], "name": "震地猛击",
+      "trigger": "cast", "anchor": "target_at_cast", "radius_yd": 5,
+      "duration": { "type": "fixed", "ms": 500 },
+      "evidence": { "aura_ids": [], "hit_ids": [142849], "tick_window_ms": 500 },
+      "kind": "harmful", "category": "boss_mechanic"
+    }
+  ]
+}

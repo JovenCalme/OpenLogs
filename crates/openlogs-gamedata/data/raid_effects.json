@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Area effects of player spells the replay draws as circles. Spell, aura and hit IDs were checked against real 12.1 logs. radius_yd is SpellEffect.EffectRadiusIndex (index 0, else 1) -> SpellRadius from wago.tools DB2 build 12.1.0.69933; Divine Hymn takes its radius from its heal 64844, Aura Mastery from the paladin auras it empowers (Devotion, Concentration, Crusader). Fixed durations come from SpellMisc.DurationIndex -> SpellDuration (Anti-Magic Zone 51052, Rallying Cry 97463); Restoral is instant and stays 5000 ms. Healing Tide Totem, Power Word: Barrier and Revival are not in the logs, Darkness has no SpellRadius (an area trigger); add them through an override raid_effects.json.",
+  "note": "Player area effects. Circle spell, aura and hit IDs were checked against real 12.1 logs. Circle radius_yd is SpellEffect.EffectRadiusIndex (index 0, else 1) -> SpellRadius from wago.tools DB2 build 12.1.0.69933; Divine Hymn takes its radius from its heal 64844, Aura Mastery from the paladin auras it empowers (Devotion, Concentration, Crusader). Fixed durations come from SpellMisc.DurationIndex -> SpellDuration (Anti-Magic Zone 51052, Rallying Cry 97463); Restoral is instant and stays 5000 ms. Ring of Frost 113724 uses effect 2 radius indices 134 and 14 (6.5 yd inner, 8 yd outer) and SpellDuration 1 (10000 ms), checked in local Retail DB2 12.1.7.71319. The supplied advanced Retail 12.1.5 PvP log records its summon but no position for the summoned ring; that case cannot place an annulus. Tentacle Slam 1227280 uses the 1227621 hit's targeting data: Width 8 and SpellRadius index 23 (40 yd) for target 134 (caster-to-destination rectangle). Its separate 8 yd impact splash is not used to widen that rectangle. The rectangle ends at the observed target distance, capped by the client radius, and disappears at the logged impact. In the supplied 12.1.5 raid, 294 of 295 casts had subsequent hits or misses by the same caster inside 882–943 ms. https://www.wowhead.com/ptr/spell=113724/ring-of-frost https://master.trinitycore.net/d3/df8/spell__mage_8cpp_source https://www.wowhead.com/ptr-2/spell=1227621/tentacle-slam https://raw.githubusercontent.com/TrinityCore/TrinityCore/master/src/server/game/Spells/SpellInfo.cpp",
   "effects": [
     {
       "spell_ids": [98008], "name": "Spirit Link Totem", "trigger": "summon", "anchor": "summoned_unit",
@@ -43,6 +43,20 @@
       "radius_yd": 40, "duration": { "type": "fixed", "ms": 5000 },
       "evidence": { "aura_ids": [], "hit_ids": [388615] },
       "kind": "beneficial", "category": "heal"
+    },
+    {
+      "spell_ids": [113724], "name": "Ring of Frost", "trigger": "summon", "anchor": "tracked_summoned_unit",
+      "shape": { "type": "annulus", "inner_radius_yd": 6.5 },
+      "radius_yd": 8, "duration": { "type": "fixed", "ms": 10000 },
+      "evidence": { "aura_ids": [], "hit_ids": [] },
+      "kind": "harmful", "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [1227280], "name": "Tentacle Slam", "trigger": "cast", "anchor": "caster_at_cast",
+      "shape": { "type": "line", "width_yd": 8, "direction": "toward_target", "length_to_target": true },
+      "radius_yd": 40, "duration": { "type": "until_impact", "max_ms": 1500 },
+      "evidence": { "aura_ids": [], "hit_ids": [1227621] },
+      "kind": "harmful", "category": "boss_mechanic"
     }
   ]
 }

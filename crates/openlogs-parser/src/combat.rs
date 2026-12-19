@@ -10,12 +10,12 @@ use crate::fields::Fields;
 /// Field layout of a combat event, decided from its name before any field is read.
 #[derive(Clone, Copy)]
 enum Shape {
-    /// Melee without a spell prefix: advanced block at 9, damage at 28.
+    /// Melee without a spell prefix.
     Swing(DamageVia),
     SwingMissed,
-    /// Advanced block at 9, environmental type at 28, damage at 29.
+    /// The environmental type follows the advanced block.
     Environmental,
-    /// Spell prefix at 9, advanced block at 12, damage at 31.
+    /// Spell prefix followed by the advanced block and damage.
     SpellDamage(DamageVia),
     SpellMissed(DamageVia),
     Heal(HealVia),
@@ -97,8 +97,30 @@ fn shape_of(base: &str, support: bool) -> Option<Shape> {
     })
 }
 
+/// MoP Classic uses the 18-field advanced block but may lack a version header.
+/// Require its event width and the adjacent map/facing fields before using it.
+fn short_advanced_block(f: &Fields<'_, '_>, shape: Shape, at: usize, support: bool) -> bool {
+    let width = match shape {
+        Shape::SpellDamage(_) => 41,
+        Shape::Swing(_) => 37,
+        Shape::Environmental => 38,
+        Shape::Heal(_) => 35,
+        Shape::Energize { .. } => 34,
+        Shape::CastSuccess => 30,
+        _ => return false,
+    };
+    !support
+        && f.len() == width
+        && f.num::<u32>(at + 15).is_ok()
+        && f.get(at + 16).is_some_and(|facing| facing.contains('.'))
+        && f.num::<f32>(at + 16).is_ok()
+}
+
 /// Parses a combat event, or returns `Ok(None)` if `f.name` is not a modelled combat event.
-pub(crate) fn parse_combat<'a>(f: &Fields<'_, 'a>) -> Result<Option<CombatEvent<'a>>, ParseError> {
+pub(crate) fn parse_combat<'a>(
+    f: &Fields<'_, 'a>,
+    legacy: bool,
+) -> Result<Option<CombatEvent<'a>>, ParseError> {
     let (base, support) = match f.name.strip_suffix("_SUPPORT") {
         Some(base) => (base, true),
         None => (f.name, false),
@@ -123,32 +145,45 @@ pub(crate) fn parse_combat<'a>(f: &Fields<'_, 'a>) -> Result<Option<CombatEvent<
         Shape::Absorbed => absorbed_attack_spell(f)?,
         _ => Some(f.spell(9)?),
     };
-    let advanced = match shape {
-        Shape::Swing(_) | Shape::Environmental => Some(f.advanced(9)?),
+    let advanced_at = match shape {
+        Shape::Swing(_) | Shape::Environmental => Some(9),
+        // Ulduar's vehicle attacks on game objects have no unit snapshot.
+        Shape::SpellDamage(DamageVia::Building) if legacy && f.len() <= 23 => None,
         Shape::SpellDamage(_) | Shape::Heal(_) | Shape::Energize { .. } | Shape::CastSuccess => {
-            Some(f.advanced(12)?)
+            Some(12)
         }
         _ => None,
     };
+    let (advanced, suffix) = if let Some(at) = advanced_at {
+        let power = at
+            + if legacy || short_advanced_block(f, shape, at, support) {
+                9
+            } else {
+                10
+            };
+        (Some(f.advanced(at, power)?), power + 9)
+    } else {
+        (None, 12)
+    };
     let kind = match shape {
-        Shape::Swing(via) => CombatKind::Damage(damage(f, 28, via, None, supporter)?),
+        Shape::Swing(via) => CombatKind::Damage(damage(f, suffix, via, None, supporter)?),
         Shape::SwingMissed => CombatKind::Missed(missed(f, 9, DamageVia::Swing)?),
         Shape::Environmental => CombatKind::Damage(damage(
             f,
-            29,
+            suffix + 1,
             DamageVia::Environmental,
-            Some(f.str(28)?),
+            Some(f.str(suffix)?),
             supporter,
         )?),
-        Shape::SpellDamage(via) => CombatKind::Damage(damage(f, 31, via, None, supporter)?),
+        Shape::SpellDamage(via) => CombatKind::Damage(damage(f, suffix, via, None, supporter)?),
         Shape::SpellMissed(via) => CombatKind::Missed(missed(f, 12, via)?),
         Shape::Heal(via) => CombatKind::Heal(Heal {
             via,
-            amount: f.amount(31)?,
-            base_amount: f.amount(32)?,
-            overheal: f.amount(33)?,
-            absorbed: f.amount(34)?,
-            critical: f.flag(35)?,
+            amount: f.amount(suffix)?,
+            base_amount: f.amount(suffix + 1)?,
+            overheal: f.amount(suffix + 2)?,
+            absorbed: f.amount(suffix + 3)?,
+            critical: f.flag(suffix + 4)?,
             supporter,
         }),
         Shape::Absorbed => {
@@ -157,7 +192,7 @@ pub(crate) fn parse_combat<'a>(f: &Fields<'_, 'a>) -> Result<Option<CombatEvent<
                 absorber: f.unit(at)?,
                 absorb_spell: f.spell(at + 4)?,
                 amount: f.amount(at + 7)?,
-                critical: f.flag(at + 9)?,
+                critical: !legacy && f.len() > at + 9 && f.flag(at + 9)?,
                 supporter,
             })
         }
@@ -168,10 +203,10 @@ pub(crate) fn parse_combat<'a>(f: &Fields<'_, 'a>) -> Result<Option<CombatEvent<
         }),
         Shape::Energize { periodic } => CombatKind::Energize(Energize {
             periodic,
-            amount: f.num(31)?,
-            over_energize: f.num(32)?,
-            power_type: f.num(33)?,
-            max_power: f.num(34)?,
+            amount: f.num(suffix)?,
+            over_energize: f.num(suffix + 1)?,
+            power_type: f.num(suffix + 2)?,
+            max_power: f.num(suffix + 3)?,
         }),
         Shape::CastStart => CombatKind::CastStart,
         Shape::CastSuccess => CombatKind::CastSuccess,
@@ -232,6 +267,10 @@ fn damage<'a>(
 ) -> Result<Damage<'a>, ParseError> {
     Ok(Damage {
         via,
+        single_target: matches!(
+            via,
+            DamageVia::Spell | DamageVia::Range | DamageVia::Periodic
+        ) && f.get(at + 10) == Some("ST"),
         environmental_type,
         amount: f.amount(at)?,
         base_amount: f.amount(at + 1)?,

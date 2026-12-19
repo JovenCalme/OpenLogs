@@ -5,7 +5,7 @@ use openlogs_analysis::{
     ReplayAura, ReplayCast, ReplayCastOutcome, ReplayDeath, ReplayUnit, SpellId, StackChange,
     Track, UnitKind,
 };
-use openlogs_gamedata::{ArenaFrame, EffectCategory, EffectKind};
+use openlogs_gamedata::{ArenaFrame, EffectCategory, EffectDirection, EffectKind, EffectShape};
 use openlogs_index::MapBounds;
 use serde::Serialize;
 
@@ -16,6 +16,8 @@ use crate::refs::{Refs, shown};
 #[serde(rename_all = "camelCase")]
 pub struct ReplayDto {
     pub encounter_id: u32,
+    pub instance_id: u32,
+    pub difficulty: u32,
     pub advanced_logging: bool,
     pub duration_ms: u64,
     pub roster: Vec<PlayerRef>,
@@ -26,6 +28,12 @@ pub struct ReplayDto {
     pub power: Vec<PowerTrackDto>,
     pub targets: Vec<TargetTrackDto>,
     pub casts: Vec<ReplayCastDto>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub swings: Vec<ReplaySwingTrackDto>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub weapon_hits: Vec<ReplayWeaponHitDto>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub spell_impacts: Vec<ReplaySpellImpactTrackDto>,
     pub auras: Vec<ReplayAuraDto>,
     pub raid_markers: Vec<RaidMarkerDto>,
     pub world_markers: Vec<WorldMarkerDto>,
@@ -54,6 +62,13 @@ pub struct TargetTrackDto {
     pub target: Vec<ActorId>,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReplaySwingTrackDto {
+    pub actor: ActorId,
+    pub t: Vec<i32>,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum UnitKindDto {
@@ -67,6 +82,10 @@ pub enum UnitKindDto {
 #[serde(rename_all = "camelCase")]
 pub struct ReplayUnitDto {
     pub actor: ActorId,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub npc_id: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vehicle_parent: Option<ActorId>,
     pub name: String,
     pub kind: UnitKindDto,
     pub spec_id: Option<u32>,
@@ -131,7 +150,31 @@ pub struct ReplayCastDto {
     pub target: Option<ActorId>,
     pub start_ms: i32,
     pub end_ms: i32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub launch_ms: Option<i32>,
     pub outcome: ReplayCastOutcomeDto,
+    pub school: u32,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+pub struct ReplayWeaponHitDto {
+    pub t: i32,
+    pub source: ActorId,
+    pub target: ActorId,
+    pub ranged: bool,
+    pub missed: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ReplaySpellImpactTrackDto {
+    pub source: ActorId,
+    pub spell_id: SpellId,
+    pub school: u32,
+    pub periodic: bool,
+    pub helpful: bool,
+    pub t: Vec<i32>,
+    pub target: Vec<ActorId>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -181,6 +224,8 @@ pub struct WorldMarkerDto {
     pub marker: u8,
     pub x: f32,
     pub y: f32,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ui_map_id: Option<u32>,
     pub start_ms: i32,
     pub end_ms: i32,
 }
@@ -201,10 +246,34 @@ pub enum EffectCategoryDto {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Serialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(
+    tag = "type",
+    rename_all = "snake_case",
+    rename_all_fields = "camelCase"
+)]
 pub enum EffectAnchorDto {
-    Ground { x: f32, y: f32 },
-    Unit { actor: ActorId },
+    Ground {
+        x: f32,
+        y: f32,
+        #[serde(skip_serializing_if = "Option::is_none")]
+        ui_map_id: Option<u32>,
+    },
+    Unit {
+        actor: ActorId,
+    },
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+#[serde(
+    tag = "type",
+    rename_all = "snake_case",
+    rename_all_fields = "camelCase"
+)]
+pub enum EffectShapeDto {
+    Circle,
+    Cone { angle_deg: f32 },
+    Line { width_yd: f32 },
+    Annulus { inner_radius_yd: f32 },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -221,8 +290,15 @@ pub struct EffectDto {
     pub name: String,
     pub spell_id: SpellId,
     pub caster: ActorId,
+    pub target: Option<ActorId>,
     pub anchor: Option<EffectAnchorDto>,
     pub radius_yd: f32,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub hit_spell_ids: Vec<SpellId>,
+    pub shape: EffectShapeDto,
+    pub facing: Option<f32>,
+    pub tracks_facing: bool,
+    pub ends_with_impact: bool,
     pub start_ms: i32,
     pub end_ms: i32,
     pub estimated: bool,
@@ -265,9 +341,24 @@ pub fn replay_dto(fight: &Fight, replay: &Replay, advanced_logging: bool) -> Rep
         .iter()
         .map(|effect| effect_dto(fight, &mut refs, effect))
         .collect();
+    let spell_impacts = replay
+        .spell_impacts
+        .iter()
+        .map(|track| ReplaySpellImpactTrackDto {
+            source: track.source,
+            spell_id: refs.spell(fight, track.spell),
+            school: track.school,
+            periodic: track.periodic,
+            helpful: track.helpful,
+            t: track.t.clone(),
+            target: track.target.clone(),
+        })
+        .collect();
     let (roster, spells) = refs.finish(fight);
     ReplayDto {
         encounter_id: fight.encounter_id,
+        instance_id: fight.instance_id,
+        difficulty: fight.difficulty,
         advanced_logging,
         duration_ms: replay.duration_ms,
         roster,
@@ -296,7 +387,27 @@ pub fn replay_dto(fight: &Fight, replay: &Replay, advanced_logging: bool) -> Rep
             })
             .collect(),
         casts,
+        swings: replay
+            .swings
+            .iter()
+            .map(|(&actor, t)| ReplaySwingTrackDto {
+                actor,
+                t: t.clone(),
+            })
+            .collect(),
         auras,
+        spell_impacts,
+        weapon_hits: replay
+            .weapon_hits
+            .iter()
+            .map(|hit| ReplayWeaponHitDto {
+                t: hit.t,
+                source: hit.source,
+                target: hit.target,
+                ranged: hit.ranged,
+                missed: hit.missed,
+            })
+            .collect(),
         raid_markers: replay
             .raid_markers
             .iter()
@@ -314,6 +425,7 @@ pub fn replay_dto(fight: &Fight, replay: &Replay, advanced_logging: bool) -> Rep
                 marker: m.marker,
                 x: centi(m.x),
                 y: centi(m.y),
+                ui_map_id: m.ui_map_id,
                 start_ms: m.start_ms,
                 end_ms: m.end_ms,
             })
@@ -341,8 +453,23 @@ pub fn replay_dto(fight: &Fight, replay: &Replay, advanced_logging: bool) -> Rep
 }
 
 fn unit_dto(fight: &Fight, unit: &ReplayUnit) -> ReplayUnitDto {
+    let actor = fight.actors.get(unit.actor);
+    let npc_id = actor.npc_id().or_else(|| {
+        // Replay model lookup can use a Pet GUID's template ID. Keep the
+        // existing NPC identity used by combat reports unchanged.
+        let mut parts = actor.guid.strip_prefix("Pet-")?.split('-');
+        let id = parts.nth(4)?.parse().ok().filter(|&id| id != 0)?;
+        let spawn = parts.next()?;
+        (!spawn.is_empty() && parts.next().is_none()).then_some(id)
+    });
     ReplayUnitDto {
         actor: unit.actor,
+        npc_id,
+        vehicle_parent: (fight.flavor == Some(openlogs_index::GameFlavor::Titan)
+            && fight.encounter_id == 744
+            && npc_id == Some(33067))
+            .then(|| siege_turret_parent(fight, &actor.guid))
+            .flatten(),
         name: shown(fight, unit.actor, &unit.name),
         kind: match unit.kind {
             UnitKind::Player => UnitKindDto::Player,
@@ -356,6 +483,17 @@ fn unit_dto(fight: &Fight, unit: &ReplayUnit) -> ReplayUnitDto {
         owner: unit.owner,
         add_number: unit.add_number,
     }
+}
+
+fn siege_turret_parent(fight: &Fight, guid: &str) -> Option<ActorId> {
+    if !guid.starts_with("Vehicle-") {
+        return None;
+    }
+    let (chassis, spawn) = guid.rsplit_once('-')?;
+    let (instance, _) = chassis.rsplit_once('-')?;
+    // Ulduar logs a siege chassis and its attached turret under separate
+    // templates with the same instance and spawn suffix.
+    fight.actors.id(&format!("{instance}-33060-{spawn}"))
 }
 
 fn track_dto(track: &Track) -> TrackDto {
@@ -404,6 +542,11 @@ fn cast_dto(fight: &Fight, refs: &mut Refs, cast: &ReplayCast) -> ReplayCastDto 
         target: cast.target,
         start_ms: cast.start_ms,
         end_ms: cast.end_ms,
+        launch_ms: cast.launch_ms,
+        school: fight
+            .spells
+            .get(&cast.spell)
+            .map_or(0, |spell| spell.school),
         outcome: match cast.outcome {
             ReplayCastOutcome::Completed => ReplayCastOutcomeDto::Completed,
             ReplayCastOutcome::Interrupted => ReplayCastOutcomeDto::Interrupted,
@@ -445,14 +588,26 @@ fn effect_dto(fight: &Fight, refs: &mut Refs, effect: &EffectInstance) -> Effect
         name: effect.name.clone(),
         spell_id: refs.spell(fight, effect.spell),
         caster: effect.caster,
+        target: effect.target,
         anchor: effect.anchor.map(|anchor| match anchor {
-            EffectAnchorAt::Ground { x, y } => EffectAnchorDto::Ground {
+            EffectAnchorAt::Ground { x, y, ui_map_id } => EffectAnchorDto::Ground {
                 x: centi(x),
                 y: centi(y),
+                ui_map_id,
             },
             EffectAnchorAt::Unit { actor } => EffectAnchorDto::Unit { actor },
         }),
         radius_yd: effect.radius_yd,
+        hit_spell_ids: effect.hit_spell_ids.clone(),
+        shape: match effect.shape {
+            EffectShape::Circle => EffectShapeDto::Circle,
+            EffectShape::Cone { angle_deg, .. } => EffectShapeDto::Cone { angle_deg },
+            EffectShape::Line { width_yd, .. } => EffectShapeDto::Line { width_yd },
+            EffectShape::Annulus { inner_radius_yd } => EffectShapeDto::Annulus { inner_radius_yd },
+        },
+        facing: effect.facing,
+        tracks_facing: effect.shape.direction() == Some(EffectDirection::CasterFacingDuringCast),
+        ends_with_impact: effect.ends_with_impact,
         start_ms: effect.start_ms,
         end_ms: effect.end_ms,
         estimated: effect.estimated,
@@ -500,6 +655,56 @@ mod tests {
     use crate::test_fight::{PLAYER_FLAGS, fight, unit};
 
     #[test]
+    fn replay_keeps_pet_and_guardian_template_ids() {
+        let mut actors = Actors::new();
+        let owner = unit(&mut actors, "Player-1", "Owner", PLAYER_FLAGS);
+        let pets = [
+            ("Pet-0-6759-229-91019-165189-01003C0FEF", Some(165189)),
+            ("Pet-0-4246-0-846-17252-01044B0E32", Some(17252)),
+            ("Creature-0-1-1-1-510-0000000001", Some(510)),
+            ("Pet-0-1-1-1-17252", None),
+        ];
+        let pet_actors = pets.map(|(guid, expected)| {
+            let actor = unit(&mut actors, guid, "Companion", 0x1114);
+            actors.set_owner(actor, owner);
+            (actor, expected)
+        });
+        let fight = fight(actors, Vec::new());
+
+        for (actor, expected) in pet_actors {
+            let dto = unit_dto(
+                &fight,
+                &ReplayUnit {
+                    actor,
+                    name: "Companion".into(),
+                    kind: UnitKind::Pet,
+                    spec_id: None,
+                    spec_icon: None,
+                    class_id: None,
+                    owner: Some(owner),
+                    add_number: None,
+                },
+            );
+            assert_eq!(dto.npc_id, expected);
+            assert_eq!(dto.owner, Some(owner));
+        }
+        assert_eq!(fight.actors.get(pet_actors[0].0).npc_id(), None);
+    }
+
+    #[test]
+    fn a_ground_anchor_without_floor_evidence_keeps_the_legacy_json() {
+        let anchor = EffectAnchorDto::Ground {
+            x: 1.0,
+            y: 2.0,
+            ui_map_id: None,
+        };
+        assert_eq!(
+            serde_json::to_value(anchor).unwrap(),
+            json!({ "type": "ground", "x": 1.0, "y": 2.0 })
+        );
+    }
+
+    #[test]
     fn replay_dto_rounds_coordinates_and_names_spells() {
         let mut actors = Actors::new();
         let mage = unit(&mut actors, "Player-1", "Faelan-Emberfall-EU", PLAYER_FLAGS);
@@ -517,6 +722,7 @@ mod tests {
             kind,
             source_logged_hostile: false,
             target_logged_hostile: false,
+            source_logged_raid_vehicle: false,
             unit_hp: None,
         };
         let aura_mastery = EventKind::Aura {
@@ -633,7 +839,7 @@ mod tests {
         let rallying = &json["effects"][1];
         let effects = serde_json::to_string(&dto.effects).unwrap();
         assert!(
-            effects.contains(r#""anchor":{"type":"ground","x":417.55,"y":-12.34}"#),
+            effects.contains(r#""anchor":{"type":"ground","x":417.55,"y":-12.34,"uiMapId":2608}"#),
             "{effects}"
         );
         assert_eq!(rallying["spellId"], 97462);
@@ -668,6 +874,7 @@ mod tests {
                 },
                 source_logged_hostile: false,
                 target_logged_hostile: false,
+                source_logged_raid_vehicle: false,
                 unit_hp: None,
             }],
         );

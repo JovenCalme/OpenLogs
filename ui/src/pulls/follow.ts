@@ -1,7 +1,7 @@
 import type { FightRow, PullSet } from '../api/types';
 import type { View } from '../store';
 import { t } from '../i18n/i18n';
-import { isAborted, isCombatPull, isGroupedBossPull, moreEnemies, pullNumber, pullStatus, runBadge, runStatus, type PullStatus, type RunStatus } from './groupPulls';
+import { isAborted, isCombatPull, isGroupedBossPull, moreEnemies, pullNumber, pullStatus, runBadge, runName, runStatus, type PullStatus, type RunStatus } from './groupPulls';
 
 export interface FollowUpdate {
   /** Pull or run the view moves to; `null` = stay. */
@@ -86,7 +86,7 @@ export function liveNoticeOf(fights: FightRow[], index: number): LiveNotice {
   const fight = fights.find((candidate) => candidate.index === index);
   if (!fight) throw new Error(`No pull with index ${index}`);
   if (fight.run !== null) {
-    const heading = t('runs.heading', { dungeon: fight.name, level: runBadge({ ...fight, run: fight.run }) });
+    const heading = t('runs.heading', { dungeon: runName(fight), level: runBadge({ ...fight, run: fight.run }) });
     return { kind: 'run', heading, status: runStatus(fight) };
   }
   if (isCombatPull(fight)) return { kind: 'combat', name: fight.name, moreEnemies: moreEnemies(fight.combat), status: pullStatus(fight) };

@@ -1,22 +1,71 @@
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 use openlogs_parser::{
-    AuraAction, ChallengeModeEnd, ChallengeModeStart, CombatEvent, CombatKind, EncounterEnd,
-    EncounterStart, Event, LogLine, Timestamp, combatant_info_through_gear,
+    AuraAction, AuraType, ChallengeModeEnd, ChallengeModeStart, CombatEvent, CombatKind,
+    EncounterEnd, EncounterStart, Event, LogLine, Timestamp, combatant_info_through_gear,
 };
 
 use crate::combat::{
     ClosedCombat, DeadEnemies, Exchange, KnownSpec, OpenCombat, counted_damage, exchange,
 };
+use crate::forever_dungeons::{
+    BLACKROCK_SPIRE, BlackrockSpireWing, NORMAL_DUNGEON, SCHOLOMANCE, name_for_map,
+    simultaneous_scholomance_bosses,
+};
 use crate::markers::MarkerState;
 use crate::model::{
     BEAR_FORMS, BOSS_TAIL_MICROS, ChallengeMode, DUNGEON_DIFFICULTIES, END_GRACE_LINES,
-    END_GRACE_MICROS, FightSummary, GameFlavor, LEAD_MAX_MICROS, LogIndex,
+    END_GRACE_MICROS, FightSummary, ForeverRaid, GameFlavor, LEAD_MAX_MICROS, LogIndex,
     MYTHIC_KEYSTONE_DIFFICULTY, MapBounds, Outcome, PRELUDE_MICROS, RESUME_MAX_GAP_MICROS,
-    RosterEntry, RunKind, SUPPORTED_LOG_VERSION, WorldMarker,
+    OpeningRaidBuff, RosterEntry, RunKind, SUPPORTED_LOG_VERSION,
 };
+use crate::raid_buffs::RaidBuffs;
 use crate::runs::{OpenRun, run_outcome};
+
+const NATURAL_FLASK_IDS: std::ops::RangeInclusive<u32> = 1293740..=1293743;
+const NATURAL_FLASK_DURATION_MICROS: i64 = 2 * 60 * 60 * 1_000_000;
+// The client can write ENCOUNTER_END before slightly older aura events.
+// Tolerate sub-frame reordering without carrying buffs across a clock reset.
+const PREPARATION_REORDER_TOLERANCE_MICROS: i64 = 100_000;
+
+#[derive(serde::Deserialize)]
+struct BuffCatalogue {
+    forever: BuffAuras,
+}
+
+#[derive(serde::Deserialize)]
+struct BuffAuras {
+    auras: HashMap<u32, BuffCandidate>,
+}
+
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct BuffCandidate {
+    kind: String,
+    duration_ms: Option<u32>,
+}
+
+pub(crate) fn forever_buff_duration(spell_id: u32) -> Option<i64> {
+    static DURATIONS: OnceLock<HashMap<u32, i64>> = OnceLock::new();
+    let durations = DURATIONS.get_or_init(|| {
+        let catalogue: BuffCatalogue = serde_json::from_str(include_str!(
+            "../../openlogs-gamedata/data/preparation.json"
+        ))
+        .expect("bundled Forever preparation data");
+        catalogue
+            .forever
+            .auras
+            .into_iter()
+            .filter_map(|(id, aura)| {
+                let duration = aura.duration_ms.filter(|&ms| ms > 0)?;
+                matches!(aura.kind.as_str(), "elixir" | "food" | "other")
+                    .then_some((id, i64::from(duration) * 1_000))
+            })
+            .collect()
+    });
+    durations.get(&spell_id).copied()
+}
 
 /// Byte range of one line in the log file.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -30,6 +79,8 @@ pub struct LineSpan {
 pub struct IndexBuilder {
     index: LogIndex,
     open: Option<OpenFight>,
+    /// The other boss of the paired Scholomance encounter, while both are active.
+    concurrent: Option<OpenFight>,
     /// The combat pull in progress; never open together with a boss pull.
     combat: Option<OpenCombat>,
     /// The Mythic+ run or dungeon visit in progress; pulls opened meanwhile belong to it.
@@ -61,6 +112,10 @@ pub struct IndexBuilder {
     snapshot_line_ids: HashMap<String, u32>,
     /// Players in one of the [`BEAR_FORMS`] as the log last showed; tracked for Forever only.
     bears: HashSet<String>,
+    natural_flasks: HashMap<String, (u32, Timestamp)>,
+    timed_buffs: HashMap<String, BTreeMap<u32, Timestamp>>,
+    raid_buffs: RaidBuffs,
+    tracks_forever_consumables: bool,
     markers: MarkerState,
     /// Latest bounds per `MAP_CHANGE` map ID; facts about the map, so never reset.
     map_bounds: BTreeMap<u32, MapBounds>,
@@ -80,6 +135,7 @@ impl IndexBuilder {
         Self {
             index: LogIndex::empty(),
             open: None,
+            concurrent: None,
             combat: None,
             run: None,
             left_run: None,
@@ -96,6 +152,10 @@ impl IndexBuilder {
             talent_set_ids: HashMap::new(),
             snapshot_line_ids: HashMap::new(),
             bears: HashSet::new(),
+            natural_flasks: HashMap::new(),
+            timed_buffs: HashMap::new(),
+            raid_buffs: RaidBuffs::default(),
+            tracks_forever_consumables: false,
             markers: MarkerState::default(),
             map_bounds: BTreeMap::new(),
             last_index: 0,
@@ -109,15 +169,20 @@ impl IndexBuilder {
         self.open.is_some()
     }
 
-    /// Whether the index reads the bear form lines outside fights, which only Forever needs.
-    pub fn tracks_bear_forms(&self) -> bool {
+    pub(crate) fn log_version(&self) -> Option<u32> {
+        self.index.log_version
+    }
+
+    /// Whether to keep selected Forever auras across pulls.
+    pub fn tracks_forever_auras(&self) -> bool {
         self.index.flavor == Some(GameFlavor::Forever)
     }
 
-    /// A bear form line outside boss pulls, which is otherwise skipped like other aura lines.
-    pub fn note_bear_form_line(&mut self, line: &LogLine<'_>) {
+    /// An aura line outside boss pulls that would otherwise be skipped.
+    pub fn note_forever_aura_line(&mut self, line: &LogLine<'_>) {
         if let Event::Combat(event) = &line.event {
             self.note_bear_form(event);
+            self.note_preparation(event, line.timestamp);
         }
     }
 
@@ -125,7 +190,7 @@ impl IndexBuilder {
         let CombatKind::Aura(change) = event.kind else {
             return;
         };
-        if !self.tracks_bear_forms()
+        if !self.tracks_forever_auras()
             || event.source.guid != event.target.guid
             || !event
                 .spell
@@ -139,6 +204,69 @@ impl IndexBuilder {
             }
             AuraAction::Removed => {
                 self.bears.remove(event.target.guid);
+            }
+            _ => {}
+        }
+    }
+
+    fn note_preparation(&mut self, event: &CombatEvent<'_>, timestamp: Timestamp) {
+        if !self.tracks_forever_consumables || !event.target.is_player() {
+            return;
+        }
+        self.raid_buffs.note(event, timestamp);
+        let guid = event.target.guid;
+        if matches!(event.kind, CombatKind::UnitDied { unconscious: false }) {
+            self.timed_buffs.remove(guid);
+            return;
+        }
+        let CombatKind::Aura(change) = event.kind else {
+            return;
+        };
+        let Some(spell) = event.spell else {
+            return;
+        };
+        if change.aura_type != AuraType::Buff {
+            return;
+        }
+        if NATURAL_FLASK_IDS.contains(&spell.id) {
+            self.note_natural_flask(guid, spell.id, timestamp, change.action);
+        } else if let Some(duration) = forever_buff_duration(spell.id) {
+            match change.action {
+                AuraAction::Applied | AuraAction::Refresh => {
+                    self.timed_buffs
+                        .entry(guid.to_string())
+                        .or_default()
+                        .insert(spell.id, Timestamp(timestamp.0 + duration));
+                }
+                AuraAction::Removed => {
+                    if let Some(active) = self.timed_buffs.get_mut(guid) {
+                        active.remove(&spell.id);
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+
+    fn note_natural_flask(
+        &mut self,
+        guid: &str,
+        id: u32,
+        timestamp: Timestamp,
+        action: AuraAction,
+    ) {
+        match action {
+            AuraAction::Applied | AuraAction::Refresh => {
+                let expires = Timestamp(timestamp.0 + NATURAL_FLASK_DURATION_MICROS);
+                self.natural_flasks.insert(guid.to_string(), (id, expires));
+            }
+            AuraAction::Removed
+                if self
+                    .natural_flasks
+                    .get(guid)
+                    .is_some_and(|&(active, _)| active == id) =>
+            {
+                self.natural_flasks.remove(guid);
             }
             _ => {}
         }
@@ -172,9 +300,10 @@ impl IndexBuilder {
             }
         }
         let open = self.open.as_mut().map(|fight| &mut fight.summary);
+        let concurrent = self.concurrent.as_mut().map(|fight| &mut fight.summary);
         let combat = self.combat.as_mut().map(|combat| &mut combat.summary);
         let run = self.run.as_mut().map(|run| &mut run.summary);
-        for summary in [open, combat, run].into_iter().flatten() {
+        for summary in [open, concurrent, combat, run].into_iter().flatten() {
             summary.broken_lines += 1;
             summary.end_offset = span.next_offset;
         }
@@ -197,8 +326,10 @@ impl IndexBuilder {
         let lead = self.close_before(span, line);
         let starts_fight = matches!(line.event, Event::EncounterStart(_));
         let starts_run = matches!(line.event, Event::ChallengeModeStart(_)) && !resumes_run;
-        if !starts_fight && let Some(fight) = &mut self.open {
-            extend(&mut fight.summary, span, line.timestamp);
+        if !starts_fight {
+            for fight in [&mut self.open, &mut self.concurrent].into_iter().flatten() {
+                extend(&mut fight.summary, span, line.timestamp);
+            }
         }
         if let Some(combat) = &mut self.combat {
             extend(&mut combat.summary, span, line.timestamp);
@@ -213,7 +344,12 @@ impl IndexBuilder {
                 build,
                 project_id,
             } => self.on_version(*version, *advanced, build, *project_id),
-            Event::EncounterStart(start) => self.open_fight(span, line.timestamp, start, lead),
+            Event::EncounterStart(start) => {
+                if self.index.log_version.is_none() && start.project_id == Some(19) {
+                    self.index.flavor = Some(GameFlavor::Pandaria);
+                }
+                self.open_fight(span, line.timestamp, start, lead);
+            }
             Event::EncounterEnd(end) => self.end_fight(end, line.timestamp),
             Event::ChallengeModeStart(start) if !resumes_run => {
                 self.open_run(span, line.timestamp, start)
@@ -231,7 +367,7 @@ impl IndexBuilder {
                     }),
                 };
                 let bear = self.bears.contains(info.guid);
-                if let Some(fight) = &mut self.open {
+                for fight in [&mut self.open, &mut self.concurrent].into_iter().flatten() {
                     add_combatant(&mut fight.summary.roster, info.guid, &known, bear);
                 }
                 if let Some(run) = &mut self.run {
@@ -240,7 +376,11 @@ impl IndexBuilder {
                 self.last_specs.insert(info.guid.to_string(), known);
             }
             Event::Combat(event) => {
+                if self.index.log_version.is_none() && event.advanced.is_some() {
+                    self.index.advanced_logging = true;
+                }
                 self.note_bear_form(event);
+                self.note_preparation(event, line.timestamp);
                 if self.run.as_mut().is_some_and(|run| run.learn_copy(event)) {
                     self.settle_copy();
                 }
@@ -252,6 +392,9 @@ impl IndexBuilder {
                 match &mut self.open {
                     Some(fight) => fight.observe(event),
                     None => self.observe_combat(span, line.timestamp, event),
+                }
+                if let Some(fight) = &mut self.concurrent {
+                    fight.observe(event);
                 }
             }
             Event::Unhandled { name } => {
@@ -269,17 +412,13 @@ impl IndexBuilder {
                 x,
                 y,
             } => {
-                self.markers.place(
-                    *instance_id,
-                    WorldMarker {
-                        marker: *marker,
-                        x: *x,
-                        y: *y,
-                    },
-                );
+                self.markers.place(*instance_id, *marker, *x, *y);
             }
-            Event::WorldMarkerRemoved { marker } => {
-                self.markers.remove(line.timestamp, *marker);
+            Event::WorldMarkerRemoved {
+                instance_id,
+                marker,
+            } => {
+                self.markers.remove(line.timestamp, *instance_id, *marker);
             }
             Event::MapChange {
                 ui_map_id,
@@ -289,27 +428,27 @@ impl IndexBuilder {
                 min_y,
                 ..
             } => {
-                self.map_bounds.insert(
-                    *ui_map_id,
-                    MapBounds {
-                        ui_map_id: *ui_map_id,
-                        min_x: *min_x,
-                        max_x: *max_x,
-                        min_y: *min_y,
-                        max_y: *max_y,
-                    },
-                );
+                let bounds = MapBounds {
+                    ui_map_id: *ui_map_id,
+                    min_x: *min_x,
+                    max_x: *max_x,
+                    min_y: *min_y,
+                    max_y: *max_y,
+                };
+                self.markers.set_floor(bounds);
+                self.map_bounds.insert(*ui_map_id, bounds);
             }
             Event::ZoneChange {
                 zone_id,
                 name,
                 difficulty,
             } => {
-                self.markers.change_zone(line.timestamp, *zone_id);
+                let (zone_id, difficulty) = self.effective_zone(*zone_id, name, *difficulty);
+                self.markers.change_zone(line.timestamp, zone_id);
                 self.zone = Some((*name).to_string());
-                self.zone_instance_id = *zone_id;
-                self.zone_difficulty = *difficulty;
-                self.enter_zone(span, line.timestamp, *zone_id, name, *difficulty);
+                self.zone_instance_id = zone_id;
+                self.zone_difficulty = difficulty;
+                self.enter_zone(span, line.timestamp, zone_id, name, difficulty);
             }
         }
     }
@@ -352,8 +491,15 @@ impl IndexBuilder {
             .collect();
         let mut provisional = Vec::new();
         if let Some(left) = &self.left_run {
+            let visit = self
+                .run
+                .as_ref()
+                .filter(|run| run.numbered)
+                .map(|run| run.summary.index);
             let may_join = |fight: &&FightSummary| {
-                fight.index > left.summary.index && fight.run_index.is_none() && !fight.is_run()
+                fight.index > left.summary.index
+                    && (fight.run_index.is_none() || fight.run_index == visit)
+                    && !fight.is_run()
             };
             provisional.extend(fights.iter().filter(may_join).map(|fight| fight.index));
             provisional.push(left.summary.index);
@@ -389,38 +535,76 @@ impl IndexBuilder {
     /// began right before a boss pull is returned as its lead.
     fn close_before(&mut self, span: LineSpan, line: &LogLine<'_>) -> Option<Lead> {
         let mut lead = None;
+        let forever = self.index.flavor == Some(GameFlavor::Forever);
+        let left_instance = |summary: &FightSummary, zone_id, name| {
+            summary.instance_id != zone_id
+                || (forever
+                    && zone_id == 0
+                    && summary.zone.as_deref().is_some_and(|zone| zone != name))
+        };
+        let new_zone = match &line.event {
+            Event::ZoneChange {
+                zone_id,
+                name,
+                difficulty,
+            } => {
+                let (zone_id, _) = self.effective_zone(*zone_id, name, *difficulty);
+                Some((zone_id, *name))
+            }
+            _ => None,
+        };
+        if let Some((BLACKROCK_SPIRE, name)) = new_zone
+            && forever
+            && let Some(wing) = BlackrockSpireWing::from_zone(name)
+        {
+            self.split_blackrock_wing(wing, span);
+        }
         let ends_combat = match &line.event {
-            Event::EncounterStart(_) => {
+            Event::EncounterStart(start) => {
+                let instance_id = self.encounter_instance(start);
+                if forever && ForeverRaid::from_location(instance_id, start.encounter_id).is_some()
+                {
+                    if self.zone_instance_id != 0 && self.zone_instance_id != instance_id {
+                        self.close_combat(Outcome::Ended);
+                    }
+                    // A raid pull can supply the map when its zone change was missing.
+                    self.close_open(Outcome::Incomplete);
+                    self.leave_run();
+                    self.list_left_run();
+                } else if forever && start.difficulty <= NORMAL_DUNGEON {
+                    self.prepare_forever_dungeon(span, line.timestamp, instance_id, start);
+                }
                 lead = self.take_lead(line.timestamp);
                 false
             }
             Event::ChallengeModeStart(_) | Event::ChallengeModeEnd(_) => true,
-            Event::ZoneChange { zone_id, .. } => self
-                .combat
-                .as_ref()
-                .is_some_and(|combat| combat.summary.instance_id != *zone_id),
+            Event::ZoneChange { .. } => new_zone.is_some_and(|(zone_id, name)| {
+                self.combat
+                    .as_ref()
+                    .is_some_and(|combat| left_instance(&combat.summary, zone_id, name))
+            }),
             _ => false,
         };
         if ends_combat {
             self.close_combat(Outcome::Ended);
         }
-        match &line.event {
-            Event::ZoneChange { zone_id, .. } => {
-                if self
-                    .open
-                    .as_ref()
-                    .is_some_and(|fight| fight.summary.instance_id != *zone_id)
-                {
-                    self.close_open(Outcome::Incomplete);
-                }
-                if self
-                    .run
-                    .as_ref()
-                    .is_some_and(|run| run.summary.instance_id != *zone_id)
-                {
-                    self.leave_run();
-                }
+        if let Some((zone_id, name)) = new_zone {
+            if self
+                .open
+                .as_ref()
+                .is_some_and(|fight| left_instance(&fight.summary, zone_id, name))
+            {
+                self.close_open(Outcome::Incomplete);
             }
+            if self
+                .run
+                .as_ref()
+                .is_some_and(|run| left_instance(&run.summary, zone_id, name))
+            {
+                self.leave_run();
+            }
+        }
+        match &line.event {
             Event::ChallengeModeStart(start) if !self.is_same_key(start, line.timestamp) => {
                 self.close_open(Outcome::Incomplete);
                 let dungeon = self.run.as_ref().is_some_and(OpenRun::is_dungeon);
@@ -500,6 +684,13 @@ impl IndexBuilder {
     }
 
     fn remember(&mut self, span: LineSpan, timestamp: Timestamp) {
+        if self.recent.back().is_some_and(|&(last, _)| {
+            last.0.saturating_sub(timestamp.0) > PREPARATION_REORDER_TOLERANCE_MICROS
+        }) {
+            self.natural_flasks.clear();
+            self.timed_buffs.clear();
+            self.raid_buffs.clear();
+        }
         self.recent.push_back((timestamp, span.offset));
         while let Some(&(oldest, _)) = self.recent.front() {
             if timestamp.0 - oldest.0 > PRELUDE_MICROS {
@@ -511,9 +702,22 @@ impl IndexBuilder {
     }
 
     fn on_version(&mut self, version: u32, advanced: bool, build: &str, project_id: Option<u32>) {
+        self.tracks_forever_consumables =
+            GameFlavor::from_log_header(project_id, build) == Some(GameFlavor::Forever);
+        if !self.tracks_forever_consumables
+            || self
+                .index
+                .build
+                .as_deref()
+                .is_some_and(|previous| previous != build)
+        {
+            self.natural_flasks.clear();
+            self.timed_buffs.clear();
+            self.raid_buffs.clear();
+        }
         match self.index.log_version {
             None => {
-                let flavor = project_id.map(GameFlavor::from_project_id);
+                let flavor = GameFlavor::from_log_header(project_id, build);
                 self.index.log_version = Some(version);
                 self.index.build = Some(build.to_string());
                 self.index.flavor = flavor;
@@ -524,7 +728,9 @@ impl IndexBuilder {
                         flavor.name()
                     ));
                 }
-                if version != SUPPORTED_LOG_VERSION {
+                if version != SUPPORTED_LOG_VERSION
+                    && !(version == 9 && flavor == Some(GameFlavor::Titan))
+                {
                     self.warn(format!(
                         "Combat log version {version} is not supported (expected {SUPPORTED_LOG_VERSION}); some events may be missing."
                     ));
@@ -581,6 +787,119 @@ impl IndexBuilder {
         })
     }
 
+    fn encounter_instance(&self, start: &EncounterStart<'_>) -> u32 {
+        if start.instance_id == 0 && self.index.flavor == Some(GameFlavor::Forever) {
+            self.zone_instance_id
+        } else {
+            start.instance_id
+        }
+    }
+
+    fn effective_zone(&self, mut map: u32, name: &str, difficulty: u32) -> (u32, u32) {
+        if self.index.flavor != Some(GameFlavor::Forever) {
+            return (map, difficulty);
+        }
+        if map == 0
+            && let Some(raid_map) = ForeverRaid::map_for_zone(name)
+        {
+            return (raid_map, difficulty);
+        }
+        if map == 0 && difficulty == 0 {
+            map = if BlackrockSpireWing::from_zone(name).is_some() {
+                BLACKROCK_SPIRE
+            } else if matches!(name, "通灵学院" | "Scholomance") {
+                // This mapless zone is logged after returning to Scholomance as a ghost.
+                SCHOLOMANCE
+            } else {
+                self.run
+                    .as_ref()
+                    .or(self.left_run.as_ref())
+                    .filter(|run| run.is_dungeon() && run.summary.zone.as_deref() == Some(name))
+                    .map_or(0, |run| run.summary.instance_id)
+            };
+        }
+        let difficulty = if difficulty == 0 && name_for_map(map).is_some() {
+            NORMAL_DUNGEON
+        } else {
+            difficulty
+        };
+        (map, difficulty)
+    }
+
+    fn prepare_forever_dungeon(
+        &mut self,
+        span: LineSpan,
+        timestamp: Timestamp,
+        map: u32,
+        start: &EncounterStart<'_>,
+    ) {
+        let Some(map_name) = name_for_map(map) else {
+            return;
+        };
+        if self.zone_instance_id != map {
+            self.close_open(Outcome::Incomplete);
+            self.close_combat(Outcome::Ended);
+            self.leave_run();
+            self.zone_instance_id = map;
+            self.zone_difficulty = NORMAL_DUNGEON;
+            self.zone = Some(map_name.to_string());
+        }
+        let wing = if map == BLACKROCK_SPIRE {
+            BlackrockSpireWing::from_encounter(start.encounter_id)
+        } else {
+            None
+        };
+        if let Some(wing) = wing {
+            self.split_blackrock_wing(wing, span);
+        }
+        if self.run.is_none() {
+            let name = self.zone.clone().unwrap_or_else(|| map_name.to_string());
+            self.enter_zone(span, timestamp, map, &name, NORMAL_DUNGEON);
+        }
+        if let Some(wing) = wing {
+            self.set_blackrock_wing(wing, span);
+        }
+        if let Some(run) = &mut self.run
+            && run.is_dungeon()
+        {
+            run.summary.group_size = run.summary.group_size.max(start.group_size);
+        }
+    }
+
+    fn split_blackrock_wing(&mut self, wing: BlackrockSpireWing, span: LineSpan) {
+        if self
+            .run
+            .as_ref()
+            .and_then(|run| run.wing)
+            .is_some_and(|open_wing| open_wing != wing)
+        {
+            self.close_open(Outcome::Incomplete);
+            self.close_combat(Outcome::Ended);
+            self.close_run(Outcome::Ended);
+            self.list_left_run();
+            self.last_fight_end = self.last_fight_end.max(span.offset);
+        }
+    }
+
+    fn set_blackrock_wing(&mut self, wing: BlackrockSpireWing, span: LineSpan) {
+        if let Some(run) = &mut self.run
+            && run.is_dungeon()
+            && run.wing != Some(wing)
+        {
+            run.wing = Some(wing);
+            run.summary.name = wing.name().to_string();
+            if self
+                .left_run
+                .as_ref()
+                .and_then(|left| left.wing)
+                .is_some_and(|left_wing| left_wing != wing)
+            {
+                run.summary.prelude_offset = run.summary.start_offset.min(span.offset);
+            }
+        }
+        self.settle_copy();
+    }
+
     fn open_fight(
         &mut self,
         span: LineSpan,
@@ -588,22 +907,62 @@ impl IndexBuilder {
         start: &EncounterStart<'_>,
         lead: Option<Lead>,
     ) {
-        self.close_open(Outcome::Incomplete);
+        let instance_id = self.encounter_instance(start);
+        let concurrent = self.index.flavor == Some(GameFlavor::Forever)
+            && instance_id == SCHOLOMANCE
+            && self.concurrent.is_none()
+            && self.open.as_ref().is_some_and(|fight| {
+                fight.summary.instance_id == instance_id
+                    && simultaneous_scholomance_bosses(
+                        fight.summary.encounter_id,
+                        start.encounter_id,
+                    )
+            });
+        if !concurrent {
+            self.close_open(Outcome::Incomplete);
+        }
         let run_index = self.number_run();
         let index = match &lead {
             Some(lead) => lead.pull.summary.index,
             None => self.next_index(),
         };
         let prelude_offset = self.prelude_offset(span, self.last_fight_end);
-        self.open = Some(OpenFight {
+        let zone = self
+            .zone
+            .as_ref()
+            .filter(|_| {
+                self.index.flavor != Some(GameFlavor::Forever)
+                    || instance_id == self.zone_instance_id
+            })
+            .cloned();
+        self.natural_flasks
+            .retain(|_, (_, expires)| timestamp < *expires);
+        let opening_flasks = self
+            .natural_flasks
+            .iter()
+            .map(|(guid, &(id, _))| (guid.clone(), id))
+            .collect();
+        self.timed_buffs.retain(|_, active| {
+            active.retain(|_, expiry| timestamp < *expiry);
+            !active.is_empty()
+        });
+        let opening_timed_buffs = self
+            .timed_buffs
+            .iter()
+            .map(|(guid, active)| (guid.clone(), active.keys().copied().collect()))
+            .collect();
+        let opening_raid_buffs = self.raid_buffs.opening(timestamp);
+        let fight = Some(OpenFight {
             summary: FightSummary {
                 index,
+                log_version: self.index.log_version,
+                flavor: self.index.flavor,
                 encounter_id: start.encounter_id,
                 name: start.name.to_string(),
                 difficulty: start.difficulty,
                 group_size: start.group_size,
-                instance_id: start.instance_id,
-                zone: self.zone.clone(),
+                instance_id,
+                zone,
                 outcome: Outcome::Incomplete,
                 start: timestamp,
                 end: timestamp,
@@ -612,33 +971,53 @@ impl IndexBuilder {
                 start_offset: span.offset,
                 end_offset: span.next_offset,
                 boss_hp_percent: None,
-                roster: Vec::new(),
+                roster: self
+                    .open
+                    .as_ref()
+                    .map_or_else(Vec::new, |fight| fight.summary.roster.clone()),
                 broken_lines: 0,
                 run: None,
                 run_index,
-                world_markers: self.markers.active(),
+                world_markers: self.markers.active(instance_id),
+                start_map: self.markers.floor(instance_id),
                 map_bounds: self.map_bounds.values().copied().collect(),
                 combat: None,
             },
             hostile: HashMap::new(),
             player_names: HashMap::new(),
+            opening_flasks,
+            opening_timed_buffs,
+            opening_raid_buffs,
             resume: None,
             lead,
             encounter_end: None,
         });
+        if concurrent {
+            self.concurrent = fight;
+        } else {
+            self.open = fight;
+        }
     }
 
     fn end_fight(&mut self, end: &EncounterEnd<'_>, timestamp: Timestamp) {
+        if self
+            .concurrent
+            .as_ref()
+            .is_some_and(|fight| fight.summary.encounter_id == end.encounter_id)
+        {
+            std::mem::swap(&mut self.open, &mut self.concurrent);
+        }
         let Some(fight) = &mut self.open else { return };
         if fight.summary.encounter_id != end.encounter_id {
             return;
         }
         fight.encounter_end = Some(timestamp);
-        self.close_open(if end.success {
+        self.close_primary(if end.success {
             Outcome::Kill
         } else {
             Outcome::Wipe
         });
+        self.open = self.concurrent.take();
         // The pull ended right after its run's end: the run's range ends with it, while
         // the run still ends at its END.
         if let Some(held) = self.held_end.take() {
@@ -669,8 +1048,8 @@ impl IndexBuilder {
     }
 
     /// A `ZONE_CHANGE` into a dungeon difficulty opens a visit, numbered by its first pull.
-    /// Entering another instance or difficulty than the left run's lists that run; the open
-    /// world (difficulty 0) keeps it waiting.
+    /// A Forever raid uses raid rules regardless of its difficulty ID. Entering it or a
+    /// different dungeon lists the left run; the open world (difficulty 0) keeps it waiting.
     fn enter_zone(
         &mut self,
         span: LineSpan,
@@ -679,6 +1058,12 @@ impl IndexBuilder {
         name: &str,
         difficulty: u32,
     ) {
+        if self.index.flavor == Some(GameFlavor::Forever)
+            && ForeverRaid::from_map_id(zone_id).is_some()
+        {
+            self.list_left_run();
+            return;
+        }
         if difficulty != 0
             && self.left_run.as_ref().is_some_and(|left| {
                 (left.summary.instance_id, left.summary.difficulty) != (zone_id, difficulty)
@@ -690,6 +1075,12 @@ impl IndexBuilder {
             let summary =
                 self.run_summary(span, timestamp, name, zone_id, difficulty, RunKind::Dungeon);
             self.run = Some(OpenRun::new(summary));
+        }
+        if self.index.flavor == Some(GameFlavor::Forever)
+            && zone_id == BLACKROCK_SPIRE
+            && let Some(wing) = BlackrockSpireWing::from_zone(name)
+        {
+            self.set_blackrock_wing(wing, span);
         }
     }
 
@@ -705,6 +1096,8 @@ impl IndexBuilder {
     ) -> FightSummary {
         FightSummary {
             index: 0,
+            log_version: self.index.log_version,
+            flavor: self.index.flavor,
             encounter_id: 0,
             name: name.to_string(),
             difficulty,
@@ -723,7 +1116,8 @@ impl IndexBuilder {
             broken_lines: 0,
             run: Some(kind),
             run_index: None,
-            world_markers: Vec::new(),
+            world_markers: self.markers.active(instance_id),
+            start_map: self.markers.floor(instance_id),
             map_bounds: Vec::new(),
             combat: None,
         }
@@ -756,7 +1150,14 @@ impl IndexBuilder {
     /// The open visit, numbered before its copy was seen, has just learned it: it joins the
     /// left run of the same copy, or that run is listed.
     fn settle_copy(&mut self) {
-        if !self.run.as_ref().is_some_and(|run| run.numbered) {
+        let Some(visit) = self.run.as_ref().filter(|run| run.numbered) else {
+            return;
+        };
+        if self
+            .left_run
+            .as_ref()
+            .is_some_and(|left| left.may_be_continued_by(visit))
+        {
             return;
         }
         let Some(left) = self.left_run.take() else {
@@ -780,10 +1181,13 @@ impl IndexBuilder {
             }
         }
         if let Some(visit_index) = visit_index {
-            let open = self.open.as_mut().into_iter().flat_map(|fight| {
-                let lead = fight.lead.as_mut().map(|lead| &mut lead.pull.summary);
-                std::iter::once(&mut fight.summary).chain(lead)
-            });
+            let open = [&mut self.open, &mut self.concurrent]
+                .into_iter()
+                .flatten()
+                .flat_map(|fight| {
+                    let lead = fight.lead.as_mut().map(|lead| &mut lead.pull.summary);
+                    std::iter::once(&mut fight.summary).chain(lead)
+                });
             let combat = self.combat.as_mut().map(|combat| &mut combat.summary);
             for summary in open.chain(combat) {
                 if summary.run_index == Some(visit_index) {
@@ -835,6 +1239,12 @@ impl IndexBuilder {
     /// Closes the open pull. One that ends without its `ENCOUNTER_END` after its key was
     /// started again ends at the line before that START.
     fn close_open(&mut self, outcome: Outcome) {
+        self.close_primary(outcome);
+        self.open = self.concurrent.take();
+        self.close_primary(outcome);
+    }
+
+    fn close_primary(&mut self, outcome: Outcome) {
         if outcome == Outcome::Incomplete
             && let Some(resume) = self.open.as_mut().and_then(|fight| fight.resume.take())
         {
@@ -845,12 +1255,14 @@ impl IndexBuilder {
                 if lead.fought_only(&fight.hostile) {
                     fight.summary.start = fight.summary.start.min(lead.pull.summary.start);
                     fight.summary.start_offset = lead.pull.summary.start_offset;
+                    fight.summary.world_markers = lead.pull.summary.world_markers;
+                    fight.summary.start_map = lead.pull.summary.start_map;
                 } else {
                     fight.summary.index = self.next_index();
                     self.list_combat(lead.pull);
                 }
             }
-            self.last_fight_end = fight.summary.end_offset;
+            self.last_fight_end = self.last_fight_end.max(fight.summary.end_offset);
             self.boss_tail = Some(BossTail {
                 hostile: fight.hostile.keys().cloned().collect(),
                 end: fight.summary.end,
@@ -916,6 +1328,8 @@ impl IndexBuilder {
             self.prelude_offset(span, self.last_fight_end.max(self.last_combat_end));
         self.combat = Some(OpenCombat::new(FightSummary {
             index,
+            log_version: self.index.log_version,
+            flavor: self.index.flavor,
             encounter_id: 0,
             name: String::new(),
             difficulty: self.zone_difficulty,
@@ -934,7 +1348,8 @@ impl IndexBuilder {
             broken_lines: 0,
             run: None,
             run_index,
-            world_markers: self.markers.active(),
+            world_markers: self.markers.active(self.zone_instance_id),
+            start_map: self.markers.floor(self.zone_instance_id),
             map_bounds: self.map_bounds.values().copied().collect(),
             combat: None,
         }));
@@ -1029,6 +1444,9 @@ fn add_combatant(roster: &mut Vec<RosterEntry>, guid: &str, known: &KnownSpec, b
             talent_set: known.talent_set,
             snapshot: None,
             bear_form: bear,
+            forever_flask: None,
+            forever_timed_buffs: Vec::new(),
+            forever_raid_buffs: Vec::new(),
         });
     }
 }
@@ -1045,6 +1463,9 @@ struct OpenFight {
     /// Every hostile NPC seen in advanced info or hit by damage, by GUID.
     hostile: HashMap<String, HostileUnit>,
     player_names: HashMap<String, String>,
+    opening_flasks: HashMap<String, u32>,
+    opening_timed_buffs: HashMap<String, Vec<u32>>,
+    opening_raid_buffs: HashMap<String, Vec<OpeningRaidBuff>>,
     /// The pull before its key was started again (reconnect, /reload): its `ENCOUNTER_END`
     /// may have been missed offline, so an incomplete pull ends here.
     resume: Option<PullSnapshot>,
@@ -1139,6 +1560,9 @@ impl OpenFight {
         };
         for entry in &mut summary.roster {
             entry.name = self.player_names.get(&entry.guid).cloned();
+            entry.forever_flask = self.opening_flasks.get(&entry.guid).copied();
+            entry.forever_timed_buffs = self.opening_timed_buffs.remove(&entry.guid).unwrap_or_default();
+            entry.forever_raid_buffs = self.opening_raid_buffs.remove(&entry.guid).unwrap_or_default();
         }
         self.summary
     }

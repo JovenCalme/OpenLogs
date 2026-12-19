@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { initialState, useApp } from '../../store';
@@ -79,5 +79,21 @@ describe('ReplaySplit', () => {
     expect(replay().splitWidth).toBe(580);
     drag(400, 900);
     expect(replay().splitWidth).toBe(420);
+  });
+
+  it('stacks the replay above a usable report when both panes cannot fit', () => {
+    const width = vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(390);
+    vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+    try {
+      const { container } = render(<ReplaySplit><p>Report contents</p></ReplaySplit>);
+      const split = container.querySelector('.replay-split');
+      expect(split).toHaveAttribute('data-stacked', 'true');
+      expect(screen.queryByRole('separator')).not.toBeInTheDocument();
+      expect(within(split?.firstElementChild as HTMLElement).getByRole('region', { name: 'Replay' })).toBeInTheDocument();
+      expect(screen.getByText('Report contents')).toBeInTheDocument();
+    } finally {
+      width.mockRestore();
+      vi.unstubAllGlobals();
+    }
   });
 });

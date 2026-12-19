@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "encounter_id": 3487,
+  "note": "Del'lynar Songwood. Forever zhCN 1.60.1.71346 DB2. Spell 1295651 explicitly attributes the rune to Del'lynar and links its area to damage spell 1295659. SpellEffect 1317855 uses target-centred area target 16 and SpellRadius 8 (5 yd). The decal follows the logged aura holder and ends on the logged removal.",
+  "effects": [
+    {
+      "spell_ids": [1295651], "name": "Runic Tempest", "trigger": "aura_applied", "anchor": "follows_target",
+      "shape": { "type": "circle" },
+      "radius_yd": 5, "duration": { "type": "until_aura_end" },
+      "evidence": { "aura_ids": [], "hit_ids": [1295659] },
+      "kind": "harmful", "category": "boss_mechanic"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "249787": {
+    "mesh": "hyjal-249787",
+    "texture": "hyjal-249787",
+    "size": 4.0,
+    "encounters": [
+      3341
+    ],
+    "portrait": "hyjal-249787-portrait",
+    "portraitFor": 3341
+  },
+  "249790": {
+    "mesh": "hyjal-249790",
+    "texture": "hyjal-249790",
+    "size": 12.656,
+    "encounters": [
+      3337
+    ],
+    "portrait": "hyjal-249790-portrait",
+    "portraitFor": 3337
+  },
+  "250070": {
+    "mesh": "hyjal-250070",
+    "texture": "hyjal-250070",
+    "size": 18.004,
+    "encounters": [
+      3338
+    ],
+    "portrait": "hyjal-250070-portrait",
+    "portraitFor": 3338
+  },
+  "250074": {
+    "mesh": "hyjal-250074",
+    "texture": "hyjal-250074",
+    "size": 4.564,
+    "encounters": [
+      3343
+    ],
+    "portrait": "hyjal-250074-portrait",
+    "portraitFor": 3343
+  },
+  "250075": {
+    "mesh": "hyjal-250075",
+    "texture": "hyjal-250075",
+    "size": 17.883,
+    "encounters": [
+      3345
+    ],
+    "portrait": "hyjal-250075-portrait",
+    "portraitFor": 3345
+  },
+  "250076": {
+    "mesh": "hyjal-250076",
+    "texture": "hyjal-250076",
+    "size": 19.189,
+    "encounters": [
+      3344
+    ],
+    "portrait": "hyjal-250076-portrait",
+    "portraitFor": 3344
+  },
+  "250077": {
+    "mesh": "hyjal-250077",
+    "texture": "hyjal-250077",
+    "size": 7.396,
+    "encounters": [
+      3346
+    ],
+    "portrait": "hyjal-250077-portrait",
+    "portraitFor": 3346
+  },
+  "250078": {
+    "mesh": "hyjal-250078",
+    "texture": "hyjal-250078",
+    "size": 75.535,
+    "encounters": [
+      3348
+    ],
+    "portrait": "hyjal-250078-portrait",
+    "portraitFor": 3348
+  },
+  "250079": {
+    "mesh": "hyjal-250079",
+    "texture": "hyjal-250079",
+    "size": 6.033,
+    "encounters": [
+      3349
+    ],
+    "portrait": "hyjal-250079-portrait",
+    "portraitFor": 3349
+  },
+  "250082": {
+    "mesh": "hyjal-250082",
+    "texture": "hyjal-250082",
+    "size": 4.17,
+    "encounters": [
+      3347
+    ],
+    "portrait": "hyjal-250082-portrait",
+    "portraitFor": 3347
+  },
+  "250083": {
+    "mesh": "hyjal-250083",
+    "texture": "hyjal-250083",
+    "size": 3.894,
+    "encounters": [
+      3341,
+      3347
+    ],
+    "portrait": "hyjal-250083-portrait"
+  },
+  "250084": {
+    "mesh": "hyjal-250084",
+    "texture": "hyjal-250084",
+    "size": 4.912,
+    "encounters": [
+      3341,
+      3347
+    ],
+    "portrait": "hyjal-250084-portrait"
+  },
+  "250085": {
+    "mesh": "hyjal-250085",
+    "texture": "hyjal-250085",
+    "size": 3.656,
+    "encounters": [
+      3347
+    ],
+    "portrait": "hyjal-250085-portrait"
+  },
+  "253861": {
+    "mesh": "hyjal-253861",
+    "texture": "hyjal-253861",
+    "size": 4.656,
+    "encounters": [
+      3341,
+      3342
+    ],
+    "portrait": "hyjal-253861-portrait",
+    "portraitFor": 3342
+  },
+  "257638": {
+    "mesh": "hyjal-257638",
+    "texture": "hyjal-257638",
+    "size": 4.569,
+    "encounters": [
+      3340
+    ],
+    "portrait": "hyjal-257638-portrait",
+    "portraitFor": 3340
+  },
+  "254472": {
+    "mesh": "hyjal-250077",
+    "texture": "hyjal-250077",
+    "size": 11.094,
+    "encounters": [
+      3345
+    ],
+    "portrait": "hyjal-250077-portrait"
+  }
+}

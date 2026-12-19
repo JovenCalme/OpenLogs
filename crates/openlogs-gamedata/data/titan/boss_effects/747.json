@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "encounter_id": 747,
+  "difficulty_ids": [244],
+  "note": "Titan CN 3.80.2.71312, 25-player difficulty 244. SpellEffect and SpellRadius give 8 yd for Searing Light damage 65120, 12 yd for Gravity Bomb explosion damage 64233, and 10 yd for Boombot explosion 62834. The first two follow the logged debuff holder, ending at the aura removal. Gravity Bomb also has a separate 20 yd pull; the displayed circle is its explosion. The 500 ms Boombot flash displays an instantaneous event, not a lasting hazard.",
+  "effects": [
+    {
+      "spell_ids": [65121],
+      "name": "灼热之光",
+      "trigger": "aura_applied",
+      "anchor": "follows_target",
+      "shape": { "type": "circle" },
+      "radius_yd": 8,
+      "duration": { "type": "until_aura_end", "max_ms": 9100 },
+      "evidence": { "aura_ids": [], "hit_ids": [65120], "tick_window_ms": 1000 },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [64234],
+      "name": "重力炸弹（爆炸）",
+      "trigger": "aura_applied",
+      "anchor": "follows_target",
+      "shape": { "type": "circle" },
+      "radius_yd": 12,
+      "duration": { "type": "until_aura_end", "max_ms": 9100 },
+      "evidence": { "aura_ids": [], "hit_ids": [64233] },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [62834],
+      "name": "爆破机器人爆炸",
+      "trigger": "cast",
+      "anchor": "caster_at_cast",
+      "shape": { "type": "circle" },
+      "radius_yd": 10,
+      "duration": { "type": "fixed", "ms": 500 },
+      "evidence": { "aura_ids": [], "hit_ids": [62834], "tick_window_ms": 500 },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { type MessageKey, t } from '../../i18n/i18n';
 import { spellIcon } from '../../icons';
 import { METER_CATEGORIES, METER_WINDOWS, type MeterMode, useApp } from '../../store';
 import { GameIcon, MonogramTile } from '../GameIcon';
-import { classColor } from '../overview/players';
+import { classColor, gameClassColor } from '../overview/players';
 import { PlayerIcon } from '../reports/PlayerName';
 import { barWidth, hitIcon, hitName, reportSpellName } from '../reports/reportData';
 import type { HudIndex } from './hudIndex';
@@ -217,13 +217,16 @@ function MeterBody({ hud, bounds }: { hud: HudIndex; bounds: Bounds }) {
       </div>
       {rows !== null && rows.length === 0 && <p className="hud-meter-empty">{t('replay.meterEmpty')}</p>}
       {rows !== null && rows.length > 0 && data && (
-        <ol className="hud-meter-rows" aria-label={t('replay.players')}>
+        <ol className="hud-meter-rows" data-category={settings.category} aria-label={t('replay.players')}>
           {rows.map((row) => {
             const player = hud.roster.get(row.player);
             const name = player?.name ?? t('report.unknownPlayer');
             const open = row.player === expand;
             const { value, rate } = rowValue(row, shown);
-            const color = { '--meter-color': classColor(player?.classToken ?? null) } as CSSProperties;
+            const classToken = player?.classToken ?? null;
+            const color = {
+              '--meter-color': settings.category === 'damageDone' ? gameClassColor(classToken, 'var(--muted)') : classColor(classToken),
+            } as CSSProperties;
             return (
               <li key={row.player}>
                 <button

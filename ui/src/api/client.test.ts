@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Engine } from '../engine/engine';
 import { createClient, SetCancelled } from './client';
 import type { Database, StoreName } from './db';
+import type { DirectoryLog } from './logDirectories';
 import type { LogSource } from './logSource';
 import { runLogFixture } from '../test/runFixture';
 import type { FightRow, LogView } from './types';
@@ -15,8 +16,8 @@ function cloneLikeIndexedDb(value: object): object {
 }
 
 function memoryDatabase(): Database {
-  const stores: Record<StoreName, Map<string, object>> = { indexes: new Map(), 'indexes-used': new Map(), recent: new Map() };
-  const keyOf = (store: StoreName, value: object) => (value as Record<string, string>)[store === 'recent' ? 'id' : 'key'];
+  const stores: Record<StoreName, Map<string, object>> = { indexes: new Map(), 'indexes-used': new Map(), recent: new Map(), 'log-directories': new Map() };
+  const keyOf = (store: StoreName, value: object) => (value as Record<string, string>)[store === 'recent' ? 'id' : store === 'log-directories' ? 'game' : 'key'];
   return {
     get: async <T>(store: StoreName, key: string) => stores[store].get(key) as T | undefined,
     put: async (store, value) => void stores[store].set(keyOf(store, value), cloneLikeIndexedDb(value)),
@@ -120,6 +121,7 @@ function growable(id: string, size: number, lastModified = 1) {
 function fileHandle(permission: PermissionState = 'granted') {
   const file = { gone: false, permission };
   const handle = {
+    isSameEntry: async (other: FileSystemHandle) => other === handle,
     queryPermission: async () => file.permission,
     requestPermission: async () => 'granted',
     getFile: async () => {
@@ -130,7 +132,7 @@ function fileHandle(permission: PermissionState = 'granted') {
   return { handle, file };
 }
 
-function client() {
+function client(db = memoryDatabase()) {
   const fake = fakeEngine();
   let clock = 0;
   const api = createClient({
@@ -138,7 +140,7 @@ function client() {
     dungeons: async () => null,
     channelSpells: async () => null,
     spellClasses: async () => null, talentTrees: async () => null,
-    db: memoryDatabase(),
+    db,
     now: () => ++clock,
   });
   return { api, ...fake };
@@ -162,6 +164,67 @@ describe('opening logs', () => {
 
     const appended = await api.openLog(source(log.id, 21 * MiB, 2));
     expect(appended.cacheHit).toBe(false);
+  });
+
+  it('rereads an unchanged file once after its indexing rules change', async () => {
+    const { api, engine, state } = client();
+    const log = source('forever:folder:raid.txt', 100);
+    let version = 29;
+    engine.indexFormatVersion = async () => version;
+    await api.openLog(log);
+    expect((await api.openLog(log)).cacheHit).toBe(true);
+
+    version = 30;
+    log.read.mockClear();
+    expect((await api.openLog(log)).cacheHit).toBe(false);
+    expect((await api.openLog(log)).cacheHit).toBe(true);
+    expect(log.read).toHaveBeenCalledExactlyOnceWith(0, 100);
+    expect(state.beginIndexCalls).toBe(2);
+  });
+
+  it('replaces a stored index rejected by the engine without making the user reopen the log', async () => {
+    const { api, engine } = client();
+    const log = source('raid.txt', 100);
+    engine.indexJson = async () => 'old';
+    await api.openLog(log);
+    engine.indexJson = async () => 'fixed';
+    engine.restoreIndex = async (json, id) => {
+      if (json !== 'fixed') throw new Error('Index format mismatch');
+      return { ...view(id), cacheHit: true };
+    };
+    log.read.mockClear();
+    expect((await api.openLog(log)).cacheHit).toBe(false);
+    expect((await api.openLog(log)).cacheHit).toBe(true);
+    expect(log.read).toHaveBeenCalledExactlyOnceWith(0, 100);
+  });
+
+  it('rebuilds the requested log without evicting another log from a full cache', async () => {
+    const { api, engine } = client();
+    const oldest = source('oldest.txt', 10);
+    const raid = source('forever:folder:raid.txt', 100);
+    await api.openLog(oldest);
+    for (let i = 1; i < 19; i++) await api.openLog(source(`${i}.txt`, 10));
+    await api.openLog(raid);
+    engine.indexJson = async () => 'rebuilt';
+    const restore = vi.spyOn(engine, 'restoreIndex');
+    const progress = vi.fn();
+    raid.read.mockClear();
+    expect((await api.openLog(raid, progress, 'rebuild')).cacheHit).toBe(false);
+    expect(restore).not.toHaveBeenCalled();
+    expect(raid.read).toHaveBeenCalledExactlyOnceWith(0, 100);
+    expect(progress).toHaveBeenCalledWith(100, 100);
+    expect((await api.openLog(raid)).cacheHit).toBe(true);
+    expect(restore).toHaveBeenCalledWith('rebuilt', raid.id, raid.name, raid.size);
+    expect((await api.openLog(oldest)).cacheHit).toBe(true);
+  });
+
+  it('keeps the previous index if the source becomes unreadable during a forced rebuild', async () => {
+    const { api } = client();
+    const log = source('raid.txt', 100);
+    await api.openLog(log);
+    log.read.mockRejectedValueOnce(new Error('Disconnected'));
+    await expect(api.openLog(log, undefined, 'rebuild')).rejects.toThrow('Disconnected');
+    expect((await api.openLog(log)).cacheHit).toBe(true);
   });
 
   it('gives the engine the game tables once, and keeps asking for one that was missing', async () => {
@@ -291,6 +354,102 @@ describe('opening logs', () => {
 });
 
 describe('recent logs', () => {
+  it.each(['titan', 'pandaria'] as const)('reopens logs discovered in the %s directory', async (directoryGame) => {
+    const { api } = client();
+    const { handle } = fileHandle();
+    const id = `${directoryGame}:folder:log.txt`;
+    await api.addDirectoryLogs([{ id, fileName: 'log.txt', sizeBytes: 10, lastModified: 1, handle, directoryGame }]);
+
+    expect(await api.recentLogs()).toEqual([
+      expect.objectContaining({ id, game: { kind: directoryGame }, pullCount: null, exists: true }),
+    ]);
+    const source = await api.reopenRecent(id);
+    expect(source).toMatchObject({ id, directoryGame, name: 'log.txt' });
+    await expect(api.openLog(source)).resolves.toMatchObject({ id });
+  });
+
+  it('keeps same-name logs from separate game folders and uses the parsed game when available', async () => {
+    const { api, engine } = client();
+    const { handle } = fileHandle();
+    const forever = { ...source('forever:folder:log.txt', 10), name: 'log.txt', directoryGame: 'forever' as const, handle };
+    await api.openLog(forever);
+    engine.finishIndex = async (id) => ({ ...view(id), game: { kind: 'forever' } });
+    await api.openLog({ ...forever, id: 'retail:folder:log.txt', directoryGame: 'retail', handle: fileHandle().handle });
+
+    expect((await api.recentLogs()).map(({ id, game }) => [id, game?.kind])).toEqual([
+      ['retail:folder:log.txt', 'forever'], ['forever:folder:log.txt', 'forever'],
+    ]);
+    await expect(api.reopenRecent(forever.id)).resolves.toMatchObject({ id: forever.id, directoryGame: 'forever', name: 'log.txt' });
+  });
+
+  it('lists all discovered files without parsing and merges a previously imported log in place', async () => {
+    const { api, state } = client();
+    const raid = 'WoWCombatLog-103126_131407.txt';
+    const manual = source(raid, 10, 3);
+    await api.openLog(manual);
+    const [original] = await api.recentLogs();
+    const files: DirectoryLog[] = ['WoWCombatLog-102926_230242.txt', 'WoWCombatLog-103026_101410.txt', raid].map((fileName, index) => ({
+      id: `retail:folder:${fileName}`, fileName, sizeBytes: 10, lastModified: index + 1, handle: fileHandle().handle, directoryGame: 'retail',
+    }));
+    const countBeforeScan = state.beginIndexCalls;
+    await api.addDirectoryLogs(files);
+    const recent = await api.recentLogs();
+    expect(recent).toHaveLength(3);
+    expect(recent.find((log) => log.fileName === raid)).toMatchObject({ id: raid, pullCount: 0, exists: true, openedAtUnixMs: original.openedAtUnixMs });
+    expect(recent.filter((log) => log.pullCount === null)).toHaveLength(2);
+    expect(state.beginIndexCalls).toBe(countBeforeScan);
+
+    const unopened = recent[0];
+    await api.openLog(await api.reopenRecent(unopened.id));
+    await api.addDirectoryLogs(files);
+    const updated = await api.recentLogs();
+    expect(updated.map((log) => log.id)).toEqual(recent.map((log) => log.id));
+    expect(updated[0].pullCount).toBe(0);
+  });
+
+  it('upgrades a matching legacy folder record to a native reference without losing its history', async () => {
+    const db = memoryDatabase();
+    const { api } = client(db);
+    const fileName = 'WoWCombatLog-103126_131407.txt';
+    const legacy = { id: 'legacy', fileName, sizeBytes: 10, lastModified: 25, directoryGame: 'retail',
+      openedAtUnixMs: 3, handle: fileHandle().handle, pullCount: 12 };
+    await db.put('recent', legacy);
+    const handle = { kind: 'desktop-log', game: 'retail', id: 'native', name: fileName } as const;
+    await api.addDirectoryLogs([{ id: 'new-id', fileName, sizeBytes: 10, lastModified: 25, directoryGame: 'retail', handle }]);
+    expect(await db.all('recent')).toEqual([expect.objectContaining({ id: 'legacy', handle, pullCount: 12 })]);
+  });
+
+  it('consolidates existing duplicate rows and keeps their original list position', async () => {
+    const db = memoryDatabase();
+    const { api } = client(db);
+    const fileName = 'WoWCombatLog-103126_131407.txt';
+    const base = { fileName, sizeBytes: 10, startUnixMs: 100, zone: 'The Venomous Abyss', pullCount: 15, game: { kind: 'retail' } };
+    await db.put('recent', { ...base, id: fileName, openedAtUnixMs: 1 });
+    await db.put('recent', { ...base, id: 'other.txt', fileName: 'other.txt', openedAtUnixMs: 2 });
+    await db.put('recent', { ...base, id: `retail:folder:${fileName}`, openedAtUnixMs: 3, directoryGame: 'retail', handle: fileHandle().handle });
+
+    expect((await api.recentLogs()).map(({ id, exists }) => [id, exists])).toEqual([['other.txt', false], [fileName, true]]);
+    expect(await db.all('recent')).toHaveLength(2);
+  });
+
+  it('keeps existing logs in place when reopened or updated by live following', async () => {
+    const { api } = client();
+    const older = growable('older.txt', 10);
+    await api.openLog(older);
+    const [first] = await api.recentLogs();
+    await api.openLog(source('newer.txt', 10));
+
+    await api.openLog(older);
+    expect((await api.recentLogs()).map(entry => entry.id)).toEqual(['newer.txt', 'older.txt']);
+    older.grow(20);
+    await api.followLog(older.id, true);
+    expect((await api.recentLogs()).map(entry => entry.id)).toEqual(['newer.txt', 'older.txt']);
+    expect((await api.recentLogs())[1]).toMatchObject({ sizeBytes: 20, openedAtUnixMs: first.openedAtUnixMs });
+
+    await api.openLog(source('latest.txt', 10));
+    expect((await api.recentLogs()).map(entry => entry.id)).toEqual(['latest.txt', 'newer.txt', 'older.txt']);
+  });
+
   it('forgets a removed log together with its stored index', async () => {
     const { api } = client();
     await api.openLog(source('raid', 10));
@@ -349,6 +508,22 @@ describe('recent logs', () => {
 });
 
 describe('reports', () => {
+  it('loads raid buff evidence for each requested pull without rebinding the open log', async () => {
+    const { api, loaded } = client();
+    await api.openLog(source('raid.txt', 1000));
+    const overview = await api.quickOverview('raid.txt', 1, null);
+    const results = await Promise.all([
+      api.raidBuffEvidence('raid.txt', 3, [1459, 6673]),
+      api.raidBuffEvidence('raid.txt', 2, [1459]),
+    ]);
+    expect(results).toEqual([
+      { command: 'raid_buff_evidence', args: { fightIndex: 3, spellIds: [1459, 6673] } },
+      { command: 'raid_buff_evidence', args: { fightIndex: 2, spellIds: [1459] } },
+    ]);
+    expect(await api.quickOverview('raid.txt', 1, null)).toEqual(overview);
+    expect(loaded).toEqual([1, 3, 2]);
+  });
+
   it('loads each pull from its part of the log once and keeps reports on the open log', async () => {
     const { api, loaded } = client();
     const log = source('raid.txt', 1000);

@@ -6,12 +6,15 @@ const REQUEST_TIMEOUT_MS = 10_000;
 export interface AvailableUpdate {
   version: string;
   url: string;
+  downloadUrl?: string;
 }
 
 export interface Release {
   tag_name: string;
   html_url: string;
   draft: boolean;
+  prerelease?: boolean;
+  assets?: { state: string; browser_download_url: string }[];
 }
 
 interface Version {
@@ -78,11 +81,16 @@ export function pickUpdate(releases: readonly Release[], current: string): Avail
   let newest: { version: Version; update: AvailableUpdate } | null = null;
   for (const release of releases) {
     const version = parseVersion(release.tag_name);
-    if (release.draft || !version || !release.html_url.startsWith(RELEASES_URL)) continue;
-    if (installed.prerelease === null && version.prerelease !== null) continue;
+    if (release.draft || !version || release.html_url !== `${RELEASES_URL}tag/${release.tag_name}`) continue;
+    if (installed.prerelease === null && (release.prerelease || version.prerelease !== null)) continue;
     if (compare(version, installed) <= 0) continue;
     if (newest && compare(version, newest.version) <= 0) continue;
-    newest = { version, update: { version: formatVersion(version), url: release.html_url } };
+    const update: AvailableUpdate = { version: formatVersion(version), url: release.html_url };
+    const installer = `${RELEASES_URL}download/${release.tag_name}/OpenLogs-${update.version}-zh-CN-x64-setup.exe`;
+    if (Array.isArray(release.assets) && release.assets.some(asset => asset?.state === 'uploaded' && asset.browser_download_url === installer)) {
+      update.downloadUrl = installer;
+    }
+    newest = { version, update };
   }
   return newest?.update ?? null;
 }
@@ -93,20 +101,27 @@ export function isUpdateShown(update: AvailableUpdate | null, dismissed: string 
 }
 
 let lastList: { etag: string; releases: Release[] } | null = null;
+let pending: Promise<Release[]> | null = null;
+
+export async function fetchUpdate(current: string): Promise<AvailableUpdate | null> {
+  pending ??= fetchReleases().finally(() => { pending = null; });
+  return pickUpdate(await pending, current);
+}
 
 /** Asks with the last list's ETag, so an unchanged list comes back as an empty 304. */
-export async function fetchUpdate(current: string): Promise<AvailableUpdate | null> {
+async function fetchReleases(): Promise<Release[]> {
   const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
   if (lastList) headers['If-None-Match'] = lastList.etag;
   const response = await fetch(RELEASES_API_URL, { headers, cache: 'no-store', signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
-  if (response.status === 304 && lastList) return pickUpdate(lastList.releases, current);
+  if (response.status === 304 && lastList) return lastList.releases;
   if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
   const body: unknown = await response.json();
   if (!Array.isArray(body)) throw new Error('GitHub sent no release list');
-  const releases = body.filter(isRelease).map(({ tag_name, html_url, draft }) => ({ tag_name, html_url, draft }));
+  const releases = body.filter(isRelease);
+  if (body.length && !releases.length) throw new Error('GitHub sent invalid release data');
   const etag = response.headers.get('ETag');
   lastList = etag ? { etag, releases } : null;
-  return pickUpdate(releases, current);
+  return releases;
 }
 
 function isRelease(value: unknown): value is Release {

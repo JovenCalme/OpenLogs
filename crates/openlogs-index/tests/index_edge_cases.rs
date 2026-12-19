@@ -40,6 +40,21 @@ fn ts(text: &str) -> Timestamp {
 }
 
 #[test]
+fn cropped_pandaria_combat_log_recovers_project_and_advanced_recording() {
+    let data = concat!(
+        "7/30/2025 23:35:16.0000  ENCOUNTER_START,1426,\"Instructor Chillheart\",8,5,1007,19\n",
+        "7/30/2025 23:35:17.0000  SPELL_DAMAGE,Player-1-00000001,\"Tank\",0x514,0x80000000,Creature-0-1-1007-1-58633-0000000001,\"Boss\",0xa48,0x80000000,148187,\"Rushing Jade Wind\",0x1,Creature-0-1-1007-1-58633-0000000001,0000000000000000,5054837,5059104,0,0,0,0,0,-1,0,0,0,195.33,66.76,476,1.5708,92,4267,6399,-1,1,0,0,0,nil,nil,nil,AOE\n",
+        "7/30/2025 23:36:01.0000  ENCOUNTER_END,1426,\"Instructor Chillheart\",8,5,1\n",
+    );
+    let idx = index_bytes(data.as_bytes());
+    assert_eq!(idx.flavor, Some(GameFlavor::Pandaria));
+    assert_eq!(idx.log_version, None);
+    assert_eq!(idx.broken_lines, 0);
+    assert!(idx.advanced_logging);
+    assert_eq!(idx.fights[0].outcome, Outcome::Kill);
+}
+
+#[test]
 fn an_unfinished_fight_runs_to_its_latest_line_and_the_end_of_the_file() {
     let data = [
         start("10/7/2026 19:03:02.0762", 3492, "Ula'tek"),
@@ -190,6 +205,7 @@ fn the_header_project_id_names_the_game_and_other_games_warn_once() {
         (1, GameFlavor::Retail, false),
         (2, GameFlavor::ClassicEra, true),
         (18, GameFlavor::Forever, true),
+        (19, GameFlavor::Pandaria, true),
         (7, GameFlavor::Other(7), true),
     ] {
         let data = [
@@ -213,6 +229,27 @@ fn the_header_project_id_names_the_game_and_other_games_warn_once() {
     let index = index_bytes(without_project.as_bytes());
     assert_eq!(index.flavor, None);
     assert!(index.warnings.is_empty(), "{:?}", index.warnings);
+}
+
+#[test]
+fn titan_v9_keeps_legacy_layout_for_the_fight_slice() {
+    let data = [
+        header("12/10/2026 18:29:37.5558", 9, 1, "3.80.2", 11),
+        "12/10/2026 18:43:07.2298  ZONE_CHANGE,603,\"奥杜尔\",244\n".to_string(),
+        "12/10/2026 18:45:43.5278  ENCOUNTER_START,744,\"烈焰巨兽\",244,25,603,11\n".to_string(),
+        "12/10/2026 18:47:06.0848  ENCOUNTER_END,744,\"烈焰巨兽\",244,25,1\n".to_string(),
+    ]
+    .concat();
+    let index = index_bytes(data.as_bytes());
+    assert_eq!(index.flavor, Some(GameFlavor::Titan));
+    assert_eq!(index.broken_lines, 0);
+    assert_eq!(index.fights.len(), 1);
+    let pull = &index.fights[0];
+    assert_eq!(pull.log_version, Some(9));
+    assert_eq!(pull.encounter_id, 744);
+    assert_eq!(pull.instance_id, 603);
+    assert_eq!(pull.outcome, Outcome::Kill);
+    assert_eq!(pull.duration_ms, 82_557);
 }
 
 #[test]

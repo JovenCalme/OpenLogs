@@ -4,7 +4,9 @@ import { useFocusRequest } from '../../hooks/useFocusRequest';
 import { spellIcon } from '../../icons';
 import { formatAmount, formatAmountTenths, formatCount, formatEventTime, formatEventTimeTenths, formatFixed, formatInteger, formatSeconds, formatShare } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
+import { localizedSpellLabel } from '../../spellLocalization';
 import { useApp } from '../../store';
+import { spellAreaLabel, spellCastRangeLabel, spellDescription, useSpellDetails } from '../auras/auraSpellDescriptions';
 import { Facts } from '../detail/Facts';
 import { PageFilter } from '../detail/PageFilter';
 import { TimeAxis } from '../detail/TimeAxis';
@@ -26,8 +28,11 @@ export function AbilityDetailView({ detail }: { detail: AbilityDetail }) {
   const titleRef = useRef<HTMLHeadingElement>(null);
   useFocusRequest('page', () => titleRef.current);
   const name = detail.player.name;
+  const skill = useSpellDetails(detail.spellId);
   // Melee swings have no spell entry in the log.
-  const title = detail.spellName || (detail.spellId === 0 ? t('overview.melee') : t('overview.unknownSpell', { id: detail.spellId }));
+  const title = localizedSpellLabel(detail.spellId, skill.name || detail.spellName);
+  const description = spellDescription(skill);
+  const castRange = spellCastRangeLabel(skill.castRange) || (!skill.pending && detail.spellId > 0 ? t('auras.castRangeUnknown') : undefined);
   const healing = detail.metric === 'healing';
   const display = (unit: string) => detail.shownNames[unit] ?? unit;
   const rawTarget = (hit: AbilityHit) => detail.targetNames[String(hit.target)] ?? '?';
@@ -62,10 +67,14 @@ export function AbilityDetailView({ detail }: { detail: AbilityDetail }) {
                 {t('ability.spellIdLabel')} <span className="num value-text">{formatCount(detail.spellId)}</span>
               </>,
               schoolName(detail.school),
+              castRange,
+              spellAreaLabel(skill.area),
               detail.hits.length > 0 ? abilityTraits(detail) : null,
               detail.pet,
             ]}
           />
+          {description && <p className="muted">{description}</p>}
+          {description?.includes('…') && <span className="muted">{t('auras.spellAmountContext')}</span>}
         </div>
       </section>
       <PageFilter dimensions={['target']} />

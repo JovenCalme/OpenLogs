@@ -1,0 +1,843 @@
+{
+  "product": "World of Warcraft: Forever",
+  "build": "1.60.1.71346",
+  "locale": "zhCN",
+  "clientDataSource": "Local CASC display and model tables, geometry and textures",
+  "npcMappings": "Efficient Games EG Link creature_details client WDB captures, CC BY 4.0",
+  "sourceURL": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/main/data/wowf",
+  "notes": "Observed availability is recorded per NPC. Native static meshes and skins, with Z-up, +X forward, normalized height 1. Animated effects and external wearable attachments are not reproduced; repeated UVs are baked into a compact static atlas.",
+  "records": {
+    "1853": {
+      "displayId": 11070,
+      "modelFileDataId": 1011653,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6246,
+      "wdbBuild": "71309",
+      "npc": "Darkmaster Gandling",
+      "actualSample": true,
+      "sourceFaces": 6526,
+      "texturedFaces": 6250
+    },
+    "9196": {
+      "displayId": 11565,
+      "modelFileDataId": 125293,
+      "displayTextures": [
+        125297,
+        125294,
+        0,
+        0
+      ],
+      "triangles": 2174,
+      "wdbBuild": "71309",
+      "npc": "Highlord Omokk",
+      "actualSample": false,
+      "sourceFaces": 2174,
+      "texturedFaces": 2174
+    },
+    "9236": {
+      "displayId": 9732,
+      "modelFileDataId": 1018060,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6078,
+      "wdbBuild": "71309",
+      "npc": "Shadow Hunter Vosh'gajin",
+      "actualSample": false,
+      "sourceFaces": 7352,
+      "texturedFaces": 6078
+    },
+    "9237": {
+      "displayId": 9733,
+      "modelFileDataId": 1022938,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6128,
+      "wdbBuild": "71309",
+      "npc": "War Master Voone",
+      "actualSample": false,
+      "sourceFaces": 6880,
+      "texturedFaces": 6130
+    },
+    "9568": {
+      "displayId": 8711,
+      "modelFileDataId": 123544,
+      "displayTextures": [
+        123561,
+        123545,
+        0,
+        0
+      ],
+      "triangles": 1963,
+      "wdbBuild": "71309",
+      "npc": "Overlord Wyrmthalak",
+      "actualSample": false,
+      "sourceFaces": 1963,
+      "texturedFaces": 1963
+    },
+    "9736": {
+      "displayId": 9738,
+      "modelFileDataId": 917116,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 5774,
+      "wdbBuild": "71309",
+      "npc": "Quartermaster Zigris",
+      "actualSample": false,
+      "sourceFaces": 5966,
+      "texturedFaces": 5774
+    },
+    "9816": {
+      "displayId": 143803,
+      "modelFileDataId": 123934,
+      "displayTextures": [
+        123936,
+        0,
+        0,
+        0
+      ],
+      "triangles": 874,
+      "wdbBuild": "71309",
+      "npc": "Pyroguard Emberseer",
+      "actualSample": true,
+      "sourceFaces": 874,
+      "texturedFaces": 874
+    },
+    "10220": {
+      "displayId": 9567,
+      "modelFileDataId": 123388,
+      "displayTextures": [
+        123394,
+        123395,
+        0,
+        0
+      ],
+      "triangles": 731,
+      "wdbBuild": "71309",
+      "npc": "Halycon",
+      "actualSample": true,
+      "sourceFaces": 731,
+      "texturedFaces": 731
+    },
+    "10264": {
+      "displayId": 9581,
+      "modelFileDataId": 123544,
+      "displayTextures": [
+        123561,
+        123545,
+        0,
+        0
+      ],
+      "triangles": 1963,
+      "wdbBuild": "71309",
+      "npc": "Solakar Flamewreath",
+      "actualSample": false,
+      "sourceFaces": 1963,
+      "texturedFaces": 1963
+    },
+    "10268": {
+      "displayId": 9564,
+      "modelFileDataId": 123388,
+      "displayTextures": [
+        123406,
+        123407,
+        0,
+        0
+      ],
+      "triangles": 731,
+      "wdbBuild": "71309",
+      "npc": "Gizrul the Slavener",
+      "actualSample": true,
+      "sourceFaces": 731,
+      "texturedFaces": 731
+    },
+    "10339": {
+      "displayId": 9806,
+      "modelFileDataId": 123636,
+      "displayTextures": [
+        123637,
+        123638,
+        123639,
+        0
+      ],
+      "triangles": 2160,
+      "wdbBuild": "71309",
+      "npc": "Gyth",
+      "actualSample": false,
+      "sourceFaces": 2160,
+      "texturedFaces": 2160
+    },
+    "10393": {
+      "displayId": 2606,
+      "modelFileDataId": 125947,
+      "displayTextures": [
+        125946,
+        0,
+        0,
+        0
+      ],
+      "triangles": 1059,
+      "wdbBuild": "71309",
+      "npc": "Skul",
+      "actualSample": false,
+      "sourceFaces": 1059,
+      "texturedFaces": 1059
+    },
+    "10429": {
+      "displayId": 9778,
+      "modelFileDataId": 917116,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6100,
+      "wdbBuild": "71309",
+      "npc": "Warchief Rend Blackhand",
+      "actualSample": true,
+      "sourceFaces": 7256,
+      "texturedFaces": 6100
+    },
+    "10430": {
+      "displayId": 10193,
+      "modelFileDataId": 123834,
+      "displayTextures": [
+        123836,
+        0,
+        0,
+        0
+      ],
+      "triangles": 2110,
+      "wdbBuild": "71309",
+      "npc": "The Beast",
+      "actualSample": true,
+      "sourceFaces": 2110,
+      "texturedFaces": 2110
+    },
+    "10432": {
+      "displayId": 2606,
+      "modelFileDataId": 125947,
+      "displayTextures": [
+        125946,
+        0,
+        0,
+        0
+      ],
+      "triangles": 1059,
+      "wdbBuild": "71309",
+      "npc": "Vectus",
+      "actualSample": true,
+      "sourceFaces": 1059,
+      "texturedFaces": 1059
+    },
+    "10433": {
+      "displayId": 10248,
+      "modelFileDataId": 959310,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6292,
+      "wdbBuild": "71309",
+      "npc": "Marduk Blackpool",
+      "actualSample": true,
+      "sourceFaces": 6728,
+      "texturedFaces": 6344
+    },
+    "10435": {
+      "displayId": 10433,
+      "modelFileDataId": 126449,
+      "displayTextures": [
+        126450,
+        0,
+        0,
+        0
+      ],
+      "triangles": 1394,
+      "wdbBuild": "71309",
+      "npc": "Magistrate Barthilas",
+      "actualSample": true,
+      "sourceFaces": 1394,
+      "texturedFaces": 1394
+    },
+    "10436": {
+      "displayId": 10698,
+      "modelFileDataId": 123014,
+      "displayTextures": [
+        123017,
+        0,
+        0,
+        0
+      ],
+      "triangles": 1131,
+      "wdbBuild": "71309",
+      "npc": "Baroness Anastari",
+      "actualSample": true,
+      "sourceFaces": 1131,
+      "texturedFaces": 1131
+    },
+    "10437": {
+      "displayId": 9793,
+      "modelFileDataId": 123329,
+      "displayTextures": [
+        123332,
+        0,
+        0,
+        0
+      ],
+      "triangles": 1112,
+      "wdbBuild": "71309",
+      "npc": "Nerub'enkan",
+      "actualSample": true,
+      "sourceFaces": 1112,
+      "texturedFaces": 1112
+    },
+    "10438": {
+      "displayId": 10546,
+      "modelFileDataId": 1011653,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6158,
+      "wdbBuild": "71309",
+      "npc": "Maleki the Pallid",
+      "actualSample": true,
+      "sourceFaces": 6438,
+      "texturedFaces": 6162
+    },
+    "10439": {
+      "displayId": 12818,
+      "modelFileDataId": 123961,
+      "displayTextures": [
+        123962,
+        123963,
+        0,
+        0
+      ],
+      "triangles": 890,
+      "wdbBuild": "71309",
+      "npc": "Ramstein the Gorger",
+      "actualSample": true,
+      "sourceFaces": 890,
+      "texturedFaces": 890
+    },
+    "10440": {
+      "displayId": 10729,
+      "modelFileDataId": 124984,
+      "displayTextures": [
+        124989,
+        124990,
+        124991,
+        0
+      ],
+      "triangles": 2871,
+      "wdbBuild": "71309",
+      "npc": "Baron Rivendare",
+      "actualSample": true,
+      "sourceFaces": 2871,
+      "texturedFaces": 2871
+    },
+    "10502": {
+      "displayId": 11835,
+      "modelFileDataId": 1000764,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6428,
+      "wdbBuild": "71309",
+      "npc": "Lady Illucia Barov",
+      "actualSample": true,
+      "sourceFaces": 8032,
+      "texturedFaces": 6430
+    },
+    "10503": {
+      "displayId": 11073,
+      "modelFileDataId": 1000764,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6504,
+      "wdbBuild": "71309",
+      "npc": "Jandice Barov",
+      "actualSample": true,
+      "sourceFaces": 8100,
+      "texturedFaces": 6510
+    },
+    "10504": {
+      "displayId": 11072,
+      "modelFileDataId": 1011653,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6154,
+      "wdbBuild": "71309",
+      "npc": "Lord Alexei Barov",
+      "actualSample": true,
+      "sourceFaces": 7109,
+      "texturedFaces": 6158
+    },
+    "10505": {
+      "displayId": 11069,
+      "modelFileDataId": 1100258,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6706,
+      "wdbBuild": "71309",
+      "npc": "Instructor Malicia",
+      "actualSample": true,
+      "sourceFaces": 7439,
+      "texturedFaces": 6706
+    },
+    "10506": {
+      "displayId": 143673,
+      "modelFileDataId": 124131,
+      "displayTextures": [
+        124132,
+        124133,
+        0,
+        0
+      ],
+      "triangles": 1181,
+      "wdbBuild": "71309",
+      "npc": "Kirtonos the Herald",
+      "actualSample": true,
+      "sourceFaces": 1181,
+      "texturedFaces": 1181
+    },
+    "10507": {
+      "displayId": 10433,
+      "modelFileDataId": 126449,
+      "displayTextures": [
+        126450,
+        0,
+        0,
+        0
+      ],
+      "triangles": 1394,
+      "wdbBuild": "71309",
+      "npc": "The Ravenian",
+      "actualSample": true,
+      "sourceFaces": 1394,
+      "texturedFaces": 1394
+    },
+    "10508": {
+      "displayId": 7919,
+      "modelFileDataId": 124779,
+      "displayTextures": [
+        124780,
+        124778,
+        0,
+        0
+      ],
+      "triangles": 1366,
+      "wdbBuild": "71309",
+      "npc": "Ras Frostwhisper",
+      "actualSample": true,
+      "sourceFaces": 1366,
+      "texturedFaces": 1366
+    },
+    "10516": {
+      "displayId": 10771,
+      "modelFileDataId": 124155,
+      "displayTextures": [
+        124156,
+        0,
+        0,
+        0
+      ],
+      "triangles": 1156,
+      "wdbBuild": "71309",
+      "npc": "The Unforgiven",
+      "actualSample": false,
+      "sourceFaces": 1156,
+      "texturedFaces": 1156
+    },
+    "10558": {
+      "displayId": 10482,
+      "modelFileDataId": 1011653,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6530,
+      "wdbBuild": "71309",
+      "npc": "Hearthsinger Forresten",
+      "actualSample": false,
+      "sourceFaces": 7811,
+      "texturedFaces": 6534
+    },
+    "10584": {
+      "displayId": 11583,
+      "modelFileDataId": 125293,
+      "displayTextures": [
+        125297,
+        125294,
+        0,
+        0
+      ],
+      "triangles": 2174,
+      "wdbBuild": "71309",
+      "npc": "Urok Doomhowl",
+      "actualSample": false,
+      "sourceFaces": 2174,
+      "texturedFaces": 2174
+    },
+    "10596": {
+      "displayId": 9929,
+      "modelFileDataId": 124903,
+      "displayTextures": [
+        124907,
+        0,
+        0,
+        0
+      ],
+      "triangles": 516,
+      "wdbBuild": "71309",
+      "npc": "Mother Smolderweb",
+      "actualSample": true,
+      "sourceFaces": 516,
+      "texturedFaces": 516
+    },
+    "10808": {
+      "displayId": 571,
+      "modelFileDataId": 124160,
+      "displayTextures": [
+        124164,
+        0,
+        0,
+        0
+      ],
+      "triangles": 920,
+      "wdbBuild": "71309",
+      "npc": "Timmy the Cruel",
+      "actualSample": false,
+      "sourceFaces": 920,
+      "texturedFaces": 920
+    },
+    "10809": {
+      "displayId": 7856,
+      "modelFileDataId": 124131,
+      "displayTextures": [
+        124136,
+        124137,
+        0,
+        0
+      ],
+      "triangles": 1181,
+      "wdbBuild": "71309",
+      "npc": "Stonespine",
+      "actualSample": false,
+      "sourceFaces": 1181,
+      "texturedFaces": 1181
+    },
+    "10811": {
+      "displayId": 10544,
+      "modelFileDataId": 1011653,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6654,
+      "wdbBuild": "71309",
+      "npc": "Archivist Galford",
+      "actualSample": false,
+      "sourceFaces": 7278,
+      "texturedFaces": 6658
+    },
+    "10812": {
+      "displayId": 10545,
+      "modelFileDataId": 1011653,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6182,
+      "wdbBuild": "71309",
+      "npc": "Grand Crusader Dathrohan",
+      "actualSample": false,
+      "sourceFaces": 6750,
+      "texturedFaces": 6186
+    },
+    "10813": {
+      "displayId": 10691,
+      "modelFileDataId": 123673,
+      "displayTextures": [
+        123674,
+        123676,
+        0,
+        0
+      ],
+      "triangles": 1552,
+      "wdbBuild": "71309",
+      "npc": "Balnazzar",
+      "actualSample": false,
+      "sourceFaces": 1552,
+      "texturedFaces": 1552
+    },
+    "10899": {
+      "displayId": 10222,
+      "modelFileDataId": 917116,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 5924,
+      "wdbBuild": "71309",
+      "npc": "Goraluk Anvilcrack",
+      "actualSample": false,
+      "sourceFaces": 6590,
+      "texturedFaces": 5924
+    },
+    "10901": {
+      "displayId": 11492,
+      "modelFileDataId": 126570,
+      "displayTextures": [
+        126573,
+        0,
+        0,
+        0
+      ],
+      "triangles": 925,
+      "wdbBuild": "71309",
+      "npc": "Lorekeeper Polkelt",
+      "actualSample": true,
+      "sourceFaces": 925,
+      "texturedFaces": 925
+    },
+    "10997": {
+      "displayId": 10674,
+      "modelFileDataId": 1011653,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6182,
+      "wdbBuild": "71309",
+      "npc": "Cannon Master Willey",
+      "actualSample": false,
+      "sourceFaces": 7220,
+      "texturedFaces": 6186
+    },
+    "11032": {
+      "displayId": 10458,
+      "modelFileDataId": 1011653,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6306,
+      "wdbBuild": "71309",
+      "npc": "Malor the Zealous",
+      "actualSample": false,
+      "sourceFaces": 7587,
+      "texturedFaces": 6310
+    },
+    "11058": {
+      "displayId": 10475,
+      "modelFileDataId": 959310,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 8878,
+      "wdbBuild": "71309",
+      "npc": "Ezra Grimm",
+      "actualSample": false,
+      "sourceFaces": 9771,
+      "texturedFaces": 8932
+    },
+    "11120": {
+      "displayId": 10637,
+      "modelFileDataId": 1011653,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6682,
+      "wdbBuild": "71309",
+      "npc": "Crimson Hammersmith",
+      "actualSample": false,
+      "sourceFaces": 7311,
+      "texturedFaces": 6686
+    },
+    "11121": {
+      "displayId": 775,
+      "modelFileDataId": 125942,
+      "displayTextures": [
+        125944,
+        0,
+        0,
+        0
+      ],
+      "triangles": 890,
+      "wdbBuild": "71309",
+      "npc": "Black Guard Swordsmith",
+      "actualSample": false,
+      "sourceFaces": 890,
+      "texturedFaces": 890
+    },
+    "11143": {
+      "displayId": 10669,
+      "modelFileDataId": 1011653,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6474,
+      "wdbBuild": "71309",
+      "npc": "Postmaster Malown",
+      "actualSample": false,
+      "sourceFaces": 6754,
+      "texturedFaces": 6478
+    },
+    "11261": {
+      "displayId": 10901,
+      "modelFileDataId": 1011653,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 6306,
+      "wdbBuild": "71309",
+      "npc": "Doctor Theolen Krastinov",
+      "actualSample": true,
+      "sourceFaces": 6935,
+      "texturedFaces": 6310
+    },
+    "11622": {
+      "displayId": 12073,
+      "modelFileDataId": 123120,
+      "displayTextures": [
+        123121,
+        123122,
+        0,
+        0
+      ],
+      "triangles": 1950,
+      "wdbBuild": "71309",
+      "npc": "Rattlegore",
+      "actualSample": true,
+      "sourceFaces": 1950,
+      "texturedFaces": 1950
+    },
+    "16042": {
+      "displayId": 14308,
+      "modelFileDataId": 123507,
+      "displayTextures": [
+        123509,
+        123516,
+        0,
+        0
+      ],
+      "triangles": 1268,
+      "wdbBuild": "71309",
+      "npc": "Lord Valthalak",
+      "actualSample": true,
+      "sourceFaces": 1268,
+      "texturedFaces": 1268
+    },
+    "16080": {
+      "displayId": 15997,
+      "modelFileDataId": 968705,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 8062,
+      "wdbBuild": "71309",
+      "npc": "Mor Grayhoof",
+      "actualSample": false,
+      "sourceFaces": 10338,
+      "texturedFaces": 8064
+    },
+    "16102": {
+      "displayId": 16003,
+      "modelFileDataId": 959310,
+      "displayTextures": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "triangles": 7679,
+      "wdbBuild": "71309",
+      "npc": "Sothos",
+      "actualSample": false,
+      "sourceFaces": 8758,
+      "texturedFaces": 7784
+    },
+    "16118": {
+      "displayId": 16020,
+      "modelFileDataId": 125264,
+      "displayTextures": [
+        125283,
+        0,
+        0,
+        0
+      ],
+      "triangles": 1654,
+      "wdbBuild": "71309",
+      "npc": "Kormok",
+      "actualSample": true,
+      "sourceFaces": 1654,
+      "texturedFaces": 1654
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import themeInit from '../public/theme-init.js?raw';
-import { applyTheme, followSystemScheme, readTheme, readThemeMode, storeTheme, storeThemeMode } from './theme';
+import { THEMES, applyTheme, followSystemScheme, readTheme, readThemeMode, storeTheme, storeThemeMode } from './theme';
 
 /** A controllable `prefers-color-scheme: dark` query. */
 function mockScheme(dark: boolean) {
@@ -25,7 +25,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('theme', () => {
   it('keeps a stored choice, ignores unknown values, and marks the root before the first paint the same way', () => {
-    expect([readTheme(), readThemeMode()]).toEqual(['slate', 'dark']);
+    expect([readTheme(), readThemeMode()]).toEqual(['linear', 'dark']);
     storeTheme('bark');
     storeThemeMode('system');
     expect([readTheme(), readThemeMode()]).toEqual(['bark', 'system']);
@@ -33,7 +33,7 @@ describe('theme', () => {
     const root = document.documentElement;
     for (const osDark of [true, false]) {
       mockScheme(osDark);
-      for (const theme of [null, 'slate', 'bark', 'unknown']) {
+      for (const theme of [null, ...THEMES, 'unknown']) {
         for (const mode of [null, 'light', 'dark', 'system', 'auto']) {
           localStorage.clear();
           if (theme) localStorage.setItem('openlogs.theme', theme);

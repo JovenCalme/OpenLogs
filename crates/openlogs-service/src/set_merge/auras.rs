@@ -230,6 +230,7 @@ mod tests {
             },
             source_logged_hostile: false,
             target_logged_hostile: false,
+            source_logged_raid_vehicle: false,
             unit_hp: None,
         }
     }

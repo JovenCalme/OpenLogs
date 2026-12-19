@@ -1,8 +1,6 @@
-# Privacy
+# Privacy · OpenLogs 黑科研专版
 
-OpenLogs analyses World of Warcraft combat logs on your own device. There is no account, no upload, no cookies, no analytics and no tracking.
-
-The website [openlogs.gg](https://openlogs.gg) and the web app at [app.openlogs.gg](https://app.openlogs.gg) are covered by their [privacy notice](https://openlogs.gg/privacy.html). This page covers the desktop app and builds you make yourself. Questions go to privacy@openlogs.gg.
+The Windows release from [JovenCalme/OpenLogs](https://github.com/JovenCalme/OpenLogs) analyses local combat logs on your computer without a login or an upload. It does not collect usage analytics. The optional Warcraft Logs report interface is disabled in this release. The [upstream website](https://openlogs.gg/privacy.html) has a separate privacy notice.
 
 ## Desktop app
 
@@ -18,14 +16,16 @@ The website [openlogs.gg](https://openlogs.gg) and the web app at [app.openlogs.
 
 None of it leaves your device. Removing a log from the recent list deletes its entry and its index. A log whose file the app no longer finds leaves the recent list, and its index is removed once it is no longer among the 20 most recently used. The same goes for the old index of a log that changed on disk and got a new one when you opened it again. To delete everything, delete the folder `%LOCALAPPDATA%\gg.openlogs.desktop` and, if it exists, `%APPDATA%\gg.openlogs.desktop`, which earlier versions used.
 
-**Images from the Wowhead CDN.** Unlike the web app, the desktop app loads spell, class and boss images and map art from `wow.zamimg.com`, the image server of Wowhead (ZAM Network LLC, USA). To load an image, the app sends the usual request data to that server: your IP address, the time, the image requested and browser details such as the user agent. See the [Wowhead privacy policy](https://www.wowhead.com/privacy) for how they handle this data. Without a network connection the app still works; missing images show the initials of their name instead.
+**Game images.** The desktop app uses bundled equipment, talent and spell icons first. When an icon is unavailable, it can request the image from Blizzard (`render.worldofwarcraft.com`), then from Wowhead (`wow.zamimg.com`). Some boss portraits and maps also load from Wowhead. Image requests include the image path, IP address and browser details. See the [Blizzard privacy policy](https://www.blizzard.com/legal/privacy-policy) and [Wowhead privacy policy](https://www.wowhead.com/privacy). Offline, icons without a local image fall back to initials.
 
-**Update check.** Unless you turn it off in the settings under Updates, the desktop app asks the GitHub API (`api.github.com`, GitHub, Inc., USA) for the list of OpenLogs releases when it starts and every 30 minutes while it runs, to tell you about a newer version. GitHub receives the usual request data: your IP address, the time and browser details such as the user agent. See [GitHub's privacy statement](https://github.com/site/privacy). The app does not update itself; a notice links to the release page, which opens in your browser.
+**Chinese tooltips.** Hovering over supported items, talents or spells can request a Chinese tooltip from Wowhead (`nether.wowhead.com`). Requests can include client type, language, spell or item ID, item level, bonuses, enchantments and gems. They do not include log files or player names. If the request fails, the app uses available local data. The [Wowhead privacy policy](https://www.wowhead.com/privacy) applies to those requests.
 
-All other game data ships with the app, and OpenLogs sends no other requests itself. It runs in Microsoft's WebView2 runtime, which can contact Microsoft on its own, for example for SmartScreen checks and its own updates; see the [Microsoft privacy statement](https://www.microsoft.com/privacy/privacystatement). Installers are downloaded from GitHub; see [GitHub's privacy statement](https://github.com/site/privacy).
+**Update checks.** A manual check requests this fork’s public release list from `api.github.com`. Automatic checks are off by default. If enabled, they run at startup and every 30 minutes. GitHub receives your IP address and ordinary request metadata. The app compares versions locally. Opening a release or downloading its installer uses your browser. See [GitHub’s privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+**External links and runtime.** Following a link opens the destination in your browser, where that service’s privacy policy applies. Microsoft WebView2 can also make its own requests for features such as SmartScreen and runtime updates. See the [Microsoft privacy statement](https://privacy.microsoft.com/privacystatement).
 
 ## Your own builds
 
-The dev server and `npm --prefix ui run build` load the images from the Wowhead CDN like the desktop app; `npm --prefix ui run build:web` serves them itself and links the privacy notice given in `VITE_PRIVACY_URL` at build time. If you host a build for others, you are responsible for its privacy notice.
+A build that enables online reports, changes image providers or hosts the web interface can have different network behavior. Review the configuration and publish a privacy notice for your deployment. The website build takes its privacy link from `VITE_PRIVACY_URL`.
 
-Last updated: 28 October 2026
+Last updated 19 December 2026

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { type IconRef, useIconSrc } from '../icons';
+import { nextIconUrl } from '../imageBase';
 import { initials } from '../monogram';
 
 const ICON_SIZE = 22;
@@ -10,6 +11,7 @@ const tileClass = (size: number) => (size <= SMALL_ICON_SIZE ? 'ph-ico-s' : 'ph-
 
 interface Props {
   icon: IconRef;
+  fallbackIcon?: IconRef;
   /** Edge in px; sizes other than the stylesheet's 22 and 18 are set inline. */
   size?: number;
   /** Accessible name; omit for decorative icons. */
@@ -26,11 +28,13 @@ interface Props {
  * A framed game icon. A missing image (an unknown spell, game data not loaded yet, offline)
  * becomes a monogram tile.
  */
-export function GameIcon({ icon, size = ICON_SIZE, label, name, large = false, ring }: Props) {
-  const src = useIconSrc(icon);
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+export function GameIcon({ icon, fallbackIcon, size = ICON_SIZE, label, name, large = false, ring }: Props) {
+  const original = useIconSrc(icon);
+  const [retry, setRetry] = useState<{ original: string; src: string | null } | null>(null);
+  const src = retry?.original === original ? retry.src : original;
   const ringStyle = ring ? { boxShadow: `0 0 0 1px ${ring}` } : undefined;
-  if (src === null || failedSrc === src) {
+  if (original === null || src === null) {
+    if (fallbackIcon && fallbackIcon !== icon) return <GameIcon icon={fallbackIcon} name={name} label={label} size={size} large={large} ring={ring} />;
     if (!large) return <MonogramTile name={name} size={size} label={label} />;
     return (
       <span
@@ -50,7 +54,7 @@ export function GameIcon({ icon, size = ICON_SIZE, label, name, large = false, r
       src={src}
       alt={label ?? ''}
       style={large ? ringStyle : hasStockSize(size) ? undefined : { width: size, height: size }}
-      onError={() => setFailedSrc(src)}
+      onError={() => setRetry({ original, src: nextIconUrl(src) })}
     />
   );
 }

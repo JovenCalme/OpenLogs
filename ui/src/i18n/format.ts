@@ -3,6 +3,9 @@ import { locale, t, tAround } from './i18n';
 const oneDecimal = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const upToOneDecimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
 const integer = new Intl.NumberFormat(locale);
+const chineseAmount = new Intl.NumberFormat('zh-CN', { notation: 'compact', maximumFractionDigits: 2, useGrouping: true });
+const byteCount = new Intl.NumberFormat(locale, { style: 'unit', unit: 'byte' });
+const kilobytes = new Intl.NumberFormat(locale, { style: 'unit', unit: 'kilobyte', maximumFractionDigits: 1 });
 const megabytes = new Intl.NumberFormat(locale, { style: 'unit', unit: 'megabyte', minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 2 });
 // Log timestamps are zone-less wall-clock values; Rust sends them as if they were UTC.
@@ -23,8 +26,10 @@ function roundTo(value: number, digits: number): number {
   return Math.round(value * scale) / scale;
 }
 
-/** Binary megabytes with one decimal, e.g. `219.7 MB`. */
+/** File sizes in 1024-based units, preserving precision for small logs. */
 export function formatBytes(bytes: number): string {
+  if (bytes < 1_024) return byteCount.format(bytes);
+  if (bytes < 1_048_576) return kilobytes.format(bytes / 1_024);
   return megabytes.format(bytes / 1_048_576);
 }
 
@@ -74,6 +79,7 @@ function formatDate(unixMs: number): string {
 export function formatAmount(value: number): string {
   if (value === 0) return whole.format(0);
   if (value < 0) return `−${formatAmount(-value)}`;
+  if (locale === 'zh-CN') return chineseAmount.format(value);
   if (roundTo(value / 1e6, 2) >= 1000) return t('unit.billions', { value: threeDecimals.format(value / 1e9) });
   if (roundTo(value / 1e3, 0) >= 1000) return t('unit.millions', { value: twoDecimals.format(value / 1e6) });
   if (roundTo(value / 1e3, 1) >= 100) return t('unit.thousands', { value: whole.format(value / 1e3) });
@@ -133,6 +139,7 @@ export function formatSignedInteger(n: number): string {
  */
 export function formatAmountWhole(value: number): string {
   if (value < 0) return `−${formatAmountWhole(-value)}`;
+  if (locale === 'zh-CN') return chineseAmount.format(value);
   if (roundTo(value / 1e3, 0) < 1000 && roundTo(value, 0) >= 1000) {
     return t('unit.thousands', { value: whole.format(value / 1e3) });
   }
@@ -154,6 +161,7 @@ export function formatShare(value: number): string {
 /** Two decimals at every unit: `845`, `300.24k`, `142.44M`, `1.90B`; rounding into the next unit moves there. */
 export function formatScaled(value: number): string {
   if (value < 0) return `−${formatScaled(-value)}`;
+  if (locale === 'zh-CN') return chineseAmount.format(value);
   if (roundTo(value / 1e6, 2) >= 1000) return t('unit.billions', { value: twoDecimals.format(value / 1e9) });
   if (roundTo(value / 1e3, 2) >= 1000) return t('unit.millions', { value: twoDecimals.format(value / 1e6) });
   if (roundTo(value, 0) >= 1000) return t('unit.thousands', { value: twoDecimals.format(value / 1e3) });
@@ -182,6 +190,7 @@ export function formatCpm(value: number): string {
  */
 export function formatAmountTenths(value: number): string {
   if (value < 0) return `−${formatAmountTenths(-value)}`;
+  if (locale === 'zh-CN') return chineseAmount.format(value);
   if (roundTo(value / 1e3, 1) >= 1000) return formatAmount(value);
   if (roundTo(value, 0) >= 1000) return t('unit.thousands', { value: oneDecimal.format(value / 1e3) });
   return plain.format(value);
@@ -244,10 +253,11 @@ export function formatBinRange(from: number, to: number): string {
   return `${shared ? a.slice(0, a.length - unit(a).length) : a}–${b}`;
 }
 
-/** `a`, `a and b`, `a, b and c` (no serial comma). */
+/** A short list of names in the active language. */
 export function formatList(items: string[]): string {
   if (items.length <= 1) return items[0] ?? '';
-  return t('format.listAnd', { list: items.slice(0, -1).join(', '), last: items[items.length - 1] });
+  const separator = locale === 'zh-CN' ? '、' : ', ';
+  return t('format.listAnd', { list: items.slice(0, -1).join(separator), last: items[items.length - 1] });
 }
 
 /** Time before an event with two decimals: `−0.07 s`. */

@@ -1,0 +1,30 @@
+{
+  "product": "wowf",
+  "locale": "zhCN",
+  "build": "1.60.1.71346",
+  "area": "verdant",
+  "mapId": 2981,
+  "wdtFileDataId": 7096265,
+  "bounds": [
+    -17066.667,
+    -16000.0,
+    -13866.667,
+    -14933.333
+  ],
+  "projection": "East increases to the right, north increases towards the top.",
+  "source": "Existing installed-client CASC WDT mapTexture exports, reassembled by native ADT location.",
+  "textureSize": [
+    3072,
+    1024
+  ],
+  "sourceTileCount": 6,
+  "sourceTileFileDataIds": [
+    7209295,
+    7209317,
+    7209321,
+    7209323,
+    7208214,
+    7209177
+  ],
+  "textureSha256": "11aecc4b6fb8da7920f973288bf734d4f9ce889b94adfa123c532112fdca9927"
+}

@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "encounter_id": 1193,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Thunderclap 43583 is a 15 yd caster-centered impact and its 6-second slowing aura is separate. Consecration 43429 is a cast-position ground effect with SpellRadius 13 (10 yd) and SpellDuration 20 seconds. Repeated Consecration casts can overlap. The separate add breath is omitted because its logged direction is insufficient to reproduce all observed attacks.",
+  "effects": [
+    {
+      "spell_ids": [43583],
+      "name": "雷霆一击",
+      "trigger": "cast",
+      "anchor": "caster_at_cast",
+      "radius_yd": 15,
+      "shape": {
+        "type": "circle"
+      },
+      "duration": {
+        "type": "fixed",
+        "ms": 500
+      },
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [43583],
+        "tick_window_ms": 500
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [43429],
+      "name": "奉献",
+      "trigger": "cast",
+      "anchor": "caster_at_cast",
+      "radius_yd": 10,
+      "shape": {
+        "type": "circle"
+      },
+      "duration": {
+        "type": "fixed",
+        "ms": 20000
+      },
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [43429],
+        "tick_window_ms": 1000
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

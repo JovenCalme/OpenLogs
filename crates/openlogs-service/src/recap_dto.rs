@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
 use openlogs_analysis::{
-    ActorId, ActorKind, DeathRecap, DeathsReport, Fight, NOBODY, RecapKind, SpellId, UnitRef,
-    unit_of,
+    ActorId, ActorKind, DeathRecap, DeathsReport, Fight, NOBODY, RecapEvent, RecapKind, SpellId,
+    UnitRef, unit_of,
 };
 use openlogs_gamedata::Curated;
 use serde::Serialize;
@@ -36,6 +36,30 @@ pub struct RecapEventDto {
     pub periodic: bool,
     /// The player behind a pet, guardian or totem source ("Mulgar (Totem)").
     pub source_owner_name: Option<String>,
+}
+
+pub(crate) fn recap_event_dto(
+    fight: &Fight,
+    spells: &mut BTreeMap<SpellId, SpellRef>,
+    event: &RecapEvent,
+) -> RecapEventDto {
+    RecapEventDto {
+        t: event.t,
+        spell_id: note(fight, spells, event.spell),
+        source_name: name_of(fight, event.source),
+        kind: match event.kind {
+            RecapKind::Damage => RecapKindDto::Damage,
+            RecapKind::Heal => RecapKindDto::Heal,
+            RecapKind::Absorb => RecapKindDto::Absorb,
+        },
+        amount: event.amount,
+        absorbed: event.absorbed,
+        excess: event.excess,
+        hp_pct: event.hp_pct,
+        environmental: event.environmental,
+        periodic: event.periodic,
+        source_owner_name: name_of(fight, event.source_owner),
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -232,23 +256,7 @@ fn recap_dtos(
                 events: recap
                     .events
                     .iter()
-                    .map(|e| RecapEventDto {
-                        t: e.t,
-                        spell_id: note(fight, spells, e.spell),
-                        source_name: name_of(fight, e.source),
-                        kind: match e.kind {
-                            RecapKind::Damage => RecapKindDto::Damage,
-                            RecapKind::Heal => RecapKindDto::Heal,
-                            RecapKind::Absorb => RecapKindDto::Absorb,
-                        },
-                        amount: e.amount,
-                        absorbed: e.absorbed,
-                        excess: e.excess,
-                        hp_pct: e.hp_pct,
-                        environmental: e.environmental,
-                        periodic: e.periodic,
-                        source_owner_name: name_of(fight, e.source_owner),
-                    })
+                    .map(|event| recap_event_dto(fight, spells, event))
                     .collect(),
                 hp: recap
                     .hp

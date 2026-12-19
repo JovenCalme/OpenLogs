@@ -85,7 +85,7 @@ fn fnv1a64(bytes: &[u8]) -> u64 {
 
 fn read_cache(path: &Path, key: &CacheKey) -> Option<LogIndex> {
     let file: CacheFile = serde_json::from_slice(&fs::read(path).ok()?).ok()?;
-    (file.key == *key).then_some(file.index)
+    (file.key == *key && file.index.format_version == key.format_version).then_some(file.index)
 }
 
 fn write_cache(path: &Path, key: &CacheKey, index: &LogIndex) -> io::Result<()> {

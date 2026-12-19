@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ReplayAura, ReplayData } from '../../api/types';
 import { formatSpan } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
@@ -20,6 +20,8 @@ const aura = (spellId: number, endMs: number, stacks: number): ReplayAura => ({
   category: 'other',
   sourcePlayer: null,
 });
+
+afterEach(() => vi.restoreAllMocks());
 
 describe('AuraIcons', () => {
   it('shows the remaining time, stacks from two up, and no countdown for an aura that lasts to the pull end', () => {
@@ -69,5 +71,30 @@ describe('AuraIcons', () => {
 
     await user.pointer({ keys: '[TouchA]', target: document.body });
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+  });
+
+  it('opens detailed client text from the keyboard, with a safe fallback for a spell outside the catalogue', async () => {
+    const user = userEvent.setup();
+    const missingId = 2_000_123;
+    const tooltip = 'Healing all nearby party or raid members.';
+    const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(async (url) => {
+      const path = String(url);
+      if (path.endsWith('/retail-ranges.json')) return Response.json({ 5: [0, 0, 0, 40, 0, 40] });
+      if (path.endsWith('/retail-ranges/11.json')) return Response.json({ 64843: 5 });
+      return Response.json(path.endsWith('/retail-en-US/11.json') ? { 64843: ['Divine Hymn', '', tooltip] } : {});
+    });
+    const data = { ...replayFixture, spells: { '64843': { name: 'Divine Hymn' }, [missingId]: { name: 'Unknown Aura' } } };
+    render(<AuraIcons hud={indexHud(data)} auras={[aura(64843, 62_000, 1), aura(missingId, 62_000, 1)]} time={50_000} label={t('replay.buffs')} size={18} />);
+
+    await user.tab();
+    expect(fetch).toHaveBeenCalledWith('/aura-spells/retail-en-US/11.json');
+    expect(await within(screen.getByRole('tooltip')).findByText(tooltip)).toBeInTheDocument();
+    expect(within(screen.getByRole('tooltip')).getByText(t('auras.castRange', { range: '40 yd' }))).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Divine Hymn' })).toHaveAccessibleDescription(/Spell ID 64843/);
+
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    await user.tab();
+    expect(await within(screen.getByRole('tooltip')).findByText(t('raidAssets.noDescription'))).toBeInTheDocument();
   });
 });

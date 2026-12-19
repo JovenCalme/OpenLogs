@@ -4,6 +4,8 @@ import type { HudIndex } from './hudIndex';
 export const STALE_MS = 2000;
 /** The uiMapID of a sample the log placed on no known map. */
 export const UNKNOWN_MAP = 0;
+/** In one interpolation interval, a larger jump is a teleport, even on the same map. */
+const MAX_INTERPOLATION_DISTANCE = 100;
 /** An enemy or pet with neither position nor health logged for longer than this has left: despawned, or a corpse the pull moved on from. */
 const NPC_GONE_MS = 5_000;
 /** A jump to a death starts this long before it, so the replay shows the run-up. */
@@ -53,13 +55,21 @@ function placementOn(track: ReplayTrack, t: number): { x: number; y: number; fac
   if (i < 0) return null;
   const next = i + 1;
   const held = { x: track.x[i], y: track.y[i], facing: track.facing[i] };
+  if (t === track.t[i]) return { ...held, stale: false };
   if (next >= track.t.length) return { ...held, stale: t - track.t[i] > STALE_MS };
   const gap = track.t[next] - track.t[i];
   if (gap > STALE_MS) return { ...held, stale: true };
+  const [fromMap, toMap] = [track.map[i], track.map[next]];
+  const dx = track.x[next] - held.x;
+  const dy = track.y[next] - held.y;
+  if ((fromMap !== UNKNOWN_MAP && toMap !== UNKNOWN_MAP && fromMap !== toMap)
+      || dx * dx + dy * dy > MAX_INTERPOLATION_DISTANCE ** 2) {
+    return { ...held, stale: false };
+  }
   const f = (t - track.t[i]) / gap;
   return {
-    x: track.x[i] + (track.x[next] - track.x[i]) * f,
-    y: track.y[i] + (track.y[next] - track.y[i]) * f,
+    x: held.x + dx * f,
+    y: held.y + dy * f,
     facing: lerpAngle(track.facing[i], track.facing[next], f),
     stale: false,
   };

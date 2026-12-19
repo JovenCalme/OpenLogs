@@ -1,0 +1,1850 @@
+[
+  {
+    "instanceId": 230,
+    "name": "黑石深渊",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-230-interior",
+    "topDownBounds": [
+      -267.258362,
+      256.671539,
+      849.648254,
+      1488.648682
+    ],
+    "encounters": [
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      2789,
+      2790,
+      2791,
+      3758
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 780172,
+    "wmoSources": [
+      {
+        "fileDataId": 8446058,
+        "path": "world/wmo/autogen-names/unknown/21773.wmo",
+        "placement": {
+          "id": 8446058,
+          "uid": 4294967295,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "upperExtents": [
+            -265.2861328125,
+            -208.89248657226562,
+            -1486.676513671875
+          ],
+          "lowerExtents": [
+            847.6760864257812,
+            170.54946899414062,
+            -258.6437683105469
+          ],
+          "flags": 8,
+          "doodadSetIndex": 0,
+          "nameSet": 0,
+          "scale": 1024
+        }
+      }
+    ],
+    "wmoGroups": 48,
+    "floorTriangleCount": 75033,
+    "worldExtentErrorYd": 0.02783203125,
+    "overlappingFloorShare": 0.2870131324062734,
+    "textureSize": [
+      928,
+      1024
+    ],
+    "sourceExportSha256": "26e925ba4be6bd3a1d5d227b1ca63f4301f8057ffc1fb5f13f005bf1067c4474",
+    "textureSha256": "7a1b981c3b9e177a00224c35d37ce05490cf1cc14133d5af1cfef3cfa2e8bd47",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 349,
+    "name": "玛拉顿",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-349-interior",
+    "topDownBounds": [
+      -295.332001,
+      -163.862381,
+      812.611206,
+      1169.096069
+    ],
+    "encounters": [
+      422,
+      423,
+      424,
+      425,
+      426,
+      427,
+      428,
+      429
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 788656,
+    "wmoSources": [
+      {
+        "fileDataId": 109415,
+        "path": "world/wmo/dungeon/kl_maraudon/kl_maraudon_instance01.wmo",
+        "placement": {
+          "id": 109415,
+          "uid": 4294967295,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "upperExtents": [
+            -293.3597717285156,
+            -208.95574951171875,
+            -1168.8707275390625
+          ],
+          "lowerExtents": [
+            811.5010375976562,
+            106.783203125,
+            161.89015197753906
+          ],
+          "flags": 8,
+          "doodadSetIndex": 0,
+          "nameSet": 0,
+          "scale": 1024
+        }
+      }
+    ],
+    "wmoGroups": 43,
+    "floorTriangleCount": 26069,
+    "worldExtentErrorYd": 0.02783203125,
+    "overlappingFloorShare": 0.06128395683755301,
+    "textureSize": [
+      851,
+      1024
+    ],
+    "sourceExportSha256": "6727e3189322d60feb69de015005081560486aa47c9dd76e010f1293da51b839",
+    "textureSha256": "7baf4c9c4378605ce7a3d62470ff3d6b3fe442fc6aa655fd428c7b26c103fc6b",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 34,
+    "name": "暴风城监狱",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-34-interior",
+    "topDownBounds": [
+      -153.793442,
+      -10.108546,
+      152.302063,
+      199.270981
+    ],
+    "encounters": [
+      2756,
+      2757,
+      2758,
+      2759,
+      2760
+    ],
+    "coverage": "interior",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 791060,
+    "wmoSources": [
+      {
+        "fileDataId": 108631,
+        "path": "world/wmo/dungeon/az_stormwindprisons/stormwindjail.wmo",
+        "placement": {
+          "id": 108631,
+          "uid": 4294967295,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "upperExtents": [
+            -151.8212127685547,
+            -35.549320220947266,
+            -197.2987518310547
+          ],
+          "lowerExtents": [
+            150.329833984375,
+            15.21673583984375,
+            8.136323928833008
+          ],
+          "flags": 8,
+          "doodadSetIndex": 0,
+          "nameSet": 0,
+          "scale": 1024
+        }
+      }
+    ],
+    "wmoGroups": 27,
+    "floorTriangleCount": 18285,
+    "worldExtentErrorYd": 0.02777862548828125,
+    "overlappingFloorShare": 0.011485842725018819,
+    "textureSize": [
+      1024,
+      700
+    ],
+    "sourceExportSha256": "072e9cfd2cdd2c932c2b07eb01514e01ec1fdb00324a4f2cd8aa387a5ba8c0c1",
+    "textureSha256": "f3c561fec41a2387ca6b243f432a266e5328db54258ea2eae169cd90f49f6ee3",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 389,
+    "name": "怒焰裂谷",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-389-interior",
+    "topDownBounds": [
+      -277.351288,
+      -418.258209,
+      110.472816,
+      102.405609
+    ],
+    "encounters": [
+      2732,
+      2733,
+      2734,
+      2735
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 789981,
+    "wmoSources": [
+      {
+        "fileDataId": 109483,
+        "path": "world/wmo/dungeon/kl_orgrimmarlavadungeon/lavadungeon.wmo",
+        "placement": {
+          "id": 109483,
+          "uid": 4294967295,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "upperExtents": [
+            -275.3790588378906,
+            -66.19143676757812,
+            -102.9556655883789
+          ],
+          "lowerExtents": [
+            108.50059509277344,
+            59.433555603027344,
+            416.2859802246094
+          ],
+          "flags": 8,
+          "doodadSetIndex": 0,
+          "nameSet": 0,
+          "scale": 1024
+        }
+      }
+    ],
+    "wmoGroups": 12,
+    "floorTriangleCount": 28753,
+    "worldExtentErrorYd": 0.02777862548828125,
+    "overlappingFloorShare": 0.16462892933884568,
+    "textureSize": [
+      763,
+      1024
+    ],
+    "sourceExportSha256": "1db48227b2f9dc6a4ab1ca987735ebc9bc0d713b06d1933d717bf9ce7e969106",
+    "textureSha256": "c016c4c4eca2cdc3cc9c2d32f397725338170c446d0094897e7e7f47f7c5ce0e",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 409,
+    "name": "熔火之心",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-409-interior",
+    "topDownBounds": [
+      273.865021,
+      498.528259,
+      1256.95752,
+      1335.027344
+    ],
+    "encounters": [
+      663,
+      664,
+      665,
+      666,
+      667,
+      668,
+      669,
+      670,
+      671,
+      672,
+      3018
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 788659,
+    "wmoSources": [
+      {
+        "fileDataId": 108286,
+        "path": "world/wmo/dungeon/az_blackrock/blackrock_lower_guild.wmo",
+        "placement": {
+          "id": 108286,
+          "uid": 4294967295,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "upperExtents": [
+            271.3323059082031,
+            -233.52223205566406,
+            -1333.05517578125
+          ],
+          "lowerExtents": [
+            1254.9853515625,
+            72.92719268798828,
+            -489.86279296875
+          ],
+          "flags": 8,
+          "doodadSetIndex": 0,
+          "nameSet": 0,
+          "scale": 1024
+        }
+      }
+    ],
+    "wmoGroups": 12,
+    "floorTriangleCount": 10016,
+    "worldExtentErrorYd": 0.02783203125,
+    "overlappingFloorShare": 0.05464428988534669,
+    "textureSize": [
+      1024,
+      871
+    ],
+    "sourceExportSha256": "fa8dce637f2cfef30358794761a1296ce8749d0335a8d4dc7ae147863aeb2de1",
+    "textureSha256": "208445817aab4dcb5a0e516d3de743a2f9df38a05ef172de0b8909a9a2edd298",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 43,
+    "name": "哀嚎洞穴",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-43-interior",
+    "topDownBounds": [
+      -540.351196,
+      -389.880096,
+      371.750092,
+      189.476151
+    ],
+    "encounters": [
+      585,
+      586,
+      587,
+      588,
+      589,
+      590,
+      591,
+      592
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 791429,
+    "wmoSources": [
+      {
+        "fileDataId": 7952328,
+        "path": "world/wmo/autogen-names/unknown/21066.wmo",
+        "placement": {
+          "id": 7952328,
+          "uid": 4294967295,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "upperExtents": [
+            -538.3789672851562,
+            -119.18830108642578,
+            -187.50392150878906
+          ],
+          "lowerExtents": [
+            369.7778625488281,
+            56.49671173095703,
+            389.0978088378906
+          ],
+          "flags": 8,
+          "doodadSetIndex": 0,
+          "nameSet": 0,
+          "scale": 1024
+        }
+      }
+    ],
+    "wmoGroups": 23,
+    "floorTriangleCount": 54567,
+    "worldExtentErrorYd": 0.02777862548828125,
+    "overlappingFloorShare": 0.06833928072611961,
+    "textureSize": [
+      1024,
+      650
+    ],
+    "sourceExportSha256": "d5d63676e6617570b1cafc7e1a8a5da895566e59aa8e0c856a0f18d1454581f0",
+    "textureSha256": "4963cd37bc2cf0e95b93afc9411a2854fb037a42e99fe3f5da2c62cc2b7e6e46",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 48,
+    "name": "黑暗深渊",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-48-interior",
+    "topDownBounds": [
+      -425.939453,
+      -887.630127,
+      494.150452,
+      -76.440109
+    ],
+    "encounters": [
+      2694,
+      2697,
+      2699,
+      2704,
+      2710,
+      2761,
+      2762,
+      2763,
+      2764,
+      2765,
+      2766,
+      2767,
+      2825,
+      2891,
+      2910,
+      2911,
+      2912,
+      2913,
+      2914,
+      2915,
+      2916
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 780169,
+    "wmoSources": [
+      {
+        "fileDataId": 109197,
+        "path": "world/wmo/dungeon/kl_blackfathom/blackfathom_instance.wmo",
+        "placement": {
+          "id": 109197,
+          "uid": 4294967295,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "upperExtents": [
+            -424.0242614746094,
+            -80.52529907226562,
+            76.81781768798828
+          ],
+          "lowerExtents": [
+            502.3955993652344,
+            65.2493667602539,
+            887.9960327148438
+          ],
+          "flags": 8,
+          "doodadSetIndex": 0,
+          "nameSet": 0,
+          "scale": 1024
+        }
+      }
+    ],
+    "wmoGroups": 23,
+    "floorTriangleCount": 44003,
+    "worldExtentErrorYd": 0.02777862548828125,
+    "overlappingFloorShare": 0.059883462983229316,
+    "textureSize": [
+      1024,
+      903
+    ],
+    "sourceExportSha256": "5130903f4cff88730bb0001b8b33146b4cc2096948115ec7902d6e9e42399f04",
+    "textureSha256": "044985b3d3b3bf651052a27e465932f5aa70283c9c32a217678e7f386a9a03d7",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 70,
+    "name": "奥达曼",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-70-interior",
+    "topDownBounds": [
+      -468.305939,
+      -373.444733,
+      71.736,
+      186.278519
+    ],
+    "encounters": [
+      547,
+      548,
+      549,
+      551,
+      552,
+      553,
+      554,
+      1887
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 791372,
+    "wmoSources": [
+      {
+        "fileDataId": 109782,
+        "path": "world/wmo/dungeon/kz_uldaman/kz_uldaman_b.wmo",
+        "placement": {
+          "id": 109782,
+          "uid": 4294967295,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "upperExtents": [
+            -466.3337097167969,
+            -56.35408020019531,
+            -184.30628967285156
+          ],
+          "lowerExtents": [
+            69.76377868652344,
+            2.1637182235717773,
+            371.4725036621094
+          ],
+          "flags": 8,
+          "doodadSetIndex": 0,
+          "nameSet": 0,
+          "scale": 1024
+        }
+      }
+    ],
+    "wmoGroups": 51,
+    "floorTriangleCount": 30596,
+    "worldExtentErrorYd": 0.02777862548828125,
+    "overlappingFloorShare": 0.14053815232527406,
+    "textureSize": [
+      988,
+      1024
+    ],
+    "sourceExportSha256": "7ccec9c31bbafcfb8f54091430869259edf5c965524272bf79e4a192a5330a7f",
+    "textureSha256": "9bb585fe303b83ec710888d69315da07c0eb47c83392ef402b514465d11303dd",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 90,
+    "name": "诺莫瑞根",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-90-interior",
+    "topDownBounds": [
+      -758.133118,
+      -915.971985,
+      142.866425,
+      -198.916138
+    ],
+    "encounters": [
+      2768,
+      2769,
+      2770,
+      2771,
+      2772,
+      2899,
+      2925,
+      2927,
+      2928,
+      2935,
+      2940
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 782773,
+    "wmoSources": [
+      {
+        "fileDataId": 109621,
+        "path": "world/wmo/dungeon/kz_gnomeragon/kz_gnomeragon_instance.wmo",
+        "placement": {
+          "id": 109621,
+          "uid": 4294967295,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "upperExtents": [
+            -756.160888671875,
+            -331.8306884765625,
+            200.88833618164062
+          ],
+          "lowerExtents": [
+            142.0381622314453,
+            -90.81401824951172,
+            913.999755859375
+          ],
+          "flags": 8,
+          "doodadSetIndex": 0,
+          "nameSet": 0,
+          "scale": 1024
+        }
+      }
+    ],
+    "wmoGroups": 73,
+    "floorTriangleCount": 63114,
+    "worldExtentErrorYd": 0.02777862548828125,
+    "overlappingFloorShare": 0.24120499120296424,
+    "textureSize": [
+      1024,
+      815
+    ],
+    "sourceExportSha256": "43b9fd480ff90270bc435c1fb4493e79b6ef5597435255d61e9e75a5694b2573",
+    "textureSha256": "bb98b5123166e8d546dbc14bec74267d86b6105d3c0da66a9fe3f119021aaf97",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 109,
+    "name": "沉没的神庙",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-109-interior",
+    "topDownBounds": [
+      -326.035797,
+      -710.491272,
+      135.581863,
+      -243.788895
+    ],
+    "encounters": [
+      486,
+      487,
+      488,
+      490,
+      491,
+      492,
+      493,
+      2814,
+      2952,
+      2953,
+      2954,
+      2955,
+      2956,
+      2957,
+      2958,
+      2959,
+      3582,
+      3583,
+      3584,
+      3585,
+      3586,
+      3587,
+      3588,
+      3589
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 791166,
+    "wmoSources": [
+      {
+        "fileDataId": 5742583,
+        "path": "world/wmo/dungeon/sunkentemple/az_sunkentemple_instance_classic.wmo",
+        "placement": {
+          "id": 5742583,
+          "uid": 4294967295,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "upperExtents": [
+            -324.09619140625,
+            -189.75750732421875,
+            245.16615295410156
+          ],
+          "lowerExtents": [
+            133.60963439941406,
+            -10.897955894470215,
+            708.51904296875
+          ],
+          "flags": 8,
+          "doodadSetIndex": 0,
+          "nameSet": 0,
+          "scale": 1024
+        }
+      }
+    ],
+    "wmoGroups": 122,
+    "floorTriangleCount": 80015,
+    "worldExtentErrorYd": 0.027777671813964844,
+    "overlappingFloorShare": 0.4093682752115084,
+    "textureSize": [
+      1013,
+      1024
+    ],
+    "sourceExportSha256": "4badfe1f87087e5d480d258029be67856aeb1f6b60cf12949076aa31fa355977",
+    "textureSha256": "406957da4d961fe820801d2a472a6ca1f93fdbda30a9464c8996ebb2892c28a2",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 429,
+    "name": "厄运之槌",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-429-interior",
+    "topDownBounds": [
+      -974.500122,
+      -389.70462,
+      873.317017,
+      929.730164
+    ],
+    "encounters": [
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      367,
+      368,
+      2792,
+      2793,
+      2794,
+      3759
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 780814,
+    "wmoSources": [
+      {
+        "fileDataId": 109280,
+        "path": "world/wmo/dungeon/kl_diremaul/kl_diremaul_instance.wmo",
+        "placement": {
+          "id": 109280,
+          "uid": 4294967295,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "upperExtents": [
+            -983.4469604492188,
+            -119.9896011352539,
+            -927.7579345703125
+          ],
+          "lowerExtents": [
+            871.3447875976562,
+            234.61294555664062,
+            387.7323913574219
+          ],
+          "flags": 8,
+          "doodadSetIndex": 0,
+          "nameSet": 0,
+          "scale": 1024
+        }
+      }
+    ],
+    "wmoGroups": 100,
+    "floorTriangleCount": 27277,
+    "worldExtentErrorYd": 0.02777862548828125,
+    "overlappingFloorShare": 0.24900256872711374,
+    "textureSize": [
+      1024,
+      731
+    ],
+    "sourceExportSha256": "b67c2f96f15ad6f0833ea54d85356d68994b29fd84ac892cc76ee08a6ae07914",
+    "textureSha256": "7020ff25cd569032a4a10d520b12ff0aa415090bb56216336aeedddc5ff742ac",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 33,
+    "name": "影牙城堡",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-33-interior",
+    "topDownBounds": [
+      -2336.152057,
+      -311.428606,
+      -2056.25759,
+      -63.571976
+    ],
+    "encounters": [
+      2748,
+      2749,
+      2750,
+      2751,
+      2752,
+      2753,
+      2754,
+      2755
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 790796,
+    "wmoSources": [
+      {
+        "fileDataId": 109971,
+        "path": "world/wmo/dungeon/ld_shadowfang/ld_shadowfanginterior.wmo",
+        "placement": {
+          "mwidEntry": 109971,
+          "uniqueId": 218202,
+          "position": [
+            14972.1884765625,
+            77.33798217773438,
+            17300.80859375
+          ],
+          "rotation": [
+            0,
+            68.5,
+            0
+          ],
+          "lowerBounds": [
+            14718.31640625,
+            42.73148727416992,
+            17094.9296875
+          ],
+          "upperBounds": [
+            15055.03125,
+            173.14828491210938,
+            17443.21484375
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 109971,
+          "path": "world/wmo/dungeon/ld_shadowfang/ld_shadowfanginterior.wmo"
+        }
+      }
+    ],
+    "wmoGroups": 78,
+    "floorTriangleCount": 31948,
+    "worldExtentErrorYd": 0.0,
+    "overlappingFloorShare": 0.29523462666323397,
+    "textureSize": [
+      1024,
+      907
+    ],
+    "sourceExportSha256": "1718324905791c363e1dabd9eb7c0218847630380508027d1ab9cb4d73215d97",
+    "textureSha256": "edbdc1532c4a9855030a3c8171ff38afb54676a7168cc5e2fece9966bf1ac571",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 36,
+    "name": "死亡矿井",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-36-interior",
+    "topDownBounds": [
+      339.704596,
+      -319.050559,
+      1051.258352,
+      21.065763
+    ],
+    "encounters": [
+      2741,
+      2742,
+      2743,
+      2744,
+      2745,
+      2746,
+      2747,
+      3676
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 780605,
+    "wmoSources": [
+      {
+        "fileDataId": 108483,
+        "path": "world/wmo/dungeon/az_deadmines/az_deadmines_b.wmo",
+        "placement": {
+          "mwidEntry": 108483,
+          "uniqueId": 170633,
+          "position": [
+            17718.26171875,
+            29.84957504272461,
+            17223.072265625
+          ],
+          "rotation": [
+            0,
+            269,
+            0
+          ],
+          "lowerBounds": [
+            17291.283203125,
+            -22.28998565673828,
+            16584.916015625
+          ],
+          "upperBounds": [
+            18395.49609375,
+            278.9783020019531,
+            17688.025390625
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 108483,
+          "path": "world/wmo/dungeon/az_deadmines/az_deadmines_b.wmo"
+        }
+      },
+      {
+        "fileDataId": 108538,
+        "path": "world/wmo/dungeon/az_deadmines/az_deadmines_d.wmo",
+        "placement": {
+          "mwidEntry": 108538,
+          "uniqueId": 170817,
+          "position": [
+            18024.228515625,
+            38.23756790161133,
+            17151.2265625
+          ],
+          "rotation": [
+            0,
+            304.5,
+            0
+          ],
+          "lowerBounds": [
+            17996.609375,
+            11.014043807983398,
+            17090.9765625
+          ],
+          "upperBounds": [
+            18125.931640625,
+            64.51429748535156,
+            17215.830078125
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 1,
+          "scale": 1024,
+          "id": 108538,
+          "path": "world/wmo/dungeon/az_deadmines/az_deadmines_d.wmo"
+        }
+      }
+    ],
+    "wmoGroups": 53,
+    "floorTriangleCount": 20507,
+    "worldExtentErrorYd": 0.0,
+    "overlappingFloorShare": 0.11224817179081525,
+    "textureSize": [
+      1024,
+      489
+    ],
+    "sourceExportSha256": "93317fc8e26fd02fd384e686f2404bd147838f13d69688929aabab7028833536",
+    "textureSha256": "3df6a28bdfbdcc861b0b346a5f2dbaa443908c31da74fa75700d20ac7623e12e",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 47,
+    "name": "剃刀沼泽",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-47-interior",
+    "topDownBounds": [
+      -2100.300953,
+      1881.872822,
+      -1332.916099,
+      2315.110003
+    ],
+    "encounters": [
+      2773,
+      2774,
+      2775,
+      2776,
+      2777,
+      2778
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 790640,
+    "wmoSources": [
+      {
+        "fileDataId": 109523,
+        "path": "world/wmo/dungeon/kl_razorfen/razorfenkraul_instance.wmo",
+        "placement": {
+          "mwidEntry": 109523,
+          "uniqueId": 302897,
+          "position": [
+            15478.7734375,
+            87.68394470214844,
+            15114.4853515625
+          ],
+          "rotation": [
+            0,
+            227.00001525878906,
+            0
+          ],
+          "lowerBounds": [
+            14788.080078125,
+            32.20574188232422,
+            14407.357421875
+          ],
+          "upperBounds": [
+            15912.0361328125,
+            200.16061401367188,
+            15528.9931640625
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 109523,
+          "path": "world/wmo/dungeon/kl_razorfen/razorfenkraul_instance.wmo"
+        }
+      }
+    ],
+    "wmoGroups": 26,
+    "floorTriangleCount": 71070,
+    "worldExtentErrorYd": 0.0,
+    "overlappingFloorShare": 0.3318103784092755,
+    "textureSize": [
+      1024,
+      578
+    ],
+    "sourceExportSha256": "d0ea2d5ed2050a8907084aaec70a59c267fa72c3eb4d0c1e7019486b22abe348",
+    "textureSha256": "542fe9c4f1d6f16844c248f61940d0f33ba20bed406e0bb03c2e9ba79d1f03a4",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 129,
+    "name": "剃刀高地",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-129-interior",
+    "topDownBounds": [
+      -1281.908442,
+      2274.819377,
+      -611.857646,
+      2631.647731
+    ],
+    "encounters": [
+      2780,
+      2781,
+      2782,
+      2783,
+      2784,
+      2785
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 790517,
+    "wmoSources": [
+      {
+        "fileDataId": 109503,
+        "path": "world/wmo/dungeon/kl_razorfen/razorfendowns_instance.wmo",
+        "placement": {
+          "mwidEntry": 109503,
+          "uniqueId": 336884,
+          "position": [
+            15858.3447265625,
+            62,
+            14664.38671875
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "lowerBounds": [
+            15786.73046875,
+            20.59860610961914,
+            14395.0009765625
+          ],
+          "upperBounds": [
+            16495.7734375,
+            187.735107421875,
+            14845.9384765625
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 2,
+          "scale": 1024,
+          "id": 109503,
+          "path": "world/wmo/dungeon/kl_razorfen/razorfendowns_instance.wmo"
+        }
+      }
+    ],
+    "wmoGroups": 14,
+    "floorTriangleCount": 52082,
+    "worldExtentErrorYd": 0.0,
+    "overlappingFloorShare": 0.15289152636431175,
+    "textureSize": [
+      1024,
+      545
+    ],
+    "sourceExportSha256": "0ba27c908124a00c2ef0734c516f0fb703de2774ab49cc86a8bd0df718b93a12",
+    "textureSha256": "6e076986fd82aa11ae9462309e240d246095aaabc291ef9eaab7eff0640455b0",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 189,
+    "name": "血色修道院",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-189-interior",
+    "topDownBounds": [
+      -1540.542765,
+      109.423567,
+      460.800924,
+      2032.147837
+    ],
+    "encounters": [
+      444,
+      446,
+      447,
+      448,
+      449,
+      450,
+      2779
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 788662,
+    "wmoSources": [
+      {
+        "fileDataId": 7958652,
+        "path": "world/wmo/autogen-names/unknown/21127.wmo",
+        "placement": {
+          "mwidEntry": 7958652,
+          "uniqueId": 353171,
+          "position": [
+            16046.5341796875,
+            0,
+            15507.962890625
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "lowerBounds": [
+            15528.095703125,
+            -9.510652542114258,
+            15036.4912109375
+          ],
+          "upperBounds": [
+            16089.2802734375,
+            233.72824096679688,
+            15449.740234375
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 7958652,
+          "path": "world/wmo/autogen-names/unknown/21127.wmo"
+        }
+      },
+      {
+        "fileDataId": 7958650,
+        "path": "world/wmo/autogen-names/unknown/21122.wmo",
+        "placement": {
+          "mwidEntry": 7958650,
+          "uniqueId": 353172,
+          "position": [
+            15770.7861328125,
+            0,
+            16362.396484375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "lowerBounds": [
+            15548.5947265625,
+            -0.5510271191596985,
+            15835.3720703125
+          ],
+          "upperBounds": [
+            15813.5322265625,
+            205.1185302734375,
+            16304.173828125
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 7958650,
+          "path": "world/wmo/autogen-names/unknown/21122.wmo"
+        }
+      },
+      {
+        "fileDataId": 7958654,
+        "path": "world/wmo/autogen-names/unknown/21129.wmo",
+        "placement": {
+          "mwidEntry": 7958654,
+          "uniqueId": 353170,
+          "position": [
+            17362.439453125,
+            0,
+            15607.3359375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "lowerBounds": [
+            17320.529296875,
+            6.149555206298828,
+            15074.4130859375
+          ],
+          "upperBounds": [
+            17525.49609375,
+            51.868099212646484,
+            15549.11328125
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 7958654,
+          "path": "world/wmo/autogen-names/unknown/21129.wmo"
+        }
+      },
+      {
+        "fileDataId": 7958653,
+        "path": "world/wmo/autogen-names/unknown/21128.wmo",
+        "placement": {
+          "mwidEntry": 7958653,
+          "uniqueId": 353169,
+          "position": [
+            17240.849609375,
+            0,
+            16941.474609375
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "lowerBounds": [
+            17198.939453125,
+            17.978212356567383,
+            16776.7890625
+          ],
+          "upperBounds": [
+            17519.130859375,
+            44.13098907470703,
+            16955.271484375
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 7958653,
+          "path": "world/wmo/autogen-names/unknown/21128.wmo"
+        }
+      }
+    ],
+    "wmoGroups": 94,
+    "floorTriangleCount": 71405,
+    "worldExtentErrorYd": 0.0,
+    "overlappingFloorShare": 0.11861170685777057,
+    "textureSize": [
+      1024,
+      984
+    ],
+    "sourceExportSha256": "c68889e5a2e981f3dfe8dbd42dc35900487563e1df5329a09cb3280b01e9d66a",
+    "textureSha256": "b4f8b79e632aad661a7a49cda598a515a3e5185614f5aebc6e53c194952ace85",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 2875,
+    "name": "卡拉赞墓穴",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-2875-interior",
+    "topDownBounds": [
+      1381.259359,
+      -11272.921376,
+      1847.107739,
+      -10976.891181
+    ],
+    "encounters": [
+      3141,
+      3143,
+      3144,
+      3145,
+      3146,
+      3152,
+      3168,
+      3169,
+      3170,
+      3171,
+      3172
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 6420120,
+    "wmoSources": [
+      {
+        "fileDataId": 6403827,
+        "path": "world/wmo/dungeon/md_crypt/classic_md_crypt_d.wmo",
+        "placement": {
+          "mwidEntry": 6403827,
+          "uniqueId": 60619110,
+          "position": [
+            18896.330078125,
+            71.86419677734375,
+            28153.98828125
+          ],
+          "rotation": [
+            0,
+            181.50003051757812,
+            0
+          ],
+          "lowerBounds": [
+            18444.833984375,
+            -46.00120544433594,
+            28039.109375
+          ],
+          "upperBounds": [
+            18916.20703125,
+            81.75616455078125,
+            28337.615234375
+          ],
+          "flags": 12,
+          "doodadSet": 1,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 6403827,
+          "path": "world/wmo/dungeon/md_crypt/classic_md_crypt_d.wmo"
+        }
+      }
+    ],
+    "wmoGroups": 19,
+    "floorTriangleCount": 27899,
+    "worldExtentErrorYd": 0.0,
+    "overlappingFloorShare": 0.2435291789503595,
+    "textureSize": [
+      1024,
+      651
+    ],
+    "sourceExportSha256": "36511ac3f0a825f44df5d20e8bdc519c4d89baef267fe19a67e42491d5c7876a",
+    "textureSha256": "428ff4cafabc26fba885884371a30e9b7fa254b93ff63c27aee0cbd6efe6f76e",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 2994,
+    "name": "奥卡兹监狱",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-2994-interior",
+    "topDownBounds": [
+      -3013.782023,
+      -8930.349874,
+      -2789.99808,
+      -8716.234426
+    ],
+    "encounters": [
+      3403,
+      3409,
+      3410,
+      3415,
+      3418
+    ],
+    "coverage": "interior",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 7244526,
+    "wmoSources": [
+      {
+        "fileDataId": 7490002,
+        "path": "world/wmo/autogen-names/unknown/20008.wmo",
+        "placement": {
+          "mwidEntry": 7490002,
+          "uniqueId": 65701213,
+          "position": [
+            14250.3330078125,
+            46.16115951538086,
+            25862.11328125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "lowerBounds": [
+            14054.8154296875,
+            5.67864990234375,
+            25784.83203125
+          ],
+          "upperBounds": [
+            14274.732421875,
+            52.844852447509766,
+            25995.044921875
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 7490002,
+          "path": "world/wmo/autogen-names/unknown/20008.wmo"
+        }
+      }
+    ],
+    "wmoGroups": 30,
+    "floorTriangleCount": 14678,
+    "worldExtentErrorYd": 0.0,
+    "overlappingFloorShare": 0.027281393993962184,
+    "textureSize": [
+      1024,
+      980
+    ],
+    "sourceExportSha256": "1b0ce53e98f3cd695695c6d3f152927ed7034aabc9c53e8753274fa129e5ecf0",
+    "textureSha256": "7c447a0497b82251dcf962a2ef8050eadd350f157c2c5b3f2484ee95548ae2d4",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 469,
+    "name": "黑翼之巢",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-469-interior",
+    "topDownBounds": [
+      844.739117,
+      -7841.788552,
+      1317.302032,
+      -7307.541625
+    ],
+    "encounters": [
+      610,
+      611,
+      612,
+      613,
+      614,
+      615,
+      616,
+      617
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 780178,
+    "wmoSources": [
+      {
+        "fileDataId": 108348,
+        "path": "world/wmo/dungeon/az_blackrock/blackrock_upper_guild.wmo",
+        "placement": {
+          "mwidEntry": 108348,
+          "uniqueId": 570872,
+          "position": [
+            17888.740234375,
+            279.80865478515625,
+            25159.396484375
+          ],
+          "rotation": [
+            0,
+            35,
+            0
+          ],
+          "lowerBounds": [
+            17842.607421875,
+            354.1103820800781,
+            24300.787109375
+          ],
+          "upperBounds": [
+            18479.392578125,
+            528.91796875,
+            24973.732421875
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 108348,
+          "path": "world/wmo/dungeon/az_blackrock/blackrock_upper_guild.wmo"
+        }
+      }
+    ],
+    "wmoGroups": 24,
+    "floorTriangleCount": 31276,
+    "worldExtentErrorYd": 0.0,
+    "overlappingFloorShare": 0.25657845981560823,
+    "textureSize": [
+      906,
+      1024
+    ],
+    "sourceExportSha256": "938f6f0438995b2f7598eb8510045179b2496e2a20c91e8505f763ec33e238dc",
+    "textureSha256": "521e48753ca71e48b7079bf395aca05631b4ace6eb645647e6da56c82dc0128a",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 531,
+    "name": "安其拉神殿",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-531-interior",
+    "topDownBounds": [
+      -2248.825756,
+      -9349.507498,
+      -809.256311,
+      -7861.026468
+    ],
+    "encounters": [
+      709,
+      710,
+      711,
+      712,
+      713,
+      714,
+      715,
+      716,
+      717
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 775840,
+    "wmoSources": [
+      {
+        "fileDataId": 109057,
+        "path": "world/wmo/dungeon/kl_ahnqiraj/ahn_qiraj.wmo",
+        "placement": {
+          "mwidEntry": 109057,
+          "uniqueId": 607504,
+          "position": [
+            15061.8115234375,
+            151.8725128173828,
+            25610.6328125
+          ],
+          "rotation": [
+            0,
+            21.5,
+            0
+          ],
+          "lowerBounds": [
+            14477.5,
+            -112.64851379394531,
+            24725.955078125
+          ],
+          "upperBounds": [
+            16602.130859375,
+            418.97314453125,
+            26577.650390625
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 109057,
+          "path": "world/wmo/dungeon/kl_ahnqiraj/ahn_qiraj.wmo"
+        }
+      },
+      {
+        "fileDataId": 109170,
+        "path": "world/wmo/dungeon/kl_ahnqiraj/templeruinsenterance.wmo",
+        "placement": {
+          "mwidEntry": 109170,
+          "uniqueId": 631467,
+          "position": [
+            15124.259765625,
+            95.82193756103516,
+            25382.310546875
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "lowerBounds": [
+            14846.2275390625,
+            43.03318405151367,
+            25149.251953125
+          ],
+          "upperBounds": [
+            15415.1630859375,
+            215.85977172851562,
+            25611.73828125
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 0,
+          "scale": 1024,
+          "id": 109170,
+          "path": "world/wmo/dungeon/kl_ahnqiraj/templeruinsenterance.wmo"
+        }
+      }
+    ],
+    "wmoGroups": 50,
+    "floorTriangleCount": 38277,
+    "worldExtentErrorYd": 0.0,
+    "overlappingFloorShare": 0.21849959720062723,
+    "textureSize": [
+      990,
+      1024
+    ],
+    "sourceExportSha256": "f24356d6d3873ae07a3dfb5c578e0ae53b45e87c8709f950044d14cd8af08df4",
+    "textureSha256": "9305c0898515ad24514e115e9f19791b4ca0ec580826338f8013b95aef571201",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 533,
+    "name": "纳克萨玛斯",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-533-interior",
+    "topDownBounds": [
+      2865.880086,
+      2436.411662,
+      4068.499593,
+      3566.056498
+    ],
+    "encounters": [
+      1107,
+      1108,
+      1109,
+      1110,
+      1111,
+      1112,
+      1113,
+      1114,
+      1115,
+      1116,
+      1117,
+      1118,
+      1119,
+      1120,
+      1121
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 827115,
+    "wmoSources": [
+      {
+        "fileDataId": 110251,
+        "path": "world/wmo/dungeon/ld_stratholme/stratholme_raid.wmo",
+        "placement": {
+          "mwidEntry": 110251,
+          "uniqueId": 631815,
+          "position": [
+            20501.0234375,
+            300.9723205566406,
+            14060.8828125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "lowerBounds": [
+            19934.419921875,
+            174.25172424316406,
+            13502.5078125
+          ],
+          "upperBounds": [
+            21133.26953125,
+            436.5366516113281,
+            14628.380859375
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 1,
+          "scale": 1024,
+          "id": 110251,
+          "path": "world/wmo/dungeon/ld_stratholme/stratholme_raid.wmo"
+        }
+      }
+    ],
+    "wmoGroups": 65,
+    "floorTriangleCount": 115115,
+    "worldExtentErrorYd": 0.0,
+    "overlappingFloorShare": 0.15853233014840926,
+    "textureSize": [
+      1024,
+      962
+    ],
+    "sourceExportSha256": "6013b9f15eaa9a4d7e0c6e7b1f1da549f41eff5ccfdcfd35ead27e4b8b8fb680",
+    "textureSha256": "71d7939a2a9ddfa76288bc466668409af543199f811834884951e9175f53d8cc",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  },
+  {
+    "instanceId": 2921,
+    "name": "纳克萨玛斯",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-2921-interior",
+    "topDownBounds": [
+      2865.880086,
+      2436.411662,
+      4068.499593,
+      3566.056498
+    ],
+    "encounters": [
+      3296
+    ],
+    "coverage": "overview",
+    "build": "1.60.1.71346",
+    "product": "wowf",
+    "locale": "zhCN",
+    "wdtFileDataId": 6789271,
+    "wmoSources": [
+      {
+        "fileDataId": 110251,
+        "path": "world/wmo/dungeon/ld_stratholme/stratholme_raid.wmo",
+        "placement": {
+          "mwidEntry": 110251,
+          "uniqueId": 62228534,
+          "position": [
+            20501.0234375,
+            300.9723205566406,
+            14060.8828125
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "lowerBounds": [
+            19934.419921875,
+            174.25172424316406,
+            13502.5078125
+          ],
+          "upperBounds": [
+            21133.26953125,
+            436.5366516113281,
+            14628.380859375
+          ],
+          "flags": 12,
+          "doodadSet": 0,
+          "nameSet": 1,
+          "scale": 1024,
+          "id": 110251,
+          "path": "world/wmo/dungeon/ld_stratholme/stratholme_raid.wmo"
+        }
+      }
+    ],
+    "wmoGroups": 65,
+    "floorTriangleCount": 115115,
+    "worldExtentErrorYd": 0.0,
+    "overlappingFloorShare": 0.15853233014840926,
+    "textureSize": [
+      1024,
+      962
+    ],
+    "sourceExportSha256": "34cb81819dc122098b66903b8452a1e8f6d8ca08b9700751995b21028ebd3487",
+    "textureSha256": "71d7939a2a9ddfa76288bc466668409af543199f811834884951e9175f53d8cc",
+    "projection": "East-right, north-up. Upward, opaque native geometry.",
+    "limitation": "No matching encounter log. Overlapping XY floors show the lowest upward face."
+  }
+]

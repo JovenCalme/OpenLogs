@@ -1,8 +1,12 @@
+import { desktopLogs, desktopSource, type DesktopFile } from './desktopLogs';
 import { t } from '../i18n/i18n';
+import type { LogDirectoryGame } from './types';
+
+export type LogHandle = FileSystemFileHandle | DesktopFile;
 
 /** A combat log the engine reads in parts. */
 export interface LogSource {
-  /** Identifies the log across sessions: its file name. */
+  /** Identifies the log across sessions. */
   id: string;
   name: string;
   /** Grows while the game appends and `refresh` follows it. */
@@ -10,8 +14,10 @@ export interface LogSource {
   lastModified: number;
   /** Up to `length` bytes from `offset`, in a buffer of their own. */
   read(offset: number, length: number): Promise<Uint8Array>;
-  /** The file's handle where the browser has them (Chromium), so the recent list can open it again. */
-  handle?: FileSystemFileHandle;
+  /** Persistable reference for reopening from the recent list. */
+  handle?: LogHandle;
+  /** The configured directory's game, for logs that omit the project in the header. */
+  directoryGame?: LogDirectoryGame;
   /** Takes the file's current state from its handle; whether it grew. */
   refresh?(): Promise<boolean>;
 }
@@ -29,16 +35,17 @@ const changedOnDisk = (err: unknown) => err instanceof DOMException && err.name 
  * changed, so a read takes a fresh `File` from the handle; the log only grows, so the offsets
  * read so far stay valid.
  */
-export function fileSource(file: File, handle?: FileSystemFileHandle): LogSource {
+export function fileSource(file: File, handle?: FileSystemFileHandle, id = file.name, directoryGame?: LogDirectoryGame): LogSource {
   let current = file;
   const slice = async (offset: number, length: number) =>
     new Uint8Array(await current.slice(offset, offset + length).arrayBuffer());
   const source: LogSource = {
-    id: file.name,
+    id,
     name: file.name,
     size: file.size,
     lastModified: file.lastModified,
     handle,
+    directoryGame,
     read: async (offset, length) => {
       try {
         return await slice(offset, length);
@@ -85,8 +92,12 @@ interface PermissionHandle {
 export const fileMissing = (err: unknown) => err instanceof DOMException && err.name === 'NotFoundError';
 
 /** Only a file the browser may read without asking can be checked; any other is not known to be gone. */
-export async function fileGone(handle: FileSystemFileHandle): Promise<boolean> {
+export async function fileGone(handle: LogHandle): Promise<boolean> {
   try {
+    if (handle.kind === 'desktop-log') {
+      await desktopLogs.stat(handle);
+      return false;
+    }
     const permission = await (handle as PermissionHandle).queryPermission?.({ mode: 'read' });
     if (permission !== undefined && permission !== 'granted') return false;
     await handle.getFile();
@@ -135,9 +146,10 @@ export async function chooseLog(): Promise<ChosenLog | null> {
 }
 
 /** Opens a remembered file again; the browser may ask the user to allow reading it. */
-export async function reopenHandle(handle: FileSystemFileHandle | undefined): Promise<LogSource> {
+export async function reopenHandle(handle: LogHandle | undefined, id?: string, directoryGame?: LogDirectoryGame): Promise<LogSource> {
   if (!handle) throw t('error.chooseAgain');
+  if (handle.kind === 'desktop-log') return desktopSource(handle, id);
   const permission = await (handle as PermissionHandle).requestPermission?.({ mode: 'read' });
   if (permission !== undefined && permission !== 'granted') throw t('error.permissionDenied');
-  return fileSource(await handle.getFile(), handle);
+  return fileSource(await handle.getFile(), handle, id, directoryGame);
 }

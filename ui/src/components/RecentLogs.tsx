@@ -1,15 +1,21 @@
 import { type CSSProperties, type MouseEvent, useLayoutEffect, useRef, useState } from 'react';
+import type { IndexMode } from '../api/client';
 import type { RecentLog } from '../api/types';
+import { sites } from '../api/wcl';
+import { WCL_ENABLED } from '../build';
 import { cssZoom } from '../cssZoom';
 import { useDismiss } from '../hooks/useDismiss';
 import { formatBytes, formatDateTime } from '../i18n/format';
 import { t } from '../i18n/i18n';
 import { logStartMs } from '../pulls/logStart';
+import { LogGameBadge } from './LogGameBadge';
+import { copy } from './wcl/wclText';
 
 interface Props {
   recent: RecentLog[];
   selectedId: string | null;
-  onOpen: (entry: RecentLog) => void;
+  opening: boolean;
+  onOpen: (entry: RecentLog, mode?: IndexMode) => void;
   onRemove: (entry: RecentLog) => void;
 }
 
@@ -19,7 +25,7 @@ interface MenuAt {
   y: number;
 }
 
-export function RecentLogs({ recent, selectedId, onOpen, onRemove }: Props) {
+export function RecentLogs({ recent, selectedId, opening, onOpen, onRemove }: Props) {
   const [menu, setMenu] = useState<MenuAt | null>(null);
   const openMenu = (event: MouseEvent<HTMLLIElement>, log: RecentLog) => {
     event.preventDefault();
@@ -33,43 +39,56 @@ export function RecentLogs({ recent, selectedId, onOpen, onRemove }: Props) {
   return (
     <section className="recent" aria-labelledby="recent-title">
       <h2 id="recent-title" className="cap section-label">
-        {t('start.recentLogs')}
+        {t(recent.some((log) => log.pullCount === null) ? 'start.availableLogs' : 'start.recentLogs')}
       </h2>
       {recent.length === 0 ? (
         <p className="recent-empty">{t('start.noRecent')}</p>
       ) : (
         <ul className="recent-list">
           {recent.map((log) => {
-            const start = logStartMs(log.fileName, log.startUnixMs);
+            const start = log.online ? log.startUnixMs : logStartMs(log.fileName, log.startUnixMs);
             const removeLabel = t('start.removeRecent', { file: log.fileName });
+            const canReparse = log.exists && !log.online && log.pullCount !== null;
+            const current = log.id === selectedId;
             return (
               <li key={log.id} className="recent-item" onContextMenu={(event) => openMenu(event, log)}>
                 <button
                   type="button"
-                  className={log.id === selectedId ? 'logbtn on' : 'logbtn'}
+                  className={current ? 'logbtn on' : 'logbtn'}
+                  aria-current={current ? 'true' : undefined}
                   aria-disabled={log.exists ? undefined : true}
                   onClick={() => {
                     if (log.exists) onOpen(log);
                   }}
                 >
-                  <span className="num recent-file">{log.fileName}</span>
-                  {log.exists ? (
-                    <span className="recent-meta">
-                      {start !== null && (
-                        <>
-                          <span>{formatDateTime(start)}</span>
-                          <span aria-hidden="true">·</span>
-                        </>
-                      )}
-                      <span>{formatBytes(log.sizeBytes)}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{t('pulls.count', { count: log.pullCount })}</span>
+                  <span className="recent-log-copy">
+                    <span className="recent-file" title={log.fileName}>{log.fileName}</span>
+                    {(WCL_ENABLED || log.zone || log.game || current) && <span className="recent-log-detail">
+                      {WCL_ENABLED && (log.online
+                        ? <span className="recent-log-source" title={sites[log.online.site]}>WCL</span>
+                        : <span className="recent-log-source">{copy('Local', '本地')}</span>)}
+                      {log.game && <LogGameBadge game={log.game} />}
+                      {log.zone && <span className="recent-zone" title={log.zone}>{log.zone}</span>}
+                      {current && <span className="recent-current">{t('start.currentLog')}</span>}
+                    </span>}
+                    {start !== null && <span className="recent-date">{formatDateTime(start)}</span>}
+                    <span className={canReparse ? 'recent-meta with-reparse' : 'recent-meta'}>
+                      {!log.online && <>
+                        <span className="log-size">{formatBytes(log.sizeBytes)}</span>
+                        <span aria-hidden="true">·</span>
+                      </>}
+                      <span className="recent-pull-count">{log.pullCount === null ? t('start.unparsedLog') : t('pulls.count', { count: log.pullCount })}</span>
                     </span>
-                  ) : (
-                    <span className="recent-missing">{t('start.chooseAgain')}</span>
-                  )}
-                  {log.zone && <span className="recent-zone">{log.zone}</span>}
+                    {!log.exists && !current && <span className="recent-missing">{t('start.chooseAgain')}</span>}
+                  </span>
                 </button>
+                {canReparse && (
+                  <button type="button" className="recent-reparse" disabled={opening}
+                    aria-label={t('start.reparseRecent', { file: log.fileName })} title={t('start.reparseHint')}
+                    onClick={() => onOpen(log, 'rebuild')}>
+                    {t('start.reparse')}
+                  </button>
+                )}
                 <button type="button" className="dd-clear recent-remove" aria-label={removeLabel} title={removeLabel} onClick={() => onRemove(log)}>
                   ×
                 </button>

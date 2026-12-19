@@ -1,6 +1,7 @@
-import type { BossProgress, CombatInfo, FightRow, KeyInfo, KeyTimer, PullSet, PullSetKind, RunInfo } from '../api/types';
+import type { BossProgress, CombatInfo, FightRow, ForeverRaidInfo, KeyInfo, KeyTimer, PullSet, PullSetKind, RunInfo } from '../api/types';
+import { FOREVER_RAID_ROSTERS } from '../foreverRaidRoster';
 import { formatDuration, formatInteger, formatKeystoneLevel, formatPercent, formatSeconds } from '../i18n/format';
-import { t } from '../i18n/i18n';
+import { type MessageKey, t } from '../i18n/i18n';
 
 /** Non-kills shorter than this are "aborted" and can be hidden. */
 const ABORT_THRESHOLD_MS = 10_000;
@@ -44,6 +45,7 @@ export interface BossGroup {
   pulls: PullView[];
   /** `all`, `wipes` and `kills` of the visible pulls, each only with at least two pulls. */
   sets: PullSetView[];
+  raid?: ForeverRaidInfo;
 }
 
 export interface PullSetView {
@@ -53,6 +55,7 @@ export interface PullSetView {
 
 /** A boss pull inside a run; `n` counts within the run, hidden pulls included. */
 export interface RunPullView extends PullView {
+  encounterId: number;
   name: string;
 }
 
@@ -69,6 +72,7 @@ export interface CombatPullView {
   durationMs: number;
   playerCount: number;
   startUnixMs: number;
+  raid?: ForeverRaidInfo;
 }
 
 /** A boss pull of a run card, or the combat pulls between two of them; `after` is the index of the boss pull before them, or of the run. */
@@ -157,9 +161,20 @@ export function runStatus(fight: FightRow): RunStatus {
   return fight.outcome === 'ended' ? 'ended' : 'incomplete';
 }
 
-/** `+12` for a key, `Normal` for a dungeon visit: what follows the dungeon in a run's heading. */
+/** The activity size, difficulty, or keystone level in a run's heading. */
 export function runBadge(row: FightRow & { run: RunInfo }): string {
-  return row.run.key ? formatKeystoneLevel(row.run.key.keystoneLevel) : difficultyName(row);
+  if (row.run.key) return formatKeystoneLevel(row.run.key.keystoneLevel);
+  return row.run.groupSize === undefined ? difficultyName(row) : t('runs.groupSize', { size: row.run.groupSize });
+}
+
+export function runName(row: Pick<FightRow, 'name' | 'run'>): string {
+  const wing = row.run?.blackrockSpireWing;
+  return wing ? t(`runs.blackrock.${wing}`) : row.name;
+}
+
+export function isDungeonContext(row: FightRow, fights: FightRow[]): boolean {
+  if (row.run) return row.run.key === null;
+  return row.runIndex !== null && fights.find((fight) => fight.index === row.runIndex)?.run?.key === null;
 }
 
 /** Difficulty ID of Mythic+ keystone dungeons. */
@@ -170,8 +185,29 @@ export function isGroupedBossPull(fight: FightRow): boolean {
   return fight.run === null && fight.runIndex === null && !isCombatPull(fight);
 }
 
-export function difficultyName(fight: Pick<FightRow, 'difficulty' | 'difficultyLabel'>): string {
-  return fight.difficultyLabel ?? t('difficulty.unknown', { id: fight.difficulty });
+const DIFFICULTY_MESSAGES = new Map<string, MessageKey>([
+  ['Normal', 'difficulty.normal'],
+  ['Heroic', 'difficulty.heroic'],
+  ['Mythic', 'difficulty.mythic'],
+  ['Mythic+', 'difficulty.keystone'],
+  ['Timewalking', 'difficulty.timewalking'],
+  ['Follower', 'difficulty.follower'],
+  ['LFR', 'difficulty.lfr'],
+  ['10-player', 'difficulty.raid10'],
+  ['20-player', 'difficulty.raid20'],
+  ['25-player', 'difficulty.raid25'],
+  ['40-player', 'difficulty.raid40'],
+  ['10-player Heroic', 'difficulty.raid10Heroic'],
+  ['25-player Heroic', 'difficulty.raid25Heroic'],
+  ['25-player Titan Reforge', 'difficulty.titan25'],
+  ['Flexible', 'difficulty.flexible'],
+]);
+
+export function difficultyName(fight: Pick<FightRow, 'difficulty' | 'difficultyLabel' | 'raid'>): string {
+  if (fight.raid) return t('raid.size', { size: fight.raid.groupSize });
+  if (fight.difficultyLabel === null) return t('difficulty.unknown', { id: fight.difficulty });
+  const label = DIFFICULTY_MESSAGES.get(fight.difficultyLabel);
+  return label ? t(label) : fight.difficultyLabel;
 }
 
 /** Boss pulls outside runs, grouped by boss and difficulty; `groupRuns` lists the runs. */
@@ -187,6 +223,7 @@ export function groupPulls(fights: FightRow[], hideAborted: boolean): BossGroup[
 
   const result: BossGroup[] = [];
   for (const [key, list] of groups) {
+    const raid = list.find((fight) => fight.raid)?.raid;
     const views = list.map((fight, i) => toView(fight, i + 1));
     const kill = views.find((view) => view.status === 'kill') ?? null;
     const measured = views.filter(
@@ -198,13 +235,14 @@ export function groupPulls(fights: FightRow[], hideAborted: boolean): BossGroup[
       key,
       encounterId: list[0].encounterId,
       name: list[0].name,
-      difficulty: difficultyName(list[0]),
+      difficulty: difficultyName({ ...list[0], raid }),
       pullCount: list.length,
       killPull: kill?.n ?? null,
       killDurationMs: kill?.durationMs ?? null,
       bestWipePercent: measured.length > 0 ? Math.min(...measured.map((view) => view.bossHpPercent!)) : null,
       pulls,
       sets: pullSets(list[0], pulls),
+      ...(raid && { raid }),
     });
   }
   return result;
@@ -229,6 +267,41 @@ export function combatPulls(fights: FightRow[], hideAborted: boolean): CombatPul
   return fights.filter(isCombatPull).filter((fight) => fight.runIndex === null && !(hideAborted && isAborted(fight))).map(toCombatView);
 }
 
+export interface ForeverRaidGroup {
+  raid: ForeverRaidInfo;
+  bosses: BossGroup[];
+  combat: CombatPullView[];
+  killed: number;
+  extraKilled: number;
+}
+
+export function groupForeverRaids(bosses: BossGroup[], combat: CombatPullView[]): ForeverRaidGroup[] {
+  const raids = new Map<ForeverRaidInfo['kind'], ForeverRaidGroup>();
+  function section(raid: ForeverRaidInfo): ForeverRaidGroup {
+    let group = raids.get(raid.kind);
+    if (!group) {
+      group = { raid, bosses: [], combat: [], killed: 0, extraKilled: 0 };
+      raids.set(raid.kind, group);
+    }
+    return group;
+  }
+  for (const boss of bosses) {
+    if (boss.raid) section(boss.raid).bosses.push(boss);
+  }
+  for (const pull of combat) {
+    if (pull.raid) section(pull.raid).combat.push(pull);
+  }
+  for (const group of raids.values()) {
+    const killed = new Set(group.bosses.filter((boss) => boss.killPull !== null).map((boss) => boss.encounterId));
+    for (const boss of FOREVER_RAID_ROSTERS[group.raid.kind]) {
+      if (!killed.has(boss.id)) continue;
+      if (boss.extra) group.extraKilled++;
+      else group.killed++;
+    }
+  }
+  return [...raids.values()];
+}
+
 /** Runs in log order, each with its boss pulls numbered within the run and the combat pulls between them. */
 export function groupRuns(fights: FightRow[], hideAborted: boolean): RunView[] {
   return fights.flatMap((fight) => {
@@ -240,14 +313,16 @@ export function groupRuns(fights: FightRow[], hideAborted: boolean): RunView[] {
     for (const pull of fights) {
       if (pull.runIndex !== fight.index || (hideAborted && isAborted(pull))) continue;
       const last = entries.at(-1);
-      if (!isCombatPull(pull)) entries.push({ kind: 'boss', pull: { ...toView(pull, numbered.indexOf(pull) + 1), name: pull.name } });
+      if (!isCombatPull(pull)) {
+        entries.push({ kind: 'boss', pull: { ...toView(pull, numbered.indexOf(pull) + 1), encounterId: pull.encounterId, name: pull.name } });
+      }
       else if (last?.kind === 'trash') last.pulls.push(toCombatView(pull));
       else entries.push({ kind: 'trash', after: last?.pull.index ?? fight.index, pulls: [toCombatView(pull)] });
     }
     return [
       {
         index: fight.index,
-        dungeon: fight.name,
+        dungeon: runName(fight),
         badge: runBadge({ ...fight, run }),
         status: runStatus(fight),
         key: key && { affixIds: key.affixIds, bosses: key.bosses, timer: key.timer, loggedMs: key.totalTimeMs || null },
@@ -340,6 +415,7 @@ function toCombatView(fight: FightRow & { combat: CombatInfo }): CombatPullView 
     durationMs: fight.durationMs,
     playerCount: fight.playerCount,
     startUnixMs: fight.startUnixMs,
+    ...(fight.raid && { raid: fight.raid }),
   };
 }
 
@@ -350,7 +426,9 @@ function toCombatView(fight: FightRow & { combat: CombatInfo }): CombatPullView 
 export function rangeKey(fight: FightRow): string | null {
   if (isCombatPull(fight)) return null;
   if (fight.run === null) return `${fight.encounterId}:${fight.difficulty}`;
-  return fight.run.key ? `run:${fight.run.key.challengeModeId}` : `dungeon:${fight.run.instanceId}:${fight.difficulty}`;
+  if (fight.run.key) return `run:${fight.run.key.challengeModeId}`;
+  const wing = fight.run.blackrockSpireWing;
+  return `dungeon:${fight.run.instanceId}:${fight.difficulty}${wing ? `:${wing}` : ''}`;
 }
 /** Pulls of one boss and difficulty outside runs, numbered as in the pull list (hidden pulls count). */
 function bossPulls(fights: FightRow[], boss: Pick<FightRow, 'encounterId' | 'difficulty'>): PullView[] {

@@ -4,6 +4,7 @@ import { useDismiss } from '../../hooks/useDismiss';
 import { type MessageKey, t } from '../../i18n/i18n';
 import { type FilterTab, SIDES } from '../../scopeSides';
 import { useApp } from '../../store';
+import { usePanelPopover } from './usePanelPopover';
 
 const LABELS: Partial<Record<FilterTab, Partial<Record<Dimension, MessageKey>>>> = {
   damage: { source: 'rows.done.source', ability: 'rows.done.ability', target: 'rows.done.target' },
@@ -23,7 +24,9 @@ export function GroupMenu({ tab, caption, value, onPick }: { tab: FilterTab; cap
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const popup = useRef<HTMLDivElement>(null);
   const id = useId();
+  const popover = usePanelPopover(button, popup, open, 'end');
 
   useDismiss(root, open, {
     onDismiss: () => setOpen(false),
@@ -41,7 +44,7 @@ export function GroupMenu({ tab, caption, value, onPick }: { tab: FilterTab; cap
         <span>{groupLabel(tab, value)}</span>
       </button>
       {open && (
-        <div id={id} className="options-pop rows-pop" role="dialog" aria-label={caption}>
+        <div ref={popup} id={id} className="options-pop rows-pop" role="dialog" aria-label={caption} popover={popover}>
           {SIDES[tab].rows.map((d) => {
             const narrowed = scope[d].length > 0;
             return (
@@ -54,6 +57,7 @@ export function GroupMenu({ tab, caption, value, onPick }: { tab: FilterTab; cap
                 onClick={() => {
                   setOpen(false);
                   onPick(d);
+                  button.current?.focus();
                 }}
               >
                 {groupLabel(tab, d)}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "encounter_id": 3420,
+  "note": "Sszorak. Heroic Retail 12.1.5 combat log: 23 Mutilate starts (1277027), 22 completions, and 167 damage records for 1285999. The cast invokes 1277031, whose targeting restriction is a 70-degree cone and whose effect 1 uses SpellRadius 10 (30 yd), confirmed in local Retail DB2 12.1.7.71319. Ravage starts on 1277002 (22 starts, 22 completions) and invokes 1277007, a 60-degree cone using the same 30 yd radius with effect target code 104. The boss turns during the windup: the first Mutilate cast's logged facing changed from 2.4451 to 3.6031 radians, matching the impact side rather than the initial facing. The telegraphs follow those recorded angles until the witnessed cast end. https://www.wowhead.com/ptr-2/spell=1277031/mutilate https://www.wowhead.com/spell=1277007/ravage",
+  "effects": [
+    {
+      "spell_ids": [1277027], "name": "Mutilate", "trigger": "cast_start", "anchor": "caster_at_cast",
+      "shape": { "type": "cone", "angle_deg": 70, "direction": "caster_facing_during_cast" },
+      "radius_yd": 30, "duration": { "type": "until_cast_end" },
+      "evidence": { "aura_ids": [], "hit_ids": [1285999] },
+      "kind": "harmful", "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [1277002], "name": "Ravage", "trigger": "cast_start", "anchor": "caster_at_cast",
+      "shape": { "type": "cone", "angle_deg": 60, "direction": "caster_facing_during_cast" },
+      "radius_yd": 30, "duration": { "type": "until_cast_end" },
+      "evidence": { "aura_ids": [], "hit_ids": [1277101] },
+      "kind": "harmful", "category": "boss_mechanic"
+    }
+  ]
+}

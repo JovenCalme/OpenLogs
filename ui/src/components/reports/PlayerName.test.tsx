@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { PlayerRef } from '../../api/types';
 import { PlayerName } from './PlayerName';
@@ -16,8 +16,11 @@ const FAELAN: PlayerRef = {
 
 describe('PlayerName', () => {
   it('shows the spec icon, falls back to the class icon, then the monogram', () => {
-    const { container, rerender } = render(<PlayerName player={FAELAN} />);
-    expect(container.querySelector('img')?.getAttribute('src')).toMatch(/icon\/spell_holy_magicalsentry$/);
+    const { container, rerender } = render(<PlayerName player={FAELAN} showRole />);
+    expect(screen.getByRole('img', { name: 'DPS' })).toBeVisible();
+    expect(container.querySelector('img')?.getAttribute('src')).toMatch(/spec\/spell_holy_magicalsentry$/);
+    fireEvent.error(container.querySelector('img')!);
+    expect(container.querySelector('img')?.getAttribute('src')).toMatch(/class\/8$/);
     rerender(<PlayerName player={{ ...FAELAN, specId: null, specName: null, specIcon: null }} />);
     expect(container.querySelector('img')?.getAttribute('src')).toMatch(/class\/8$/);
     rerender(<PlayerName player={{ ...FAELAN, specId: 1482, specName: null, specIcon: null }} />);

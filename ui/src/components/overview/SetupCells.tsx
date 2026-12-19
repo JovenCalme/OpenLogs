@@ -1,7 +1,10 @@
+import type { ItemContext } from './itemTooltip';
+import { useAuraTip } from '../auras/AuraTip';
+import { HoverCard, HoverDescription, ItemCard } from '../HoverCard';
 import type { CSSProperties } from 'react';
 import type { DataGame, GearItem } from '../../api/types';
 import type { EnchantInfo, ItemInfo } from '../../gameData';
-import { specIcon } from '../../icons';
+import { namedIcon } from '../../icons';
 import { formatInteger } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
 import { GameIcon, MonogramTile } from '../GameIcon';
@@ -27,7 +30,7 @@ export function TalentCell({ tree, game }: { tree: PlacedTree | null; game: Data
           <li key={row[0].id}>
             <ul className="plain setup-talent-row">
               {row.map((node) => (
-                <Talent key={node.id} node={node} />
+                <Talent game={game} key={node.id} node={node} />
               ))}
             </ul>
           </li>
@@ -37,12 +40,14 @@ export function TalentCell({ tree, game }: { tree: PlacedTree | null; game: Data
   );
 }
 
-function Talent({ node }: { node: PlacedNode }) {
+function Talent({ node, game }: { node: PlacedNode; game: DataGame }) {
+  const { anchor, handlers, id } = useAuraTip();
   const title = [t('setupTable.talent', { name: node.name, rank: node.rank, max: node.maxRank }), ...(node.kind === 'choice' ? [t('setupTable.choice')] : [])].join(' · ');
   return (
-    <li className={node.kind === 'choice' ? 'setup-talent setup-talent-choice' : 'setup-talent'} title={title}>
+    <li className={node.kind === 'choice' ? 'setup-talent setup-talent-choice' : 'setup-talent'} {...handlers}>
+      {anchor && <HoverCard anchor={anchor} id={id}><strong>{title}</strong><HoverDescription game={game} entryId={node.entryId} /></HoverCard>}
       <span className="setup-talent-face">
-        {node.icon ? <GameIcon icon={specIcon(node.icon)} name={node.name} size={TALENT_FACE} /> : <MonogramTile name={node.name} size={TALENT_FACE} />}
+        {node.icon ? <GameIcon icon={namedIcon(node.icon)} name={node.name} size={TALENT_FACE} /> : <MonogramTile name={node.name} size={TALENT_FACE} />}
       </span>
       {node.maxRank > 1 && (
         <span className="num setup-rank" aria-hidden="true">
@@ -55,33 +60,37 @@ function Talent({ node }: { node: PlacedNode }) {
 }
 
 interface GearProps {
+  setup?: ItemContext;
+  game: DataGame;
   gear: GearItem[];
   items: Table<ItemInfo>;
   enchants: Table<EnchantInfo>;
 }
 
-export function GearCell({ gear, items, enchants }: GearProps) {
+export function GearCell({ setup, game, gear, items, enchants }: GearProps) {
   const bySlot = new Map(gear.map((item) => [item.slot, item]));
   const shown = SHEET_SLOTS.flatMap((slot) => bySlot.get(slot) ?? []);
   return (
     <td>
       <ul className="plain setup-gear" aria-label={t('setupTable.gear')}>
         {shown.map((item) => (
-          <Item key={item.slot} item={item} items={items} enchants={enchants} />
+          <Item setup={setup} game={game} key={item.slot} item={item} items={items} enchants={enchants} />
         ))}
       </ul>
     </td>
   );
 }
 
-function Item({ item, items, enchants }: { item: GearItem; items: Table<ItemInfo>; enchants: Table<EnchantInfo> }) {
+function Item({ setup, game, item, items, enchants }: Omit<GearProps, 'gear'> & { item: GearItem }) {
+  const { anchor, handlers, id } = useAuraTip();
   const info = items?.get(item.itemId);
   const name = itemName(items, item.itemId);
   const quality = qualityColor(info);
   const lines = itemLines(item, name, items, enchants);
   return (
-    <li className="setup-item" title={lines.join('\n')} style={quality ? ({ '--quality': quality } as CSSProperties) : undefined}>
-      {info?.icon ? <GameIcon icon={specIcon(info.icon)} name={name} size={ITEM_FACE} /> : <MonogramTile name={name} size={ITEM_FACE} />}
+    <li className="setup-item" {...handlers} style={quality ? ({ '--quality': quality } as CSSProperties) : undefined}>
+      {anchor && <HoverCard anchor={anchor} id={id}><ItemCard setup={setup} game={game} item={item} items={items} enchants={enchants} /></HoverCard>}
+      {info?.icon ? <GameIcon icon={namedIcon(info.icon)} name={name} size={ITEM_FACE} /> : <MonogramTile name={name} size={ITEM_FACE} />}
       <span className="sr-only">{lines.join(' · ')}</span>
     </li>
   );

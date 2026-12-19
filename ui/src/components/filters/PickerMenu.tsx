@@ -1,7 +1,8 @@
-import { Fragment, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { Fragment, type KeyboardEvent, type ReactNode, type RefObject, useEffect, useId, useRef, useState } from 'react';
 import type { FilterOption } from '../../api/types';
 import { useDismiss } from '../../hooks/useDismiss';
 import type { PickerSection } from './pickerModel';
+import { usePanelPopover } from './usePanelPopover';
 
 /** A picker's open state and search; `onClosed` resets what else the open menu held. */
 export function usePickerMenu(onClosed?: () => void) {
@@ -36,13 +37,16 @@ interface Props {
   sections: PickerSection[];
   renderOption: (option: FilterOption) => ReactNode;
   className?: string;
+  anchor?: RefObject<HTMLButtonElement | null>;
 }
 
 /** The open picker: a search, the "All …" entry and the options by section; the arrow keys move through its choices. */
 export function PickerMenu(props: Props) {
-  const { id, label, searchLabel, query, onQuery, onSearchEnter, allLabel, onPickAll, sections, renderOption, className } = props;
+  const { id, label, searchLabel, query, onQuery, onSearchEnter, allLabel, onPickAll, sections, renderOption, className, anchor } = props;
   const pop = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
+  const noAnchor = useRef<HTMLElement>(null);
+  const popover = usePanelPopover(anchor ?? noAnchor, pop, Boolean(anchor), 'start');
 
   useEffect(() => {
     search.current?.focus();
@@ -66,6 +70,7 @@ export function PickerMenu(props: Props) {
       role="dialog"
       aria-label={label}
       tabIndex={-1}
+      popover={anchor ? popover : undefined}
       onKeyDown={onKeyDown}
     >
       <input

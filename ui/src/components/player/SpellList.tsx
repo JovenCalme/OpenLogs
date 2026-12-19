@@ -46,7 +46,7 @@ export function SpellList({ lines, label, empty, fillClass, fillColor, total, to
     <div role="table" aria-label={label}>
       {shown.map((line, index) => (
         // Rows can share a spell ID (an own and a pet row, melee and world damage).
-        <div key={index} className={row} role="row">
+        <div key={index} className={row} role="row" data-spell-id={line.icon?.startsWith('spell/') ? line.icon.slice(6) : undefined} data-spell-name={line.name}>
           <span role="cell">{line.icon === null ? <DotsTile size={18} /> : <GameIcon name={line.name} icon={line.icon} size={18} />}</span>
           <span role="cell" className="lst-name">
             <span>{line.name}</span>

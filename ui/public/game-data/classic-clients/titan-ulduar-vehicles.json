@@ -1,0 +1,99 @@
+{
+  "build": "3.80.2.71312",
+  "mapId": 603,
+  "encounterId": 744,
+  "attachmentCoordinateSystem": "m2-xyz",
+  "source": {
+    "product": "wow_classic_titan",
+    "locale": "zhCN",
+    "buildKey": "2c426ea46e2da903830027acfbf91cdd",
+    "cdnKey": "32d9571f676c2264ea4925a3d63150a5",
+    "npcDisplayReference": "https://github.com/azerothcore/azerothcore-wotlk/blob/8c82943baa1f9e4a86d36ccaedbf46b00714e2da/data/sql/base/db_world/creature_template_model.sql",
+    "vehicleReference": "https://github.com/azerothcore/azerothcore-wotlk/blob/8c82943baa1f9e4a86d36ccaedbf46b00714e2da/data/sql/base/db_world/creature_template.sql",
+    "accessoryReference": "https://github.com/azerothcore/azerothcore-wotlk/blob/8c82943baa1f9e4a86d36ccaedbf46b00714e2da/data/sql/base/db_world/vehicle_template_accessory.sql"
+  },
+  "vehicles": [
+    {
+      "npcId": 33060,
+      "name": "被修复的攻城坦克",
+      "kind": "body",
+      "vehicleId": 336,
+      "displayId": 28650,
+      "modelFileId": 125882,
+      "textureFileIds": [234849, 234850, 0, 0],
+      "scale": 1
+    },
+    {
+      "npcId": 33062,
+      "name": "被修复的摩托车",
+      "kind": "body",
+      "vehicleId": 335,
+      "displayId": 25870,
+      "modelFileId": 234727,
+      "textureFileIds": [234728, 234729, 234730, 0],
+      "scale": 1,
+      "alternateDisplay": {
+        "displayId": 25871,
+        "textureFileIds": [234731, 234732, 234733, 0]
+      }
+    },
+    {
+      "npcId": 33067,
+      "name": "被修复的攻城炮台",
+      "kind": "attachment",
+      "parentNpcId": 33060,
+      "parentVehicleId": 336,
+      "seatIndex": 7,
+      "seatId": 3009,
+      "attachmentId": 20,
+      "attachmentBone": 41,
+      "attachmentOffset": [1.7652907371520996, -0.005737019702792168, 6.79008674621582],
+      "vehicleId": 337,
+      "displayId": 28526,
+      "modelFileId": 125883,
+      "textureFileIds": [234850, 0, 0, 0],
+      "scale": 1
+    },
+    {
+      "npcId": 33109,
+      "name": "被修复的攻城车",
+      "kind": "body",
+      "vehicleId": 338,
+      "displayId": 27658,
+      "modelFileId": 123367,
+      "textureFileIds": [234544, 234545, 0, 0],
+      "scale": 0.75
+    },
+    {
+      "npcId": 33214,
+      "name": "机械空运器304-A",
+      "kind": "body",
+      "hostile": true,
+      "vehicleId": 348,
+      "displayId": 28830,
+      "modelFileId": 253324,
+      "scale": 1
+    }
+  ],
+  "hiddenNpcIds": [33167, 33369],
+  "hidden": [
+    {
+      "npcId": 33167,
+      "name": "被修复的攻城车机师座",
+      "kind": "seat",
+      "parentNpcId": 33109,
+      "seatIndex": 1,
+      "seatId": 3146,
+      "attachmentId": 15,
+      "displayId": 29168,
+      "modelFileId": 124640
+    },
+    {
+      "npcId": 33369,
+      "name": "米米尔隆的烈焰瞄准线",
+      "kind": "reticle",
+      "displayId": 11686,
+      "modelFileId": 124640
+    }
+  ]
+}

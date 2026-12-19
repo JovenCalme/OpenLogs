@@ -69,6 +69,30 @@ fn call_err(engine: &Engine, command: &str, args: Value) -> String {
     engine.call(command, &args.to_string()).unwrap_err()
 }
 
+#[test]
+fn forever_overview_uses_the_appropriate_consumables_in_the_logged_language() {
+    let log = FIXTURE
+        .replace("BUILD_VERSION,12.1.0,PROJECT_ID,1", "BUILD_VERSION,1.60.1,PROJECT_ID,18")
+        .replace(
+            "10/7/2026 19:03:05.0000  UNIT_DIED",
+            concat!(
+                "10/7/2026 19:03:04.5000  SPELL_CAST_SUCCESS,Player-4101-8E8C0182,\"Faelan-Emberfall-EU\",0x512,0x80000000,Player-4101-8E8C0182,\"Faelan-Emberfall-EU\",0x512,0x80000000,17534,\"治疗药水\",0x1,Player-4101-8E8C0182,0000000000000000,890400,890400,3743,3599,1197,907,173,0,0,250000,250000,0,1517.68,1.40,2610,4.7175,332\n",
+                "10/7/2026 19:03:05.0000  UNIT_DIED"
+            ),
+        );
+    let (mut engine, _) = open(&log);
+    load(&mut engine, &log, 1);
+    let overview = call(
+        &engine,
+        "quick_overview",
+        json!({"fightIndex": 1, "filter": null}),
+    );
+    let uses = overview["consumables"].as_array().unwrap();
+    assert_eq!(uses.len(), 1);
+    assert_eq!(uses[0]["spellId"], 17534);
+    assert_eq!(overview["spells"]["17534"]["name"], "治疗药水");
+}
+
 fn assert_camel_case_keys(value: &Value, at: &str) {
     match value {
         Value::Object(map) => {
@@ -137,6 +161,70 @@ fn opening_a_log_lists_its_pulls_and_a_stored_index_reopens_it() {
         )["total"],
         367_019_940
     );
+}
+
+#[test]
+fn a_readable_but_outdated_index_does_not_replace_the_open_log() {
+    let (mut engine, _) = open(FIXTURE);
+    load(&mut engine, FIXTURE, 1);
+    let current = engine.index_json();
+    let mut stale: Value = serde_json::from_str(&current).unwrap();
+    // v29 could lose every carried flask after a slightly out-of-order event.
+    stale["format_version"] = json!(29);
+    stale["fights"] = json!([]);
+    let result = engine.restore_index(&stale.to_string(), "old", "old.txt", 1);
+    assert!(result.is_err());
+    assert_eq!(engine.index_json(), current);
+    assert!(engine.touch_fight(1));
+}
+
+#[test]
+fn all_forever_natural_flasks_survive_death_and_cached_reopens_until_expiry() {
+    // Faelan dies during the first pull. The next line after ENCOUNTER_END
+    // arrives 1 ms out of order, as in the Forever log.
+    let (header, rest) = FIXTURE.split_once("10/7/2026 19:02:40").unwrap();
+    let header = header.replace("12.1.0,PROJECT_ID,1", "1.60.1,PROJECT_ID,18");
+    let first = &rest[..rest.find("10/7/2026 19:10:00").unwrap()];
+    let pull = format!("10/7/2026 19:02:40{first}");
+    let next = pull.replace("10/7/2026 19:", "10/7/2026 20:");
+    let expired = pull.replace("10/7/2026 19:", "10/7/2026 21:");
+    let faelan = r#"Player-4101-8E8C0182,"Faelan-Emberfall-EU",0x512,0x80000000"#;
+    for flask in 1293740..=1293743 {
+        let log = format!(
+            "{header}\
+             10/7/2026 19:00:00.0000  SPELL_AURA_APPLIED,{faelan},{faelan},{flask},\"Natural flask\",0x1,BUFF\n\
+             10/7/2026 19:00:01.0000  SPELL_AURA_APPLIED,{faelan},{faelan},1250920,\"Elixir\",0x1,BUFF\n\
+             {pull}\
+             10/7/2026 19:04:02.0752  SPELL_AURA_REMOVED,{faelan},{faelan},13555,\"Other\",0x1,BUFF\n\
+             10/7/2026 19:04:20.0000  SPELL_RESURRECT,Player-4101-77D4A765,\"Pyrrin\",0x514,0x0,{faelan},20484,\"Rebirth\",0x8\n\
+             {next}{expired}"
+        );
+        let (engine, _) = open(&log);
+        let mut restored = Engine::default();
+        restored
+            .restore_index(&engine.index_json(), "log", "log.txt", log.len() as u64)
+            .unwrap();
+        for fight in 1..=3 {
+            load(&mut restored, &log, fight);
+            let overview = call(
+                &restored,
+                "quick_overview",
+                json!({"fightIndex": fight, "filter": null}),
+            );
+            let players = overview["preparation"][0]["players"].as_array().unwrap();
+            let flasks: Vec<_> = players
+                .iter()
+                .filter_map(|player| player["priorFlask"].as_u64())
+                .collect();
+            assert_eq!(flasks, if fight < 3 { vec![flask] } else { vec![] });
+            assert_eq!(
+                players
+                    .iter()
+                    .any(|p| p["priorTimedBuffs"] == json!([1250920])),
+                fight == 1
+            );
+        }
+    }
 }
 
 #[test]
@@ -426,6 +514,149 @@ fn single_pull_damage(fight: u32) -> Value {
     )
 }
 
+#[test]
+fn overview_preparation_preserves_per_pull_participation_and_carried_actor_ids() {
+    let (mut engine, _) = open(FIXTURE);
+    let data = feed_set(
+        &mut engine,
+        FIXTURE,
+        &[1, 3],
+        json!([
+            { "command": "quick_overview", "args": { "filter": null } }
+        ]),
+    )
+    .remove(0);
+    let overview = &data["overview"];
+    let players = overview["players"].as_array().unwrap();
+    let id = |name| players.iter().find(|p| p["name"] == name).unwrap()["actorId"].clone();
+    let pyrrin = id(PYRRIN);
+    let faelan = id(FAELAN);
+    let pulls = overview["preparation"].as_array().unwrap();
+    assert_eq!(pulls.len(), 2);
+    let rows = |i: usize| pulls[i]["players"].as_array().unwrap();
+    assert_eq!(
+        rows(0).iter().find(|p| p["player"] == pyrrin).unwrap()["auraIds"],
+        json!([1126])
+    );
+    assert!(rows(0).iter().any(|p| p["player"] == faelan));
+    assert!(!rows(1).iter().any(|p| p["player"] == pyrrin));
+    let carried = rows(1).iter().find(|p| p["player"] == faelan).unwrap();
+    assert!(carried["atMs"].is_null());
+    assert!(carried["auraIds"].is_null());
+    assert!(carried["weapons"].is_null());
+}
+
+#[test]
+fn titan_opening_preparation_merges_two_pulls_and_keeps_missing_evidence_unknown() {
+    let stats = "1668,249,3071,240,278,264,107,141,24,24,24,37,37,37,264,264,264,104,0,0,28732,0";
+    let empty = ["(0,0,(),(),())"; 15].join(",");
+    let gear = format!(
+        "[{empty},(264742,245,(3789,3266,0),(),()),(0,0,(),(),()),(0,0,(),(),()),(0,0,(),(),())]"
+    );
+    let log = format!(
+        "8/14/2026 18:43:26.0000  COMBAT_LOG_VERSION,9,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,3.80.2,PROJECT_ID,11\n\
+8/14/2026 18:44:00.0000  ENCOUNTER_START,724,Test Boss,4,2\n\
+8/14/2026 18:44:00.0100  COMBATANT_INFO,Player-1-A,1,{stats},(0,54,17),(),{gear},[Player-1-A,25780,1],0,0,(0)\n\
+8/14/2026 18:44:00.0100  COMBATANT_INFO,Player-1-B,1,{stats},(11,5,55),(),{gear},[Player-1-B,48934,1],0,0,(0)\n\
+8/14/2026 18:44:20.0000  ENCOUNTER_END,724,Test Boss,4,2,0\n\
+8/14/2026 18:46:00.0000  ENCOUNTER_START,724,Test Boss,4,2\n\
+8/14/2026 18:46:00.0120  COMBATANT_INFO,Player-1-B,1,{stats},(11,5,55),(),{gear}\n\
+8/14/2026 18:46:10.0000  SPELL_AURA_APPLIED,Player-1-C,\"Active-Titan\",0x514,0x80000000,Player-1-C,\"Active-Titan\",0x514,0x80000000,48934,\"Blessing\",0x2,BUFF\n\
+8/14/2026 18:46:20.0000  ENCOUNTER_END,724,Test Boss,4,2,1"
+    );
+    let (mut engine, view) = open(&log);
+    assert_eq!(view["dataGame"], "titan");
+    let report = feed_set(
+        &mut engine,
+        &log,
+        &[1, 2],
+        json!([{ "command": "quick_overview", "args": { "filter": null } }]),
+    )
+    .remove(0);
+    let pulls = report["overview"]["preparation"].as_array().unwrap();
+    assert_eq!(pulls.len(), 2);
+    let first = pulls[0]["players"].as_array().unwrap();
+    let second = pulls[1]["players"].as_array().unwrap();
+    assert_eq!((first.len(), second.len()), (2, 2));
+    let shared = first
+        .iter()
+        .find(|p| p["auraIds"] == json!([48934]))
+        .unwrap();
+    let used = second
+        .iter()
+        .find(|p| p["player"] == shared["player"])
+        .unwrap();
+    assert_eq!(used["atMs"], 12);
+    assert!(used["auraIds"].is_null());
+    assert_eq!(
+        used["weapons"][0],
+        json!({ "slot": "mainHand", "itemId": 264742, "temporaryEnchantId": 3266 })
+    );
+    let without_snap = second
+        .iter()
+        .find(|p| p["player"] != shared["player"])
+        .unwrap();
+    assert!(without_snap["atMs"].is_null());
+    assert!(without_snap["weapons"].is_null());
+    assert!(without_snap["auraIds"].is_null());
+}
+
+#[test]
+fn pandaria_opening_preparation_merges_pulls_without_borrowing_a_previous_snapshot() {
+    let stats = "1668,249,3071,240,278,264,107,141,24,24,24,37,37,37,264,264,264,104,0,0,28732,-1";
+    let empty = ["(0,0,(),(),())"; 15].join(",");
+    let gear =
+        format!("[{empty},(104407,580,(4804,3345,0),(),(95346,90)),(0,0,(),(),()),(0,0,(),(),())]");
+    let log = format!(
+        "12/7/2026 18:22:37.0000  COMBAT_LOG_VERSION,9,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,5.5.4,PROJECT_ID,19\n\
+12/7/2026 18:23:00.0000  ENCOUNTER_START,846,Test Boss,3,2,1136,19\n\
+12/7/2026 18:23:00.0010  COMBATANT_INFO,Player-1-A,1,{stats},(,0,0,0,1,1,0,-1),(),{gear},[Player-1-A,113742,1],0,0,(0)\n\
+12/7/2026 18:23:00.0020  COMBATANT_INFO,Player-1-B,1,{stats},(,0,0,0,1,1,0,-1),(),{gear},[Player-1-B,1459,1],0,0,(0)\n\
+12/7/2026 18:23:20.0000  ENCOUNTER_END,846,Test Boss,3,2,0\n\
+12/7/2026 18:24:00.0000  ENCOUNTER_START,846,Test Boss,3,2,1136,19\n\
+12/7/2026 18:24:00.0020  COMBATANT_INFO,Player-1-B,1,{stats},(,0,0,0,1,1,0,-1),(),{gear},[],0,0,(0)\n\
+12/7/2026 18:24:10.0000  SPELL_AURA_APPLIED,Player-1-C,\"Active-Pandaria\",0x514,0x80000000,Player-1-C,\"Active-Pandaria\",0x514,0x80000000,1459,\"Intellect\",0x40,BUFF\n\
+12/7/2026 18:24:20.0000  ENCOUNTER_END,846,Test Boss,3,2,1"
+    );
+    let (mut engine, view) = open(&log);
+    assert_eq!(view["dataGame"], "pandaria");
+    let report = feed_set(
+        &mut engine,
+        &log,
+        &[1, 2],
+        json!([{ "command": "quick_overview", "args": { "filter": null } }]),
+    )
+    .remove(0);
+    let pulls = report["overview"]["preparation"].as_array().unwrap();
+    assert_eq!(pulls.len(), 2);
+    let first = pulls[0]["players"].as_array().unwrap();
+    let second = pulls[1]["players"].as_array().unwrap();
+    assert_eq!((first.len(), second.len()), (2, 2));
+    let known = first
+        .iter()
+        .find(|p| p["auraIds"] == json!([1459]))
+        .unwrap();
+    let carried = second
+        .iter()
+        .find(|p| p["player"] == known["player"])
+        .unwrap();
+    assert_eq!(carried["atMs"], 2);
+    assert_eq!(carried["auraIds"], json!([]));
+    assert_eq!(
+        carried["weapons"],
+        json!([{ "slot": "mainHand", "itemId": 104407, "temporaryEnchantId": 3345 }])
+    );
+    let without_snap = second
+        .iter()
+        .find(|p| p["player"] != known["player"])
+        .unwrap();
+    assert!(
+        without_snap["atMs"].is_null()
+            && without_snap["auraIds"].is_null()
+            && without_snap["weapons"].is_null()
+    );
+}
+
 fn total_of(report: &Value, name: &str) -> u64 {
     let id = actor_id_of(report, name);
     report["players"]
@@ -485,6 +716,65 @@ fn a_set_pass_lists_deaths_per_pull() {
         );
         assert_eq!(pull["deaths"], report["deaths"]);
     }
+}
+
+#[test]
+fn a_raid_overview_pass_preserves_members_and_death_evidence_across_bosses() {
+    let log = FIXTURE.replace(
+        "19:20:00.0000  ENCOUNTER_START,3492,\"Ula'tek\"",
+        "19:20:00.0000  ENCOUNTER_START,3445,\"A second boss\"",
+    );
+    let (mut engine, _) = open(&log);
+    let output = feed_set(
+        &mut engine,
+        &log,
+        &[1, 3],
+        json!([{ "command": "raid_overview", "args": {} }]),
+    )
+    .remove(0);
+    let pulls = output["pulls"].as_array().unwrap();
+    assert_eq!(pulls.len(), 2);
+    assert_eq!(pulls[0]["fightIndex"], 1);
+    assert_eq!(pulls[0]["playerCount"], 2);
+    assert_eq!(pulls[0]["deathCount"], 1);
+    assert_eq!(pulls[0]["firstDeath"]["playerName"], FAELAN);
+    assert_eq!(pulls[0]["deaths"][0]["t"], pulls[0]["firstDeath"]["t"]);
+    assert_eq!(pulls[1]["fightIndex"], 3);
+    assert_eq!(pulls[1]["playerCount"], 1);
+    assert_eq!(pulls[1]["deathCount"], 0);
+    assert!(pulls[1]["firstDeath"].is_null());
+    assert_eq!(output["members"][0]["player"]["name"], FAELAN);
+    assert_eq!(output["members"][0]["player"]["specId"], 62);
+    assert!(output["members"][0].get("pulls").is_none());
+    assert_eq!(output["members"][0]["deaths"], 1);
+    assert_eq!(output["members"][1]["player"]["name"], PYRRIN);
+    assert!(output["members"][1].get("pulls").is_none());
+    for (pull, fight_index) in pulls.iter().zip([1, 3]) {
+        load(&mut engine, &log, fight_index);
+        let args = json!({ "fightIndex": fight_index, "filter": whole_pull() });
+        assert_eq!(
+            pull["damageDone"],
+            call(&engine, "damage_done_report", args.clone())["total"]
+        );
+        assert_eq!(
+            pull["healingDone"],
+            call(&engine, "healing_report", args)["total"]
+        );
+    }
+    for metric in ["damageDone", "healingDone"] {
+        let total: u64 = pulls
+            .iter()
+            .map(|pull| pull[metric].as_u64().unwrap())
+            .sum();
+        let credited: u64 = output["members"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|member| member[metric].as_u64().unwrap())
+            .sum();
+        assert_eq!(total, credited, "{metric}");
+    }
+    assert_camel_case_keys(&output, "raidOverview");
 }
 
 #[test]

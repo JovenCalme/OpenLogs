@@ -2,6 +2,7 @@ import { type CSSProperties, useId, useMemo, useRef } from 'react';
 import type { FilterOption, PlayerRef } from '../../api/types';
 import { classIcon } from '../../icons';
 import { t } from '../../i18n/i18n';
+import { localizeSpecName } from '../../i18n/specNames';
 import { focusedPlayer, useApp } from '../../store';
 import { GameIcon, MonogramTile } from '../GameIcon';
 import { classColor, playerIndex, sortedRoster } from '../overview/players';
@@ -59,7 +60,7 @@ export function PlayerFocusChip() {
               <MonogramTile name={name} size={CHIP_ICON} />
             )}
             <span className="focus-chip-name">{name}</span>
-            {player?.specName && <span className="focus-chip-spec">{player.specName}</span>}
+            {player?.specName && <span className="focus-chip-spec">{localizeSpecName(player.specName)}</span>}
           </span>
         )}
         <button
@@ -114,7 +115,7 @@ export function PlayerFocusChip() {
                   <span className="picker-name" style={{ color: classColor(shown.classToken) }}>
                     {shown.name}
                   </span>
-                  {shown.specName && <span className="picker-spec">{shown.specName}</span>}
+                  {shown.specName && <span className="picker-spec">{localizeSpecName(shown.specName)}</span>}
                 </button>
               </div>
             );

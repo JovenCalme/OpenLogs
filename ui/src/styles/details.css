@@ -448,6 +448,70 @@
   color: var(--wipe-text);
 }
 
+.ab-panel {
+  container: player-abilities / inline-size;
+}
+@container player-abilities (width < 880px) {
+  .ab-rows,
+  .ab-rows.ab-rows-heal,
+  .ab-rows.ab-rows-aug,
+  .ab-rows.ab-rows-heal.ab-rows-aug {
+    min-width: 0;
+  }
+  .ab-rows .ab-row[role="row"] {
+    position: relative;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px 10px;
+    padding-block: 10px;
+  }
+  .ab-rows .ab-row.ab-row-head {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+  }
+  .ab-row > [role="cell"]:first-child { position: absolute; top: 10px; left: 16px; }
+  .ab-row .ab-name-cell { grid-column: 1 / -1; min-height: 24px; padding-left: 32px; }
+  .ab-row.ab-row-sub .ab-name-cell { padding-left: 40px; }
+  .ab-row.ab-row-sub.ab-row-sub2 .ab-name-cell { padding-left: 48px; }
+  .ab-row .ab-amount { grid-column: 1 / -1; }
+  .ab-row .ab-amount .ab-value { width: auto; white-space: nowrap; }
+  .ab-row > [role="cell"]:empty:not(:first-child) { display: none; }
+  .ab-row > [data-label] {
+    grid-column: span 2;
+    display: flex;
+    gap: 6px;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .ab-row > [data-label]::before {
+    content: attr(data-label);
+    font: 11px var(--font-text);
+    color: var(--muted);
+  }
+  .ab-row .ab-chevron {
+    min-width: 32px;
+    min-height: 32px;
+    justify-content: center;
+    align-items: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-disclosure .chevron,
+  .ab-chevron .chevron {
+    transition: none;
+  }
+}
+@media (max-width: 600px) {
+  #p-dps .axis > :nth-child(even):not(:last-child),
+  #p-dps .axis > :nth-last-child(2):not(:first-child) {
+    display: none;
+  }
+}
+
 /* The player page's Casts & buffs lanes. */
 .pcb {
   min-width: 1000px;
@@ -959,22 +1023,8 @@
   border-color: var(--quality-artifact);
   color: var(--quality-artifact);
 }
-.po-talent-tip {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  width: max-content;
-  max-width: 240px;
-  margin-top: -4px;
-  padding: 8px 11px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  font-size: 12px;
-  color: var(--text);
+.po-gear-row:is(:hover, :focus-visible) {
   background: var(--panel-raised);
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--shadow) 35%, transparent);
 }
 .po-talent-tip-name {
   font-weight: 600;
@@ -1389,3 +1439,24 @@
 .bp-share {
   color: var(--muted);
 }
+
+.hud-aura-tip:has(.item-tooltip) {
+  max-width: min(365px, calc(100vw - 8px));
+  padding: 11px 13px;
+  box-sizing: border-box;
+  background: #0c1020;
+  border: 1px solid #777d9c;
+  color: #fafaff;
+  font-size: 13px;
+  line-height: 1.42;
+}
+.item-tooltip .hud-aura-tip-head { margin-bottom: 5px; }
+.item-tooltip .hud-aura-tip-name { font-size: 15px; font-weight: 600; }
+.item-tooltip .item-line { display: flex; justify-content: space-between; gap: 18px; }
+.item-tooltip .item-line > span + span { white-space: nowrap; }
+.item-tooltip .gold { color: #ffda6e; }
+.item-tooltip .green { color: #58ef67; }
+.item-tooltip .socket { color: #84ccff; }
+.item-tooltip .equipped { color: #ffedb1; }
+.item-tooltip .muted { color: #a0a4b5; }
+.item-tooltip .item-source { margin-top: 7px; padding-top: 5px; border-top: 1px solid #35394a; color: #aaafc1; font-size: 11px; }

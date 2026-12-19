@@ -1,11 +1,31 @@
 use openlogs_parser::{
     ChallengeModeEnd, ChallengeModeStart, CombatantInfo, CombatantStats, EncounterEnd,
     EncounterStart, Event, GearSlot, ParseError, TalentPick, Timestamp,
-    combatant_info_through_gear, parse, parse_header,
+    combatant_info_through_gear, parse, parse_header, parse_line_with_version,
 };
 
 fn event(line: &str) -> Event<'_> {
     parse(line).unwrap().event
+}
+
+#[test]
+fn classic_encounters_can_omit_map_id_and_duration() {
+    let Event::EncounterStart(start) =
+        event(r#"8/2/2025 19:53:15.877-5  ENCOUNTER_START,1000,"Classic raid boss",3,10"#)
+    else {
+        panic!("expected an encounter start");
+    };
+    assert_eq!((start.encounter_id, start.instance_id), (1000, 0));
+
+    let Event::EncounterEnd(end) =
+        event(r#"8/2/2025 19:55:00.500-5  ENCOUNTER_END,1000,"Classic raid boss",3,10,1"#)
+    else {
+        panic!("expected an encounter end");
+    };
+    assert_eq!(
+        (end.encounter_id, end.success, end.duration_ms),
+        (1000, true, 0)
+    );
 }
 
 #[test]
@@ -54,6 +74,7 @@ fn parses_log_encounter_and_key_events() {
                 difficulty: 15,
                 group_size: 23,
                 instance_id: 3004,
+                project_id: None,
             }),
         ),
         (
@@ -185,7 +206,17 @@ fn parses_world_marker_placed_and_removed() {
     );
     assert_eq!(
         event("10/7/2026 18:58:30.0000  WORLD_MARKER_REMOVED,1"),
-        Event::WorldMarkerRemoved { marker: 1 }
+        Event::WorldMarkerRemoved {
+            instance_id: None,
+            marker: 1
+        }
+    );
+    assert_eq!(
+        event("10/7/2026 18:58:30.0000  WORLD_MARKER_REMOVED,3004,1"),
+        Event::WorldMarkerRemoved {
+            instance_id: Some(3004),
+            marker: 1
+        }
     );
 }
 
@@ -323,12 +354,14 @@ fn combatant_info_reads_gear_with_enchants_and_gem_pairs() {
     );
     assert_eq!(slots[0].enchants, [7001, 7002, 0]);
     assert_eq!(slots[0].bonus_ids, "10,11");
+    assert_eq!(slots[0].bonus_ids().collect::<Vec<_>>(), [10, 11]);
     assert_eq!(
         slots[0].gems().collect::<Vec<_>>(),
         [(2001, 290), (2002, 291)]
     );
     assert_eq!((slots[1].position, slots[1].item_id), (2, 1003));
     assert_eq!(slots[1].enchants, [0, 0, 0]);
+    assert_eq!(slots[1].bonus_ids().count(), 0);
     assert_eq!(slots[1].gems().count(), 0);
 }
 
@@ -360,7 +393,126 @@ fn a_combatant_info_line_through_its_gear_reads_the_same_info() {
     let line = format!("{through_gear},[Player-1-0B,1126,1],57,0,0,0");
 
     assert_eq!(combatant_info_through_gear(&line), through_gear);
-    assert_eq!(combatant_info(&through_gear), combatant_info(&line));
+    let full = combatant_info(&line);
+    assert_eq!(full.initial_aura_ids(), Some(vec![1126]));
+    assert_eq!(
+        combatant_info(&through_gear),
+        CombatantInfo {
+            initial_auras: None,
+            ..full
+        }
+    );
+}
+
+#[test]
+fn opening_auras_and_weapon_imbues_keep_raw_ids_and_distinguish_missing_fields() {
+    let gear = ["(0,0,(),(),())"; 15].join(",");
+    let tail = format!("[],(0,0,0,0),[{gear},(1001,330,(7001,8051,0),(),()),(1002,330,(),(),())]");
+    let log = combatant_line(
+        STATS,
+        &format!("{tail},[Player-1-0B,1126,1,Player-1-0A,1243969,2]"),
+    );
+    let info = combatant_info(&log);
+    assert_eq!(info.initial_aura_ids(), Some(vec![1126, 1243969]));
+    let entries = info.initial_aura_entries().unwrap();
+    assert_eq!(entries[0].caster_guid, "Player-1-0B");
+    assert_eq!(
+        (
+            entries[1].caster_guid,
+            entries[1].spell_id,
+            entries[1].stacks
+        ),
+        ("Player-1-0A", 1243969, 2)
+    );
+    let imbues = info.weapon_imbues().unwrap();
+    assert_eq!(
+        (
+            imbues[0].position,
+            imbues[0].item_id,
+            imbues[0].temporary_enchant_id
+        ),
+        (15, 1001, 8051)
+    );
+    assert_eq!(
+        (
+            imbues[1].position,
+            imbues[1].item_id,
+            imbues[1].temporary_enchant_id
+        ),
+        (16, 1002, 0)
+    );
+
+    let missing = combatant_line(STATS, "[],(0,0,0,0),[]");
+    assert!(combatant_info(&missing).initial_aura_ids().is_none());
+    assert!(combatant_info(&missing).weapon_imbues().is_none());
+    let empty = combatant_line(STATS, "[],(0,0,0,0),[],[]");
+    assert_eq!(combatant_info(&empty).initial_aura_ids(), Some(Vec::new()));
+    let partial = combatant_line(STATS, "[],(0,0,0,0),[],[Player-1-0A,1126]");
+    assert!(combatant_info(&partial).initial_aura_ids().is_none());
+}
+
+#[test]
+fn titan_reads_the_v9_gear_and_initial_auras_one_field_earlier() {
+    let empty_slots = ["(0,0,(),(),())"; 15].join(",");
+    let gear = format!(
+        "[{empty_slots},(264742,245,(3789,3266,0),(),(39996,80)),(34329,245,(3789,3769,0),(),(39999,80)),(0,0,(),(),()),(0,0,(),(),())]"
+    );
+    let opening =
+        format!("10/7/2026 19:03:02.0762  COMBATANT_INFO,Player-1-1,1,{STATS},(0,54,17),(),{gear}");
+    let line = format!(
+        "{opening},[Player-1-1,25780,1,Player-1-2,48934,1],0,0,(705,452,455,707,0,561,0,0,0)"
+    );
+    let Event::CombatantInfo(raw) = parse_line_with_version(&line, &mut Vec::new(), Some(9))
+        .unwrap()
+        .event
+    else {
+        panic!("expected Titan combatant snapshot");
+    };
+    assert_eq!(raw.spec_id, 0);
+    assert_eq!(raw.initial_aura_ids(), Some(vec![25780, 48934]));
+    let imbues = raw.weapon_imbues().unwrap();
+    assert_eq!(
+        imbues
+            .iter()
+            .map(|x| (x.position, x.temporary_enchant_id))
+            .collect::<Vec<_>>(),
+        [(15, 3266), (16, 3769)]
+    );
+    let Event::CombatantInfo(partial) = parse_line_with_version(&opening, &mut Vec::new(), Some(9))
+        .unwrap()
+        .event
+    else {
+        panic!("expected shorter Titan combatant snapshot");
+    };
+    assert_eq!(partial.initial_aura_ids(), None);
+    assert_eq!(partial.weapon_imbues(), Some(imbues));
+}
+
+#[test]
+fn pandaria_v9_reads_its_shorter_gear_list_and_raw_opening_auras() {
+    let preceding = ["(0,0,(),(),())"; 15].join(",");
+    let gear = format!(
+        "[{preceding},(104407,580,(4804,3345,0),(),(95346,90)),(0,0,(),(),()),(0,0,(),(),())]"
+    );
+    let stats = "1668,249,3071,240,278,264,107,141,24,24,24,37,37,37,264,264,264,104,0,0,28732,-1";
+    let line = format!(
+        "12/7/2026 18:41:00.0020  COMBATANT_INFO,Player-1-A,1,{stats},(,0,0,0,1,1,0,-1),(),{gear},[Player-1-A,113742,1,Player-1-B,1459,1],0,0,(312,928,320,325,0,316)"
+    );
+    let Event::CombatantInfo(info) = parse_line_with_version(&line, &mut Vec::new(), Some(9))
+        .unwrap()
+        .event
+    else {
+        panic!("expected a Pandaria v9 snapshot");
+    };
+    assert_eq!(info.initial_aura_ids(), Some(vec![113742, 1459]));
+    assert_eq!(
+        info.weapon_imbues().unwrap(),
+        [openlogs_parser::WeaponImbue {
+            position: 15,
+            item_id: 104407,
+            temporary_enchant_id: 3345,
+        }]
+    );
 }
 
 #[test]

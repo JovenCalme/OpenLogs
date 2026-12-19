@@ -3,7 +3,10 @@ import type { BreakdownRow, CastExtra, CastsReport, GroupedRow, PlayerRef } from
 import { spellIcon } from '../../icons';
 import { formatCpm, formatDuration, formatInteger, formatOrdinal, formatShare } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
+import { localizeSpecName } from '../../i18n/specNames';
 import { type CastsSortKey, focusedPlayer, pullCutDeath, useApp } from '../../store';
+import { AuraSpellCard } from '../auras/AuraSpellCard';
+import { AuraTip, useAuraTip } from '../auras/AuraTip';
 import { GameIcon, MonogramTile } from '../GameIcon';
 import { rowLabel, rowValue, valueLabel } from '../filters/labels';
 import { NoMatch } from '../filters/NoMatch';
@@ -14,6 +17,8 @@ import { barWidth, rosterIndex } from '../reports/reportData';
 import { SideActions } from '../reports/ReportParts';
 
 /** One spell row of one caster: its casts with what is known of the pair. */
+import { ReportScroll } from '../reports/ReportScroll';
+
 interface SpellLine {
   key: string;
   spellId: number;
@@ -30,7 +35,7 @@ const keyOf = (row: BreakdownRow) => JSON.stringify(row.key);
 const extraLine = (extra: CastExtra): SpellLine => ({
   key: JSON.stringify([extra.ability, extra.procTrigger]),
   spellId: extra.spellId,
-  name: valueLabel(extra.ability, ''),
+  name: valueLabel(extra.ability, '', null, 'own', extra.spellId),
   proc: extra.procTrigger,
   casts: extra.casts,
   firstCastMs: extra.firstCastMs,
@@ -77,6 +82,7 @@ export function CastsTab({ report }: { report: CastsReport }) {
   const cpm = (casts: number) => (minutes > 0 ? formatCpm(casts / minutes) : '—');
   const one = scope.source.length === 1 ? scope.source[0] : null;
   const onePlayer = one?.kind === 'player' ? one.actorId : null;
+  const oneSpec = localizeSpecName(onePlayer !== null ? roster.get(onePlayer)?.specName : null);
   const linesOf = (player: number) => extras.filter((e) => e.player === player).map(extraLine);
   const selected = breakdown.rows.find((r) => keyOf(r) === selectedKey) ?? breakdown.rows[0];
   const split = (row: GroupedRow | undefined, dimension: 'source' | 'ability') => row?.splits.find((s) => s.dimension === dimension)?.rows;
@@ -176,7 +182,7 @@ export function CastsTab({ report }: { report: CastsReport }) {
               {onePlayer !== null && (
                 <>
                   <PlayerIcon player={roster.get(onePlayer)} size={20} />{' '}
-                  {roster.get(onePlayer)?.specName && <>{roster.get(onePlayer)?.specName}{' · '}</>}
+                  {oneSpec && <>{oneSpec}{' · '}</>}
                 </>
               )}
               <span className="num value-text">{formatInteger(breakdown.total)}</span> {t('casts.castsUnit', { count: breakdown.total })}
@@ -220,7 +226,7 @@ function CasterList(props: {
   const { rows, selected, onSelect, onFocusPlayer, offersFocus, roster, cpm, caption, label } = props;
   const top = Math.max(1, ...rows.map((r) => r.amount));
   return (
-    <div className="scroll-x">
+    <ReportScroll label={label}>
       <div className="casts-player-rows" role="group" aria-label={label}>
         <div className="cast-prow cast-prow-head" aria-hidden="true">
           <span />
@@ -280,7 +286,7 @@ function CasterList(props: {
           );
         })}
       </div>
-    </div>
+    </ReportScroll>
   );
 }
 
@@ -289,7 +295,7 @@ function AbilityList(props: { rows: GroupedRow[]; selected?: GroupedRow; onSelec
   const { rows, selected, onSelect, cpm } = props;
   const top = Math.max(1, ...rows.map((r) => r.amount));
   return (
-    <div className="scroll-x">
+    <ReportScroll label={t('casts.byAbility')}>
       <div className="casts-player-rows" role="group" aria-label={t('casts.byAbility')}>
         <div className="cast-prow cast-prow-head" aria-hidden="true">
           <span />
@@ -334,7 +340,7 @@ function AbilityList(props: { rows: GroupedRow[]; selected?: GroupedRow; onSelec
           );
         })}
       </div>
-    </div>
+    </ReportScroll>
   );
 }
 
@@ -351,7 +357,7 @@ function SidePanel(props: {
 }) {
   const { row, roster, sub, suffix, cpm, onFocus, onShowOnly, children } = props;
   const player = playerOf(row);
-  const spec = player !== null ? roster.get(player)?.specName : null;
+  const spec = localizeSpecName(player !== null ? roster.get(player)?.specName : null);
   const colour = rowColor(row, roster);
   return (
     <section className="panel casts-spells" aria-labelledby="casts-side-title">
@@ -411,7 +417,7 @@ function SpellTable(props: { lines: SpellLine[]; player: number | null; label: s
     );
   };
   return (
-    <div className="scroll-x">
+    <ReportScroll label={label}>
       <div className="casts-spell-rows" role="table" aria-label={label}>
         <div role="row" className={`${grid} cast-srow-head`}>
           <span role="columnheader" />
@@ -431,7 +437,7 @@ function SpellTable(props: { lines: SpellLine[]; player: number | null; label: s
         {rows.map((s) => (
           <div role="row" className={grid} key={s.key}>
             <span role="cell">
-              <GameIcon name={s.name} icon={spellIcon(s.spellId)} />
+              <CastSpellIcon spellId={s.spellId} name={s.name} />
             </span>
             <span role="cell" className="cast-spell">
               {s.link && player !== null && !inSet ? (
@@ -460,6 +466,20 @@ function SpellTable(props: { lines: SpellLine[]; player: number | null; label: s
           </div>
         ))}
       </div>
-    </div>
+    </ReportScroll>
+  );
+}
+
+function CastSpellIcon({ spellId, name }: { spellId: number; name: string }) {
+  const { anchor, handlers, id } = useAuraTip();
+  const icon = <GameIcon name={name} icon={spellIcon(spellId)} />;
+  if (spellId <= 0) return icon;
+  return (
+    <>
+      <span tabIndex={0} role="img" aria-label={name} {...handlers}>
+        {icon}
+      </span>
+      {anchor && <AuraTip anchor={anchor} id={id}><AuraSpellCard spellId={spellId} name={name} /></AuraTip>}
+    </>
   );
 }

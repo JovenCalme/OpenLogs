@@ -6,6 +6,9 @@ import { initialState, useApp } from '../../store';
 import { replayFixture } from '../../test/replayFixture';
 import { fitCamera, toScreen } from './camera';
 import { ARENA_SIZE_YD, mapImageUrl, stageMap } from './mapArt';
+import { t } from '../../i18n/i18n';
+import { ReplayControls } from './ReplayControls';
+import { foreverBackdrop } from './scene3dAssets';
 import { ReplayStage } from './ReplayStage';
 import { STAGE_PAD_PX } from './stageDraw';
 
@@ -61,6 +64,49 @@ afterEach(() => {
 });
 
 describe('ReplayStage', () => {
+  it('uses the calibrated Forever backdrop without a MAP_CHANGE and allows toggling it', async () => {
+    imagesSettle(1024);
+    const data = { ...pull([still(1, 768, 24, 0), still(2, 780, -30, 0)]),
+      maps: [], arenaFrame: null, instanceId: 3052, encounterId: 3484 };
+    useApp.setState({ log: { dataGame: 'forever' } as NonNullable<ReturnType<typeof useApp.getState>['log']> });
+    const backdrop = foreverBackdrop(data, null);
+    expect(backdrop?.imageUrl).toMatch(/barrow-deeps-amethrax.webp$/);
+    expect(backdrop?.bounds).toEqual({ minX: 678, maxX: 870, minY: -74, maxY: 118 });
+    const controls = { bounds: { startMs: 0, endMs: data.durationMs }, limitMs: data.durationMs,
+      cameraControls: { current: null }, orbitControls: { current: null }, onViewMode: vi.fn(),
+      sceneUnavailable: false, sceneInUse: false };
+    const view = (pullData: ReplayData) => <>
+      <ReplayStage data={pullData} highlight={null} />
+      <ReplayControls {...controls} data={pullData} viewMode="2d" />
+    </>;
+    const { rerender } = render(view(data));
+    const button = screen.getByRole('button', { name: t('replay.map') });
+    const drewMap = () => drawImage.mock.calls.some(([image]) => image.src?.endsWith('barrow-deeps-amethrax.webp'));
+    expect(button).toBeEnabled();
+    expect(screen.queryByText(t('replay.mapGridFallback'))).toBeNull();
+    await vi.waitFor(() => expect(drewMap()).toBe(true));
+    drawImage.mockClear();
+    clearRect.mockClear();
+    fireEvent.click(button);
+    await vi.waitFor(() => expect(clearRect).toHaveBeenCalled());
+    expect(drewMap()).toBe(false);
+    fireEvent.click(button);
+    await vi.waitFor(() => expect(drewMap()).toBe(true));
+    rerender(view({ ...data, instanceId: 249 }));
+    expect(button).toBeDisabled();
+    expect(screen.getByText(t('replay.mapGridFallback'))).toBeInTheDocument();
+    expect(foreverBackdrop({ ...data, tracks: [still(1, 0, 0, 0)] }, null)).toBeUndefined();
+  });
+
+  it('removes the multi-floor notice when changing to an unknown instance', () => {
+    const data = { ...pull([still(1, 35, -325, 0)]), instanceId: 229, encounterId: 0 };
+    useApp.setState({ log: { dataGame: 'forever' } as NonNullable<ReturnType<typeof useApp.getState>['log']> });
+    const { rerender } = render(<ReplayStage data={data} highlight={null} />);
+    expect(screen.getByText(t('replay.mapOverview'))).toBeInTheDocument();
+    rerender(<ReplayStage data={{ ...data, instanceId: 0, encounterId: 0 }} highlight={null} />);
+    expect(screen.queryByText(t('replay.mapOverview'))).toBeNull();
+  });
+
   it('keeps Ctrl + wheel for itself at the zoom limit but leaves a plain wheel to the page', () => {
     render(<ReplayStage data={replayFixture} highlight={null} />);
     let clock = 0;

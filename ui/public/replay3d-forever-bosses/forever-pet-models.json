@@ -1,0 +1,1912 @@
+{
+  "89": {
+    "mesh": "pet-131450",
+    "texture": "pet-131450",
+    "size": 4.603,
+    "displayId": 131450,
+    "modelFileDataId": 124637,
+    "textureFileDataIds": [
+      124638
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/89"
+  },
+  "113": {
+    "mesh": "pet-138616",
+    "texture": "pet-138616",
+    "size": 1.32,
+    "displayId": 138616,
+    "modelFileDataId": 123090,
+    "textureFileDataIds": [
+      123096
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/113"
+  },
+  "299": {
+    "mesh": "pet-447",
+    "texture": "pet-447",
+    "size": 1.309,
+    "displayId": 447,
+    "modelFileDataId": 126487,
+    "textureFileDataIds": [
+      126498,
+      126499
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/299"
+  },
+  "416": {
+    "mesh": "pet-148118",
+    "texture": "pet-148118",
+    "size": 1.136,
+    "displayId": 148118,
+    "modelFileDataId": 124622,
+    "textureFileDataIds": [
+      124623
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/416"
+  },
+  "417": {
+    "mesh": "pet-850",
+    "texture": "pet-850",
+    "size": 1.946,
+    "displayId": 850,
+    "modelFileDataId": 123878,
+    "textureFileDataIds": [
+      123879
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/417"
+  },
+  "428": {
+    "mesh": "pet-490",
+    "texture": "pet-490",
+    "size": 0.95,
+    "displayId": 490,
+    "modelFileDataId": 123137,
+    "textureFileDataIds": [
+      123141,
+      123146
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/428"
+  },
+  "510": {
+    "mesh": "pet-525",
+    "texture": "pet-525",
+    "size": 2.154,
+    "displayId": 525,
+    "modelFileDataId": 126426,
+    "textureFileDataIds": [
+      126430
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/510"
+  },
+  "731": {
+    "mesh": "pet-616",
+    "texture": "pet-616",
+    "size": 2.134,
+    "displayId": 616,
+    "modelFileDataId": 126171,
+    "textureFileDataIds": [
+      126186
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/731"
+  },
+  "830": {
+    "mesh": "pet-342",
+    "texture": "pet-342",
+    "size": 0.972,
+    "displayId": 342,
+    "modelFileDataId": 123291,
+    "textureFileDataIds": [
+      123293
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/830"
+  },
+  "1015": {
+    "mesh": "pet-138620",
+    "texture": "pet-138620",
+    "size": 1.999,
+    "displayId": 138620,
+    "modelFileDataId": 125559,
+    "textureFileDataIds": [
+      125563
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/1015"
+  },
+  "1150": {
+    "mesh": "pet-1039",
+    "texture": "pet-1039",
+    "size": 1.207,
+    "displayId": 1039,
+    "modelFileDataId": 123324,
+    "textureFileDataIds": [
+      123327
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/1150"
+  },
+  "1512": {
+    "mesh": "pet-4732",
+    "texture": "pet-4732",
+    "size": 0.605,
+    "displayId": 4732,
+    "modelFileDataId": 123831,
+    "textureFileDataIds": [
+      123824,
+      123825
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/1512"
+  },
+  "1860": {
+    "mesh": "pet-1132",
+    "texture": "pet-1132",
+    "size": 2.684,
+    "displayId": 1132,
+    "modelFileDataId": 126369,
+    "textureFileDataIds": [
+      126370,
+      1712329
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/1860"
+  },
+  "1863": {
+    "mesh": "pet-4162",
+    "texture": "pet-4162",
+    "size": 2.009,
+    "displayId": 4162,
+    "modelFileDataId": 126081,
+    "textureFileDataIds": [
+      126087,
+      126096,
+      126083,
+      126082
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/1863"
+  },
+  "1964": {
+    "mesh": "pet-864",
+    "texture": "pet-864",
+    "size": 3.321,
+    "displayId": 864,
+    "modelFileDataId": 123756,
+    "textureFileDataIds": [
+      123757,
+      915999
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/1964"
+  },
+  "1996": {
+    "mesh": "pet-4877",
+    "texture": "pet-4877",
+    "size": 1.363,
+    "displayId": 4877,
+    "modelFileDataId": 125378,
+    "textureFileDataIds": [
+      125385
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/1996"
+  },
+  "1998": {
+    "mesh": "pet-760",
+    "texture": "pet-760",
+    "size": 0.886,
+    "displayId": 760,
+    "modelFileDataId": 126124,
+    "textureFileDataIds": [
+      126126
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/1998"
+  },
+  "2042": {
+    "mesh": "pet-6805",
+    "texture": "pet-6805",
+    "size": 1.209,
+    "displayId": 6805,
+    "modelFileDataId": 126171,
+    "textureFileDataIds": [
+      126180
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/2042"
+  },
+  "2408": {
+    "mesh": "pet-1244",
+    "texture": "pet-1244",
+    "size": 2.404,
+    "displayId": 1244,
+    "modelFileDataId": 125837,
+    "textureFileDataIds": [
+      125838
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/2408"
+  },
+  "2523": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/2523"
+  },
+  "2630": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/2630"
+  },
+  "2674": {
+    "mesh": "pet-1555",
+    "texture": "pet-1555",
+    "size": 2.583,
+    "displayId": 1555,
+    "modelFileDataId": 126026,
+    "textureFileDataIds": [
+      126025
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/2674"
+  },
+  "2830": {
+    "mesh": "pet-1105",
+    "texture": "pet-1105",
+    "size": 1.456,
+    "displayId": 1105,
+    "modelFileDataId": 123137,
+    "textureFileDataIds": [
+      123138,
+      123143
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/2830"
+  },
+  "2850": {
+    "mesh": "pet-6082",
+    "texture": "pet-6082",
+    "size": 2.134,
+    "displayId": 6082,
+    "modelFileDataId": 126171,
+    "textureFileDataIds": [
+      126179
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/2850"
+  },
+  "3243": {
+    "mesh": "pet-1973",
+    "texture": "pet-1973",
+    "size": 1.712,
+    "displayId": 1973,
+    "modelFileDataId": 124781,
+    "textureFileDataIds": [
+      124783
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3243"
+  },
+  "3245": {
+    "mesh": "pet-6076",
+    "texture": "pet-6076",
+    "size": 4.373,
+    "displayId": 6076,
+    "modelFileDataId": 126117,
+    "textureFileDataIds": [
+      126119
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3245"
+  },
+  "3249": {
+    "mesh": "pet-1974",
+    "texture": "pet-1974",
+    "size": 7.156,
+    "displayId": 1974,
+    "modelFileDataId": 126452,
+    "textureFileDataIds": [
+      126453,
+      126459
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3249"
+  },
+  "3527": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3527"
+  },
+  "3573": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3573"
+  },
+  "3579": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3579"
+  },
+  "3902": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3902"
+  },
+  "3903": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3903"
+  },
+  "3904": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3904"
+  },
+  "3906": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3906"
+  },
+  "3907": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3907"
+  },
+  "3908": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3908"
+  },
+  "3909": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3909"
+  },
+  "3911": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3911"
+  },
+  "3912": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3912"
+  },
+  "3913": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3913"
+  },
+  "3968": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/3968"
+  },
+  "5422": {
+    "mesh": "pet-2414",
+    "texture": "pet-2414",
+    "size": 1.544,
+    "displayId": 2414,
+    "modelFileDataId": 125815,
+    "textureFileDataIds": [
+      125821
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5422"
+  },
+  "5806": {
+    "mesh": "pet-9590",
+    "texture": "pet-9590",
+    "size": 3.321,
+    "displayId": 9590,
+    "modelFileDataId": 123756,
+    "textureFileDataIds": [
+      123757,
+      915999
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5806"
+  },
+  "5807": {
+    "mesh": "pet-1973",
+    "texture": "pet-1973",
+    "size": 1.712,
+    "displayId": 1973,
+    "modelFileDataId": 124781,
+    "textureFileDataIds": [
+      124783
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5807"
+  },
+  "5828": {
+    "mesh": "pet-4424",
+    "texture": "pet-4424",
+    "size": 1.969,
+    "displayId": 4424,
+    "modelFileDataId": 124781,
+    "textureFileDataIds": [
+      124782
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5828"
+  },
+  "5873": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5873"
+  },
+  "5874": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5874"
+  },
+  "5879": {
+    "mesh": "pet-4683",
+    "texture": "pet-4683",
+    "size": 3.252,
+    "displayId": 4683,
+    "modelFileDataId": 126013,
+    "textureFileDataIds": [
+      200424,
+      165438,
+      167217,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5879"
+  },
+  "5913": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5913"
+  },
+  "5919": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5919"
+  },
+  "5920": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5920"
+  },
+  "5921": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5921"
+  },
+  "5922": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5922"
+  },
+  "5923": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5923"
+  },
+  "5924": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5924"
+  },
+  "5925": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5925"
+  },
+  "5926": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5926"
+  },
+  "5927": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5927"
+  },
+  "5929": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5929"
+  },
+  "5950": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/5950"
+  },
+  "6012": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/6012"
+  },
+  "6110": {
+    "mesh": "pet-4683",
+    "texture": "pet-4683",
+    "size": 3.252,
+    "displayId": 4683,
+    "modelFileDataId": 126013,
+    "textureFileDataIds": [
+      200424,
+      165438,
+      167217,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/6110"
+  },
+  "6111": {
+    "mesh": "pet-4683",
+    "texture": "pet-4683",
+    "size": 3.252,
+    "displayId": 4683,
+    "modelFileDataId": 126013,
+    "textureFileDataIds": [
+      200424,
+      165438,
+      167217,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/6111"
+  },
+  "6112": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/6112"
+  },
+  "7366": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7366"
+  },
+  "7367": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7367"
+  },
+  "7368": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7368"
+  },
+  "7380": {
+    "mesh": "pet-5585",
+    "texture": "pet-5585",
+    "size": 0.385,
+    "displayId": 5585,
+    "modelFileDataId": 123162,
+    "textureFileDataIds": [
+      123159
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7380"
+  },
+  "7398": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7398"
+  },
+  "7399": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7399"
+  },
+  "7400": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7400"
+  },
+  "7402": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7402"
+  },
+  "7403": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7403"
+  },
+  "7412": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7412"
+  },
+  "7413": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7413"
+  },
+  "7414": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7414"
+  },
+  "7415": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7415"
+  },
+  "7416": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7416"
+  },
+  "7423": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7423"
+  },
+  "7424": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7424"
+  },
+  "7425": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7425"
+  },
+  "7444": {
+    "mesh": "pet-865",
+    "texture": "pet-865",
+    "size": 2.436,
+    "displayId": 865,
+    "modelFileDataId": 123040,
+    "textureFileDataIds": [
+      123049
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7444"
+  },
+  "7464": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7464"
+  },
+  "7465": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7465"
+  },
+  "7466": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7466"
+  },
+  "7467": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7467"
+  },
+  "7468": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7468"
+  },
+  "7469": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7469"
+  },
+  "7483": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7483"
+  },
+  "7484": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7484"
+  },
+  "7486": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7486"
+  },
+  "7487": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7487"
+  },
+  "7544": {
+    "mesh": "pet-6290",
+    "texture": "pet-6290",
+    "size": 0.661,
+    "displayId": 6290,
+    "modelFileDataId": 123610,
+    "textureFileDataIds": [
+      123619
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7544"
+  },
+  "7844": {
+    "mesh": "pet-4683",
+    "texture": "pet-4683",
+    "size": 3.252,
+    "displayId": 4683,
+    "modelFileDataId": 126013,
+    "textureFileDataIds": [
+      200424,
+      165438,
+      167217,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7844"
+  },
+  "7845": {
+    "mesh": "pet-4683",
+    "texture": "pet-4683",
+    "size": 3.252,
+    "displayId": 4683,
+    "modelFileDataId": 126013,
+    "textureFileDataIds": [
+      200424,
+      165438,
+      167217,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/7845"
+  },
+  "8776": {
+    "mesh": "pet-694",
+    "texture": "pet-694",
+    "size": 1.322,
+    "displayId": 694,
+    "modelFileDataId": 123610,
+    "textureFileDataIds": [
+      123616
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/8776"
+  },
+  "8996": {
+    "mesh": "pet-1132",
+    "texture": "pet-1132",
+    "size": 2.684,
+    "displayId": 1132,
+    "modelFileDataId": 126369,
+    "textureFileDataIds": [
+      126370,
+      1712329
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/8996"
+  },
+  "9687": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/9687"
+  },
+  "9688": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/9688"
+  },
+  "9689": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/9689"
+  },
+  "10467": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/10467"
+  },
+  "10482": {
+    "mesh": "pet-7550",
+    "texture": "pet-7550",
+    "size": 2.062,
+    "displayId": 7550,
+    "modelFileDataId": 125948,
+    "textureFileDataIds": [
+      125953
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/10482"
+  },
+  "10557": {
+    "mesh": "pet-4589",
+    "texture": "pet-4589",
+    "size": 3.651,
+    "displayId": 4589,
+    "modelFileDataId": 126012,
+    "textureFileDataIds": [
+      1056883,
+      8261640,
+      7966978,
+      7972645
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/10557"
+  },
+  "10656": {
+    "mesh": "pet-850",
+    "texture": "pet-850",
+    "size": 1.946,
+    "displayId": 850,
+    "modelFileDataId": 123878,
+    "textureFileDataIds": [
+      123879
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/10656"
+  },
+  "10799": {
+    "mesh": "pet-763",
+    "texture": "pet-763",
+    "size": 1.698,
+    "displayId": 763,
+    "modelFileDataId": 126239,
+    "textureFileDataIds": [
+      126242
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/10799"
+  },
+  "10928": {
+    "mesh": "pet-4162",
+    "texture": "pet-4162",
+    "size": 2.009,
+    "displayId": 4162,
+    "modelFileDataId": 126081,
+    "textureFileDataIds": [
+      126087,
+      126096,
+      126083,
+      126082
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/10928"
+  },
+  "10955": {
+    "mesh": "pet-4606",
+    "texture": "pet-4606",
+    "size": 1.774,
+    "displayId": 4606,
+    "modelFileDataId": 126426,
+    "textureFileDataIds": [
+      126430
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/10955"
+  },
+  "11100": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/11100"
+  },
+  "11101": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/11101"
+  },
+  "11258": {
+    "mesh": "pet-7550",
+    "texture": "pet-7550",
+    "size": 2.062,
+    "displayId": 7550,
+    "modelFileDataId": 125948,
+    "textureFileDataIds": [
+      125953
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/11258"
+  },
+  "11263": {
+    "mesh": "pet-3942",
+    "texture": "pet-3942",
+    "size": 2.389,
+    "displayId": 3942,
+    "modelFileDataId": 124155,
+    "textureFileDataIds": [
+      124156,
+      124154
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/11263"
+  },
+  "11859": {
+    "mesh": "pet-1912",
+    "texture": "pet-1912",
+    "size": 5.062,
+    "displayId": 1912,
+    "modelFileDataId": 123441,
+    "textureFileDataIds": [
+      123438,
+      123440
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/11859"
+  },
+  "12426": {
+    "mesh": "pet-1555",
+    "texture": "pet-1555",
+    "size": 2.583,
+    "displayId": 1555,
+    "modelFileDataId": 126026,
+    "textureFileDataIds": [
+      126025
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/12426"
+  },
+  "12922": {
+    "mesh": "pet-4449",
+    "texture": "pet-4449",
+    "size": 1.136,
+    "displayId": 4449,
+    "modelFileDataId": 124622,
+    "textureFileDataIds": [
+      124623
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/12922"
+  },
+  "14385": {
+    "mesh": "pet-1912",
+    "texture": "pet-1912",
+    "size": 5.062,
+    "displayId": 1912,
+    "modelFileDataId": 123441,
+    "textureFileDataIds": [
+      123438,
+      123440
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/14385"
+  },
+  "15304": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/15304"
+  },
+  "15463": {
+    "mesh": "pet-4590",
+    "texture": "pet-4590",
+    "size": 3.252,
+    "displayId": 4590,
+    "modelFileDataId": 125990,
+    "textureFileDataIds": [
+      126038,
+      1056881,
+      126017,
+      7966978,
+      125996
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/15463"
+  },
+  "15464": {
+    "mesh": "pet-4588",
+    "texture": "pet-4588",
+    "size": 3.467,
+    "displayId": 4588,
+    "modelFileDataId": 126009,
+    "textureFileDataIds": [
+      7966978,
+      8261640,
+      775441,
+      8261641
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/15464"
+  },
+  "41938": {
+    "mesh": "pet-30753",
+    "texture": "pet-30753",
+    "size": 2.62,
+    "displayId": 30753,
+    "modelFileDataId": 328198,
+    "textureFileDataIds": [
+      328196,
+      166275,
+      165426
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/41938"
+  },
+  "41940": {
+    "mesh": "pet-30736",
+    "texture": "pet-30736",
+    "size": 2.608,
+    "displayId": 30736,
+    "modelFileDataId": 328197,
+    "textureFileDataIds": [
+      328196,
+      137243,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/41940"
+  },
+  "42605": {
+    "mesh": "pet-30754",
+    "texture": "pet-30754",
+    "size": 2.624,
+    "displayId": 30754,
+    "modelFileDataId": 328199,
+    "textureFileDataIds": [
+      328196,
+      165438,
+      165426
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/42605"
+  },
+  "165189": {
+    "mesh": "pet-9567",
+    "texture": "pet-9567",
+    "size": 1.873,
+    "displayId": 9567,
+    "modelFileDataId": 123388,
+    "textureFileDataIds": [
+      123394,
+      123395
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/165189",
+    "note": "Generic client template only. Prefer family-specific pet abilities and recognized names when available."
+  },
+  "185317": {
+    "mesh": "pet-105317",
+    "texture": "pet-105317",
+    "size": 7.036,
+    "displayId": 105317,
+    "modelFileDataId": 4382565,
+    "textureFileDataIds": [
+      4383261
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/185317"
+  },
+  "213450": {
+    "mesh": "pet-119909",
+    "texture": "pet-119909",
+    "size": 4.453,
+    "displayId": 119909,
+    "modelFileDataId": 123870,
+    "textureFileDataIds": [
+      123871
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/213450"
+  },
+  "230834": {
+    "mesh": "pet-120330",
+    "texture": "pet-120330",
+    "size": 14.052,
+    "displayId": 120330,
+    "modelFileDataId": 5770793,
+    "textureFileDataIds": [
+      6027194,
+      6027196,
+      6027200,
+      6027204,
+      6027206,
+      6027212,
+      6027214,
+      6027216,
+      6027218,
+      6027220,
+      5834795,
+      5834797,
+      5834798
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/230834"
+  },
+  "243011": {
+    "mesh": "pet-129116",
+    "texture": "pet-129116",
+    "size": 5.984,
+    "displayId": 129116,
+    "modelFileDataId": 124637,
+    "textureFileDataIds": [
+      124638
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/243011"
+  },
+  "247033": {
+    "mesh": "pet-130234",
+    "texture": "pet-130234",
+    "size": 1.135,
+    "displayId": 130234,
+    "modelFileDataId": 123715,
+    "textureFileDataIds": [
+      123714
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/247033"
+  },
+  "264570": {
+    "mesh": "pet-145457",
+    "texture": "pet-145457",
+    "size": 2.427,
+    "displayId": 145457,
+    "modelFileDataId": 974343,
+    "textureFileDataIds": [
+      8018279,
+      5210083
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/264570"
+  },
+  "264850": {
+    "mesh": "pet-145187",
+    "texture": "pet-145187",
+    "size": 0.616,
+    "displayId": 145187,
+    "modelFileDataId": 1738730,
+    "textureFileDataIds": [
+      1738736
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/264850"
+  },
+  "266735": {
+    "mesh": "pet-144879",
+    "texture": "pet-144879",
+    "size": 0.409,
+    "displayId": 144879,
+    "modelFileDataId": 125958,
+    "textureFileDataIds": [
+      125962
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/266735"
+  },
+  "271411": {
+    "mesh": "pet-2007",
+    "texture": "pet-2007",
+    "size": 4.118,
+    "displayId": 2007,
+    "modelFileDataId": 125796,
+    "textureFileDataIds": [
+      125807,
+      125808
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/271411"
+  },
+  "271419": {
+    "mesh": "pet-144394",
+    "texture": "pet-144394",
+    "size": 1.023,
+    "displayId": 144394,
+    "modelFileDataId": 125378,
+    "textureFileDataIds": [
+      125388
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/271419"
+  },
+  "272329": {
+    "mesh": "pet-146954",
+    "texture": "pet-146954",
+    "size": 0.7,
+    "displayId": 146954,
+    "modelFileDataId": 7581781,
+    "textureFileDataIds": [
+      7759842
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/272329"
+  },
+  "276138": {
+    "mesh": "pet-143840",
+    "texture": "pet-143840",
+    "size": 1.152,
+    "displayId": 143840,
+    "modelFileDataId": 1098889,
+    "textureFileDataIds": [
+      1101612
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/276138"
+  },
+  "276809": {
+    "mesh": "pet-148738",
+    "texture": "pet-148738",
+    "size": 0.506,
+    "displayId": 148738,
+    "modelFileDataId": 126483,
+    "textureFileDataIds": [
+      126482,
+      126484
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/276809",
+    "additive": true
+  },
+  "277993": {
+    "mesh": "pet-4587",
+    "texture": "pet-4587",
+    "size": 3.515,
+    "displayId": 4587,
+    "modelFileDataId": 126041,
+    "textureFileDataIds": [
+      7966974,
+      7966976,
+      7966978,
+      126017
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/277993"
+  }
+}

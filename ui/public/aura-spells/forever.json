@@ -1,0 +1,30 @@
+{
+  "source": "World of Warcraft Forever CDN (zhCN, enUS) with Lycheedev 4.0.6",
+  "game": "forever",
+  "build": "1.60.1.71427",
+  "shardCount": 64,
+  "locales": {
+    "zhCN": {
+      "build": "1.60.1.71427",
+      "omittedEncryptedSpellRows": 0,
+      "omittedEncryptedNameRows": 0,
+      "names": 33171,
+      "descriptions": 20450
+    },
+    "enUS": {
+      "build": "1.60.1.71427",
+      "omittedEncryptedSpellRows": 0,
+      "omittedEncryptedNameRows": 0,
+      "names": 33172,
+      "descriptions": 20385
+    }
+  },
+  "castRanges": {
+    "source": "SpellMisc.SpellID/DifficultyID/RangeIndex to SpellRange",
+    "definitions": 61,
+    "spells": 33040,
+    "varyingByDifficulty": 5,
+    "omittedEncryptedMiscRows": 0,
+    "omittedEncryptedRangeRows": 0
+  }
+}

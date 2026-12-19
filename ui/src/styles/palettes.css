@@ -1,0 +1,127 @@
+/* Surface and accent palettes adapted from EasyPlay's ui/theme.py and VoltAgent/awesome-design-md.
+   Report, role and class colours keep their shared light/dark tokens. */
+:root[data-theme]:not([data-theme='slate'], [data-theme='bark']) {
+  --bg: var(--palette-canvas);
+  --header: var(--palette-header, var(--palette-surface));
+  --panel: var(--palette-surface);
+  --panel-raised: color-mix(in srgb, var(--text) 4%, var(--panel));
+  --text: var(--palette-ink);
+  --text-soft: color-mix(in srgb, var(--text) 82%, var(--panel));
+  --muted: color-mix(in srgb, var(--text) 66%, var(--panel));
+  --faint: var(--muted);
+  --dash: color-mix(in srgb, var(--text) 47%, var(--panel));
+  --accent: var(--palette-accent);
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, var(--text));
+  --on-accent: var(--palette-on-accent);
+  --accent-line: color-mix(in srgb, var(--accent) 20%, var(--panel));
+  --accent-tint: color-mix(in srgb, var(--accent) 13%, var(--panel));
+  --accent-tint-soft: color-mix(in srgb, var(--accent) 7%, var(--panel));
+  --accent-tint-line: color-mix(in srgb, var(--accent) 40%, var(--panel));
+  --line: color-mix(in srgb, var(--text) 13%, var(--panel));
+  --line-strong: color-mix(in srgb, var(--text) 24%, var(--panel));
+  --line-soft: color-mix(in srgb, var(--text) 8%, var(--panel));
+  --line-faint: color-mix(in srgb, var(--text) 5%, var(--panel));
+  --hover: color-mix(in srgb, var(--accent) 10%, var(--panel));
+  --hover-soft: color-mix(in srgb, var(--accent) 5%, var(--panel));
+  --tile: color-mix(in srgb, var(--text) 6%, var(--panel));
+  --neutral-tint: var(--tile);
+  --neutral-tint-soft: var(--panel-raised);
+  --neutral-text: var(--muted);
+  --neutral-fill: var(--line-strong);
+  --dropzone: color-mix(in srgb, var(--panel) 52%, var(--bg));
+  --icon-ring: var(--line-strong);
+  --icon-tile: var(--tile);
+  --plot: color-mix(in srgb, var(--panel) 55%, var(--bg));
+  --map-dim: color-mix(in srgb, var(--plot) 35%, transparent);
+  --dps-area: color-mix(in srgb, var(--kill) 32%, var(--plot));
+  --hatch: var(--panel-raised);
+  --bar-track: var(--tile);
+  --tag-bg: var(--tile);
+  --chart-baseline: var(--line);
+  --panel-radius: var(--palette-radius, 10px);
+  --button-radius: clamp(2px, var(--panel-radius) - 2px, 10px);
+}
+
+:root[data-mode='dark'] { --palette-ink: #f1f2f6; --palette-on-accent: #101219; }
+:root[data-mode='light'] { --palette-ink: #1d222c; --palette-on-accent: #fff; }
+
+:root[data-theme='linear'][data-mode='dark'] {
+  --palette-canvas: #101115;
+  --palette-surface: #191a21;
+  --palette-header: #15161c;
+  --palette-accent: #9ca8ff;
+}
+:root[data-theme='linear'][data-mode='light'] {
+  --palette-canvas: #eff0f7;
+  --palette-surface: #fbfbfe;
+  --palette-accent: #5155a8;
+}
+:root[data-theme='apple'] { --palette-radius: 14px; }
+:root[data-theme='apple'][data-mode='dark'] {
+  --palette-canvas: #111113;
+  --palette-surface: #212126;
+  --palette-accent: #73b6ff;
+}
+:root[data-theme='apple'][data-mode='light'] {
+  --palette-canvas: #f5f5f7;
+  --palette-surface: #fff;
+  --palette-ink: #1d1d1f;
+  --palette-accent: #0066cc;
+}
+:root[data-theme='wise'] { --palette-radius: 13px; }
+:root[data-theme='wise'][data-mode='dark'] {
+  --palette-canvas: #121b13;
+  --palette-surface: #1e2a1c;
+  --palette-accent: #9fe870;
+}
+:root[data-theme='wise'][data-mode='light'] {
+  --palette-canvas: #e8ebe6;
+  --palette-surface: #f9fcf7;
+  --palette-accent: #356721;
+  --palette-ink: #1d2b1e;
+}
+:root[data-theme='nvidia'] { --palette-radius: 3px; }
+:root[data-theme='nvidia'][data-mode='dark'] {
+  --palette-canvas: #0b0c0b;
+  --palette-surface: #1a1a1a;
+  --palette-accent: #8cce2a;
+}
+:root[data-theme='nvidia'][data-mode='light'] {
+  --palette-canvas: #eef0ed;
+  --palette-surface: #fff;
+  --palette-accent: #4b7100;
+}
+:root[data-theme='kraken'] { --palette-radius: 12px; }
+:root[data-theme='kraken'][data-mode='dark'] {
+  --palette-canvas: #101114;
+  --palette-surface: #171a24;
+  --palette-header: #1b1f2b;
+  --palette-accent: #baa7ff;
+}
+:root[data-theme='kraken'][data-mode='light'] {
+  --palette-canvas: #f1edf9;
+  --palette-surface: #fdfbff;
+  --palette-accent: #6a32da;
+}
+:root[data-theme='voltagent'] { --palette-radius: 5px; }
+:root[data-theme='voltagent'][data-mode='dark'] {
+  --palette-canvas: #101614;
+  --palette-surface: #17211e;
+  --palette-accent: #00d992;
+}
+:root[data-theme='voltagent'][data-mode='light'] {
+  --palette-canvas: #e9f3ef;
+  --palette-surface: #f8fdfa;
+  --palette-accent: #006e52;
+}
+:root[data-theme='ferrari'] { --palette-radius: 5px; }
+:root[data-theme='ferrari'][data-mode='dark'] {
+  --palette-canvas: #161314;
+  --palette-surface: #251f20;
+  --palette-accent: #ff968a;
+}
+:root[data-theme='ferrari'][data-mode='light'] {
+  --palette-canvas: #f6eeec;
+  --palette-surface: #fffbfa;
+  --palette-accent: #b2271d;
+}

@@ -5,6 +5,12 @@
   "windows": ["main"],
   "permissions": [
     "core:default",
-    { "identifier": "opener:allow-open-url", "allow": [{ "url": "https://github.com/Shaydera/OpenLogs/releases/*" }] }
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://github.com/JovenCalme/OpenLogs/releases/*" },
+        { "url": "https://qm.qq.com/q/CoVqXeqqVq" }
+      ]
+    }
   ]
 }

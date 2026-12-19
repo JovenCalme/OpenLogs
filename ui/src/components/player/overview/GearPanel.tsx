@@ -1,7 +1,10 @@
+import type { ItemContext } from '../../overview/itemTooltip';
+import { useAuraTip } from '../../auras/AuraTip';
+import { HoverCard, ItemCard } from '../../HoverCard';
 import type { CSSProperties } from 'react';
 import type { DataGame, GearItem } from '../../../api/types';
 import { type EnchantInfo, type ItemInfo, enchantTable, itemTable } from '../../../gameData';
-import { specIcon } from '../../../icons';
+import { namedIcon } from '../../../icons';
 import { formatInteger } from '../../../i18n/format';
 import { t } from '../../../i18n/i18n';
 import { GameIcon } from '../../GameIcon';
@@ -11,7 +14,7 @@ import { useGameTable } from './useGameTable';
 const ITEM_ICON = 30;
 const GEM_ICON = 14;
 
-export function GearPanel({ gear, game }: { gear: GearItem[]; game: DataGame }) {
+export function GearPanel({ gear, game, setup }: { setup?: ItemContext; gear: GearItem[]; game: DataGame }) {
   const items = useGameTable(itemTable, game);
   const enchants = useGameTable(enchantTable, game);
   const bySlot = new Map(gear.map((item) => [item.slot, item]));
@@ -34,7 +37,7 @@ export function GearPanel({ gear, game }: { gear: GearItem[]; game: DataGame }) 
       </div>
       <div role="table" aria-label={t('setup.items')}>
         {rows.map(({ slot, item }) => (
-          <GearRow key={slot} slot={slot} item={item} items={items} enchants={enchants} />
+          <GearRow setup={setup} game={game} key={slot} slot={slot} item={item} items={items} enchants={enchants} />
         ))}
       </div>
       {footer.length > 0 && <p className="po-gear-foot">{items !== undefined && footer.join(' · ')}</p>}
@@ -43,23 +46,26 @@ export function GearPanel({ gear, game }: { gear: GearItem[]; game: DataGame }) 
 }
 
 interface RowProps {
+  setup?: ItemContext;
+  game: DataGame;
   slot: (typeof SHEET_SLOTS)[number];
   item: GearItem;
   items: Table<ItemInfo>;
   enchants: Table<EnchantInfo>;
 }
 
-function GearRow({ slot, item, items, enchants }: RowProps) {
+function GearRow({ setup, game, slot, item, items, enchants }: RowProps) {
+  const { anchor, handlers, id } = useAuraTip();
   const info = items?.get(item.itemId);
   const name = itemName(items, item.itemId);
   const quality = qualityColor(info);
   return (
-    <div role="row" className="po-gear-row" style={quality ? ({ '--quality': quality } as CSSProperties) : undefined}>
+    <div role="row" tabIndex={0} {...handlers} className="po-gear-row" style={quality ? ({ '--quality': quality } as CSSProperties) : undefined}>
       <span role="cell" className="po-gear-slot">
         {t(`setup.slot.${slot}`)}
       </span>
       <span role="cell" className="po-item-icon">
-        {info?.icon ? <GameIcon name={name} icon={specIcon(info.icon)} size={ITEM_ICON} /> : <span className="ph-ico po-item-blank" aria-hidden="true" />}
+        {info?.icon ? <GameIcon name={name} icon={namedIcon(info.icon)} size={ITEM_ICON} /> : <span className="ph-ico po-item-blank" aria-hidden="true" />}
       </span>
       <span role="cell" className="po-item">
         <span className="po-item-name">{name}</span>
@@ -67,7 +73,7 @@ function GearRow({ slot, item, items, enchants }: RowProps) {
           <span key={index} className="po-enchant">
             <span className="po-enchant-name">{enchant.name !== undefined && (enchant.name ?? <span className="num po-enchant-unknown">{enchant.id}</span>)}</span>
             {enchant.tier !== null && (
-              <span className="num po-tier" title={t('setup.enchantTierTitle', { tier: enchant.tier })}>
+              <span className="num po-tier">
                 {t('setup.enchantTier', { tier: enchant.tier })}
               </span>
             )}
@@ -79,13 +85,14 @@ function GearRow({ slot, item, items, enchants }: RowProps) {
           const gemInfo = items?.get(gem.itemId);
           const gemName = itemName(items, gem.itemId);
           return (
-            <span key={index} className="po-gem" title={gemName}>
-              {gemInfo?.icon ? <GameIcon name={gemName} icon={specIcon(gemInfo.icon)} size={GEM_ICON} /> : <span className="ph-ico po-gem-blank" aria-hidden="true" />}
+            <span key={index} className="po-gem" aria-label={gemName}>
+              {gemInfo?.icon ? <GameIcon name={gemName} icon={namedIcon(gemInfo.icon)} size={GEM_ICON} /> : <span className="ph-ico po-gem-blank" aria-hidden="true" />}
             </span>
           );
         })}
       </span>
       <span role="cell" className="num po-ilvl">
+        {anchor && <HoverCard anchor={anchor} id={id}><ItemCard setup={setup} game={game} item={item} items={items} enchants={enchants} /></HoverCard>}
         {formatInteger(item.itemLevel)}
       </span>
     </div>

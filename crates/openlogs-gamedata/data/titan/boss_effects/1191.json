@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "encounter_id": 1191,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Flame Breath 43140 effect index 1 uses SpellRadius 27 (50 yd) and SpellTargetRestrictions 60 degrees. Sixteen casts supply nominal facing at completion; hit observations do not resolve the exact server-side cone edge and creature reach.",
+  "effects": [
+    {
+      "spell_ids": [43140],
+      "name": "烈焰吐息",
+      "trigger": "cast_start",
+      "anchor": "caster_at_cast",
+      "radius_yd": 50,
+      "shape": {
+        "type": "cone",
+        "angle_deg": 60,
+        "direction": "caster_facing_during_cast"
+      },
+      "duration": {
+        "type": "until_cast_end"
+      },
+      "approximate": true,
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [43140]
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

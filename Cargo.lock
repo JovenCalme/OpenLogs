@@ -2500,16 +2500,20 @@ dependencies = [
 
 [[package]]
 name = "openlogs"
-version = "0.4.1"
+version = "1.1.22"
 dependencies = [
+ "base64 0.22.1",
+ "serde",
+ "serde_json",
  "tauri",
  "tauri-build",
  "tauri-plugin-opener",
+ "ureq",
 ]
 
 [[package]]
 name = "openlogs-analysis"
-version = "0.4.1"
+version = "1.1.22"
 dependencies = [
  "memmap2",
  "openlogs-gamedata",
@@ -2520,7 +2524,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-cli"
-version = "0.4.1"
+version = "1.1.22"
 dependencies = [
  "clap",
  "openlogs-gamedata",
@@ -2531,7 +2535,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-gamedata"
-version = "0.4.1"
+version = "1.1.22"
 dependencies = [
  "csv",
  "serde",
@@ -2543,7 +2547,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-index"
-version = "0.4.1"
+version = "1.1.22"
 dependencies = [
  "memmap2",
  "openlogs-parser",
@@ -2554,7 +2558,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-parser"
-version = "0.4.1"
+version = "1.1.22"
 dependencies = [
  "memchr",
  "serde",
@@ -2563,7 +2567,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-service"
-version = "0.4.1"
+version = "1.1.22"
 dependencies = [
  "openlogs-analysis",
  "openlogs-gamedata",
@@ -2575,7 +2579,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-wasm"
-version = "0.4.1"
+version = "1.1.22"
 dependencies = [
  "openlogs-analysis",
  "openlogs-gamedata",

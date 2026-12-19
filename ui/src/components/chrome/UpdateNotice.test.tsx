@@ -45,7 +45,15 @@ afterEach(() => {
 });
 
 describe('UpdateNotice', () => {
+  it('makes no requests by default at startup or when the check interval passes', async () => {
+    render(<Shell />);
+    await useApp.getState().checkForUpdate();
+    await act(() => vi.advanceTimersByTimeAsync(UPDATE_CHECK_MS));
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it('checks at start and every 30 minutes, and stops when turned off', async () => {
+    useApp.getState().setUpdateCheck(true);
     fetchMock.mockResolvedValueOnce(releases('v0.1.0-beta8')).mockResolvedValueOnce(releases('v0.1.0-beta9', 'v0.1.0-beta8'));
     render(<Shell />);
     await settle();
@@ -64,18 +72,21 @@ describe('UpdateNotice', () => {
 
   it('never asks GitHub outside the desktop app', async () => {
     build.IN_DESKTOP_APP = false;
+    useApp.getState().setUpdateCheck(true);
     render(<Shell />);
     await act(() => vi.advanceTimersByTimeAsync(UPDATE_CHECK_MS));
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('asks once while a check is still on its way', async () => {
+    useApp.getState().setUpdateCheck(true);
     fetchMock.mockImplementation(async () => releases('v0.1.0-beta9'));
     await Promise.all([useApp.getState().checkForUpdate(), useApp.getState().checkForUpdate()]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('keeps the last result when a check fails', async () => {
+    useApp.getState().setUpdateCheck(true);
     fetchMock.mockResolvedValueOnce(releases('v0.1.0-beta9')).mockRejectedValueOnce(new TypeError('offline'));
     render(<Shell />);
     await settle();
@@ -84,6 +95,7 @@ describe('UpdateNotice', () => {
   });
 
   it('opens the release page in the browser', async () => {
+    useApp.getState().setUpdateCheck(true);
     fetchMock.mockImplementation(async () => releases('v0.1.0-beta9'));
     render(<Shell />);
     await settle();
@@ -92,6 +104,7 @@ describe('UpdateNotice', () => {
   });
 
   it('stays closed for that version after a restart, but not for a newer one', async () => {
+    useApp.getState().setUpdateCheck(true);
     fetchMock.mockImplementation(async () => releases('v0.1.0-beta9'));
     const { unmount } = render(<Shell />);
     await settle();

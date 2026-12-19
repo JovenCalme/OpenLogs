@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "encounter_id": 1623,
+  "difficulty_ids": [5],
+  "note": "Pandaria zhCN 5.5.4.71317. Annihilate 144969 has a 50 yd, 40 degree cone and a separate room pulse under the same ID. Desecrate and Empowered Desecrate use the spawned weapon to locate the 15 yd impact. The brief presentation accommodates the first weapon location arriving after the summon. The persistent radius depends on weapon health. Empowered Whirling Corruption 145033 uses the immobile spawn to locate its separate 8 yd missile impact. Malice 147209 follows its marked player for the logged aura span. Triggered 147229 selects allies within 10 yd, who receive 147235. The separate 147733 failure pulse affects the whole room and is excluded from this circle.",
+  "effects": [
+    {
+      "spell_ids": [144969], "name": "歼灭",
+      "trigger": "cast_start", "anchor": "caster_at_cast", "radius_yd": 50,
+      "shape": { "type": "cone", "angle_deg": 40, "direction": "caster_facing_during_cast" },
+      "duration": { "type": "until_cast_end" },
+      "evidence": { "aura_ids": [], "hit_ids": [] },
+      "kind": "harmful", "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [144758], "name": "亵渎（落地）",
+      "trigger": "summon", "anchor": "tracked_summoned_unit", "radius_yd": 15,
+      "duration": { "type": "fixed", "ms": 1000 },
+      "evidence": { "aura_ids": [], "hit_ids": [144758], "tick_window_ms": 500 },
+      "kind": "harmful", "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [144816], "name": "强化亵渎（落地）",
+      "trigger": "summon", "anchor": "tracked_summoned_unit", "radius_yd": 15,
+      "duration": { "type": "fixed", "ms": 1000 },
+      "evidence": { "aura_ids": [], "hit_ids": [144816], "tick_window_ms": 500 },
+      "kind": "harmful", "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [145033], "name": "强化腐蚀漩涡（飞弹落点）",
+      "trigger": "summon", "anchor": "tracked_summoned_unit", "radius_yd": 8,
+      "duration": { "type": "fixed", "ms": 1000 },
+      "evidence": { "aura_ids": [], "hit_ids": [145033], "tick_window_ms": 500 },
+      "kind": "harmful", "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [147209], "name": "恶意（分摊）",
+      "trigger": "aura_applied", "anchor": "follows_target", "radius_yd": 10,
+      "duration": { "type": "until_aura_end", "after_ms": 150, "max_ms": 14200 },
+      "evidence": { "aura_ids": [147235], "hit_ids": [147235], "tick_window_ms": 500 },
+      "kind": "harmful", "category": "boss_mechanic"
+    }
+  ]
+}

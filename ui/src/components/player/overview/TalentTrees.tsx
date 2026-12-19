@@ -1,15 +1,16 @@
 import { type CSSProperties, useId, useRef, useState } from 'react';
-import type { DataGame, TalentPick } from '../../../api/types';
+import type { Setup, TalentPick } from '../../../api/types';
 import { talentLayouts } from '../../../gameData';
 import { useDismiss } from '../../../hooks/useDismiss';
-import { specIcon } from '../../../icons';
+import { namedIcon } from '../../../icons';
 import { formatInteger } from '../../../i18n/format';
 import { type MessageKey, t } from '../../../i18n/i18n';
 import { GameIcon, MonogramTile } from '../../GameIcon';
+import { HoverCard, HoverDescription } from '../../HoverCard';
 import { type PlacedNode, type PlacedTree, placeTrees, rankSum } from './talentModel';
 import { useGameTable } from './useGameTable';
 
-const GRIDS: Record<DataGame, { spacing: number; node: number }> = {
+const GRIDS: Record<Setup['game'], { spacing: number; node: number }> = {
   retail: { spacing: 44, node: 34 },
   forever: { spacing: 54, node: 40 },
 };
@@ -23,7 +24,7 @@ interface Frame {
 
 interface Props {
   talents: TalentPick[];
-  game: DataGame;
+  game: Setup['game'];
   layoutKey: number | null;
   color: string;
 }
@@ -45,7 +46,7 @@ export function TalentTrees({ talents, game, layoutKey, color }: Props) {
         {placed && <span className="panel-hint">{t('setup.talentPoints', { points: formatInteger(placed.points) })}</span>}
         {game === 'retail' && trees.length > 0 && <Legend />}
       </div>
-      {trees.length > 0 && <TreeRow trees={trees} game={game} nodeSize={grid.node} />}
+      {trees.length > 0 && <TreeRow key={`${game}-${layoutKey}`} trees={trees} game={game} nodeSize={grid.node} />}
       {placed && placed.unknown.length > 0 && <UnknownTalents picks={placed.unknown} title={layouts === null ? 'setup.noTrees' : 'setup.talentsUnknown'} />}
     </section>
   );
@@ -70,11 +71,45 @@ function Legend() {
   );
 }
 
-function TreeRow({ trees, game, nodeSize }: { trees: PlacedTree[]; game: DataGame; nodeSize: number }) {
-  const [open, setOpen] = useState<number | null>(null);
+interface TipTarget {
+  id: string;
+  anchor: HTMLButtonElement;
+}
+
+interface TipState {
+  active: TipTarget | null;
+  onHover: (target: TipTarget | null) => void;
+  onFocus: (target: TipTarget | null) => void;
+  onToggle: (target: TipTarget) => void;
+}
+
+function TreeRow({ trees, game, nodeSize }: { trees: PlacedTree[]; game: Setup['game']; nodeSize: number }) {
+  const [pinned, setPinned] = useState<TipTarget | null>(null);
+  const [hovered, setHovered] = useState<TipTarget | null>(null);
+  const [focused, setFocused] = useState<TipTarget | null>(null);
+  const active = pinned ?? hovered ?? focused;
   const root = useRef<HTMLDivElement>(null);
-  const close = () => setOpen(null);
-  useDismiss(root, open !== null, { onDismiss: close, onEscape: close });
+  const close = () => {
+    setPinned(null);
+    setHovered(null);
+    setFocused(null);
+  };
+  useDismiss(root, active !== null, { onDismiss: close, onEscape: close });
+  const tip: TipState = {
+    active,
+    onHover: setHovered,
+    onFocus: (target) => {
+      if (target) setHovered(null);
+      setFocused(target);
+    },
+    onToggle: (target) => {
+      if (pinned?.id === target.id) {
+        close();
+      } else {
+        setPinned(target);
+      }
+    },
+  };
   const shared: Frame = { width: Math.max(...trees.map((tree) => tree.width)), height: Math.max(...trees.map((tree) => tree.height)) };
   return (
     <div ref={root} className="po-trees">
@@ -85,8 +120,7 @@ function TreeRow({ trees, game, nodeSize }: { trees: PlacedTree[]; game: DataGam
           frame={game === 'forever' ? shared : tree}
           game={game}
           nodeSize={nodeSize}
-          open={open}
-          onToggle={(id) => setOpen((current) => (current === id ? null : id))}
+          tip={tip}
         />
       ))}
     </div>
@@ -96,19 +130,16 @@ function TreeRow({ trees, game, nodeSize }: { trees: PlacedTree[]; game: DataGam
 interface TreeProps {
   tree: PlacedTree;
   frame: Frame;
-  game: DataGame;
+  game: Setup['game'];
   nodeSize: number;
-  open: number | null;
-  onToggle: (id: number) => void;
+  tip: TipState;
 }
 
 const share = (value: number, of: number) => `${(value / of) * 100}%`;
 
-function Tree({ tree, frame, game, nodeSize, open, onToggle }: TreeProps) {
+function Tree({ tree, frame, game, nodeSize, tip }: TreeProps) {
   const id = useId().replace(/[^\w-]/g, '');
-  const tipId = `${id}-tip`;
   const arrowId = `${id}-arrow`;
-  const openNode = tree.nodes.find((node) => node.id === open);
   const center = (node: PlacedNode) => [node.x + nodeSize / 2, node.y + nodeSize / 2];
   const line = ([from, to]: [PlacedNode, PlacedNode]) => `M${center(from).join(',')} L${center(to).join(',')}`;
   return (
@@ -138,9 +169,8 @@ function Tree({ tree, frame, game, nodeSize, open, onToggle }: TreeProps) {
           )}
         </svg>
         {tree.nodes.map((node) => (
-          <TalentNode key={node.id} node={node} frame={frame} game={game} nodeSize={nodeSize} open={node.id === open} tipId={tipId} onToggle={onToggle} />
+          <TalentNode key={node.id} node={node} frame={frame} game={game} nodeSize={nodeSize} treeName={tree.name} tipId={`${id}-tip-${node.id}`} tip={tip} />
         ))}
-        {openNode && <TalentTip id={tipId} node={openNode} tree={tree} frame={frame} game={game} nodeSize={nodeSize} />}
       </div>
     </div>
   );
@@ -162,14 +192,16 @@ function arrow([from, to]: [PlacedNode, PlacedNode], nodeSize: number): string {
 interface NodeProps {
   node: PlacedNode;
   frame: Frame;
-  game: DataGame;
+  game: Setup['game'];
   nodeSize: number;
-  open: boolean;
+  treeName: string;
   tipId: string;
-  onToggle: (id: number) => void;
+  tip: TipState;
 }
 
-function TalentNode({ node, frame, game, nodeSize, open, tipId, onToggle }: NodeProps) {
+function TalentNode({ node, frame, game, nodeSize, treeName, tipId, tip }: NodeProps) {
+  const anchor = tip.active?.id === tipId ? tip.active.anchor : null;
+  const open = anchor !== null;
   const classes = [
     'po-node',
     node.chosen && 'po-node-on',
@@ -179,53 +211,44 @@ function TalentNode({ node, frame, game, nodeSize, open, tipId, onToggle }: Node
   ].filter(Boolean);
   const style = { left: share(node.x, frame.width), top: share(node.y, frame.height), width: share(nodeSize, frame.width), height: share(nodeSize, frame.height) };
   return (
-    <button
-      type="button"
-      className={classes.join(' ')}
-      style={style}
-      aria-label={node.name}
-      aria-expanded={open}
-      aria-describedby={open ? tipId : undefined}
-      onClick={() => onToggle(node.id)}
-    >
-      <span className="po-node-face">{node.icon ? <GameIcon icon={specIcon(node.icon)} name={node.name} /> : <MonogramTile name={node.name} />}</span>
-      {(game === 'forever' || node.maxRank > 1) && (
-        <span className="num po-node-rank">
-          {node.rank}/{node.maxRank}
-        </span>
+    <>
+      <button
+        type="button"
+        className={classes.join(' ')}
+        style={style}
+        aria-label={node.name}
+        aria-expanded={open}
+        aria-describedby={open ? tipId : undefined}
+        onMouseEnter={(event) => tip.onHover({ id: tipId, anchor: event.currentTarget })}
+        onMouseLeave={() => tip.onHover(null)}
+        onFocus={(event) => tip.onFocus({ id: tipId, anchor: event.currentTarget })}
+        onBlur={() => tip.onFocus(null)}
+        onClick={(event) => tip.onToggle({ id: tipId, anchor: event.currentTarget })}
+      >
+        <span className="po-node-face">{node.icon ? <GameIcon icon={namedIcon(node.icon)} name={node.name} /> : <MonogramTile name={node.name} />}</span>
+        {(game === 'forever' || node.maxRank > 1) && (
+          <span className="num po-node-rank">
+            {node.rank}/{node.maxRank}
+          </span>
+        )}
+      </button>
+      {anchor && (
+        <HoverCard anchor={anchor} id={tipId}>
+          <span className="po-talent-tip-name">{node.name}</span>
+          <span className="po-talent-tip-sub">{t('setup.talentRank', { tree: treeName, rank: node.rank, max: node.maxRank })}</span>
+          {node.kind === 'choice' && <span className="po-talent-tip-sub">{t('setup.talentChoice')}</span>}
+          <span className={node.chosen ? 'po-talent-tip-on' : 'po-talent-tip-sub'}>{stateLine(node, game)}</span>
+          <HoverDescription game={game} entryId={node.entryId} />
+        </HoverCard>
       )}
-    </button>
+    </>
   );
 }
 
-function stateLine(node: PlacedNode, game: DataGame): string {
+function stateLine(node: PlacedNode, game: Setup['game']): string {
   if (!node.chosen) return t('setup.talentNotChosen');
   if (game === 'retail') return t('setup.talentChosenInPull');
   return node.rank >= node.maxRank ? t('setup.talentFullRank') : t('setup.talentPartRank');
-}
-
-interface TipProps {
-  id: string;
-  node: PlacedNode;
-  tree: PlacedTree;
-  frame: Frame;
-  game: DataGame;
-  nodeSize: number;
-}
-
-const TIP_GAP = 12;
-
-function TalentTip({ id, node, tree, frame, game, nodeSize }: TipProps) {
-  const opensRight = node.x + nodeSize / 2 <= frame.width / 2;
-  const side = opensRight ? { left: share(node.x + nodeSize + TIP_GAP, frame.width) } : { right: share(frame.width - node.x + TIP_GAP, frame.width) };
-  return (
-    <div role="tooltip" id={id} className="po-talent-tip" style={{ ...side, top: share(node.y, frame.height) }}>
-      <span className="po-talent-tip-name">{node.name}</span>
-      <span className="po-talent-tip-sub">{t('setup.talentRank', { tree: tree.name, rank: node.rank, max: node.maxRank })}</span>
-      {node.kind === 'choice' && <span className="po-talent-tip-sub">{t('setup.talentChoice')}</span>}
-      <span className={node.chosen ? 'po-talent-tip-on' : 'po-talent-tip-sub'}>{stateLine(node, game)}</span>
-    </div>
-  );
 }
 
 function UnknownTalents({ picks, title }: { picks: TalentPick[]; title: MessageKey }) {

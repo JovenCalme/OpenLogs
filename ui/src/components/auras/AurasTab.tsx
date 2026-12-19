@@ -10,6 +10,7 @@ import { GameIcon, MonogramTile } from '../GameIcon';
 import { rowValue } from '../filters/labels';
 import { NoMatch } from '../filters/NoMatch';
 import { ReportHead } from '../filters/ReportHead';
+import { PlayerOpeningBuffs } from '../overview/PreparationPanel';
 import { classColor } from '../overview/players';
 import { band, intervalList } from '../player/chartGeometry';
 import { PlayerIcon } from '../reports/PlayerName';
@@ -19,6 +20,9 @@ import { bandIn } from '../set/seams';
 import { useSetPullViews } from '../set/useSetPullViews';
 import { AURA_ROWS, auraColour, sortAuras, type AuraSort } from './auraModel';
 import { AuraKindSwitch } from './AuraKindSwitch';
+import { AuraSpellCard } from './AuraSpellCard';
+import { AuraTip, useAuraTip } from './AuraTip';
+import { ReportScroll } from '../reports/ReportScroll';
 
 const SORTS: { key: AuraSort; label: MessageKey; byTarget?: MessageKey }[] = [
   { key: 'uptime', label: 'casts.uptime' },
@@ -74,6 +78,7 @@ export function AurasTab({ report }: { report: AurasReport | SetAuras }) {
         }
         tools={<AuraKindSwitch />}
       />
+      {!seams && side === 'friendly' && kind === 'buffs' && <PlayerOpeningBuffs />}
       {/* Always mounted: screen readers announce a live region's new text, not a new region. */}
       <p className={loading ? 'muted pad' : 'sr-only'} role="status">
         {loading ? t('report.loading') : ''}
@@ -82,7 +87,7 @@ export function AurasTab({ report }: { report: AurasReport | SetAuras }) {
         <NoMatch nothing={t(seams ? 'auras.noneInSet' : 'auras.none')} />
       ) : (
         <>
-          <div className="scroll-x">
+          <ReportScroll label={t('auras.table')}>
             <div className={['aura-rows', byTarget && 'aura-rows-holders', loading && 'dim'].filter(Boolean).join(' ')} role="table" aria-label={t('auras.table')} aria-busy={loading}>
               <div className="aura-row aura-row-head" role="row">
                 <span role="columnheader">
@@ -104,24 +109,17 @@ export function AurasTab({ report }: { report: AurasReport | SetAuras }) {
                 const id = keyOf(row);
                 const expanded = open === id;
                 const name = rowName(row);
-                const player = row.holder?.player != null ? roster.get(row.holder.player) : undefined;
                 return (
                   <Fragment key={id}>
                     <div role="row" className={expanded ? 'aura-row aura-row-sel' : 'aura-row'}>
-                      <span role="cell">
-                        {row.holder ? player ? <PlayerIcon player={player} size={22} /> : <MonogramTile name={name} size={22} /> : <GameIcon name={name} icon={spellIcon(row.spellId)} size={22} />}
-                      </span>
-                      <span role="cell" className="aura-name-cell">
-                        <button
-                          type="button"
-                          className="aura-name"
-                          style={player ? { color: classColor(player.classToken) } : undefined}
-                          aria-expanded={expanded}
-                          onClick={() => setOpen(expanded ? null : id)}
-                        >
-                          {name}
-                        </button>
-                      </span>
+                      <AuraRowTitle
+                        row={row}
+                        name={name}
+                        player={row.holder?.player == null ? undefined : roster.get(row.holder.player)}
+                        buff={kind === 'buffs'}
+                        expanded={expanded}
+                        onToggle={() => setOpen(expanded ? null : id)}
+                      />
                       {!byTarget && (
                         <span role="cell" className="aura-bar">
                           <span className="bar bar-lg" aria-hidden="true">
@@ -148,6 +146,7 @@ export function AurasTab({ report }: { report: AurasReport | SetAuras }) {
                           <AuraLanes
                             lanes={row.lanes}
                             byTarget={byTarget}
+                            buff={kind === 'buffs'}
                             colour={colour}
                             report={report}
                             seams={seams}
@@ -163,7 +162,7 @@ export function AurasTab({ report }: { report: AurasReport | SetAuras }) {
                 );
               })}
             </div>
-          </div>
+          </ReportScroll>
           <div className="panel-note">
             {rows.length > shown.length && (
               <>
@@ -182,10 +181,66 @@ export function AurasTab({ report }: { report: AurasReport | SetAuras }) {
   );
 }
 
+function AuraRowTitle({ row, player, name, buff, expanded, onToggle }: {
+  row: AuraRow;
+  player?: PlayerRef;
+  name: string;
+  buff: boolean;
+  expanded: boolean;
+  onToggle: () => void;
+}) {
+  const { anchor, handlers, id } = useAuraTip();
+  return (
+    <>
+      <span role="cell" {...(!row.holder ? handlers : undefined)}>
+        {row.holder ? player ? <PlayerIcon player={player} size={22} /> : <MonogramTile name={name} size={22} /> : <GameIcon name={name} icon={spellIcon(row.spellId)} size={22} />}
+      </span>
+      <span role="cell" className="aura-name-cell">
+        <button
+          type="button"
+          className="aura-name"
+          style={player ? { color: classColor(player.classToken) } : undefined}
+          aria-expanded={expanded}
+          onClick={onToggle}
+          {...(!row.holder ? handlers : undefined)}
+        >
+          {name}
+        </button>
+        {!row.holder && anchor && (
+          <AuraTip anchor={anchor} id={id}>
+            <AuraSpellCard spellId={row.spellId} name={name} buff={buff}>
+              <span className="num">{t('auras.spellUptime', { value: formatShare(row.uptime * 100) })}</span>
+              <span className="num">{t('auras.spellApplications', { count: row.applications })}</span>
+            </AuraSpellCard>
+          </AuraTip>
+        )}
+      </span>
+    </>
+  );
+}
+
+function AuraLaneName({ lane, name, buff }: { lane: AuraLane; name: string; buff: boolean }) {
+  const { anchor, handlers, id } = useAuraTip();
+  return (
+    <span className="atl-name" tabIndex={0} {...handlers}>
+      <GameIcon name={name} icon={spellIcon(lane.spellId)} size={18} />
+      <span className="atl-player">{name}</span>
+      {anchor && (
+        <AuraTip anchor={anchor} id={id}>
+          <AuraSpellCard spellId={lane.spellId} name={name} buff={buff}>
+            <span className="num">{t('auras.spellUptime', { value: formatShare(lane.uptime * 100) })}</span>
+          </AuraSpellCard>
+        </AuraTip>
+      )}
+    </span>
+  );
+}
+
 /** One uptime lane per holder (by aura) or per aura (by target); a set's lane has a segment per pull. */
 function AuraLanes(props: {
   lanes: AuraLane[];
   byTarget: boolean;
+  buff: boolean;
   colour: (sources: number[]) => string;
   report: AurasReport;
   seams: Seam[] | null;
@@ -194,7 +249,7 @@ function AuraLanes(props: {
   spellName: (id: number) => string;
   label: string;
 }) {
-  const { lanes, byTarget, colour, report, seams, views, roster, spellName, label } = props;
+  const { lanes, byTarget, buff, colour, report, seams, views, roster, spellName, label } = props;
   const bar = (key: number, pos: { leftPct: number; widthPct: number } | null, fill: string) =>
     pos ? <span key={key} className="atl-bar" style={{ left: `${pos.leftPct}%`, width: `${pos.widthPct}%`, background: fill }} /> : null;
   const segment = (lane: AuraLane, seam: Seam, fill: string) => {
@@ -230,13 +285,8 @@ function AuraLanes(props: {
           const fill = colour(lane.sources);
           return (
             <li key={`${lane.holder.name}-${lane.spellId}`} className="atl-row">
-              <span className="atl-name">
-                {byTarget ? (
-                  <>
-                    <GameIcon name={spellName(lane.spellId)} icon={spellIcon(lane.spellId)} size={18} />
-                    <span className="atl-player">{spellName(lane.spellId)}</span>
-                  </>
-                ) : player ? (
+              {byTarget ? <AuraLaneName lane={lane} name={spellName(lane.spellId)} buff={buff} /> : (
+                <span className="atl-name">{player ? (
                   <>
                     <PlayerIcon player={player} size={18} />
                     <span className="atl-player" style={{ color: classColor(player.classToken) }}>
@@ -245,8 +295,8 @@ function AuraLanes(props: {
                   </>
                 ) : (
                   <span className="atl-enemy">{lane.holder.name}</span>
-                )}
-              </span>
+                )}</span>
+              )}
               {seams ? (
                 <SeamRow seams={seams}>{(seam) => segment(lane, seam, fill)}</SeamRow>
               ) : (

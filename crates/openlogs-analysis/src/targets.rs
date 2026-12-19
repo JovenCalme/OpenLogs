@@ -2,7 +2,7 @@ use std::collections::{HashMap, HashSet};
 
 use crate::ability::unit_name;
 use crate::actors::{ActorId, ActorKind};
-use crate::fight::{EventKind, Fight};
+use crate::fight::{DamageVia, EventKind, Fight};
 use crate::filter::{Overkill, ReportFilter};
 use crate::reports::damage::damage_done_in;
 use crate::reports::{Share, damage_share, keeps_own};
@@ -27,12 +27,16 @@ pub struct EnemyGroup {
     pub shares_boss_hp: bool,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct UnitLife {
     pub actor: ActorId,
     pub first_hit: i32,
     pub last_hit: i32,
     pub death: Option<i32>,
+    /// Earliest recorded single-target hit from a raid member or their pet.
+    pub first_focused_hit: Option<i32>,
+    /// Earliest such hit per contributor, in time order.
+    pub focus_by_player: Vec<(ActorId, i32)>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -219,11 +223,13 @@ pub fn target_detail(
     filter: &ReportFilter,
     scope: &Scope,
 ) -> Option<TargetDetail> {
-    let known = fight
+    let targets: HashSet<_> = fight
         .actors
         .iter()
-        .any(|a| a.kind != ActorKind::Player && a.name.as_deref() == Some(name));
-    if !known {
+        .filter(|a| a.kind != ActorKind::Player && a.name.as_deref() == Some(name))
+        .map(|actor| actor.id)
+        .collect();
+    if targets.is_empty() {
         return None;
     }
     let (start_ms, end_ms) = filter.clipped(fight);
@@ -237,28 +243,62 @@ pub fn target_detail(
     let in_range = hits_by_unit(fight, |t| filter.contains(t), filter.overkill, &rest);
     let whole = hits_by_unit(fight, |t| t >= 0, filter.overkill, &Scope::default());
 
-    let mut deaths: HashMap<ActorId, i32> = HashMap::new();
-    for event in &fight.events {
-        if matches!(event.kind, EventKind::Died { .. }) && whole.contains_key(&event.target) {
-            deaths.entry(event.target).or_insert(event.t);
+    let mut deaths = HashMap::new();
+    let mut focused_hits: HashMap<ActorId, HashMap<ActorId, i32>> = HashMap::new();
+    for event in fight.events.iter().filter(|e| targets.contains(&e.target)) {
+        match event.kind {
+            EventKind::Died { unconscious: false } => {
+                deaths.entry(event.target).or_insert(event.t);
+            }
+            EventKind::Damage(d)
+                if event.t >= start_ms
+                    && event.t < end_ms
+                    && (d.single_target
+                        || matches!(d.via, DamageVia::Swing | DamageVia::SwingLanded))
+                    && let Some(Share::Own { player, amount, .. }) =
+                        damage_share(fight, event, filter.overkill)
+                    && amount > 0
+                    && (fight.roster.is_empty() || fight.roster.contains(&player))
+                    && !fight.source_against_raid(event) =>
+            {
+                focused_hits
+                    .entry(event.target)
+                    .or_default()
+                    .entry(player)
+                    .and_modify(|first_hit| *first_hit = (*first_hit).min(event.t))
+                    .or_insert(event.t);
+            }
+            _ => {}
         }
     }
     let mut units: Vec<UnitLife> = whole
         .iter()
-        .filter(|&(&unit, _)| unit_name(fight, unit) == name)
-        .map(|(&actor, &(_, first_hit, last_hit))| UnitLife {
-            actor,
-            first_hit,
-            last_hit,
+        .filter(|&(&unit, _)| targets.contains(&unit))
+        .map(|(&actor, &(_, first_hit, last_hit))| {
             // A boss's UNIT_DIED is logged just after ENCOUNTER_END, outside the slice.
-            death: deaths
+            let death = deaths
                 .get(&actor)
                 .copied()
                 .filter(|&d| d >= first_hit)
                 .or_else(|| {
                     (fight.outcome == Outcome::Kill && bosses.units.contains(&actor))
                         .then_some(pull_end)
-                }),
+                });
+            let mut focus_by_player: Vec<_> = focused_hits
+                .remove(&actor)
+                .into_iter()
+                .flatten()
+                .filter(|&(_, t)| death.is_none_or(|death| t <= death))
+                .collect();
+            focus_by_player.sort_unstable_by_key(|&(player, t)| (t, player));
+            UnitLife {
+                actor,
+                first_hit,
+                last_hit,
+                death,
+                first_focused_hit: focus_by_player.first().map(|&(_, t)| t),
+                focus_by_player,
+            }
         })
         .filter(|u| u.first_hit < end_ms && u.death.unwrap_or(u.last_hit) >= start_ms)
         .collect();
@@ -267,7 +307,7 @@ pub fn target_detail(
     let ours: HashSet<ActorId> = whole
         .keys()
         .copied()
-        .filter(|&u| unit_name(fight, u) == name)
+        .filter(|u| targets.contains(u))
         .collect();
     let damage_taken = in_range
         .iter()

@@ -1,7 +1,8 @@
 import type { Detail, FightRow, LogView, PullSet, QuickOverview } from '../../api/types';
 import { formatDuration } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
-import { combatName, isCombatPull, moreEnemies, pullNumber, pullStatus, runBadge, runStatus } from '../../pulls/groupPulls';
+import { localizedSpellLabel } from '../../spellLocalization';
+import { combatName, isCombatPull, isDungeonContext, moreEnemies, pullNumber, pullStatus, runBadge, runName, runStatus } from '../../pulls/groupPulls';
 import type { FightTab, ReportData } from '../../store';
 import { playerIndex, spellName } from '../overview/players';
 import { setIdentity } from './fightMeta';
@@ -40,7 +41,7 @@ type Level = Omit<Crumb, 'current'>;
 
 /** `Ula'tek · Pull #1`, a run's `Priory of the Sacred Flame +12`, a combat pull's `Venomfang Juggernaut +10`. */
 function pullLabel(fights: FightRow[], row: FightRow): string {
-  if (row.run) return t('runs.heading', { dungeon: row.name, level: runBadge({ ...row, run: row.run }) });
+  if (row.run) return t('runs.heading', { dungeon: runName(row), level: runBadge({ ...row, run: row.run }) });
   if (isCombatPull(row)) return combatName(row.name, moreEnemies(row.combat));
   const n = pullNumber(fights, row);
   return n === null ? row.name : t('crumb.pull', { boss: row.name, n });
@@ -66,7 +67,7 @@ function detailLevels(details: Detail[], overview: QuickOverview | null, report:
         // Melee (spell 0) has an empty spell name: it falls through to "Melee".
         const loaded = report?.tab === 'ability' && report.data.spellId === detail.spellId ? report.data.spellName || null : null;
         const fallback = detail.spellId === 0 ? t('overview.melee') : overview ? spellName(overview, detail.spellId) : t('overview.unknownSpell', { id: detail.spellId });
-        const ability = loaded ?? (detail.spellName || fallback);
+        const ability = localizedSpellLabel(detail.spellId, loaded ?? (detail.spellName || fallback));
         return [{ label: t('crumb.ability', { player: playerName(detail.player), ability }), action }];
       }
       case 'target': {
@@ -95,8 +96,9 @@ export function fightCrumbs({ log, row, tab, details, overview, report, comparin
     levels.push({ label: pull, action: { kind: 'overview' }, menu: true }, ...detailLevels(details, overview, report));
   } else if (tab === 'overview') {
     levels.push({ label: pull, action: null, menu: true });
-  } else if (tab === 'casts') {
-    levels.push({ label: pull, action: { kind: 'overview' }, menu: true }, { label: t('tabs.casts'), action: null });
+  } else if (tab === 'casts' || tab === 'diagnosis') {
+    const dungeon = log.dataGame === 'forever' && isDungeonContext(row, log.fights);
+    levels.push({ label: pull, action: { kind: 'overview' }, menu: true }, { label: tabLabel(tab, dungeon), action: null });
   } else {
     levels.push({ label: t('crumb.withResult', { pull, result: resultLabel(row) }), action: null, menu: true });
   }

@@ -1,0 +1,100 @@
+{
+  "16101": {
+    "mesh": "boss-extra-16018",
+    "texture": "boss-extra-16018",
+    "encounters": [
+      3760
+    ],
+    "size": 2.28,
+    "displayId": 16018,
+    "modelFileDataId": 997378,
+    "textureFileDataIds": [
+      1022078
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/16101",
+    "assetSource": "Local CASC and same-build CN CDN. M2 997378 and skin 997389 from CDN.",
+    "displaySourceNote": "Single returned display row with probability 0."
+  },
+  "250080": {
+    "mesh": "boss-extra-136166",
+    "texture": "boss-extra-136166",
+    "encounters": [
+      3339
+    ],
+    "size": 23.936,
+    "displayId": 136166,
+    "modelFileDataId": 124952,
+    "textureFileDataIds": [
+      124951
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250080",
+    "displaySourceNote": "Single returned display row with probability 0."
+  },
+  "250081": {
+    "mesh": "boss-extra-136165",
+    "texture": "boss-extra-136165",
+    "encounters": [
+      3339
+    ],
+    "size": 4.854,
+    "displayId": 136165,
+    "modelFileDataId": 974343,
+    "textureFileDataIds": [
+      7344024
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250081",
+    "displaySourceNote": "Single returned display row with probability 0."
+  },
+  "259906": {
+    "mesh": "boss-extra-2834",
+    "texture": "boss-extra-2834",
+    "encounters": [
+      3485
+    ],
+    "size": 4.52,
+    "displayId": 2834,
+    "modelFileDataId": 126081,
+    "textureFileDataIds": [
+      126089,
+      126098,
+      126085
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/259906"
+  },
+  "259913": {
+    "mesh": "boss-extra-144614",
+    "texture": "boss-extra-144614",
+    "encounters": [
+      3488
+    ],
+    "size": 18.709,
+    "displayId": 144614,
+    "modelFileDataId": 125427,
+    "textureFileDataIds": [
+      125429,
+      125428
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/259913"
+  },
+  "261790": {
+    "mesh": "boss-extra-142976",
+    "texture": "boss-extra-142976",
+    "encounters": [
+      3339
+    ],
+    "size": 6.298,
+    "displayId": 142976,
+    "modelFileDataId": 123816,
+    "textureFileDataIds": [
+      123819,
+      123815
+    ],
+    "clientBuild": "1.60.1.71427",
+    "displaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/261790"
+  }
+}

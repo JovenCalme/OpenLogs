@@ -5,7 +5,7 @@ import { formatAmountTenths, formatCount, formatShare } from '../../i18n/format'
 import { t } from '../../i18n/i18n';
 import { useApp } from '../../store';
 import { DotsTile, GameIcon } from '../GameIcon';
-import { classColor } from '../overview/players';
+import { classColor, gameClassColor } from '../overview/players';
 import { toneClass } from '../reports/augSplit';
 import { PlayerIcon } from '../reports/PlayerName';
 import { abilityRowLabel, barWidth, reportSpellName, rosterIndex } from '../reports/reportData';
@@ -83,7 +83,7 @@ export function PlayerAbilities({ detail }: { detail: PlayerDetail }) {
     healing,
     reattributed,
     largest: Math.max(1, ...abilities.map((a) => Math.abs(a.amount))),
-    color: classColor(detail.player.classToken),
+    color: healing ? classColor(detail.player.classToken) : gameClassColor(detail.player.classToken, 'var(--faint)'),
     ...targetColors(detail.metric, detail.colorGroups, roster),
     popupId,
     popup: popup?.data ?? null,
@@ -259,8 +259,8 @@ function AbilityLine({ row, table, onOpen, toggle, part = false }: LineProps) {
   const stats = own && row.hits > 0;
   return (
     <div className={classes(grid, part && 'ab-row-sub', unmatched && 'ab-row-negative')} role="row">
-      <span role="cell">{unmatched ? <DotsTile /> : <GameIcon name={label} icon={spellIcon(row.spellId)} />}</span>
-      <span role="cell" className="ab-name-cell">
+      <span role="cell" data-spell-id={unmatched ? undefined : row.spellId} data-spell-name={label}>{unmatched ? <DotsTile /> : <GameIcon name={label} icon={spellIcon(row.spellId)} />}</span>
+      <span role="cell" className="ab-name-cell" data-spell-id={unmatched ? undefined : row.spellId} data-spell-name={label}>
         {own ? (
           <>
             <button type="button" className="ab-name ab-name-link" onClick={() => void onOpen(row.spellId, part ? row.actorName : null)}>
@@ -296,32 +296,32 @@ function AbilityLine({ row, table, onOpen, toggle, part = false }: LineProps) {
         <span className="num ab-value">{formatAmountTenths(row.amount)}</span>
       </span>
       {reattributed && (
-        <span role="cell" className="num ab-end ab-aug">
+        <span role="cell" className="num ab-end ab-aug" data-label={t('player.augColumn')}>
           <AugValue row={row} popupKey={rowKey(row, part)} label={label} table={table} />
         </span>
       )}
-      <span role="cell" className="num ab-end ab-share">
+      <span role="cell" className="num ab-end ab-share" data-label={t('report.share')}>
         {row.amount > 0 && detail.total > 0 ? formatShare((row.amount / detail.total) * 100) : ''}
       </span>
       {healing && (
-        <span role="cell" className="num ab-end">
+        <span role="cell" className="num ab-end" data-label={t('report.overheal')}>
           {own || pet ? formatAmountTenths(row.overheal) : DASH}
         </span>
       )}
-      <span role="cell" className="num ab-end">
+      <span role="cell" className="num ab-end" data-label={t('player.casts')}>
         {row.casts !== null ? formatCount(row.casts) : DASH}
       </span>
-      <span role="cell" className="num ab-end">
+      <span role="cell" className="num ab-end" data-label={t('report.hits')}>
         {own ? formatCount(row.hits) : DASH}
       </span>
-      <span role="cell" className="num ab-end">
+      <span role="cell" className="num ab-end" data-label={t('report.crit')}>
         {stats ? formatShare((row.crits / row.hits) * 100) : DASH}
       </span>
       {/* Avg hit as logged, like max hit; the Aug column shows what moved away. */}
-      <span role="cell" className="num ab-end">
+      <span role="cell" className="num ab-end" data-label={t('player.avgHit')}>
         {stats ? formatAmountTenths((row.amount + row.support) / row.hits) : DASH}
       </span>
-      <span role="cell" className="num ab-end">
+      <span role="cell" className="num ab-end" data-label={t('player.maxHit')}>
         {own && row.maxHit > 0 ? formatAmountTenths(row.maxHit) : DASH}
       </span>
     </div>
@@ -383,15 +383,15 @@ function TargetLines({ row, name, table }: { row: PlayerAbility; name: string; t
             <span className={line.amount < 0 ? 'num ab-value ab-value-negative' : 'num ab-value'}>{formatAmountTenths(line.amount)}</span>
           </span>
           {reattributed && <span role="cell" />}
-          <span role="cell" className="num ab-end ab-share">
+          <span role="cell" className="num ab-end ab-share" data-label={t('report.share')}>
             {line.share === null ? '' : formatShare(line.share * 100)}
           </span>
           {healing && <span role="cell" />}
           <span role="cell" />
-          <span role="cell" className="num ab-end">
+          <span role="cell" className="num ab-end" data-label={t('report.hits')}>
             {stats ? formatCount(line.hits) : DASH}
           </span>
-          <span role="cell" className="num ab-end">
+          <span role="cell" className="num ab-end" data-label={t('report.crit')}>
             {stats && line.hits > 0 ? formatShare((line.crits / line.hits) * 100) : DASH}
           </span>
           <BlankCells count={2} />
@@ -482,7 +482,7 @@ function PartLine({ table, depth, icon, name, amount, id }: { table: Table; dept
         <span className="num ab-value">{formatAmountTenths(amount)}</span>
       </span>
       {reattributed && <span role="cell" />}
-      <span role="cell" className="num ab-end ab-share">
+      <span role="cell" className="num ab-end ab-share" data-label={t('report.share')}>
         {amount > 0 && detail.total > 0 ? formatShare((amount / detail.total) * 100) : ''}
       </span>
       {/* Overheal (healing), casts, hits, crit, avg and max hit stay empty. */}

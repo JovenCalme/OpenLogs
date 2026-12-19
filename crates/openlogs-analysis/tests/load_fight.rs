@@ -195,6 +195,21 @@ fn a_fight_loads_the_same_from_its_part_of_the_log() {
     }
 }
 
+#[test]
+fn forever_client_is_retained_for_native_loads_with_current_and_older_indexes() {
+    let log = FIXTURE.replace(
+        "BUILD_VERSION,12.1.0,PROJECT_ID,1",
+        "BUILD_VERSION,1.60.1,PROJECT_ID,18",
+    );
+    let index = index_bytes(log.as_bytes());
+    let mut summary = index.fights[0].clone();
+    let flavor = Some(openlogs_index::GameFlavor::Forever);
+    assert_eq!(summary.flavor, flavor);
+    assert_eq!(load_fight(log.as_bytes(), &summary).flavor, flavor);
+    summary.flavor = None;
+    assert_eq!(load_fight(log.as_bytes(), &summary).flavor, flavor);
+}
+
 const KILLING_SWING_LOG: &str = concat!(
     "10/7/2026 19:03:02.0762  ENCOUNTER_START,3492,\"Ula'tek\",15,23,3004\n",
     "10/7/2026 19:03:05.0000  SWING_DAMAGE,Pet-0-4246-0-846-17252-01044B0E32,\"ShaaNash\",0x1114,0x80000000,Vehicle-0-3892-3004-1387-257758-00004679D4,\"Ula'tek\",0x10a48,0x80000000,Pet-0-4246-0-846-17252-01044B0E32,Player-4101-0A1AA093,821186,821186,7070,10791,5420,0,0,164192,3,75,200,0,1576.64,5.07,2610,6.0174,333,6234,6234,-1,1,0,0,0,nil,nil,nil\n",

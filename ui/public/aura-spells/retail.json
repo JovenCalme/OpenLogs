@@ -1,0 +1,30 @@
+{
+  "source": "World of Warcraft CASC with Lycheedev 4.0.1",
+  "game": "retail",
+  "build": "12.1.7.71401",
+  "shardCount": 64,
+  "locales": {
+    "zhCN": {
+      "build": "12.1.7.71401",
+      "omittedEncryptedSpellRows": 28,
+      "omittedEncryptedNameRows": 70,
+      "names": 420289,
+      "descriptions": 203087
+    },
+    "enUS": {
+      "build": "12.1.7.71319",
+      "omittedEncryptedSpellRows": 28,
+      "omittedEncryptedNameRows": 70,
+      "names": 420340,
+      "descriptions": 170564
+    }
+  },
+  "castRanges": {
+    "source": "SpellMisc.SpellID/DifficultyID/RangeIndex to SpellRange",
+    "definitions": 222,
+    "spells": 416812,
+    "varyingByDifficulty": 39,
+    "omittedEncryptedMiscRows": 369,
+    "omittedEncryptedRangeRows": 0
+  }
+}

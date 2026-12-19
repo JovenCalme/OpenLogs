@@ -79,18 +79,33 @@ fn counts_as_application(action: AuraAction) -> bool {
 /// remove, refresh or dose change was active before the log slice; one still open at the
 /// end lasts until the end.
 pub fn aura_intervals(fight: &Fight) -> Vec<AuraInterval> {
-    let mut spans = aura_spans(fight);
+    aura_intervals_from(fight, fight.events.iter())
+}
+
+/// Aura intervals over a chronological subset of events and any caller-specific evidence.
+pub fn aura_intervals_from<'a>(
+    fight: &Fight,
+    events: impl Iterator<Item = &'a Event>,
+) -> Vec<AuraInterval> {
+    let mut spans = aura_spans_from(fight, events);
     spans.retain(|i| i.end_ms > i.start_ms);
     spans
 }
 
 /// [`aura_intervals`] plus the instants of auras applied and removed in one millisecond.
 pub(crate) fn aura_spans(fight: &Fight) -> Vec<AuraInterval> {
+    aura_spans_from(fight, fight.events.iter())
+}
+
+fn aura_spans_from<'a>(
+    fight: &Fight,
+    events: impl Iterator<Item = &'a Event>,
+) -> Vec<AuraInterval> {
     let end = fight.duration_ms.min(i32::MAX as u64) as i32;
     let mut open: HashMap<Key, Open> = HashMap::new();
     let mut seen: HashSet<Key> = HashSet::new();
     let mut out = Vec::new();
-    for event in &fight.events {
+    for event in events {
         let EventKind::Aura {
             action, aura_type, ..
         } = event.kind

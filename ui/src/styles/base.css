@@ -45,14 +45,14 @@ html {
 .panel {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--panel-radius, 10px);
 }
 .btn {
   font: 500 14px var(--font-text);
   color: var(--text);
   background: var(--panel-raised);
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: var(--button-radius, 6px);
   padding: 0 16px;
   min-height: 44px;
   cursor: pointer;

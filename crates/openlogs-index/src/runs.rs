@@ -2,6 +2,7 @@ use std::collections::HashMap;
 
 use openlogs_parser::{ChallengeModeEnd, CombatEvent};
 
+use crate::forever_dungeons::BlackrockSpireWing;
 use crate::model::{FightSummary, Outcome, RunKind};
 
 #[derive(Clone)]
@@ -13,6 +14,8 @@ pub(crate) struct OpenRun {
     pub(crate) last_pull: Option<Outcome>,
     /// Instance copy of a dungeon run, once an NPC of its instance was seen.
     pub(crate) copy: Option<String>,
+    /// The Forever wing positively identified in this visit.
+    pub(crate) wing: Option<BlackrockSpireWing>,
     /// Whether `summary.index` is set. A dungeon visit gets its number with its first pull,
     /// so a visit without a fight is never listed.
     pub(crate) numbered: bool,
@@ -26,6 +29,7 @@ impl OpenRun {
             player_names: HashMap::new(),
             last_pull: None,
             copy: None,
+            wing: None,
             numbered,
         }
     }
@@ -52,14 +56,17 @@ impl OpenRun {
             && self.summary.difficulty == visit.summary.difficulty
             && self.copy.is_some()
             && self.copy == visit.copy
+            && self.wing == visit.wing
     }
 
-    /// Whether `visit` may still turn out to be in the same copy, which it has not shown yet.
+    /// Whether the visit might show the same copy and wing in a later line.
     pub(crate) fn may_be_continued_by(&self, visit: &OpenRun) -> bool {
         self.summary.instance_id == visit.summary.instance_id
             && self.summary.difficulty == visit.summary.difficulty
             && self.copy.is_some()
-            && visit.copy.is_none()
+            && (visit.copy.is_none() || visit.copy == self.copy)
+            && (visit.wing.is_none() || visit.wing == self.wing)
+            && (visit.copy.is_none() || visit.wing != self.wing)
     }
 
     /// Extends this run, left earlier, by a later visit of the same copy.
@@ -68,6 +75,7 @@ impl OpenRun {
         summary.end = summary.end.max(visit.summary.end);
         summary.end_offset = visit.summary.end_offset;
         summary.broken_lines += visit.summary.broken_lines;
+        summary.group_size = summary.group_size.max(visit.summary.group_size);
         for entry in visit.summary.roster {
             if summary.roster.iter().all(|known| known.guid != entry.guid) {
                 summary.roster.push(entry);
@@ -83,7 +91,9 @@ impl OpenRun {
         let summary = &mut self.summary;
         summary.outcome = outcome;
         summary.duration_ms = u64::try_from(summary.end.millis_since(summary.start)).unwrap_or(0);
-        summary.group_size = summary.roster.len() as u32;
+        if summary.group_size == 0 {
+            summary.group_size = summary.roster.len() as u32;
+        }
         for entry in &mut summary.roster {
             entry.name = self.player_names.get(&entry.guid).cloned();
         }

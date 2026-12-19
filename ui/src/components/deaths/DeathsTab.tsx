@@ -15,6 +15,8 @@ import { DeathList } from './DeathList';
 import { SetDeathsPage, usePullParts } from './set/SetDeathsPage';
 
 /** Friendlies: the deaths with the selected one's recap (a set's with its overview panels); enemies: the kills. */
+import { ReportScroll } from '../reports/ReportScroll';
+
 export function DeathsTab({ report }: { report: DeathsReport | SetDeaths }) {
   const enemies = useApp((s) => s.scope.perspective === 'enemy');
   if (isSetReport(report)) return enemies ? <SetKillList report={report} /> : <SetDeathsPage report={report} />;
@@ -86,7 +88,7 @@ function KillList({ report, groups }: { report: DeathsReport; groups: KillGroup[
   ];
   const grid = { gridTemplateColumns: `64px repeat(${columns.length}, minmax(150px, 1fr))` };
   const table = (kills: Kill[], label: string) => (
-    <div className="scroll-x">
+    <ReportScroll label={label}>
       <div className="kick-log" role="table" aria-label={label}>
         <div role="row" className="kick-ev kick-ev-head" style={grid}>
           {[t('ability.time'), ...columns.map((c) => c.head)].map((h) => (
@@ -108,7 +110,7 @@ function KillList({ report, groups }: { report: DeathsReport; groups: KillGroup[
           </div>
         ))}
       </div>
-    </div>
+    </ReportScroll>
   );
   return (
     <section className="panel panel-clip" aria-labelledby="kills-title">

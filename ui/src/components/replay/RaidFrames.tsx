@@ -1,12 +1,14 @@
-import type { MouseEvent } from 'react';
+import type { CSSProperties, MouseEvent } from 'react';
 import type { ReplayUnit } from '../../api/types';
+import { formatPercent } from '../../i18n/format';
 import { type MessageKey, t } from '../../i18n/i18n';
 import { useApp } from '../../store';
-import { classColor } from '../overview/players';
+import { gameClassColor } from '../overview/players';
 import { AuraIcons } from './AuraIcons';
 import { type HudIndex, healthShareAt, isDeadAt, raidFrameAuras, raidMarkerAt, unitLabel } from './hudIndex';
 import { HudPanel } from './HudParts';
-import { aurasAt } from './playback';
+import { aurasAt, powerAt } from './playback';
+import { powerColorVar } from './powerColors';
 import { useReplayTime } from './useReplayTime';
 import { MARKER_SYMBOLS, type MarkerSymbol, RAID_TARGET_MARKERS, markerColorVar, symbolPath } from './worldMarkers';
 
@@ -48,24 +50,42 @@ function RaidFrame({ hud, unit, time, selected, onSelect }: RaidFrameProps) {
   const name = unitLabel(unit);
   const dead = isDeadAt(hud, unit.actor, time);
   const health = healthShareAt(hud, unit.actor, time);
-  const fill = dead ? 0 : Math.min(100, Math.max(0, health?.percent ?? 0));
+  const fill = dead ? 0 : health?.percent == null ? null : Math.min(100, Math.max(0, health.percent));
+  const power = powerAt(hud, unit.actor, time);
+  const powerFill = power ? Math.min(100, Math.max(0, (power.current / power.max) * 100)) : 0;
+  const player = hud.roster.get(unit.actor);
   const marker = raidMarkerAt(hud, unit.actor, time);
   const { debuffs, buffs } = raidFrameAuras(aurasAt(hud.auras.get(unit.actor) ?? [], unit.actor, time));
   const status = [dead ? t('replay.dead') : null, hud.positioned.has(unit.actor) ? null : t('replay.noPosition')].filter((text) => text !== null);
-  const color = dead ? undefined : classColor(hud.roster.get(unit.actor)?.classToken ?? null);
-  const classes = ['hud-raid-frame', selected ? 'on' : '', dead ? 'dead' : ''].filter(Boolean).join(' ');
+  const classes = ['hud-raid-frame', selected ? 'on' : '', dead ? 'dead' : '', fill === null ? 'unknown' : ''].filter(Boolean).join(' ');
   const selectOnMouseClick = (event: MouseEvent) => {
     if ((event.nativeEvent as PointerEvent).pointerType !== 'touch') onSelect();
   };
   return (
-    <div role="group" aria-label={name} className={classes}>
-      <span className="hud-raid-fill" style={{ width: `${fill}%` }} aria-hidden="true" />
+    <div role="group" aria-label={name} className={classes}
+      style={{ '--raid-class': gameClassColor(player?.classToken ?? null, '#8796a8') } as CSSProperties}>
+      {fill !== null && <span className="hud-raid-fill" style={{ width: `${fill}%` }}
+        role="meter" aria-label={t('replay.health')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={fill}
+        aria-valuetext={formatPercent(fill)} />}
       <div className="hud-raid-head">
-        <button type="button" className="hud-raid-select" aria-pressed={selected} onClick={onSelect}>
-          <span style={{ color }}>{name}</span>
+        {(player?.role === 'tank' || player?.role === 'healer') && (
+          <svg className={`hud-raid-role ${player.role}`} width="12" height="12" viewBox="0 0 12 12" role="img" aria-label={t(`role.short.${player.role}`)}>
+            {player.role === 'tank'
+              ? <path d="M6 1 10 2.5v3c0 2.2-1.6 4.1-4 5.5C3.6 9.6 2 7.7 2 5.5v-3L6 1Z" />
+              : <path d="M4.5 1.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z" />}
+          </svg>
+        )}
+        <button type="button" className="hud-raid-select" aria-pressed={selected} onClick={onSelect}
+          title={`${name} · ${fill === null ? t('replay.unknownHealth') : formatPercent(fill)}`}>
+          <span>{name}</span>
         </button>
         {marker !== null && <RaidMarker marker={marker} />}
       </div>
+      {power && !dead && (
+        <span className="hud-raid-power" aria-hidden="true">
+          <span style={{ width: `${powerFill}%`, background: powerColorVar(power.powerType) }} />
+        </span>
+      )}
       {status.length > 0 && <span className="hud-raid-status">{status.join(t('replay.separator'))}</span>}
       {/* The icons take the pointer for their tooltips, so a mouse click on one is forwarded; a tap opens its tooltip. */}
       <div className="hud-raid-auras" onClick={selectOnMouseClick}>

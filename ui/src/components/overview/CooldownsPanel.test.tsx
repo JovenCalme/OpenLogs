@@ -16,3 +16,21 @@ describe('CooldownsPanel', () => {
     expect(screen.getByRole('img', { name: 'Time Warp · 0:02' })).toBeInTheDocument();
   });
 });
+
+it('keeps personal mitigation separate from raid healing and clears an unavailable filter', async () => {
+  const overview = { ...overviewFixture, cooldowns: [
+    ...overviewFixture.cooldowns,
+    { player: 2, t: 42_000, spellId: 22812, category: 'personal_defensive' as const, durationMs: 12_000 },
+  ] };
+  const { container, rerender } = render(<CooldownsPanel overview={overview} />);
+  const ids = () => Array.from(container.querySelectorAll('.cd'), node => node.getAttribute('data-spell-id'));
+  await userEvent.click(screen.getByRole('button', { name: 'Personal defensive' }));
+  expect(ids()).toEqual(['22812']);
+  await userEvent.click(screen.getByRole('button', { name: 'Raid defensive / healing' }));
+  expect(ids()).toEqual(['740']);
+  await userEvent.click(screen.getByRole('button', { name: 'Personal defensive' }));
+  rerender(<CooldownsPanel overview={overviewFixture} />);
+  expect(ids()).toHaveLength(3);
+  rerender(<CooldownsPanel overview={{ ...overviewFixture, cooldowns: [] }} />);
+  expect(screen.getByText(/No matching major cooldowns/)).toBeInTheDocument();
+});

@@ -1885,9 +1885,15 @@ describe('replay', () => {
     expect(initialState().replay.meter).toEqual({ category: 'damageDone', mode: 'window', windowMs: 10_000 });
   });
 
-  it('new layers get their defaults for stored replay settings', () => {
+  it('migrates the original effects preference and remembers each 3D spell toggle', () => {
     localStorage.setItem('openlogs.replay', JSON.stringify({ layers: { effects: false, worldMarkers: true, facing: true, names: true } }));
-    expect(initialState().replay.layers).toEqual({ map: true, grid: false, effects: false, worldMarkers: true, facing: true, names: true });
+    expect(initialState().replay.layers).toEqual({
+      map: true, grid: false, effects: false, worldMarkers: true, facing: true, names: true, playerNameplates: true, enemyNameplates: true,
+      bossEffects: false, playerEffects: false,
+    });
+    useApp.setState({ replay: initialState().replay });
+    useApp.getState().setReplayLayer('playerEffects', true);
+    expect(initialState().replay.layers).toMatchObject({ bossEffects: false, playerEffects: true, effects: false });
   });
 });
 

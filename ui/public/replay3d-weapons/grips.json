@@ -1,0 +1,1455 @@
+{
+  "source": "Local Retail 12.1.7.71319 CASC player model M2/SKEL attachment IDs 1 and 2 via WoW MCP",
+  "coordinates": "Replay mesh normalized bind XYZ and packed O3M joint index. M2 sockets provide a point and bone without a separate rotation.",
+  "models": {
+    "blood-elf": {
+      "position": [
+        0.029921,
+        -0.131732,
+        0.449922
+      ],
+      "joint": 24,
+      "source": "native bind socket on moving hand approximation",
+      "bone": "bone_30",
+      "left": {
+        "position": [
+          -0.040886,
+          0.134928,
+          0.449699
+        ],
+        "joint": 23,
+        "source": "native bind socket on moving hand approximation",
+        "bone": "bone_29"
+      }
+    },
+    "blood-elf-fighter": {
+      "position": [
+        -0.020213,
+        -0.188298,
+        0.475096
+      ],
+      "joint": 40,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.020213,
+          0.188296,
+          0.475096
+        ],
+        "joint": 35,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "blood-elf-rogue": {
+      "position": [
+        -0.020483,
+        -0.190813,
+        0.48012
+      ],
+      "joint": 45,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.020483,
+          0.190811,
+          0.480119
+        ],
+        "joint": 40,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "caster": {
+      "position": [
+        0.003515,
+        -0.164773,
+        0.457777
+      ],
+      "joint": 24,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          0.003515,
+          0.164773,
+          0.457778
+        ],
+        "joint": 26,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "defender": {
+      "position": [
+        -0.026069,
+        -0.211894,
+        0.403016
+      ],
+      "joint": 30,
+      "source": "native bind socket on moving hand approximation",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.026074,
+          0.209759,
+          0.403017
+        ],
+        "joint": 28,
+        "source": "native bind socket on moving hand approximation",
+        "bone": "bone_HandL"
+      }
+    },
+    "dracthyr": {
+      "position": [
+        -0.021458,
+        -0.239321,
+        0.566266
+      ],
+      "joint": 82,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.021458,
+          0.239322,
+          0.566265
+        ],
+        "joint": 79,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "draenei-caster": {
+      "position": [
+        0.0271,
+        -0.168297,
+        0.399723
+      ],
+      "joint": 33,
+      "source": "native bind socket on moving hand approximation",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          0.0271,
+          0.168662,
+          0.399723
+        ],
+        "joint": 36,
+        "source": "native bind socket on moving hand approximation",
+        "bone": "bone_HandL"
+      }
+    },
+    "dwarf": {
+      "position": [
+        -0.039723,
+        -0.245425,
+        0.337916
+      ],
+      "joint": 35,
+      "source": "native bind socket on moving hand approximation",
+      "bone": "bone_37",
+      "left": {
+        "position": [
+          -0.037727,
+          0.24767,
+          0.338507
+        ],
+        "joint": 33,
+        "source": "native bind socket on moving hand approximation",
+        "bone": "bone_35"
+      }
+    },
+    "dwarf-fighter": {
+      "position": [
+        -0.046905,
+        -0.259815,
+        0.438758
+      ],
+      "joint": 37,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.046871,
+          0.259886,
+          0.438747
+        ],
+        "joint": 40,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "fighter": {
+      "position": [
+        0.041675,
+        -0.178124,
+        0.452143
+      ],
+      "joint": 34,
+      "source": "native bind socket on moving hand approximation",
+      "bone": "bone_36",
+      "left": {
+        "position": [
+          0.041731,
+          0.17802,
+          0.452196
+        ],
+        "joint": 32,
+        "source": "native socket on rigid hand ancestor",
+        "bone": "bone_34"
+      }
+    },
+    "gnome": {
+      "position": [
+        -0.077072,
+        -0.295839,
+        0.414412
+      ],
+      "joint": 38,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.077072,
+          0.295848,
+          0.414412
+        ],
+        "joint": 40,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "goblin-fighter": {
+      "position": [
+        -0.096498,
+        -0.258362,
+        0.321418
+      ],
+      "joint": 34,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.096498,
+          0.258363,
+          0.321419
+        ],
+        "joint": 29,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "healer": {
+      "position": [
+        -0.008553,
+        -0.290888,
+        0.599441
+      ],
+      "joint": 35,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.008553,
+          0.290889,
+          0.599441
+        ],
+        "joint": 32,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "human-caster": {
+      "position": [
+        -0.005172,
+        -0.293409,
+        0.597443
+      ],
+      "joint": 40,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.005172,
+          0.293409,
+          0.597442
+        ],
+        "joint": 35,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "monk": {
+      "position": [
+        0.003124,
+        -0.352947,
+        0.476178
+      ],
+      "joint": 86,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          0.003124,
+          0.352948,
+          0.476178
+        ],
+        "joint": 67,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "night-elf-demon-hunter": {
+      "position": [
+        0.11171,
+        -0.278036,
+        0.368305
+      ],
+      "joint": 45,
+      "source": "native bind socket on moving hand approximation",
+      "bone": "bone_49",
+      "left": {
+        "position": [
+          0.11171,
+          0.278036,
+          0.368305
+        ],
+        "joint": 39,
+        "source": "native bind socket on moving hand approximation",
+        "bone": "bone_43"
+      }
+    },
+    "night-elf-healer": {
+      "position": [
+        -0.018799,
+        -0.32169,
+        0.658868
+      ],
+      "joint": 37,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.018799,
+          0.32169,
+          0.658869
+        ],
+        "joint": 38,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "orc-shaman": {
+      "position": [
+        -0.034214,
+        -0.248321,
+        0.481234
+      ],
+      "joint": 38,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.034214,
+          0.248321,
+          0.481234
+        ],
+        "joint": 33,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "scout": {
+      "position": [
+        -0.004718,
+        -0.124611,
+        0.480792
+      ],
+      "joint": 33,
+      "source": "native bind socket on moving hand approximation",
+      "bone": "bone_37",
+      "left": {
+        "position": [
+          -0.001744,
+          0.125344,
+          0.47783
+        ],
+        "joint": 31,
+        "source": "native socket on rigid hand ancestor",
+        "bone": "bone_35"
+      }
+    },
+    "tauren": {
+      "position": [
+        0.002086,
+        -0.354245,
+        0.443549
+      ],
+      "joint": 24,
+      "source": "hand bone bind pivot",
+      "bone": "bone_35"
+    },
+    "troll": {
+      "position": [
+        -0.000899,
+        -0.168736,
+        0.403743
+      ],
+      "joint": 29,
+      "source": "native socket on rigid hand ancestor",
+      "bone": "bone_30",
+      "left": {
+        "position": [
+          -0.000817,
+          0.16839,
+          0.403555
+        ],
+        "joint": 27,
+        "source": "native socket on rigid hand ancestor",
+        "bone": "bone_28"
+      }
+    },
+    "troll-caster": {
+      "position": [
+        -0.004148,
+        -0.116144,
+        0.350302
+      ],
+      "joint": 30,
+      "source": "native bind socket on moving hand approximation",
+      "bone": "bone_32",
+      "left": {
+        "position": [
+          -0.004148,
+          0.116144,
+          0.350302
+        ],
+        "joint": 32,
+        "source": "native socket on rigid hand ancestor",
+        "bone": "bone_34"
+      }
+    },
+    "undead": {
+      "position": [
+        0.016943,
+        -0.339454,
+        0.578086
+      ],
+      "joint": 34,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          0.016943,
+          0.339454,
+          0.578086
+        ],
+        "joint": 37,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "undead-caster": {
+      "position": [
+        -0.004873,
+        -0.276484,
+        0.562637
+      ],
+      "joint": 52,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.004873,
+          0.276484,
+          0.562637
+        ],
+        "joint": 47,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "vulpera": {
+      "position": [
+        -0.07444,
+        -0.199307,
+        0.249117
+      ],
+      "joint": 24,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          -0.07444,
+          0.199308,
+          0.249118
+        ],
+        "joint": 23,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    },
+    "worgen": {
+      "position": [
+        0.021289,
+        -0.200587,
+        0.427241
+      ],
+      "joint": 27,
+      "source": "hand bone bind pivot",
+      "bone": "bone_HandR",
+      "left": {
+        "position": [
+          0.021289,
+          0.200587,
+          0.427241
+        ],
+        "joint": 30,
+        "source": "hand bone bind pivot",
+        "bone": "bone_HandL"
+      }
+    }
+  },
+  "skipped": {},
+  "attachments": {
+    "defender": {
+      "modelFileDataId": 1067805,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 121,
+          "position": [
+            -0.058529648929834366,
+            -0.4757474362850189,
+            0.9041113257408142
+          ],
+          "pivot": [
+            -0.058529648929834366,
+            0.9041113257408142,
+            0.4757474362850189
+          ],
+          "node": "bone_121"
+        },
+        "left": {
+          "id": 2,
+          "bone": 122,
+          "position": [
+            -0.058541495352983475,
+            0.4709545373916626,
+            0.9041125178337097
+          ],
+          "pivot": [
+            -0.058541495352983475,
+            0.9041125178337097,
+            -0.4709545373916626
+          ],
+          "node": "bone_122"
+        }
+      }
+    },
+    "fighter": {
+      "modelFileDataId": 1067806,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 124,
+          "position": [
+            0.08474086225032806,
+            -0.3621909022331238,
+            0.9193070530891418
+          ],
+          "pivot": [
+            0.08474086225032806,
+            0.9193070530891418,
+            0.3621909022331238
+          ],
+          "node": "bone_124"
+        },
+        "left": {
+          "id": 2,
+          "bone": 125,
+          "position": [
+            0.08485451340675354,
+            0.3619789779186249,
+            0.9194145202636719
+          ],
+          "pivot": [
+            0.08485451340675354,
+            0.9194145202636719,
+            -0.3619789779186249
+          ],
+          "node": "bone_125"
+        }
+      }
+    },
+    "scout": {
+      "modelFileDataId": 1067804,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 107,
+          "position": [
+            -0.008993547409772873,
+            -0.23754750192165375,
+            0.915938675403595
+          ],
+          "pivot": [
+            -0.008993547409772873,
+            0.915938675403595,
+            0.23754750192165375
+          ],
+          "node": "bone_107"
+        },
+        "left": {
+          "id": 2,
+          "bone": 108,
+          "position": [
+            -0.003323882818222046,
+            0.23894619941711426,
+            0.9102913737297058
+          ],
+          "pivot": [
+            -0.003323882818222046,
+            0.9102913737297058,
+            -0.23894619941711426
+          ],
+          "node": "bone_108"
+        }
+      }
+    },
+    "caster": {
+      "modelFileDataId": 1277447,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 187,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_187"
+        },
+        "left": {
+          "id": 2,
+          "bone": 188,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_188"
+        }
+      }
+    },
+    "healer": {
+      "modelFileDataId": 1710180,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 203,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_203"
+        },
+        "left": {
+          "id": 2,
+          "bone": 204,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_204"
+        }
+      }
+    },
+    "monk": {
+      "modelFileDataId": 648647,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 156,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_156"
+        },
+        "left": {
+          "id": 2,
+          "bone": 157,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_157"
+        }
+      }
+    },
+    "human-caster": {
+      "modelFileDataId": 1717164,
+      "skeleton": 5838022,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 193,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_193"
+        },
+        "left": {
+          "id": 2,
+          "bone": 198,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_198"
+        }
+      }
+    },
+    "orc-shaman": {
+      "modelFileDataId": 1881902,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 193,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_193"
+        },
+        "left": {
+          "id": 2,
+          "bone": 194,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_194"
+        }
+      }
+    },
+    "night-elf-healer": {
+      "modelFileDataId": 2266826,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 222,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_222"
+        },
+        "left": {
+          "id": 2,
+          "bone": 223,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_223"
+        }
+      }
+    },
+    "night-elf-demon-hunter": {
+      "modelFileDataId": 1248139,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 123,
+          "position": [
+            0.861741304397583,
+            -2.1447997093200684,
+            2.8283345699310303
+          ],
+          "pivot": [
+            0.861741304397583,
+            2.8283345699310303,
+            2.1447997093200684
+          ],
+          "node": "bone_123"
+        },
+        "left": {
+          "id": 2,
+          "bone": 124,
+          "position": [
+            0.8617419004440308,
+            2.14479923248291,
+            2.828333854675293
+          ],
+          "pivot": [
+            0.8617419004440308,
+            2.828333854675293,
+            -2.14479923248291
+          ],
+          "node": "bone_124"
+        }
+      }
+    },
+    "dwarf": {
+      "modelFileDataId": 123708,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 97,
+          "position": [
+            -0.06571336090564728,
+            -0.40600696206092834,
+            0.5589758157730103
+          ],
+          "pivot": [
+            -0.06571336090564728,
+            0.5589758157730103,
+            0.40600696206092834
+          ],
+          "node": "bone_97"
+        },
+        "left": {
+          "id": 2,
+          "bone": 98,
+          "position": [
+            -0.06241173297166824,
+            0.409720778465271,
+            0.5599541068077087
+          ],
+          "pivot": [
+            -0.06241173297166824,
+            0.5599541068077087,
+            -0.409720778465271
+          ],
+          "node": "bone_98"
+        }
+      }
+    },
+    "dwarf-fighter": {
+      "modelFileDataId": 5794850,
+      "skeleton": 5871962,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 208,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_208"
+        },
+        "left": {
+          "id": 2,
+          "bone": 212,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_212"
+        }
+      }
+    },
+    "tauren": {
+      "modelFileDataId": 1261881,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 133,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_133"
+        },
+        "left": {
+          "id": 2,
+          "bone": 134,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_134"
+        }
+      }
+    },
+    "undead": {
+      "modelFileDataId": 2123312,
+      "skeleton": 2166364,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 220,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_220"
+        },
+        "left": {
+          "id": 2,
+          "bone": 225,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_225"
+        }
+      }
+    },
+    "undead-caster": {
+      "modelFileDataId": 2997555,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 191,
+          "position": [
+            0,
+            0.00111097760964185,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            -0.00111097760964185
+          ],
+          "node": "bone_191"
+        },
+        "left": {
+          "id": 2,
+          "bone": 192,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_192"
+        }
+      }
+    },
+    "troll": {
+      "modelFileDataId": 126249,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 64,
+          "position": [
+            -0.00259810546413064,
+            -0.48775216937065125,
+            1.0140146017074585
+          ],
+          "pivot": [
+            -0.00259810546413064,
+            1.0140146017074585,
+            0.48775216937065125
+          ],
+          "node": "bone_64"
+        },
+        "left": {
+          "id": 2,
+          "bone": 65,
+          "position": [
+            -0.0023610692005604506,
+            0.4867500364780426,
+            1.0134724378585815
+          ],
+          "pivot": [
+            -0.0023610692005604506,
+            1.0134724378585815,
+            -0.4867500364780426
+          ],
+          "node": "bone_65"
+        }
+      }
+    },
+    "troll-caster": {
+      "modelFileDataId": 669393,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 109,
+          "position": [
+            -0.013889026828110218,
+            -0.388888955116272,
+            1.1666665077209473
+          ],
+          "pivot": [
+            -0.013889026828110218,
+            1.1666665077209473,
+            0.388888955116272
+          ],
+          "node": "bone_109"
+        },
+        "left": {
+          "id": 2,
+          "bone": 110,
+          "position": [
+            -0.013888915069401264,
+            0.3888888955116272,
+            1.1666665077209473
+          ],
+          "pivot": [
+            -0.013888915069401264,
+            1.1666665077209473,
+            -0.3888888955116272
+          ],
+          "node": "bone_110"
+        }
+      }
+    },
+    "blood-elf": {
+      "modelFileDataId": 123081,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 113,
+          "position": [
+            0.06578584015369415,
+            -0.2896358370780945,
+            0.9893277287483215
+          ],
+          "pivot": [
+            0.06578584015369415,
+            0.9893277287483215,
+            0.2896358370780945
+          ],
+          "node": "bone_113"
+        },
+        "left": {
+          "id": 2,
+          "bone": 114,
+          "position": [
+            -0.08989439904689789,
+            0.29666146636009216,
+            0.9888375401496887
+          ],
+          "pivot": [
+            -0.08989439904689789,
+            0.9888375401496887,
+            -0.29666146636009216
+          ],
+          "node": "bone_114"
+        }
+      }
+    },
+    "blood-elf-fighter": {
+      "modelFileDataId": 6225127,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 185,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_185"
+        },
+        "left": {
+          "id": 2,
+          "bone": 186,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_186"
+        }
+      }
+    },
+    "blood-elf-rogue": {
+      "modelFileDataId": 3049179,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 202,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_202"
+        },
+        "left": {
+          "id": 2,
+          "bone": 203,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_203"
+        }
+      }
+    },
+    "draenei-caster": {
+      "modelFileDataId": 971357,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 149,
+          "position": [
+            0.07453496754169464,
+            -0.4628865420818329,
+            1.0999516248703003
+          ],
+          "pivot": [
+            0.07453496754169464,
+            1.0999516248703003,
+            0.4628865420818329
+          ],
+          "node": "bone_149"
+        },
+        "left": {
+          "id": 2,
+          "bone": 150,
+          "position": [
+            0.07453484833240509,
+            0.46388912200927734,
+            1.0999516248703003
+          ],
+          "pivot": [
+            0.07453484833240509,
+            1.0999516248703003,
+            -0.46388912200927734
+          ],
+          "node": "bone_150"
+        }
+      }
+    },
+    "goblin-fighter": {
+      "modelFileDataId": 5764885,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 187,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_187"
+        },
+        "left": {
+          "id": 2,
+          "bone": 188,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_188"
+        }
+      }
+    },
+    "dracthyr": {
+      "modelFileDataId": 4498203,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 305,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_305"
+        },
+        "left": {
+          "id": 2,
+          "bone": 306,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_306"
+        }
+      }
+    },
+    "gnome": {
+      "modelFileDataId": 2448981,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 194,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_194"
+        },
+        "left": {
+          "id": 2,
+          "bone": 195,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_195"
+        }
+      }
+    },
+    "worgen": {
+      "modelFileDataId": 1817113,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 154,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_154"
+        },
+        "left": {
+          "id": 2,
+          "bone": 155,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_155"
+        }
+      }
+    },
+    "vulpera": {
+      "modelFileDataId": 1718527,
+      "skeleton": 0,
+      "slots": {
+        "right": {
+          "id": 1,
+          "bone": 171,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_171"
+        },
+        "left": {
+          "id": 2,
+          "bone": 172,
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "node": "bone_172"
+        }
+      }
+    }
+  }
+}

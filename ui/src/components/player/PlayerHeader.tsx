@@ -4,6 +4,7 @@ import { useFocusRequest } from '../../hooks/useFocusRequest';
 import { classIcon } from '../../icons';
 import { formatAmount, formatInteger } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
+import { localizeSpecName } from '../../i18n/specNames';
 import { Facts } from '../detail/Facts';
 import { GameIcon } from '../GameIcon';
 import { classColor } from '../overview/players';
@@ -25,7 +26,7 @@ export function PlayerHeader({ detail }: { detail: PlayerDetail | PlayerOverview
         </h1>
         <Facts
           items={[
-            detail.specName,
+            localizeSpecName(detail.specName),
             player.role ? t(`player.role.${player.role}`) : null,
             detail.itemLevel !== null ? (
               <>

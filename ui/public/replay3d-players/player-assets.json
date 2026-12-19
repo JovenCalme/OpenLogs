@@ -1,0 +1,506 @@
+{
+  "source": "World of Warcraft retail 12.1.7.71319, zhCN, local CASC (Blizzard Entertainment)",
+  "purpose": "Replay representatives selected by class and racial ability evidence. The combat log does not identify the original character appearance or outfit.",
+  "extraction": "Lycheedev 4.0.1 verified the installed product and build; the WoW MCP local model exporter resolved each FileDataID to textured OBJ.",
+  "packing": "Use only diffuse and alpha-cutout layers suitable for the replay. Exclude reflection and encounter VFX passes, deduplicate overlapping triangles, re-index equal position and UV pairs, normalize Y-up OBJ positions to height 1 with feet at z=0 and +X forward, and pack padded WebP atlases.",
+  "coordinates": "Indexed triangle mesh with scene X forward, Z up and top-origin UVs.",
+  "profiles": {
+    "defender": {
+      "description": "Armored human garrison guard",
+      "files": [
+        "defender.json",
+        "defender.webp"
+      ],
+      "modelFileDataId": 1067805,
+      "path": "creature/hum_garrison_a_guard/hum_garrison_a_guard.m2",
+      "textureFileDataIds": [
+        1067862
+      ],
+      "vertices": 954,
+      "triangles": 1328,
+      "textureSize": [
+        256,
+        256
+      ]
+    },
+    "fighter": {
+      "description": "Armored orc garrison grunt",
+      "files": [
+        "fighter.json",
+        "fighter.webp"
+      ],
+      "modelFileDataId": 1067806,
+      "path": "creature/orf_garrison_h_grunt/orf_garrison_h_grunt.m2",
+      "textureFileDataIds": [
+        1067915
+      ],
+      "vertices": 1554,
+      "triangles": 2172,
+      "textureSize": [
+        256,
+        256
+      ]
+    },
+    "scout": {
+      "description": "Cloaked human garrison archer",
+      "files": [
+        "scout.json",
+        "scout.webp"
+      ],
+      "modelFileDataId": 1067804,
+      "path": "creature/huf_garrison_a_archer/huf_garrison_a_archer.m2",
+      "textureFileDataIds": [
+        1067808
+      ],
+      "vertices": 1834,
+      "triangles": 2724,
+      "textureSize": [
+        256,
+        256
+      ]
+    },
+    "caster": {
+      "description": "Nightborne caster armor and body, with external encounter VFX removed",
+      "files": [
+        "caster.json",
+        "caster.webp"
+      ],
+      "modelFileDataId": 1277447,
+      "path": "creature/nightborneastronomer/nightborneastronomer.m2",
+      "textureFileDataIds": [
+        1333173,
+        1339483,
+        1401501
+      ],
+      "vertices": 6036,
+      "triangles": 8920,
+      "textureSize": [
+        512,
+        512
+      ]
+    },
+    "healer": {
+      "description": "Zandalari troll priestess",
+      "files": [
+        "healer.json",
+        "healer.webp"
+      ],
+      "modelFileDataId": 1710180,
+      "path": "creature/trollpriestess/trollpriestess.m2",
+      "textureFileDataIds": [
+        1710418
+      ],
+      "vertices": 4170,
+      "triangles": 6820,
+      "textureSize": [
+        256,
+        256
+      ]
+    },
+    "monk": {
+      "description": "Pandaren martial-artist model of Chen Stormstout",
+      "files": [
+        "monk.json",
+        "monk.webp"
+      ],
+      "modelFileDataId": 648647,
+      "path": "creature/chenstormstout/chenstormstout.m2",
+      "textureFileDataIds": [
+        648596,
+        650004,
+        648645,
+        648646
+      ],
+      "vertices": 5522,
+      "triangles": 7955,
+      "textureSize": [
+        512,
+        512
+      ]
+    },
+    "human-caster": {
+      "description": "Human mage",
+      "files": [
+        "human-caster.json",
+        "human-caster.webp"
+      ],
+      "modelFileDataId": 1717164,
+      "path": "creature/jaina3/jaina3.m2",
+      "textureFileDataIds": [
+        1717439,
+        1717441,
+        1717442,
+        2131430
+      ],
+      "vertices": 7409,
+      "triangles": 11785,
+      "textureSize": [
+        512,
+        512
+      ]
+    },
+    "orc-shaman": {
+      "description": "Orc shaman",
+      "files": [
+        "orc-shaman.json",
+        "orc-shaman.webp"
+      ],
+      "modelFileDataId": 1881902,
+      "path": "creature/thrall/thrall.m2",
+      "textureFileDataIds": [
+        2888504,
+        2888506
+      ],
+      "vertices": 10021,
+      "triangles": 16048,
+      "textureSize": [
+        512,
+        256
+      ]
+    },
+    "night-elf-healer": {
+      "description": "Night elf priestess",
+      "files": [
+        "night-elf-healer.json",
+        "night-elf-healer.webp"
+      ],
+      "modelFileDataId": 2266826,
+      "path": "creature/tyrande2/tyrande2.m2",
+      "textureFileDataIds": [
+        2266855,
+        3852371
+      ],
+      "vertices": 7249,
+      "triangles": 10924,
+      "textureSize": [
+        512,
+        256
+      ]
+    },
+    "night-elf-demon-hunter": {
+      "description": "Night elf demon hunter",
+      "files": [
+        "night-elf-demon-hunter.json",
+        "night-elf-demon-hunter.webp"
+      ],
+      "modelFileDataId": 1248139,
+      "path": "creature/illidan2/illidan2.m2",
+      "textureFileDataIds": [
+        1248150
+      ],
+      "vertices": 4377,
+      "triangles": 6451,
+      "textureSize": [
+        256,
+        256
+      ]
+    },
+    "dwarf": {
+      "description": "Dwarf warrior",
+      "files": [
+        "dwarf.json",
+        "dwarf.webp"
+      ],
+      "modelFileDataId": 123708,
+      "path": "creature/dwarfmalewarriorlight/dwarfmalewarriorlight.m2",
+      "textureFileDataIds": [
+        123710
+      ],
+      "vertices": 700,
+      "triangles": 940,
+      "textureSize": [
+        256,
+        256
+      ]
+    },
+    "dwarf-fighter": {
+      "description": "Dwarf armored fighter",
+      "files": [
+        "dwarf-fighter.json",
+        "dwarf-fighter.webp"
+      ],
+      "modelFileDataId": 5794850,
+      "path": "creature/magnibronzebeard/magnibronzebeard.m2",
+      "textureFileDataIds": [
+        5871957,
+        5871959,
+        5871960
+      ],
+      "vertices": 5266,
+      "triangles": 8520,
+      "textureSize": [
+        512,
+        512
+      ]
+    },
+    "tauren": {
+      "description": "Tauren melee fighter",
+      "files": [
+        "tauren.json",
+        "tauren.webp"
+      ],
+      "modelFileDataId": 1261881,
+      "path": "creature/bloodtotemtauren/bloodtotemtauren_melee.m2",
+      "textureFileDataIds": [
+        1261883,
+        1261884
+      ],
+      "vertices": 6543,
+      "triangles": 9934,
+      "textureSize": [
+        512,
+        256
+      ]
+    },
+    "undead": {
+      "description": "Forsaken Dreadguard",
+      "files": [
+        "undead.json",
+        "undead.webp"
+      ],
+      "modelFileDataId": 2123312,
+      "path": "creature/forsakendreadguard_m/forsakendreadguard_m.m2",
+      "textureFileDataIds": [
+        2139497
+      ],
+      "vertices": 5544,
+      "triangles": 8264,
+      "textureSize": [
+        256,
+        256
+      ]
+    },
+    "undead-caster": {
+      "description": "Forsaken caster",
+      "files": [
+        "undead-caster.json",
+        "undead-caster.webp"
+      ],
+      "modelFileDataId": 2997555,
+      "path": "creature/caliamenethil/caliamenethil.m2",
+      "textureFileDataIds": [
+        2997570,
+        2997573
+      ],
+      "vertices": 7281,
+      "triangles": 11473,
+      "textureSize": [
+        512,
+        256
+      ]
+    },
+    "troll": {
+      "description": "Troll melee fighter",
+      "files": [
+        "troll.json",
+        "troll.webp"
+      ],
+      "modelFileDataId": 126249,
+      "path": "creature/troll/trollmelee.m2",
+      "textureFileDataIds": [
+        126257
+      ],
+      "vertices": 566,
+      "triangles": 722,
+      "textureSize": [
+        256,
+        256
+      ]
+    },
+    "troll-caster": {
+      "description": "Darkspear troll shadow hunter",
+      "files": [
+        "troll-caster.json",
+        "troll-caster.webp"
+      ],
+      "modelFileDataId": 669393,
+      "path": "creature/voljin/voljin.m2",
+      "textureFileDataIds": [
+        774738
+      ],
+      "vertices": 3199,
+      "triangles": 4633,
+      "textureSize": [
+        256,
+        256
+      ]
+    },
+    "blood-elf": {
+      "description": "Blood elf guard",
+      "files": [
+        "blood-elf.json",
+        "blood-elf.webp"
+      ],
+      "modelFileDataId": 123081,
+      "path": "creature/bloodelfguard/bloodelfmale_guard.m2",
+      "textureFileDataIds": [
+        123084,
+        123087,
+        123085,
+        123083,
+        123082
+      ],
+      "vertices": 1214,
+      "triangles": 1824,
+      "textureSize": [
+        576,
+        384
+      ]
+    },
+    "blood-elf-fighter": {
+      "description": "Blood elf paladin",
+      "files": [
+        "blood-elf-fighter.json",
+        "blood-elf-fighter.webp"
+      ],
+      "modelFileDataId": 6225127,
+      "path": "creature/liadrin/liadrin.m2",
+      "textureFileDataIds": [
+        6861019
+      ],
+      "vertices": 9956,
+      "triangles": 15982,
+      "textureSize": [
+        256,
+        256
+      ]
+    },
+    "blood-elf-rogue": {
+      "description": "Blood elf rogue",
+      "files": [
+        "blood-elf-rogue.json",
+        "blood-elf-rogue.webp"
+      ],
+      "modelFileDataId": 3049179,
+      "path": "creature/valeera/valeera.m2",
+      "textureFileDataIds": [
+        3049365
+      ],
+      "vertices": 10119,
+      "triangles": 15894,
+      "textureSize": [
+        256,
+        256
+      ]
+    },
+    "draenei-caster": {
+      "description": "Draenei priest",
+      "files": [
+        "draenei-caster.json",
+        "draenei-caster.webp"
+      ],
+      "modelFileDataId": 971357,
+      "path": "creature/velen2/velen2.m2",
+      "textureFileDataIds": [
+        971355,
+        971356
+      ],
+      "vertices": 3165,
+      "triangles": 5082,
+      "textureSize": [
+        512,
+        256
+      ]
+    },
+    "goblin-fighter": {
+      "description": "Goblin fighter",
+      "files": [
+        "goblin-fighter.json",
+        "goblin-fighter.webp"
+      ],
+      "modelFileDataId": 5764885,
+      "path": "creature/gazlowe/gazlowe.m2",
+      "textureFileDataIds": [
+        5778290,
+        5778291,
+        5779657
+      ],
+      "vertices": 6682,
+      "triangles": 10384,
+      "textureSize": [
+        512,
+        512
+      ]
+    },
+    "dracthyr": {
+      "description": "Dracthyr in dragon form",
+      "files": [
+        "dracthyr.json",
+        "dracthyr.webp"
+      ],
+      "modelFileDataId": 4498203,
+      "path": "creature/dracthyrfemale_nochar/dracthyrfemale_nochar.m2",
+      "textureFileDataIds": [
+        4499059,
+        4499062,
+        4499063,
+        4499064,
+        4499065
+      ],
+      "vertices": 9967,
+      "triangles": 15648,
+      "textureSize": [
+        576,
+        384
+      ]
+    },
+    "gnome": {
+      "description": "Gnome artificer",
+      "files": [
+        "gnome.json",
+        "gnome.webp"
+      ],
+      "modelFileDataId": 2448981,
+      "path": "creature/mekkatorque/mekkatorque.m2",
+      "textureFileDataIds": [
+        2466901,
+        2466904,
+        2466903
+      ],
+      "vertices": 7683,
+      "triangles": 11613,
+      "textureSize": [
+        512,
+        512
+      ]
+    },
+    "worgen": {
+      "description": "Worgen fighter",
+      "files": [
+        "worgen.json",
+        "worgen.webp"
+      ],
+      "modelFileDataId": 1817113,
+      "path": "creature/genngreymaneworgen2/genngreymaneworgen2.m2",
+      "textureFileDataIds": [
+        1817305,
+        1817301
+      ],
+      "vertices": 6140,
+      "triangles": 8826,
+      "textureSize": [
+        512,
+        256
+      ]
+    },
+    "vulpera": {
+      "description": "Vulpera pirate",
+      "files": [
+        "vulpera.json",
+        "vulpera.webp"
+      ],
+      "modelFileDataId": 1718527,
+      "path": "creature/vulperafemalepirate/vulperafemalepirate.m2",
+      "textureFileDataIds": [
+        1718975,
+        1718977
+      ],
+      "vertices": 3425,
+      "triangles": 4880,
+      "textureSize": [
+        512,
+        256
+      ]
+    }
+  }
+}

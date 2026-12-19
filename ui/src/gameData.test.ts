@@ -86,6 +86,8 @@ describe('game data tables', () => {
       'fetch',
       vi.fn(async (url: string) => {
         if (url.includes('manifest.json')) return json('{"fetchedUnixMs":1,"forever":{"build":"1.60.1.71037","spellIcons":1,"channelSpells":1,"spellClasses":1}}');
+        if (url.includes('forever/icons/index.json')) return json('{"build":"1.60.1.71037","names":["inv_sword_04"]}');
+        if (url.includes('forever/spell-icons/index.json')) return json('{"build":"1.60.1.71037","names":["ability_racial_bearform"]}');
         if (url.includes('forever/spell-icons.json')) return icons('ability_racial_bearform');
         if (url.includes('spell-icons.json')) return icons('retail_icon');
         return new Response('', { status: 404 });
@@ -104,13 +106,32 @@ describe('game data tables', () => {
     loadIconTables();
     await vi.waitFor(() => expect(bearForm()).toBe('ability_racial_bearform'));
 
+    await vi.waitFor(() => expect(iconTables().localIcons?.png?.has('ability_racial_bearform')).toBe(true));
+    expect(iconTables().localIcons?.webp?.has('inv_sword_04')).toBe(true);
     notified.mockClear();
     setCurrentLog({ dataGame: 'retail' });
+    expect(iconTables().localIcons).toBeNull();
     expect(notified).toHaveBeenCalled();
     await vi.waitFor(() => expect(bearForm()).toBe('retail_icon'));
 
     setCurrentLog({ dataGame: 'forever' });
     expect(bearForm(), 'a loaded table is shown again at once').toBe('ability_racial_bearform');
+  });
+
+  it('ignores an outdated local icon pack while retaining valid icons from the other index', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (url.includes('manifest.json')) return json('{"fetchedUnixMs":1,"forever":{"build":"1.60.1.71037"}}');
+      if (url.includes('forever/icons/index.json')) return json('{"build":"other","names":["inv_sword_04"]}');
+      if (url.includes('forever/spell-icons/index.json')) return json('{"build":"1.60.1.71037","names":["ability_parry"]}');
+      return new Response('', { status: 404 });
+    }));
+    const { setCurrentLog } = await import('./currentGame');
+    const { iconTables, loadIconTables } = await import('./gameData');
+    setCurrentLog({ dataGame: 'forever' });
+    loadIconTables();
+    expect(iconTables().localIcons).toBeNull();
+    await vi.waitFor(() => expect(iconTables().localIcons?.png?.has('ability_parry')).toBe(true));
+    expect(iconTables().localIcons?.webp).toBeUndefined();
   });
 
   it('leaves the icons alone when a refreshed log keeps its game data', async () => {
@@ -225,5 +246,32 @@ describe('game data tables', () => {
 
       expect((await enchantTable('retail'))?.get(1)?.name).toBe('A');
     });
+  });
+
+  it('loads only the active Classic client icon catalogue and resumes its cached icons on return', async () => {
+    const fetcher = vi.fn(async (url: string) => {
+      if (url.endsWith('/titan/spell-icons.json')) return json('{"build":"3.80.2","unknown":134400,"melee":132223,"spells":{"137590":1}}');
+      if (url.endsWith('/pandaria/spell-icons.json')) return json('{"build":"5.5.4","unknown":134400,"melee":132223,"spells":{"137590":2}}');
+      return new Response('', { status: 404 });
+    });
+    vi.stubGlobal('fetch', fetcher);
+    const { setCurrentLog } = await import('./currentGame');
+    const { iconTables, loadIconTables, subscribeIconTables } = await import('./gameData');
+    const unsubscribe = subscribeIconTables(() => {});
+    try {
+      setCurrentLog({ dataGame: 'titan' });
+      loadIconTables();
+      await vi.waitFor(() => expect(iconTables().classicSpellIcons?.spells[137590]).toBe(1));
+      expect(iconTables().spells).toBeNull();
+      expect(fetcher.mock.calls.every(([url]) => !url.includes('/pandaria/') && !url.includes('manifest.json'))).toBe(true);
+
+      setCurrentLog({ dataGame: 'pandaria' });
+      expect(iconTables().classicSpellIcons).toBeUndefined();
+      await vi.waitFor(() => expect(iconTables().classicSpellIcons?.spells[137590]).toBe(2));
+      setCurrentLog({ dataGame: 'titan' });
+      expect(iconTables().classicSpellIcons?.spells[137590]).toBe(1);
+    } finally {
+      unsubscribe();
+    }
   });
 });

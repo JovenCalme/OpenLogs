@@ -27,6 +27,7 @@ impl FightBuilder {
             fight: Fight {
                 kind: FightKind::Pull,
                 encounter_id: 3492,
+                instance_id: 3004,
                 name: "Ula'tek".into(),
                 difficulty: 15,
                 outcome: Outcome::Wipe,
@@ -98,6 +99,7 @@ impl FightBuilder {
             kind,
             source_logged_hostile: self.fight.actors.get(source).is_hostile(),
             target_logged_hostile: self.fight.actors.get(target).is_hostile(),
+            source_logged_raid_vehicle: false,
             unit_hp: None,
         });
         self
@@ -121,6 +123,7 @@ impl FightBuilder {
             kind: EventKind::Damage(damage(DamageVia::Spell, amount, 0)),
             source_logged_hostile: self.fight.actors.get(source).is_hostile(),
             target_logged_hostile: self.fight.actors.get(target).is_hostile(),
+            source_logged_raid_vehicle: false,
             unit_hp: Some(UnitHp {
                 actor: target,
                 current: hp.0,
@@ -228,6 +231,7 @@ impl FightBuilder {
 pub fn damage(via: DamageVia, amount: u64, overkill: u64) -> Damage {
     Damage {
         via,
+        single_target: false,
         amount,
         overkill,
         school: 1,

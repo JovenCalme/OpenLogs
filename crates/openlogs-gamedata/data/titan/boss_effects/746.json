@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "encounter_id": 746,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Client SpellEffect, SpellRadius and SpellTargetRestrictions give Flame Breath 64021 a 50 yd radius and 75 degree cone, and Wing Buffet 62666 a separate 35 yd caster-centered knockback. The supplied pull records both cast windows, Flame Breath damage and an immune event at Wing Buffet completion.",
+  "effects": [
+    {
+      "spell_ids": [64021], "name": "烈焰龙息",
+      "trigger": "cast_start", "anchor": "caster_at_cast", "radius_yd": 50,
+      "shape": { "type": "cone", "angle_deg": 75, "direction": "caster_facing_during_cast" },
+      "duration": { "type": "until_cast_end" },
+      "evidence": { "aura_ids": [], "hit_ids": [64021] },
+      "kind": "harmful", "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [62666], "name": "龙翼打击",
+      "trigger": "cast_start", "anchor": "caster_at_cast", "radius_yd": 35,
+      "duration": { "type": "until_cast_end" },
+      "evidence": { "aura_ids": [], "hit_ids": [] },
+      "kind": "harmful", "category": "boss_mechanic"
+    }
+  ]
+}

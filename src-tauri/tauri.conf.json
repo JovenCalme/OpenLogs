@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "OpenLogs",
+        "title": "OpenLogs · 黑科研专版",
         "width": 1440,
         "height": 900,
         "minWidth": 960,
@@ -22,8 +22,8 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https://api.github.com; img-src 'self' https://wow.zamimg.com data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:",
-      "devCsp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https://api.github.com ws://localhost:5173; img-src 'self' https://wow.zamimg.com data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:"
+      "csp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https://nether.wowhead.com https://api.github.com; img-src 'self' https://render.worldofwarcraft.com https://wow.zamimg.com data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:",
+      "devCsp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https://nether.wowhead.com https://api.github.com ws://localhost:5173; img-src 'self' https://render.worldofwarcraft.com https://wow.zamimg.com data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:"
     }
   },
   "bundle": {
@@ -31,6 +31,13 @@
     "targets": "all",
     "license": "AGPL-3.0-or-later",
     "copyright": "Copyright 2026 Shaydera",
+    "windows": {
+      "nsis": {
+        "languages": ["SimpChinese"],
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico"
+      }
+    },
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"]
   }
 }

@@ -178,7 +178,7 @@ function LaneLabel({ tab, lane, label: shownLabel, names, roster, more }: LabelP
     );
   }
   const value = rowValue(lane.key);
-  const label = valueLabel(value, lane.name, lane.number, lane.key.kind === 'ability' ? lane.key.rowKind : 'own');
+  const label = valueLabel(value, lane.name, lane.number, lane.key.kind === 'ability' ? lane.key.rowKind : 'own', lane.spellId);
   const player = value.kind === 'player' ? roster.get(value.actorId) : undefined;
   const pet = rowPet(lane.key);
   let icon: ReactNode;

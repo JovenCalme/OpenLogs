@@ -1,11 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { api } from '../api/client';
 import type { LogSource } from '../api/logSource';
 import type { FightRow, LogView, RecentLog } from '../api/types';
 import { chooseLog } from '../api/logSource';
+import { readWclRecent, saveWclRecent } from '../api/wcl';
 import { initialState, useApp } from '../store';
 import { overviewFixture } from '../test/overviewFixture';
 import { runLogFixture } from '../test/runFixture';
@@ -14,6 +15,12 @@ vi.mock('../api/client', () => ({
   api: { openLog: vi.fn(), recentLogs: vi.fn(), reopenRecent: vi.fn(), removeRecent: vi.fn(), quickOverview: vi.fn(), pullSet: vi.fn(), canFollow: vi.fn(() => false), setupTable: vi.fn(async () => ({ rows: [] })) },
 }));
 vi.mock('../api/logSource', () => ({ chooseLog: vi.fn() }));
+const desktop = vi.hoisted(() => ({ enabled: false, wcl: false }));
+vi.mock('../build', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../build')>(),
+  get IN_DESKTOP_APP() { return desktop.enabled; },
+  get WCL_ENABLED() { return desktop.enabled && desktop.wcl; },
+}));
 
 const LOG_ID = 'WoWCombatLog-100726_185823.txt';
 const SOURCE: LogSource = { id: LOG_ID, name: 'WoWCombatLog-100726_185823.txt', size: 230_331_451, lastModified: 0, read: vi.fn() };
@@ -79,20 +86,113 @@ beforeEach(() => {
   vi.mocked(api.reopenRecent).mockReset().mockResolvedValue(SOURCE);
   vi.mocked(api.removeRecent).mockReset().mockResolvedValue(undefined);
   vi.mocked(api.quickOverview).mockReset().mockResolvedValue(overviewFixture);
-  vi.mocked(api.pullSet).mockReset().mockResolvedValue([{ overview: overviewFixture, pulls: [] }]);
+  vi.mocked(api.pullSet).mockReset().mockImplementation(async (_id, _fights, commands) =>
+    commands.some(command => command.command === 'raid_overview')
+      ? [{ pulls: [], members: [], spells: {} }]
+      : [{ overview: overviewFixture, pulls: [] }]);
   vi.mocked(chooseLog).mockReset();
   localStorage.clear();
   useApp.setState(initialState());
 });
+afterEach(() => {
+  desktop.enabled = false;
+  desktop.wcl = false;
+  vi.unstubAllGlobals();
+});
 
 describe('start page', () => {
+  it('hides online controls and saved WCL reports without removing them or blocking local logs', async () => {
+    desktop.enabled = true;
+    const entry = {
+      ref: { site: 'classic', code: 'AbCdEF1234567890' },
+      title: 'Saved online raid', zone: null, fights: 1, startedAt: 1, addedAt: 2,
+    } as const;
+    saveWclRecent([entry]);
+    render(<App />);
+
+    const local = await screen.findByRole('button', { name: /^WoWCombatLog/ });
+    expect(screen.queryByRole('button', { name: 'Open WCL report…' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Saved online raid')).not.toBeInTheDocument();
+    expect(readWclRecent()).toEqual([entry]);
+    await userEvent.click(local);
+    expect(await screen.findByRole('heading', { name: LOG_ID })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    const settings = await screen.findByRole('dialog', { name: 'Settings' });
+    expect(within(settings).queryByRole('heading', { name: 'Warcraft Logs API' })).not.toBeInTheDocument();
+    expect(within(settings).queryByLabelText('Client ID')).not.toBeInTheDocument();
+  });
+
+  it('switches between local and WCL recents without moving them or sending a WCL entry to the local importer', async () => {
+    desktop.enabled = true;
+    desktop.wcl = true;
+    const code = 'AbCdEF1234567890';
+    const title = 'Online raid';
+    const fight = { id: 3, encounterID: 123, name: 'Raid boss', startTime: 0, endTime: 10_000, kill: true };
+    vi.mocked(api.recentLogs).mockResolvedValue([{ ...RECENT[0], openedAtUnixMs: 20 }]);
+    saveWclRecent([{ ref: { site: 'global', code, fight: 3 }, title, zone: null, fights: 1, startedAt: 1, addedAt: 10 }]);
+    const invoke = vi.fn(async (command: string) => {
+      if (command === 'wcl_report') return { code, title, startTime: 1, fights: [fight] };
+      if (command === 'wcl_events') return { data: [], nextPageTimestamp: null };
+      throw new Error(command);
+    });
+    vi.stubGlobal('__TAURI_INTERNALS__', { invoke });
+    render(<App />);
+
+    const local = await screen.findByRole('button', { name: /^WoWCombatLog/ });
+    const online = screen.getByRole('button', { name: /^Online raid/ });
+    expect(local).toHaveTextContent('Local');
+    expect(online).toHaveTextContent('WCL');
+    expect(screen.queryByRole('button', { name: 'Reparse Online raid' })).not.toBeInTheDocument();
+    const list = within(local.closest('ul')!);
+    const firstEntry = () => list.getAllByRole('listitem')[0];
+    expect(firstEntry()).toContainElement(local);
+
+    await userEvent.click(online);
+    expect(await screen.findByRole('heading', { name: title })).toBeInTheDocument();
+    expect(screen.getByLabelText('Fight')).toHaveValue('3');
+    expect(online).toHaveAttribute('aria-current', 'true');
+    expect(firstEntry()).toContainElement(local);
+    expect(api.reopenRecent).not.toHaveBeenCalled();
+
+    await userEvent.click(local);
+    expect(await screen.findByRole('heading', { name: LOG_ID })).toBeInTheDocument();
+    expect(api.reopenRecent).toHaveBeenCalledWith(LOG_ID);
+    expect(local).toHaveAttribute('aria-current', 'true');
+    await userEvent.click(screen.getByRole('button', { name: 'Remove Online raid from the list' }));
+    expect(screen.queryByRole('button', { name: /^Online raid/ })).not.toBeInTheDocument();
+    expect(api.removeRecent).not.toHaveBeenCalled();
+  });
+
+  it('offers the bundled Easylog download before and after opening a log', async () => {
+    render(<App />);
+    const download = screen.getByRole('link', { name: 'Download Easylog' });
+    expect(download).toHaveAttribute('download', 'Easylog-1.1.4.zip');
+    expect(download.getAttribute('href')).toMatch(/\/addons\/Easylog-1\.1\.4\.zip$/);
+
+    await userEvent.click(await screen.findByRole('button', { name: /^WoWCombatLog-100726_185823\.txt/ }));
+    await screen.findByRole('heading', { name: LOG_ID });
+    expect(screen.getByRole('link', { name: 'Download Easylog' })).toHaveAttribute('href', download.getAttribute('href'));
+  });
+
   it('lists recent logs and opens one', async () => {
     render(<App />);
     const entry = await screen.findByRole('button', { name: /^WoWCombatLog-100726_185823\.txt/ });
     expect(entry).toHaveTextContent('3 pulls');
     await userEvent.click(entry);
     expect(api.reopenRecent).toHaveBeenCalledWith(LOG_ID);
-    expect(api.openLog).toHaveBeenCalledWith(SOURCE, expect.any(Function));
+    expect(api.openLog).toHaveBeenCalledWith(SOURCE, expect.any(Function), 'reuse');
+    expect(await screen.findByRole('region', { name: "Ula'tek" })).toBeInTheDocument();
+  });
+
+  it('reparses a recent directory log from the original file without removing it', async () => {
+    const id = `forever:folder:${LOG_ID}`;
+    vi.mocked(api.recentLogs).mockResolvedValue([{ ...RECENT[0], id }]);
+    render(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: `Reparse ${LOG_ID}` }));
+    expect(api.reopenRecent).toHaveBeenCalledWith(id);
+    expect(api.openLog).toHaveBeenCalledWith(SOURCE, expect.any(Function), 'rebuild');
+    expect(api.removeRecent).not.toHaveBeenCalled();
     expect(await screen.findByRole('region', { name: "Ula'tek" })).toBeInTheDocument();
   });
 
@@ -102,6 +202,20 @@ describe('start page', () => {
     const entry = await screen.findByRole('button', { name: /^WoWCombatLog/ });
     expect(entry).toHaveTextContent('Choose the file again to open it');
     expect(entry).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.queryByRole('button', { name: /^Reparse / })).not.toBeInTheDocument();
+  });
+
+  it('identifies an open drag-and-drop log without claiming it needs to be chosen again', async () => {
+    vi.mocked(api.recentLogs).mockResolvedValue([{ ...RECENT[0], exists: false }]);
+    vi.mocked(chooseLog).mockResolvedValue({ name: SOURCE.name, open: async () => SOURCE });
+    render(<App />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open log…' }));
+    const title = await screen.findByRole('heading', { name: LOG_ID });
+    expect(title).toHaveFocus();
+    const entry = screen.getByRole('button', { name: /^WoWCombatLog/ });
+    expect(entry).toHaveAttribute('aria-current', 'true');
+    expect(entry).toHaveTextContent('Open now');
+    expect(entry).not.toHaveTextContent('Choose the file again');
   });
 
   it('removes a recent log from the list by its × or its context menu', async () => {
@@ -126,7 +240,7 @@ describe('start page', () => {
     vi.mocked(chooseLog).mockResolvedValue({ name: SOURCE.name, open: async () => SOURCE });
     render(<App />);
     await userEvent.click(screen.getByRole('button', { name: 'Open log…' }));
-    expect(await screen.findByText(/^Project 7 · /)).toBeInTheDocument();
+    expect(await screen.findByText('Project 7')).toBeInTheDocument();
     const skipped = screen.getByText(/unreadable lines/);
     expect(skipped).toHaveTextContent('SPELL_DAMAGE (900), SPELL_HEAL (300) and SPELL_ENERGIZE (8)');
     expect(skipped).not.toHaveTextContent('SWING_DAMAGE');
@@ -136,18 +250,18 @@ describe('start page', () => {
     vi.mocked(chooseLog).mockResolvedValue({ name: SOURCE.name, open: async () => SOURCE });
     render(<App />);
     await userEvent.click(screen.getByRole('button', { name: 'Open log…' }));
-    expect(api.openLog).toHaveBeenCalledWith(SOURCE, expect.any(Function));
+    expect(api.openLog).toHaveBeenCalledWith(SOURCE, expect.any(Function), 'reuse');
   });
 
   it('points to dropping the log when the file dialog returns without one, until a log opens', async () => {
     vi.mocked(chooseLog).mockResolvedValue(null);
     render(<App />);
     await userEvent.click(screen.getByRole('button', { name: 'Open log…' }));
-    expect(await screen.findByRole('status', { name: "Couldn't open the log?" })).toHaveTextContent('Drag the log onto this page');
+    expect(await screen.findByRole('status', { name: 'No file selected' })).toHaveTextContent('Drag the log onto this page');
 
     await userEvent.click(await screen.findByRole('button', { name: /^WoWCombatLog/ }));
     await screen.findByRole('region', { name: "Ula'tek" });
-    expect(screen.queryByRole('status', { name: "Couldn't open the log?" })).not.toBeInTheDocument();
+    expect(screen.queryByRole('status', { name: 'No file selected' })).not.toBeInTheDocument();
   });
 
   it('groups pulls and hides aborted ones until the toggle is cleared', async () => {
@@ -159,6 +273,15 @@ describe('start page', () => {
     await userEvent.click(screen.getByLabelText('Hide aborted pulls (< 10 s)'));
     expect(within(nymrissa).getByText('Aborted')).toBeInTheDocument();
     expect(within(nymrissa).getByText('0.0 s')).toBeInTheDocument();
+  });
+
+  it('gives the user an action when the short-fight filter hides every pull', async () => {
+    vi.mocked(api.openLog).mockResolvedValue({ ...LOG, fights: [LOG.fights[1]] });
+    render(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: /^WoWCombatLog/ }));
+    const empty = await screen.findByRole('region', { name: 'Short fights are hidden' });
+    await userEvent.click(within(empty).getByRole('button', { name: 'Show short fights' }));
+    expect(await screen.findByRole('region', { name: 'Nymrissa Wavecaller' })).toHaveTextContent('Aborted');
   });
 
   it('opens a pull', async () => {
@@ -178,6 +301,59 @@ describe('start page', () => {
     await userEvent.click(await screen.findByRole('button', { name: "Open All wipes of Ula'tek (2 pulls)" }));
     expect(useApp.getState().view).toMatchObject({ kind: 'set', set: { kind: 'wipes', fights: [1, 2] } });
     expect(api.pullSet).toHaveBeenCalledWith(LOG_ID, [1, 2], expect.anything(), expect.anything());
+  });
+
+  it('opens raid review for all visible pulls of a boss', async () => {
+    vi.mocked(api.openLog).mockResolvedValue({
+      ...LOG,
+      fights: [row(1, "Ula'tek", 3492, 'wipe', 201_000), row(2, "Ula'tek", 3492, 'kill', 478_610)],
+    });
+    render(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: /^WoWCombatLog/ }));
+    await userEvent.click(await screen.findByRole('button', { name: "Review issues for Ula'tek" }));
+    expect(useApp.getState()).toMatchObject({ tab: 'diagnosis', view: { kind: 'set', set: { kind: 'all', fights: [1, 2] } } });
+  });
+
+  it('groups Forever boss and combat pulls by raid and counts each defeated boss once', async () => {
+    const barrow = { kind: 'barrowDeeps', groupSize: 10, encounterCount: 8 } as const;
+    const hyjal = { kind: 'hyjalSummit', groupSize: 20, encounterCount: 13 } as const;
+    const onyxia = { kind: 'onyxiasLair', groupSize: 40, encounterCount: 1 } as const;
+    vi.mocked(api.openLog).mockResolvedValue({
+      ...LOG,
+      game: { kind: 'forever' },
+      dataGame: 'forever',
+      build: '1.60.1.71346',
+      fights: [
+        row(1, 'Well of Sorrow', 3483, 'kill', 60_000, { raid: barrow }),
+        row(2, 'Well of Sorrow', 3483, 'kill', 55_000, { raid: barrow, difficulty: 9 }),
+        row(3, 'Time-Lost Battalion', 3339, 'wipe', 62_000, { raid: hyjal }),
+        row(4, 'Onyxia', 1084, 'kill', 88_000, { raid: onyxia }),
+        row(5, 'Furbolg', 0, 'ended', 25_000, { raid: barrow, combat: { enemyCount: 1 } }),
+        row(6, 'Umbrinoth', 3488, 'kill', 70_000, { raid: barrow, difficulty: 243 }),
+      ],
+    });
+
+    render(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: /^WoWCombatLog/ }));
+    const barrowSection = await screen.findByRole('region', { name: 'The Barrow Deeps' });
+    expect(barrowSection).toHaveTextContent('10 players · 1/8 bosses killed in this log');
+    expect(barrowSection).toHaveTextContent('Additional bosses killed: 1');
+    await userEvent.click(within(barrowSection).getByText('Boss roster', { exact: true }));
+    const roster = within(barrowSection).getAllByRole('listitem').filter((item) => item.closest('.raid-roster'));
+    expect(roster).toHaveLength(9);
+    expect(roster[0]).toHaveTextContent('ChillhowlNo visible pulls');
+    expect(roster.at(-1)).toHaveTextContent('UmbrinothAdditional boss');
+    expect(within(barrowSection).getAllByRole('region', { name: 'Well of Sorrow' })).toHaveLength(2);
+    expect(within(barrowSection).getByRole('button', { name: /Open combat pull Furbolg/ })).toBeInTheDocument();
+    const hyjalSection = screen.getByRole('region', { name: 'Hyjal Summit' });
+    expect(hyjalSection).toHaveTextContent('20 players · 0/13 bosses killed in this log');
+    await userEvent.click(within(hyjalSection).getByText('Boss roster', { exact: true }));
+    expect(within(hyjalSection).getByText('Attempted')).toBeInTheDocument();
+    expect(within(hyjalSection).getByText('The Wild King')).toBeInTheDocument();
+    const onyxiaSection = screen.getByRole('region', { name: "Onyxia's Lair" });
+    expect(onyxiaSection).toHaveTextContent('40 players · 1/1 bosses killed in this log');
+    await userEvent.click(within(onyxiaSection).getByRole('button', { name: 'Open pull 1 of Onyxia' }));
+    expect(api.quickOverview).toHaveBeenLastCalledWith(LOG_ID, 4, expect.anything());
   });
 });
 

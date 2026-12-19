@@ -1,0 +1,322 @@
+{
+  "build": "12.1.7.71319",
+  "game": "retail",
+  "sizeCalculation": "Yards measured between the lowest and highest retained textured vertices of the local selected M2 mesh, multiplied by CreatureModelData.ModelScale, CreatureDisplayInfo.CreatureModelScale and the exact NPC display scale.",
+  "npcs": {
+    "258557": {
+      "name": "Breath of Ula'tek",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/258557",
+      "before": 6.5,
+      "previouslyPackedDisplayId": 143437,
+      "localMeshHeightYards": 4.46013,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 1.5,
+      "npcDisplayScale": 1.35,
+      "modelDataId": 17350,
+      "result": {
+        "displayId": 143437,
+        "modelFileDataId": 7491708,
+        "size": 9.032
+      }
+    },
+    "258558": {
+      "name": "Blood of Ula'tek",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/258558",
+      "before": 6.5,
+      "previouslyPackedDisplayId": 143436,
+      "localMeshHeightYards": 4.46013,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 1.5,
+      "npcDisplayScale": 1.35,
+      "modelDataId": 17350,
+      "result": {
+        "displayId": 143436,
+        "modelFileDataId": 7491708,
+        "size": 9.032
+      }
+    },
+    "259927": {
+      "name": "Nek'zali the Soulcoiler",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/259927",
+      "before": 2.72,
+      "previouslyPackedDisplayId": 142077,
+      "localMeshHeightYards": 2.73368,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 1.0,
+      "npcDisplayScale": 4.1,
+      "modelDataId": 17185,
+      "result": {
+        "displayId": 142077,
+        "modelFileDataId": 7490191,
+        "size": 11.208
+      }
+    },
+    "263050": {
+      "name": "Echo of Jawae",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/263050",
+      "before": 2.07,
+      "previouslyPackedDisplayId": 143697,
+      "localMeshHeightYards": 2.06555,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 1.0,
+      "npcDisplayScale": 3.66,
+      "modelDataId": 18084,
+      "result": {
+        "displayId": 143697,
+        "modelFileDataId": 6366139,
+        "size": 7.56
+      }
+    },
+    "257347": {
+      "name": "Sszorak",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/257347",
+      "before": 16.36,
+      "previouslyPackedDisplayId": 142788,
+      "localMeshHeightYards": 5.45482,
+      "modelDataScale": 3.0,
+      "creatureDisplayScale": 1.0,
+      "npcDisplayScale": 1.75,
+      "modelDataId": 17213,
+      "result": {
+        "displayId": 142788,
+        "modelFileDataId": 7446905,
+        "size": 28.638
+      }
+    },
+    "259181": {
+      "name": "Vashnik",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/259181",
+      "before": 6.98,
+      "previouslyPackedDisplayId": 141675,
+      "localMeshHeightYards": 2.79247,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 2.5,
+      "npcDisplayScale": 1,
+      "modelDataId": 17053,
+      "result": {
+        "displayId": 141675,
+        "modelFileDataId": 7377755,
+        "size": 6.981
+      }
+    },
+    "257911": {
+      "name": "Zul'jan",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/257911",
+      "before": 11.16,
+      "previouslyPackedDisplayId": 142472,
+      "localMeshHeightYards": 5.07223,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 2.2,
+      "npcDisplayScale": 1.2,
+      "modelDataId": 17173,
+      "result": {
+        "displayId": 142472,
+        "modelFileDataId": 7274446,
+        "size": 13.391
+      }
+    },
+    "259854": {
+      "name": "Hex Lord Malacrass",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/259854",
+      "before": 6.18,
+      "previouslyPackedDisplayId": 142140,
+      "localMeshHeightYards": 2.94146,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 2.1,
+      "npcDisplayScale": 1,
+      "modelDataId": 17091,
+      "result": {
+        "displayId": 142140,
+        "modelFileDataId": 7539964,
+        "size": 6.177
+      }
+    },
+    "257361": {
+      "name": "Vexhul",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/257361",
+      "before": 29.63,
+      "previouslyPackedDisplayId": 140993,
+      "localMeshHeightYards": 9.87502,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 3.0,
+      "npcDisplayScale": 1.6,
+      "modelDataId": 17005,
+      "result": {
+        "displayId": 140993,
+        "modelFileDataId": 7377851,
+        "size": 47.4
+      }
+    },
+    "257368": {
+      "name": "Ithraz",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/257368",
+      "before": 29.63,
+      "previouslyPackedDisplayId": 141309,
+      "localMeshHeightYards": 9.87502,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 3.0,
+      "npcDisplayScale": 1.6,
+      "modelDataId": 17005,
+      "result": {
+        "displayId": 141309,
+        "modelFileDataId": 7377851,
+        "size": 47.4
+      }
+    },
+    "261584": {
+      "name": "Mor'zahi",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/261584",
+      "before": 3.28,
+      "previouslyPackedDisplayId": 143824,
+      "localMeshHeightYards": 3.27928,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 1.0,
+      "npcDisplayScale": 3,
+      "modelDataId": 16157,
+      "result": {
+        "displayId": 143824,
+        "modelFileDataId": 6875165,
+        "size": 9.838
+      }
+    },
+    "261843": {
+      "name": "Scrollsage Epu",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/261843",
+      "before": 4.93,
+      "previouslyPackedDisplayId": 143082,
+      "localMeshHeightYards": 4.09951,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 1.9,
+      "npcDisplayScale": 1,
+      "modelDataId": 17093,
+      "result": {
+        "displayId": 144892,
+        "modelFileDataId": 7531583,
+        "size": 7.789,
+        "mesh": "abyss-native-261843",
+        "texture": "abyss-native-nema-epu-gebbo",
+        "geometry": {
+          "vertices": 8016,
+          "triangles": 9423
+        },
+        "textureFileDataIds": [
+          7552048,
+          7552044
+        ],
+        "texturePixels": [
+          256,
+          256
+        ]
+      },
+      "nativeMotion": {
+        "vertices": 8016,
+        "clips": [
+          "Stand (ID 0 variation 0)",
+          "Run (ID 5 variation 0)",
+          "ReadySpellDirected (ID 51 variation 0)",
+          "SpellCastDirected (ID 53 variation 0)",
+          "AttackUnarmed (ID 16 variation 0)",
+          "Death (ID 1 variation 0)"
+        ]
+      }
+    },
+    "261835": {
+      "name": "First Mate Nema",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/261835",
+      "before": 5.05,
+      "previouslyPackedDisplayId": 142158,
+      "localMeshHeightYards": 4.09951,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 1.9,
+      "npcDisplayScale": 1,
+      "modelDataId": 17093,
+      "result": {
+        "displayId": 144893,
+        "modelFileDataId": 7531583,
+        "size": 7.789,
+        "mesh": "abyss-native-261835",
+        "texture": "abyss-native-nema-epu-gebbo",
+        "geometry": {
+          "vertices": 8678,
+          "triangles": 8927
+        },
+        "textureFileDataIds": [
+          7552048,
+          7552044
+        ],
+        "texturePixels": [
+          256,
+          256
+        ]
+      },
+      "nativeMotion": {
+        "vertices": 8678,
+        "clips": [
+          "Stand (ID 0 variation 0)",
+          "Run (ID 5 variation 0)",
+          "ReadySpellDirected (ID 51 variation 0)",
+          "SpellCastDirected (ID 53 variation 0)",
+          "AttackUnarmed (ID 16 variation 0)",
+          "Death (ID 1 variation 0)"
+        ]
+      }
+    },
+    "261848": {
+      "name": "Trader Gebbo",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/261848",
+      "before": 5.81,
+      "previouslyPackedDisplayId": 143083,
+      "localMeshHeightYards": 4.09951,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 2.1,
+      "npcDisplayScale": 1,
+      "modelDataId": 17093,
+      "result": {
+        "displayId": 144894,
+        "modelFileDataId": 7531583,
+        "size": 8.609,
+        "mesh": "abyss-native-261848",
+        "texture": "abyss-native-nema-epu-gebbo",
+        "geometry": {
+          "vertices": 9330,
+          "triangles": 10985
+        },
+        "textureFileDataIds": [
+          7552048,
+          7552044
+        ],
+        "texturePixels": [
+          256,
+          256
+        ]
+      },
+      "nativeMotion": {
+        "vertices": 9330,
+        "clips": [
+          "Stand (ID 0 variation 0)",
+          "Run (ID 5 variation 0)",
+          "ReadySpellDirected (ID 51 variation 0)",
+          "SpellCastDirected (ID 53 variation 0)",
+          "AttackUnarmed (ID 16 variation 0)",
+          "Death (ID 1 variation 0)"
+        ]
+      }
+    },
+    "257758": {
+      "name": "Ula'tek",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wow/npc/257758",
+      "before": 40.47,
+      "previouslyPackedDisplayId": 140369,
+      "localMeshHeightYards": 40.47096,
+      "modelDataScale": 1.0,
+      "creatureDisplayScale": 1.0,
+      "npcDisplayScale": 1,
+      "modelDataId": 16943,
+      "result": {
+        "displayId": 140369,
+        "modelFileDataId": 7234130,
+        "size": 40.471
+      }
+    }
+  }
+}

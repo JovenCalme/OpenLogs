@@ -60,11 +60,14 @@ export function Ruler({ shown, whole, widthPx, trackRef }: { shown: TimeRange; w
       {ticks.minor.map((ms) => (
         <span key={`m${ms}`} className="tl-tick minor" style={{ left: `${percentIn(ms, shown)}%` }} />
       ))}
-      {ticks.major.map((ms) => (
-        <span key={ms} className="tl-tick major" style={{ left: `${percentIn(ms, shown)}%` }}>
-          <span className="tl-tick-label num">{formatEventTime(ms)}</span>
-        </span>
-      ))}
+      {ticks.major.map((ms) => {
+        const position = percentIn(ms, shown);
+        return (
+          <span key={ms} className="tl-tick major" style={{ left: `${position}%` }}>
+            <span className={position > 95 ? 'tl-tick-label tl-tick-end num' : 'tl-tick-label num'}>{formatEventTime(ms)}</span>
+          </span>
+        );
+      })}
     </div>
   );
 }

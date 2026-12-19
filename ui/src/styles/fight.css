@@ -270,7 +270,7 @@
 .fight-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 6px;
   align-items: center;
   font-size: 14px;
   color: var(--muted);
@@ -324,6 +324,8 @@
   white-space: nowrap;
 }
 .fight-heading-facts {
+  display: inline-flex;
+  gap: 6px;
   font-size: 13px;
   color: var(--muted);
   white-space: nowrap;
@@ -354,9 +356,38 @@
   color: var(--text);
   border-bottom-color: var(--accent);
 }
+/* Keep the full tab hit area while the action sits clear of the tab underline. */
 .tab.tab-replay {
-  gap: 7px;
-  margin-left: auto;
+  margin-inline-start: auto;
+  padding: 0;
+  white-space: nowrap;
+}
+.replay-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: var(--button-radius, 8px);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color var(--feedback-duration) var(--feedback-ease);
+}
+.tab-replay:hover .replay-action {
+  background: var(--accent-hover);
+}
+.tab-replay:active:not([aria-disabled]) .replay-action {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.tab-replay.on .replay-action {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.tab-replay[aria-disabled='true'] .replay-action {
+  background: var(--tile);
+  color: inherit;
 }
 .tab[aria-disabled='true'],
 .tab[aria-disabled='true']:hover {

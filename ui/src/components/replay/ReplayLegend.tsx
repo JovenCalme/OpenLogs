@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { type CSSProperties, useEffect, useRef } from 'react';
 import type { ReplayData, ReplayUnitKind } from '../../api/types';
 import { t } from '../../i18n/i18n';
 import { type ReplayFilters, useApp } from '../../store';
-import { classColor } from '../overview/players';
+import { classColor, gameClassColor } from '../overview/players';
 import { roleRank } from './hudIndex';
 
 interface LegendEntry {
@@ -11,8 +11,8 @@ interface LegendEntry {
   kind: ReplayUnitKind;
   /** Bosses and adds of one name, and one owner's pets of one name, share an entry. */
   actors: number[];
-  /** Class colour of a player or a pet's owner. */
-  color: string | null;
+  /** Class token of a player or a pet's owner. */
+  classToken: string | null;
 }
 
 const KIND_ORDER: ReplayUnitKind[] = ['player', 'pet', 'boss', 'add'];
@@ -25,13 +25,13 @@ function legendEntries(data: ReplayData, filters: ReplayFilters): LegendEntry[] 
     .filter((unit) => unit.kind === 'player')
     .map((unit) => ({ unit, player: roster.get(unit.actor), label: unit.name }))
     .sort((a, b) => roleRank(a.player) - roleRank(b.player) || a.label.localeCompare(b.label))
-    .map(({ unit, player, label }): LegendEntry => ({ key: `player-${unit.actor}`, label, kind: 'player', actors: [unit.actor], color: classColor(player?.classToken ?? null) }));
+    .map(({ unit, player, label }): LegendEntry => ({ key: `player-${unit.actor}`, label, kind: 'player', actors: [unit.actor], classToken: player?.classToken ?? null }));
   const groups = new Map<string, LegendEntry>();
   for (const unit of data.units) {
     if (unit.kind === 'player') continue;
     const key = `${unit.kind}-${unit.owner ?? ''}-${unit.name}`;
     const owner = unit.owner === null ? undefined : roster.get(unit.owner);
-    const entry = groups.get(key) ?? { key, label: unit.name, kind: unit.kind, actors: [], color: owner ? classColor(owner.classToken) : null };
+    const entry = groups.get(key) ?? { key, label: unit.name, kind: unit.kind, actors: [], classToken: owner?.classToken ?? null };
     entry.actors.push(unit.actor);
     groups.set(key, entry);
   }
@@ -80,7 +80,7 @@ export function ReplayLegend({ data, highlight, onHighlight }: { data: ReplayDat
             key={entry.key}
             type="button"
             className={classes}
-            style={entry.color ? { color: entry.color } : undefined}
+            style={entry.classToken ? { color: classColor(entry.classToken), '--legend-class': gameClassColor(entry.classToken, 'currentColor') } as CSSProperties : undefined}
             aria-pressed={shown}
             onClick={() => toggle(entry)}
             onPointerEnter={() => onHighlight(entry.actors)}

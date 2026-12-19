@@ -93,23 +93,23 @@ impl<'f, 'a> Fields<'f, 'a> {
         }
     }
 
-    /// The 19-field advanced logging block starting at `index`.
-    pub fn advanced(&self, index: usize) -> Result<AdvancedInfo<'a>, ParseError> {
+    /// The advanced logging block starting at `index`. Titan's v9 layout has
+    /// five stats before the resource fields, while Retail has six.
+    pub fn advanced(&self, index: usize, power: usize) -> Result<AdvancedInfo<'a>, ParseError> {
+        let position = power + 4; // Power type, current, maximum, and cost.
         Ok(AdvancedInfo {
             info_guid: self.str(index)?,
             owner_guid: self.opt_str(index + 1)?,
             current_hp: self.amount(index + 2)?,
             max_hp: self.amount(index + 3)?,
-            // index + 4 ..= index + 9: six stat fields the analysis does not use.
-            power_types: self.str(index + 10)?,
-            current_powers: self.str(index + 11)?,
-            max_powers: self.str(index + 12)?,
-            // index + 13: power cost.
-            x: self.num(index + 14)?,
-            y: self.num(index + 15)?,
-            ui_map_id: self.num(index + 16)?,
-            facing: self.num(index + 17)?,
-            level: self.num(index + 18)?,
+            power_types: self.str(power)?,
+            current_powers: self.str(power + 1)?,
+            max_powers: self.str(power + 2)?,
+            x: self.num(position)?,
+            y: self.num(position + 1)?,
+            ui_map_id: self.num(position + 2)?,
+            facing: self.num(position + 3)?,
+            level: self.num(position + 4)?,
         })
     }
 

@@ -1,0 +1,206 @@
+{
+  "name": "main",
+  "mapId": 2981,
+  "wdtFileDataId": 7096265,
+  "gameBuild": "1.60.1.71346",
+  "source": "local CASC",
+  "bounds": {
+    "min": [
+      -6400,
+      -5866.667317708333,
+      -40
+    ],
+    "max": [
+      -3733.3336588541665,
+      -4266.666015625,
+      1519.550537109375
+    ]
+  },
+  "vertices": 129614,
+  "triangles": 185580,
+  "textureSize": [
+    2048,
+    2048
+  ],
+  "cell": 512,
+  "padding": 4,
+  "tiles": [
+    {
+      "a": 20,
+      "b": 40,
+      "rootADT": 7272071,
+      "tex0ADT": 7272074,
+      "mapTexture": 7268920,
+      "col": 0,
+      "row": 0,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 21,
+      "b": 40,
+      "rootADT": 7272076,
+      "tex0ADT": 7272079,
+      "mapTexture": 7268922,
+      "col": 1,
+      "row": 0,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 22,
+      "b": 40,
+      "rootADT": 7272081,
+      "tex0ADT": 7272084,
+      "mapTexture": 7268924,
+      "col": 2,
+      "row": 0,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 23,
+      "b": 40,
+      "rootADT": 7272086,
+      "tex0ADT": 7272089,
+      "mapTexture": 7268974,
+      "col": 3,
+      "row": 0,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 24,
+      "b": 40,
+      "rootADT": 7272091,
+      "tex0ADT": 7272094,
+      "mapTexture": 7268976,
+      "col": 0,
+      "row": 1,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 20,
+      "b": 41,
+      "rootADT": 7272126,
+      "tex0ADT": 7272129,
+      "mapTexture": 7268928,
+      "col": 1,
+      "row": 1,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 21,
+      "b": 41,
+      "rootADT": 7272131,
+      "tex0ADT": 7272134,
+      "mapTexture": 7268930,
+      "col": 2,
+      "row": 1,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 22,
+      "b": 41,
+      "rootADT": 7272136,
+      "tex0ADT": 7272139,
+      "mapTexture": 7268932,
+      "col": 3,
+      "row": 1,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 23,
+      "b": 41,
+      "rootADT": 7272141,
+      "tex0ADT": 7272144,
+      "mapTexture": 7268980,
+      "col": 0,
+      "row": 2,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 24,
+      "b": 41,
+      "rootADT": 7272146,
+      "tex0ADT": 7272149,
+      "mapTexture": 7268982,
+      "col": 1,
+      "row": 2,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 20,
+      "b": 42,
+      "rootADT": 7272181,
+      "tex0ADT": 7272184,
+      "mapTexture": 7268936,
+      "col": 2,
+      "row": 2,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 21,
+      "b": 42,
+      "rootADT": 7272186,
+      "tex0ADT": 7272189,
+      "mapTexture": 7268938,
+      "col": 3,
+      "row": 2,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 22,
+      "b": 42,
+      "rootADT": 7272191,
+      "tex0ADT": 7272194,
+      "mapTexture": 7268940,
+      "col": 0,
+      "row": 3,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 23,
+      "b": 42,
+      "rootADT": 7272196,
+      "tex0ADT": 7272199,
+      "mapTexture": 7268986,
+      "col": 1,
+      "row": 3,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 24,
+      "b": 42,
+      "rootADT": 7272201,
+      "tex0ADT": 7272204,
+      "mapTexture": 7268988,
+      "col": 2,
+      "row": 3,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    }
+  ],
+  "files": [
+    "hyjal-summit.json",
+    "hyjal-summit.webp"
+  ],
+  "bounds2d": [
+    -6400,
+    -5866.667317708333,
+    -3733.3336588541665,
+    -4266.666015625
+  ],
+  "geometry": "ADT MCNK/MCVT native heights and terrain holes; full triangles in validation tile and at holes, two-cell sampling elsewhere.",
+  "materials": "Native WDT mapTexture BLPs in an atlas, resampled within padded cells."
+}

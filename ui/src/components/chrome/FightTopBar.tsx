@@ -5,6 +5,7 @@ import { useApp } from '../../store';
 import { AppWordmark } from '../AppLogo';
 import { CompareMenu } from '../compare/CompareMenu';
 import { type CrumbAction, fightCrumbs, setCrumbs } from './crumbs';
+import { EditionCredit } from './EditionCredit';
 import { PullMenu } from './PullMenu';
 import { RangeChip } from './RangeChip';
 import { ThemeSwitch } from './ThemeSwitch';
@@ -61,9 +62,12 @@ export function FightTopBar(props: TopBarProps) {
 
   return (
     <header className="appbar brand-island ui-scaled">
-      <button type="button" className="appbar-home" aria-label={t('chrome.home')} onClick={backToPulls}>
-        <AppWordmark size={26} />
-      </button>
+      <div className="brand-row">
+        <button type="button" className="appbar-home" aria-label={t('chrome.home')} onClick={backToPulls}>
+          <AppWordmark size={26} />
+        </button>
+        <EditionCredit />
+      </div>
       <nav className="crumbs" aria-label={t('chrome.breadcrumb')}>
         {crumbs.map((crumb, i) => {
           const action = crumb.action;

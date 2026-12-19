@@ -2,8 +2,9 @@ import type { DeathEntry, PlayerRef, QuickOverview } from '../../api/types';
 import { spellIcon } from '../../icons';
 import { formatAmountWhole, formatEventTime, formatPercent } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
+import { localizeSpecName } from '../../i18n/specNames';
 import { useApp } from '../../store';
-import { GameIcon } from '../GameIcon';
+import { GameIcon, MonogramTile } from '../GameIcon';
 import { PlayerIcon } from '../reports/PlayerName';
 import { hitIcon, hitName } from '../reports/reportData';
 import { contextBadges, damageParts, deathSource } from './deathModel';
@@ -80,7 +81,7 @@ function DeathRow({ n, death, player, overview }: { n: number; death: DeathEntry
           <span className="death-name" style={{ color: classColor(player?.classToken ?? null) }} title={name}>
             {name}
           </span>
-          {player?.specName && <span className="death-spec">{player.specName}</span>}
+          {player?.specName && <span className="death-spec">{localizeSpecName(player.specName)}</span>}
         </button>
       </div>
       <div className="death-kb">
@@ -128,7 +129,7 @@ function DeathRow({ n, death, player, overview }: { n: number; death: DeathEntry
         {contextBadges(overview, death).map((badge) => (
           <li key={badge.key}>
             <span className={`badge ${badge.tone}`}>
-              <GameIcon name={badge.name} icon={spellIcon(badge.spellId)} size={18} />
+              {badge.spellId === null ? <MonogramTile name={badge.name} size={18} /> : <GameIcon name={badge.name} icon={spellIcon(badge.spellId)} size={18} />}
               <span>{badge.name}</span>
               <span className="badge-state">{badge.state}</span>
             </span>

@@ -1,0 +1,120 @@
+import { t } from '../i18n/i18n';
+
+export const EASYLOG_ARCHIVE = 'Easylog-1.1.4.zip';
+export const EASYLOG_URL = `${import.meta.env.BASE_URL}addons/${EASYLOG_ARCHIVE}`;
+
+const addonFolder = 'OpenLogsLogger';
+// Update the manifest last so an interrupted update never advertises the new version early.
+const files = ['Locale.lua', 'RecordingButton.lua', 'OpenLogsLogger.lua', 'RecordingShapes.tga', 'OpenLogsLogger.toc'] as const;
+type FileName = typeof files[number];
+type PickerWindow = Window & {
+  showDirectoryPicker?: (options: { id: string; mode: 'readwrite' }) => Promise<FileSystemDirectoryHandle>;
+};
+
+export function canInstallEasylog(): boolean {
+  return typeof (window as PickerWindow).showDirectoryPicker === 'function' && typeof DecompressionStream === 'function';
+}
+
+/** Read the fixed set of files in our bundled ZIP, before changing the selected directory. */
+async function unpackEasylog(archive: ArrayBuffer): Promise<Map<FileName, Blob>> {
+  const entries = new Map<FileName, Blob>();
+  const view = new DataView(archive);
+  const decode = new TextDecoder('utf-8', { fatal: true });
+  let offset = 0;
+  while (offset + 4 <= archive.byteLength && view.getUint32(offset, true) === 0x04034b50) {
+    if (offset + 30 > archive.byteLength) throw new Error(t('start.easylogArchiveInvalid'));
+    const flags = view.getUint16(offset + 6, true);
+    const method = view.getUint16(offset + 8, true);
+    const compressedSize = view.getUint32(offset + 18, true);
+    const size = view.getUint32(offset + 22, true);
+    const nameStart = offset + 30;
+    const nameEnd = nameStart + view.getUint16(offset + 26, true);
+    const payload = nameEnd + view.getUint16(offset + 28, true);
+    if ((flags & 9) !== 0 || payload + compressedSize > archive.byteLength || (method !== 0 && method !== 8)) {
+      throw new Error(t('start.easylogArchiveInvalid'));
+    }
+    const path = decode.decode(archive.slice(nameStart, nameEnd));
+    const file = files.find(name => path === `${addonFolder}/${name}`);
+    if (!file || entries.has(file)) throw new Error(t('start.easylogArchiveInvalid'));
+    const compressed = new Blob([archive.slice(payload, payload + compressedSize)]);
+    const content = method === 8
+      ? await new Response(compressed.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob()
+      : compressed;
+    if (content.size !== size) throw new Error(t('start.easylogArchiveInvalid'));
+    entries.set(file, content);
+    offset = payload + compressedSize;
+  }
+  if (entries.size !== files.length || offset + 4 > archive.byteLength || view.getUint32(offset, true) !== 0x02014b50) {
+    throw new Error(t('start.easylogArchiveInvalid'));
+  }
+  return entries;
+}
+
+async function saveFile(folder: FileSystemDirectoryHandle, name: FileName, contents: Blob) {
+  const file = await folder.getFileHandle(name, { create: true });
+  const writer = await file.createWritable();
+  try {
+    await writer.write(contents);
+    await writer.close();
+  } catch (error) {
+    await writer.abort().catch(() => {});
+    throw error;
+  }
+}
+
+async function installFiles(addons: FileSystemDirectoryHandle, entries: Map<FileName, Blob>) {
+  const folder = await addons.getDirectoryHandle(addonFolder, { create: true });
+  const previous = new Map<FileName, Blob>();
+  for (const name of files) {
+    try {
+      const file = await folder.getFileHandle(name);
+      previous.set(name, new Blob([await (await file.getFile()).arrayBuffer()]));
+    } catch (error) {
+      if (!(error instanceof DOMException) || error.name !== 'NotFoundError') throw error;
+    }
+  }
+
+  const touched: FileName[] = [];
+  try {
+    for (const name of files) {
+      const contents = entries.get(name);
+      if (!contents) throw new Error(t('start.easylogArchiveInvalid'));
+      touched.push(name);
+      await saveFile(folder, name, contents);
+    }
+  } catch (error) {
+    const restored = await Promise.allSettled(touched.map(async name => {
+      const original = previous.get(name);
+      if (original) await saveFile(folder, name, original);
+      else {
+        try {
+          await folder.removeEntry(name);
+        } catch (error) {
+          if (!(error instanceof DOMException) || error.name !== 'NotFoundError') throw error;
+        }
+      }
+    }));
+    if (restored.some(result => result.status === 'rejected')) throw new Error(t('start.easylogRestoreFailed'));
+    throw error;
+  }
+}
+
+/** Call from the install button, while the browser still has a user gesture. */
+export async function installEasylog(): Promise<boolean> {
+  const picker = (window as PickerWindow).showDirectoryPicker;
+  if (!picker) return false;
+  let addons: FileSystemDirectoryHandle;
+  try {
+    addons = await picker.call(window, { id: 'openlogs-easylog-addons', mode: 'readwrite' });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') return false;
+    throw error;
+  }
+  if (addons.name.toLowerCase() !== 'addons') throw new Error(t('start.easylogWrongFolder'));
+  const response = await fetch(EASYLOG_URL);
+  if (!response.ok) throw new Error(t('start.easylogArchiveInvalid'));
+  const entries = await unpackEasylog(await response.arrayBuffer());
+  if (navigator.locks) await navigator.locks.request('openlogs-easylog-install', () => installFiles(addons, entries));
+  else await installFiles(addons, entries);
+  return true;
+}

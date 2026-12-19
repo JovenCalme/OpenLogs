@@ -42,6 +42,7 @@ pub enum Event<'a> {
         y: f32,
     },
     WorldMarkerRemoved {
+        instance_id: Option<u32>,
         marker: u8,
     },
     EncounterStart(EncounterStart<'a>),
@@ -63,6 +64,7 @@ pub struct EncounterStart<'a> {
     pub difficulty: u32,
     pub group_size: u32,
     pub instance_id: u32,
+    pub project_id: Option<u32>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -121,6 +123,15 @@ pub struct CombatantInfo<'a> {
     pub stats: Option<CombatantStats>,
     /// As logged, `[(item,level,(enchants),(bonuses),(gems)),…]`; empty when the line has none.
     pub gear: &'a str,
+    /// As logged, `[caster,spell,stacks,…]`; absent on older logs or shortened snapshots.
+    pub initial_auras: Option<&'a str>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct InitialAura<'a> {
+    pub caster_guid: &'a str,
+    pub spell_id: u32,
+    pub stacks: u32,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -157,6 +168,14 @@ pub struct GearSlot<'a> {
     pub enchants: [u32; 3],
     pub bonus_ids: &'a str,
     pub gems: &'a str,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct WeaponImbue {
+    /// 15 for main hand, 16 for off hand.
+    pub position: u8,
+    pub item_id: u32,
+    pub temporary_enchant_id: u32,
 }
 
 fn top_level_groups(text: &str) -> impl Iterator<Item = &str> {
@@ -210,6 +229,76 @@ impl<'a> CombatantInfo<'a> {
             .filter_map(|(position, slot)| GearSlot::parse(position as u8, slot))
             .filter(|slot| slot.item_id != 0)
     }
+
+    /// Initial aura spell IDs in logged order. An explicit empty list is evidence;
+    /// a missing or malformed list is not.
+    pub fn initial_aura_ids(&self) -> Option<Vec<u32>> {
+        Some(
+            self.initial_aura_entries()?
+                .into_iter()
+                .map(|aura| aura.spell_id)
+                .collect(),
+        )
+    }
+
+    /// The opening [caster, spell, stacks] triples, shared by Retail and Forever.
+    pub fn initial_aura_entries(&self) -> Option<Vec<InitialAura<'a>>> {
+        let inner = self.initial_auras?.strip_prefix('[')?.strip_suffix(']')?;
+        let mut result = Vec::new();
+        if inner.trim().is_empty() {
+            return Some(result);
+        }
+        let mut fields = inner.split(',').map(str::trim);
+        while let Some(caster_guid) = fields.next() {
+            if caster_guid.is_empty() {
+                return None;
+            }
+            let spell_id = fields.next()?.parse::<u32>().ok()?;
+            let stacks = fields.next()?.parse::<u32>().ok()?;
+            if spell_id == 0 {
+                return None;
+            }
+            result.push(InitialAura {
+                caster_guid,
+                spell_id,
+                stacks,
+            });
+        }
+        Some(result)
+    }
+
+    /// Temporary enchant IDs from the two hand slots. Both slots must be present
+    /// and structurally valid; empty equipped slots are omitted.
+    pub fn weapon_imbues(&self) -> Option<Vec<WeaponImbue>> {
+        let inside = self.gear.strip_prefix('[')?.strip_suffix(']')?;
+        let mut slots = top_level_groups(inside).skip(15);
+        let mut result = Vec::new();
+        for position in [15, 16] {
+            let mut fields = slots.next()?.splitn(3, ',').map(str::trim);
+            let item_id = fields.next()?.parse::<u32>().ok()?;
+            let _ = fields.next()?.parse::<u32>().ok()?;
+            let rest = fields.next()?.strip_prefix('(')?;
+            let (enchants, _) = rest.split_once(')')?;
+            let temporary_enchant_id = if enchants.trim().is_empty() {
+                0
+            } else {
+                let values = enchants.split(',').map(|field| field.trim().parse::<u32>());
+                let values: Vec<u32> = values.collect::<Result<_, _>>().ok()?;
+                if values.len() != 3 {
+                    return None;
+                }
+                values[1]
+            };
+            if item_id != 0 {
+                result.push(WeaponImbue {
+                    position,
+                    item_id,
+                    temporary_enchant_id,
+                });
+            }
+        }
+        Some(result)
+    }
 }
 
 impl<'a> GearSlot<'a> {
@@ -234,6 +323,11 @@ impl<'a> GearSlot<'a> {
 }
 
 impl GearSlot<'_> {
+    /// Item bonus IDs in their logged order.
+    pub fn bonus_ids(&self) -> impl Iterator<Item = u32> + '_ {
+        numbers(self.bonus_ids)
+    }
+
     /// `(gem item, gem item level)` pairs.
     pub fn gems(&self) -> impl Iterator<Item = (u32, u32)> + '_ {
         let mut values = numbers(self.gems);
@@ -304,7 +398,7 @@ pub struct Spell<'a> {
     pub school: u32,
 }
 
-/// The 19-field advanced logging block. It describes `info_guid`, which is the source
+/// The advanced logging block. It describes `info_guid`, which is the source
 /// for some events and the target for others, so always compare GUIDs.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct AdvancedInfo<'a> {
@@ -425,6 +519,8 @@ pub enum DamageVia {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Damage<'a> {
     pub via: DamageVia,
+    /// The advanced damage suffix explicitly labels this hit `ST`.
+    pub single_target: bool,
     /// `Falling`, `Lava`, … for environmental damage.
     pub environmental_type: Option<&'a str>,
     pub amount: u64,

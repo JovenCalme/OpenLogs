@@ -1,5 +1,6 @@
 import { type StateCreator, create } from 'zustand';
-import { api } from './api/client';
+import { api, type IndexMode } from './api/client';
+import { canChooseLogDirectory, type DirectorySetting, type LogDirectories, readLogDirectories } from './api/logDirectories';
 import type { ChosenLog } from './api/logSource';
 import type {
   AbilityRef,
@@ -24,6 +25,7 @@ import type {
   FilterOption,
   HealingReport,
   Kpis,
+  LogDirectoryGame,
   LogView,
   MeterCategory,
   Metric,
@@ -57,6 +59,7 @@ import { rowValue } from './components/filters/labels';
 import { APP_VERSION } from './build';
 import { setCurrentLog } from './currentGame';
 import { followUpdate, type LiveNotice, liveNoticeOf } from './pulls/follow';
+import { isDungeonContext } from './pulls/groupPulls';
 import { effectiveView, lanesOf } from './reportViews';
 import { type FilterTab, isFilterTab, SIDES } from './scopeSides';
 import { readStored, writeStored } from './storage';
@@ -70,7 +73,7 @@ const COLOR_BY_TARGET_KEY = 'colorByTarget';
 const HIDE_PROCS_KEY = 'hideProcs';
 const INCLUDE_OVERKILL_KEY = 'includeOverkill';
 const LIVE_REFRESH_KEY = 'liveRefresh';
-const UPDATE_CHECK_KEY = 'updateCheck';
+const UPDATE_CHECK_KEY = 'blackResearchUpdateCheck';
 const DISMISSED_UPDATE_KEY = 'dismissedUpdate';
 const FOLLOW_TICK_MS = 2000;
 /** A log quiet for this long has its last pull settled, as if the log ended there. */
@@ -78,6 +81,7 @@ const SETTLE_AFTER_MS = 30_000;
 const MAX_FAILED_REFRESHES = 5;
 export type FightTab =
   | 'overview'
+  | 'diagnosis'
   | 'damage'
   | 'healing'
   | 'taken'
@@ -88,7 +92,10 @@ export type FightTab =
   | 'resources'
   | 'replay';
 export type ReplaySpeed = 0.5 | 1 | 2 | 4;
-export type ReplayLayers = { map: boolean; grid: boolean; effects: boolean; worldMarkers: boolean; facing: boolean; names: boolean };
+export type ReplayLayers = {
+  map: boolean; grid: boolean; effects: boolean; worldMarkers: boolean; facing: boolean; names: boolean;
+  playerNameplates: boolean; enemyNameplates: boolean; bossEffects: boolean; playerEffects: boolean;
+};
 export type ReplayFilters = { players: boolean; pets: boolean; bosses: boolean; adds: boolean; hidden: number[] };
 export type ReplayState = {
   time: number;
@@ -143,11 +150,18 @@ export function analysedEndMs(overview: QuickOverview): number {
   return cutoffMs === null ? durationMs : Math.min(durationMs, cutoffMs + 1);
 }
 
-export const SET_TABS: readonly FightTab[] = ['overview', 'damage', 'healing', 'taken', 'deaths', 'casts', 'buffs', 'interrupts'];
+export const SET_TABS: readonly FightTab[] = ['overview', 'diagnosis', 'damage', 'healing', 'taken', 'deaths', 'casts', 'buffs', 'interrupts'];
 
 /** Whether the shown pull or set has `tab`. */
 export function tabOffered(s: Pick<State, 'log' | 'view'>, tab: FightTab): boolean {
   if (tab === 'replay') return replayOffered(s);
+  if (tab === 'diagnosis') {
+    if (s.view.kind === 'set') return true;
+    const index = s.view.kind === 'fight' ? s.view.fightIndex : null;
+    const row = s.log?.fights.find((fight) => fight.index === index);
+    if (row && s.log?.dataGame === 'forever' && isDungeonContext(row, s.log.fights)) return row.run !== null || row.encounterId > 0;
+    return !!row && row.encounterId > 0 && row.runIndex === null && row.run === null;
+  }
   return s.view.kind !== 'set' || SET_TABS.includes(tab);
 }
 
@@ -351,6 +365,7 @@ interface State {
   grouping: Partial<Record<FilterTab, Dimension>>;
   breakdown: Breakdown | null;
   recent: RecentLog[];
+  logDirectories: LogDirectories;
   log: LogView | null;
   /** The log being opened, for the drop zone status. */
   opening: Opening | null;
@@ -459,12 +474,14 @@ interface Actions {
   /** `wanted`: whether the caller still needs the list; a set's pass over its pulls stops once it does not. */
   filterOptions(dimension: Dimension, wanted?: () => boolean): Promise<FilterOption[]>;
   refreshRecent(): Promise<void>;
-  openLog(chosen: ChosenLog): Promise<void>;
-  openRecent(entry: RecentLog): Promise<void>;
+  loadLogDirectories(): Promise<void>;
+  setLogDirectory(game: LogDirectoryGame, setting: DirectorySetting | undefined): void;
+  openLog(chosen: ChosenLog, mode?: IndexMode): Promise<void>;
+  openRecent(entry: RecentLog, mode?: IndexMode): Promise<void>;
   removeRecent(entry: RecentLog): Promise<void>;
   setHideAborted(hide: boolean): void;
-  openFight(fightIndex: number): Promise<void>;
-  openSet(set: PullSet): Promise<void>;
+  openFight(fightIndex: number, initialTab?: 'diagnosis' | 'replay'): Promise<void>;
+  openSet(set: PullSet, initialTab?: 'diagnosis'): Promise<void>;
   /** Shows another pull or set on the page shown, where that page exists there. */
   switchTo(view: OpenView): Promise<void>;
   /** Shows a page of the back and forward history again. */
@@ -550,7 +567,10 @@ function writeFlag(key: string, value: boolean) {
   writeStored(key, String(value));
 }
 
-const DEFAULT_REPLAY_LAYERS: ReplayLayers = { map: true, grid: false, effects: true, worldMarkers: true, facing: false, names: true };
+const DEFAULT_REPLAY_LAYERS: ReplayLayers = {
+  map: true, grid: false, effects: true, worldMarkers: true, facing: false, names: true,
+  playerNameplates: true, enemyNameplates: true, bossEffects: true, playerEffects: true,
+};
 const DEFAULT_REPLAY_FILTERS: ReplayFilters = { players: true, pets: false, bosses: true, adds: true, hidden: [] };
 
 function readReplayState(): ReplayState {
@@ -576,9 +596,10 @@ function readReplayState(): ReplayState {
       const read = (typeof value === 'object' && value !== null ? value : {}) as Record<string, unknown>;
       return Object.fromEntries(Object.entries(defaults).map(([key, fallback]) => [key, typeof read[key] === 'boolean' ? read[key] : fallback])) as T;
     };
+    const previous = flags({ effects: DEFAULT_REPLAY_LAYERS.effects }, stored.layers).effects;
     return {
       ...state,
-      layers: flags(DEFAULT_REPLAY_LAYERS, stored.layers),
+      layers: flags({ ...DEFAULT_REPLAY_LAYERS, bossEffects: previous, playerEffects: previous }, stored.layers),
       filters: { ...flags({ ...DEFAULT_REPLAY_FILTERS, hidden: undefined }, stored.filters), hidden: [] } as ReplayFilters,
       speed: REPLAY_SPEEDS.find((speed) => speed === stored.speed) ?? 1,
       split: stored.split === true,
@@ -612,6 +633,7 @@ export function initialState(): State {
     grouping: {},
     breakdown: null,
     recent: [],
+    logDirectories: {},
     log: null,
     opening: null,
     error: null,
@@ -666,7 +688,7 @@ export function initialState(): State {
     liveRefresh: readFlag(LIVE_REFRESH_KEY, true),
     canFollow: false,
     liveNotice: null,
-    updateCheck: readFlag(UPDATE_CHECK_KEY, true),
+    updateCheck: readFlag(UPDATE_CHECK_KEY, false),
     availableUpdate: null,
     dismissedUpdate: readStored(DISMISSED_UPDATE_KEY),
     navReplace: false,
@@ -1020,8 +1042,9 @@ async function fetchReport(logId: string, fight: number, input: ReportInput, fil
       return { tab, data: await api.interruptsReport(logId, fight, filter, scope, groupOf(grouping, tab)) };
     case 'resources':
       return { tab, data: await api.resourcesReport(logId, fight, filter, scope) };
+    case 'diagnosis':
     case 'replay':
-      throw new Error('The replay has no report');
+      throw new Error(`${tab} has no standalone report`);
   }
 }
 
@@ -1182,7 +1205,7 @@ async function loadReport(get: () => State & Actions, set: SetState) {
   lastPage = undefined;
   const focus = focusedPlayer(get());
   selectFocusInReplay(get, tab, focus);
-  if ((tab === 'overview' && range === null && focus === null) || tab === 'replay') {
+  if ((tab === 'overview' && range === null && focus === null) || tab === 'diagnosis' || tab === 'replay') {
     // The whole-pull overview is already in `state.overview`; the replay bundle loads through `loadReplay`.
     set({ report: null, breakdown: null, reportError: null, reportLoading: false, viewError: null, viewLoading: false });
     return;
@@ -1446,6 +1469,19 @@ function derivingScope(actions: (set: SetState, get: () => Store) => Store): Sta
 export const useApp = create<Store>()(derivingScope((set, get) => ({
   ...initialState(),
 
+  async loadLogDirectories() {
+    if (!canChooseLogDirectory()) return;
+    try {
+      set({ logDirectories: await readLogDirectories() });
+    } catch (err) {
+      get().showError(t('logDirectories.failed', { reason: String(err) }));
+    }
+  },
+
+  setLogDirectory(game, setting) {
+    set({ logDirectories: { ...get().logDirectories, [game]: setting } });
+  },
+
   async refreshRecent() {
     const request = ++recentRequest;
     try {
@@ -1458,7 +1494,7 @@ export const useApp = create<Store>()(derivingScope((set, get) => ({
     }
   },
 
-  async openLog(chosen) {
+  async openLog(chosen, mode = 'reuse') {
     const request = ++logRequest;
     const file = chosen.name;
     set({ opening: { file, bytesRead: 0, totalBytes: null }, error: null });
@@ -1468,7 +1504,7 @@ export const useApp = create<Store>()(derivingScope((set, get) => ({
       dropPendingReports(set);
       dropPendingComparison();
       dropReplay(set, get);
-      set({ log, view: { kind: 'start' }, overview: null, setPulls: null, setProgress: null, reportLoading: false, fightLoading: false, fightError: null, comparison: null, liveNotice: null });
+      set({ log, view: { kind: 'start' }, overview: null, setPulls: null, setProgress: null, reportLoading: false, fightLoading: false, fightError: null, comparison: null, liveNotice: null, focusRequest: log ? 'start' : null });
       followShownLog(get, set);
     };
     try {
@@ -1477,7 +1513,7 @@ export const useApp = create<Store>()(derivingScope((set, get) => ({
       stopFollowing();
       const log = await api.openLog(source, (bytesRead, totalBytes) => {
         if (request === logRequest) set({ opening: { file, bytesRead, totalBytes } });
-      });
+      }, mode);
       if (request === logRequest) show(log);
     } catch (err) {
       if (request !== logRequest) return;
@@ -1490,8 +1526,8 @@ export const useApp = create<Store>()(derivingScope((set, get) => ({
     }
   },
 
-  async openRecent(entry) {
-    await get().openLog({ name: entry.fileName, open: () => api.reopenRecent(entry.id) });
+  async openRecent(entry, mode) {
+    await get().openLog({ name: entry.fileName, open: () => api.reopenRecent(entry.id) }, mode);
   },
 
   async removeRecent(entry) {
@@ -1579,17 +1615,21 @@ export const useApp = create<Store>()(derivingScope((set, get) => ({
     }
   },
 
-  async openFight(fightIndex) {
+  async openFight(fightIndex, initialTab) {
     const log = get().log;
     if (!log) return;
-    const request = startFightLoad(set, get, { kind: 'fight', fightIndex });
+    const view = { kind: 'fight', fightIndex } as const;
+    const page = initialTab && tabOffered({ log, view }, initialTab) ? { tab: initialTab } : {};
+    const request = startFightLoad(set, get, view, 'none', page);
     await settleFightLoad(set, request, async () => ({ overview: await api.quickOverview(log.id, fightIndex, reportFilter(get())) }));
   },
 
-  async openSet(chosen) {
+  async openSet(chosen, initialTab) {
     const log = get().log;
     if (!log) return;
-    const request = startFightLoad(set, get, { kind: 'set', set: chosen });
+    const view = { kind: 'set', set: chosen } as const;
+    const page = initialTab && tabOffered({ log, view }, initialTab) ? { tab: initialTab } : {};
+    const request = startFightLoad(set, get, view, 'none', page);
     await settleFightLoad(set, request, () => readSetOverview(set, log.id, chosen, reportFilter(get()), () => request === fightRequest));
   },
 
@@ -1980,6 +2020,7 @@ export const useApp = create<Store>()(derivingScope((set, get) => ({
   },
 
   checkForUpdate() {
+    if (!get().updateCheck) return Promise.resolve();
     updateCheckRunning ??= (async () => {
       try {
         const update = await fetchUpdate(APP_VERSION);

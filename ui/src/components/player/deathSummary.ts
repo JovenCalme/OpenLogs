@@ -11,7 +11,7 @@ const CONSUMABLE: Record<Exclude<ContextItem, 'defensive' | 'combat_potion'>, Me
 
 /**
  * The lethal burst, then defensives on cooldown or unused, then unused consumables. Used items and the
- * combat potion are left out; a consumable on cooldown was drunk, so it counts as used.
+ * combat potion are left out; a shared cooldown also makes a potion unavailable.
  */
 export function deathSummary(detail: PlayerDetail, death: PlayerDeath): string {
   const name = (spellId: number) => reportSpellName(detail.spells, spellId);

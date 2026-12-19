@@ -1,0 +1,525 @@
+[
+  {
+    "instanceId": 229,
+    "name": "黑石塔",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-229-runs",
+    "topDownBounds": [
+      -128.892731,
+      -229.80069,
+      594.557739,
+      337.370026
+    ],
+    "encounters": [
+      267,
+      268,
+      269,
+      270,
+      271,
+      272,
+      273,
+      274,
+      275,
+      3062,
+      3063,
+      3068,
+      3069,
+      3070,
+      3761
+    ],
+    "coverage": "overview",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 780175,
+    "wmoFileDataId": 7952332,
+    "wmoPath": "world/wmo/autogen-names/unknown/21069.wmo",
+    "adtFileDataId": null,
+    "wmoGroups": 70,
+    "nativeFloorTriangles": 78767,
+    "textureSha256": "8e778b7ec283d5c4eb2f58df4cb1d70c720b64508df2c8aa08536e3a97094bf2",
+    "textureSize": [
+      2048,
+      1606
+    ],
+    "sourceExportSha256": "c5939070a991237af176a3d432cde7d64b12338cdeb1f2a2b7d89ee7111bb4b3",
+    "placementExtentCheck": {
+      "actualMin": [
+        -125.89273071289062,
+        -226.80068969726562,
+        -96.7673568725586
+      ],
+      "actualMax": [
+        591.5577392578125,
+        334.3700256347656,
+        263.0611877441406
+      ],
+      "placementMin": [
+        -125.9205093383789,
+        -226.82846069335938,
+        -96.79513549804688
+      ],
+      "placementMax": [
+        591.5855102539062,
+        334.3977966308594,
+        263.0889587402344
+      ],
+      "maxOutsidePlacementExtentYd": 0
+    },
+    "overlappingFloorShare": 0.3870674685472965,
+    "verificationFixtureSha256": "260efded62e15c2345e4431980eb204db24a34f30ffb2734de2f656aed7a5329",
+    "fightChecks": [
+      {
+        "source": "custom-1",
+        "index": 14,
+        "encounterId": 3062,
+        "inBounds": 220,
+        "onFloorPixels": 220,
+        "withinTwoYardsOfFloorPixels": 220,
+        "points": 220
+      },
+      {
+        "source": "custom-1",
+        "index": 32,
+        "encounterId": 3063,
+        "inBounds": 681,
+        "onFloorPixels": 681,
+        "withinTwoYardsOfFloorPixels": 681,
+        "points": 681
+      },
+      {
+        "source": "custom-1",
+        "index": 39,
+        "encounterId": 3068,
+        "inBounds": 701,
+        "onFloorPixels": 701,
+        "withinTwoYardsOfFloorPixels": 701,
+        "points": 701
+      },
+      {
+        "source": "custom-1",
+        "index": 40,
+        "encounterId": 3070,
+        "inBounds": 1088,
+        "onFloorPixels": 1088,
+        "withinTwoYardsOfFloorPixels": 1088,
+        "points": 1088
+      },
+      {
+        "source": "custom-1",
+        "index": 47,
+        "encounterId": 3069,
+        "inBounds": 5,
+        "onFloorPixels": 5,
+        "withinTwoYardsOfFloorPixels": 5,
+        "points": 5
+      },
+      {
+        "source": "custom-1",
+        "index": 49,
+        "encounterId": 3069,
+        "inBounds": 815,
+        "onFloorPixels": 815,
+        "withinTwoYardsOfFloorPixels": 815,
+        "points": 815
+      },
+      {
+        "source": "custom-1",
+        "index": 61,
+        "encounterId": 270,
+        "inBounds": 148,
+        "onFloorPixels": 148,
+        "withinTwoYardsOfFloorPixels": 148,
+        "points": 148
+      },
+      {
+        "source": "custom-1",
+        "index": 67,
+        "encounterId": 274,
+        "inBounds": 220,
+        "onFloorPixels": 220,
+        "withinTwoYardsOfFloorPixels": 220,
+        "points": 220
+      },
+      {
+        "source": "custom-1",
+        "index": 68,
+        "encounterId": 273,
+        "inBounds": 244,
+        "onFloorPixels": 244,
+        "withinTwoYardsOfFloorPixels": 244,
+        "points": 244
+      }
+    ],
+    "pointSummary": {
+      "points": 4122,
+      "inBounds": 4122,
+      "onFloorPixels": 4122,
+      "withinTwoYardsOfFloorPixels": 4122
+    },
+    "projection": "Native east-right, north-up. Upward opaque triangles. Lowest visible floor at overlapping XY.",
+    "limitations": "Main dungeon WMO only. No outdoor ADT fills or separate buildings. No logged Z. Bounds checks use full player tracks from available boss fixtures only."
+  },
+  {
+    "instanceId": 289,
+    "name": "通灵学院",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-289-runs",
+    "topDownBounds": [
+      -207.917804,
+      -62.107553,
+      104.199525,
+      339.840376
+    ],
+    "encounters": [
+      2801,
+      2802,
+      2803,
+      2804,
+      2805,
+      2806,
+      2807,
+      2808,
+      2809,
+      2810,
+      2811,
+      2812,
+      2813,
+      3055
+    ],
+    "coverage": "overview",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 790713,
+    "wmoFileDataId": 111490,
+    "wmoPath": "world/wmo/dungeon/md_ruinedkeep/ruinedkeep_crypt_instance.wmo",
+    "adtFileDataId": 790745,
+    "wmoGroups": 22,
+    "nativeFloorTriangles": 21829,
+    "textureSha256": "044874bab70472eeb409f50782bbb132230705755e607b32cdb23d9fec6bbd26",
+    "textureSize": [
+      1590,
+      2048
+    ],
+    "sourceExportSha256": "4b82e322008a62b6935bfa70a67e94c47154f436df606898e5cdb39bc6ed9777",
+    "placementExtentCheck": {
+      "actualMin": [
+        -204.9299396371971,
+        -59.109840882720164,
+        69.18814849853516
+      ],
+      "actualMax": [
+        101.19952482854569,
+        336.84037593484027,
+        157.8064136505127
+      ],
+      "placementMin": [
+        -208.07096354166788,
+        -59.90755208333212,
+        69.16036987304688
+      ],
+      "placementMax": [
+        105.29817708333212,
+        340.1236979166679,
+        157.83419799804688
+      ],
+      "maxOutsidePlacementExtentYd": 0
+    },
+    "overlappingFloorShare": 0.356063357506667,
+    "verificationFixtureSha256": "260efded62e15c2345e4431980eb204db24a34f30ffb2734de2f656aed7a5329",
+    "fightChecks": [
+      {
+        "source": "custom-3",
+        "index": 6,
+        "encounterId": 2805,
+        "inBounds": 273,
+        "onFloorPixels": 273,
+        "withinTwoYardsOfFloorPixels": 273,
+        "points": 273
+      },
+      {
+        "source": "custom-3",
+        "index": 11,
+        "encounterId": 2804,
+        "inBounds": 808,
+        "onFloorPixels": 808,
+        "withinTwoYardsOfFloorPixels": 808,
+        "points": 808
+      },
+      {
+        "source": "custom-3",
+        "index": 13,
+        "encounterId": 2811,
+        "inBounds": 330,
+        "onFloorPixels": 330,
+        "withinTwoYardsOfFloorPixels": 330,
+        "points": 330
+      },
+      {
+        "source": "custom-3",
+        "index": 18,
+        "encounterId": 2813,
+        "inBounds": 566,
+        "onFloorPixels": 566,
+        "withinTwoYardsOfFloorPixels": 566,
+        "points": 566
+      },
+      {
+        "source": "custom-3",
+        "index": 19,
+        "encounterId": 2809,
+        "inBounds": 566,
+        "onFloorPixels": 566,
+        "withinTwoYardsOfFloorPixels": 566,
+        "points": 566
+      },
+      {
+        "source": "custom-3",
+        "index": 23,
+        "encounterId": 2809,
+        "inBounds": 743,
+        "onFloorPixels": 743,
+        "withinTwoYardsOfFloorPixels": 743,
+        "points": 743
+      },
+      {
+        "source": "custom-3",
+        "index": 24,
+        "encounterId": 2813,
+        "inBounds": 386,
+        "onFloorPixels": 386,
+        "withinTwoYardsOfFloorPixels": 386,
+        "points": 386
+      },
+      {
+        "source": "custom-3",
+        "index": 28,
+        "encounterId": 2810,
+        "inBounds": 329,
+        "onFloorPixels": 329,
+        "withinTwoYardsOfFloorPixels": 329,
+        "points": 329
+      },
+      {
+        "source": "custom-3",
+        "index": 29,
+        "encounterId": 3055,
+        "inBounds": 429,
+        "onFloorPixels": 429,
+        "withinTwoYardsOfFloorPixels": 429,
+        "points": 429
+      },
+      {
+        "source": "custom-3",
+        "index": 32,
+        "encounterId": 2806,
+        "inBounds": 414,
+        "onFloorPixels": 414,
+        "withinTwoYardsOfFloorPixels": 414,
+        "points": 414
+      },
+      {
+        "source": "custom-3",
+        "index": 34,
+        "encounterId": 2807,
+        "inBounds": 554,
+        "onFloorPixels": 554,
+        "withinTwoYardsOfFloorPixels": 554,
+        "points": 554
+      },
+      {
+        "source": "custom-3",
+        "index": 41,
+        "encounterId": 2812,
+        "inBounds": 538,
+        "onFloorPixels": 538,
+        "withinTwoYardsOfFloorPixels": 538,
+        "points": 538
+      },
+      {
+        "source": "custom-3",
+        "index": 43,
+        "encounterId": 2808,
+        "inBounds": 248,
+        "onFloorPixels": 248,
+        "withinTwoYardsOfFloorPixels": 248,
+        "points": 248
+      },
+      {
+        "source": "custom-3",
+        "index": 46,
+        "encounterId": 2802,
+        "inBounds": 413,
+        "onFloorPixels": 413,
+        "withinTwoYardsOfFloorPixels": 413,
+        "points": 413
+      },
+      {
+        "source": "custom-3",
+        "index": 48,
+        "encounterId": 2803,
+        "inBounds": 317,
+        "onFloorPixels": 317,
+        "withinTwoYardsOfFloorPixels": 317,
+        "points": 317
+      },
+      {
+        "source": "custom-3",
+        "index": 49,
+        "encounterId": 2801,
+        "inBounds": 493,
+        "onFloorPixels": 493,
+        "withinTwoYardsOfFloorPixels": 493,
+        "points": 493
+      }
+    ],
+    "pointSummary": {
+      "points": 7407,
+      "inBounds": 7407,
+      "onFloorPixels": 7407,
+      "withinTwoYardsOfFloorPixels": 7407
+    },
+    "projection": "Native east-right, north-up. Upward opaque triangles. Lowest visible floor at overlapping XY.",
+    "limitations": "Main dungeon WMO only. No outdoor ADT fills or separate buildings. No logged Z. Bounds checks use full player tracks from available boss fixtures only."
+  },
+  {
+    "instanceId": 329,
+    "name": "斯坦索姆",
+    "directory": "replay3d-forever-extra",
+    "topDown": "forever-329-runs",
+    "topDownBounds": [
+      2925.306142,
+      3276.763392,
+      3804.334524,
+      4152.424235
+    ],
+    "encounters": [
+      472,
+      473,
+      474,
+      475,
+      476,
+      477,
+      478,
+      479,
+      480,
+      481,
+      482,
+      483,
+      484,
+      2795,
+      2796,
+      2797,
+      2798,
+      2799,
+      2800,
+      3760
+    ],
+    "coverage": "overview",
+    "product": "wowf",
+    "locale": "zhCN",
+    "build": "1.60.1.71346",
+    "wdtFileDataId": 791063,
+    "wmoFileDataId": 7956013,
+    "wmoPath": "world/wmo/autogen-names/unknown/21107.wmo",
+    "adtFileDataId": 791085,
+    "wmoGroups": 76,
+    "nativeFloorTriangles": 39214,
+    "textureSha256": "79679a79f705f76d22a167ca015ab81a828ee29d3da7b05be3e00c000d932e76",
+    "textureSize": [
+      2048,
+      2040
+    ],
+    "sourceExportSha256": "3d3594e80d4e1930d83961bf520412fffdaae605edf4df0b6017320f785be752",
+    "placementExtentCheck": {
+      "actualMin": [
+        2928.3061421712227,
+        3279.002161661785,
+        92.13483810424805
+      ],
+      "actualMax": [
+        3801.334523518879,
+        4149.424235026043,
+        238.87447357177734
+      ],
+      "placementMin": [
+        2928.278645833332,
+        3278.974283854168,
+        92.1070556640625
+      ],
+      "placementMax": [
+        3801.362630208332,
+        4149.451822916668,
+        238.90225219726562
+      ],
+      "maxOutsidePlacementExtentYd": 0
+    },
+    "overlappingFloorShare": 0.3093637989345029,
+    "verificationFixtureSha256": "260efded62e15c2345e4431980eb204db24a34f30ffb2734de2f656aed7a5329",
+    "fightChecks": [
+      {
+        "source": "custom-2",
+        "index": 8,
+        "encounterId": 479,
+        "inBounds": 307,
+        "onFloorPixels": 307,
+        "withinTwoYardsOfFloorPixels": 307,
+        "points": 307
+      },
+      {
+        "source": "custom-2",
+        "index": 11,
+        "encounterId": 480,
+        "inBounds": 663,
+        "onFloorPixels": 663,
+        "withinTwoYardsOfFloorPixels": 663,
+        "points": 663
+      },
+      {
+        "source": "custom-2",
+        "index": 20,
+        "encounterId": 481,
+        "inBounds": 348,
+        "onFloorPixels": 348,
+        "withinTwoYardsOfFloorPixels": 348,
+        "points": 348
+      },
+      {
+        "source": "custom-2",
+        "index": 24,
+        "encounterId": 482,
+        "inBounds": 363,
+        "onFloorPixels": 363,
+        "withinTwoYardsOfFloorPixels": 363,
+        "points": 363
+      },
+      {
+        "source": "custom-2",
+        "index": 31,
+        "encounterId": 483,
+        "inBounds": 349,
+        "onFloorPixels": 349,
+        "withinTwoYardsOfFloorPixels": 349,
+        "points": 349
+      },
+      {
+        "source": "custom-2",
+        "index": 35,
+        "encounterId": 484,
+        "inBounds": 627,
+        "onFloorPixels": 627,
+        "withinTwoYardsOfFloorPixels": 627,
+        "points": 627
+      }
+    ],
+    "pointSummary": {
+      "points": 2657,
+      "inBounds": 2657,
+      "onFloorPixels": 2657,
+      "withinTwoYardsOfFloorPixels": 2657
+    },
+    "projection": "Native east-right, north-up. Upward opaque triangles. Lowest visible floor at overlapping XY.",
+    "limitations": "Main dungeon WMO only. No outdoor ADT fills or separate buildings. No logged Z. Bounds checks use full player tracks from available boss fixtures only."
+  }
+]

@@ -1,18 +1,21 @@
 import { en } from './en';
+import { zhCN } from './zh-CN';
 
 export type MessageKey = keyof typeof en;
 type Params = Record<string, string | number>;
 type Entry = string | Readonly<Partial<Record<Intl.LDMLPluralRule, string>>>;
+export type Catalog = Readonly<Record<MessageKey, Entry>>;
 
-/** Active locale for messages and `Intl` formatting. Only English exists for now. */
-export const locale = 'en-US';
+/** Use the page language for messages and Intl formatting. */
+export const locale = globalThis.document?.documentElement.lang.toLowerCase() === 'zh-cn' ? 'zh-CN' : 'en-US';
+const catalog: Catalog = locale === 'zh-CN' ? zhCN : en;
 
 const pluralRules = new Intl.PluralRules(locale);
 /** `count` is a quantity: grouped like every other number in the UI. */
 const countFormat = new Intl.NumberFormat(locale);
 
 export function t(key: MessageKey, params: Params = {}): string {
-  const entry: Entry = en[key];
+  const entry = catalog[key];
   const template =
     typeof entry === 'string'
       ? entry

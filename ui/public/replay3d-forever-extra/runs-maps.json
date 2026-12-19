@@ -1,0 +1,98 @@
+{
+  "maps": [
+    {
+      "instanceId": 229,
+      "name": "黑石塔",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-229-runs",
+      "topDownBounds": [
+        -128.892731,
+        -229.80069,
+        594.557739,
+        337.370026
+      ],
+      "encounters": [
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        275,
+        3062,
+        3063,
+        3068,
+        3069,
+        3070,
+        3761
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 289,
+      "name": "通灵学院",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-289-runs",
+      "topDownBounds": [
+        -207.917804,
+        -62.107553,
+        104.199525,
+        339.840376
+      ],
+      "encounters": [
+        2801,
+        2802,
+        2803,
+        2804,
+        2805,
+        2806,
+        2807,
+        2808,
+        2809,
+        2810,
+        2811,
+        2812,
+        2813,
+        3055
+      ],
+      "coverage": "overview"
+    },
+    {
+      "instanceId": 329,
+      "name": "斯坦索姆",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-329-runs",
+      "topDownBounds": [
+        2925.306142,
+        3276.763392,
+        3804.334524,
+        4152.424235
+      ],
+      "encounters": [
+        472,
+        473,
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481,
+        482,
+        483,
+        484,
+        2795,
+        2796,
+        2797,
+        2798,
+        2799,
+        2800,
+        3760
+      ],
+      "coverage": "overview"
+    }
+  ]
+}

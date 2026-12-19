@@ -1,0 +1,427 @@
+{
+  "build": "1.60.1.71346",
+  "groundAtlases": {
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "fileDataIds": [
+      128406
+    ],
+    "source": "Local zhCN CASC WMO material and per-vertex UVs",
+    "recipe": "ui/scripts/bake-replay-wmo-rooms.mjs",
+    "scope": "Lower Spire only. Upper Spire sources and material IDs are listed separately."
+  },
+  "instanceMapId": 229,
+  "wdtFileDataId": 780175,
+  "wmoFileDataId": 7952332,
+  "wmoAreaTableId": 21069,
+  "groupData": "All 70 WMO groups loaded. Local CASC provided the global WDT, the WMO root, and 68 groups. The same-build CN CDN provided FileDataIDs 7953606 and 7953607 through Lycheedev 4.0.1.",
+  "coordinates": "Log X = north. Log Y = west. JSON axes are east (-log Y), north (log X), and native elevation, in yards. The WDT placement is at origin with zero rotation and scale 1024, so no map offset is applied.",
+  "extraction": "Read WDT MODF and WMO MOGP/MOVT/MOVI/MOBA with the headless wow.export loaders in hated-wow-mcp. Lower Spire only: use the anchor-matched WMO group only, retain upward walkable surfaces, clip vertical wall triangles, then merge and quantize vertices to 0.01 yard. floorIndices use the same vertex array as rendered indices and exclude wall triangles.",
+  "anchorSource": "ClassicDB z2815 creature spawn coordinates calibrated against the 71346 client geometry. Rend also uses the 71346 AreaTrigger 2026 and Blackrock Stadium WMOAreaTable group 84104.",
+  "sources": [
+    "https://github.com/cmangos/classic-db/blob/master/Full_DB/ClassicDB_1_12_1_z2815.sql.gz",
+    "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/eastern_kingdoms/blackrock_spire/instance_blackrock_spire.cpp",
+    "https://www.warcrafttavern.com/forever/guides/dungeon-set-2-quests/",
+    "https://www.icy-veins.com/wow-forever/lower-blackrock-spire-guide"
+  ],
+  "sharedRooms": {
+    "273": 274,
+    "3070": 3068
+  },
+  "rooms": [
+    {
+      "encounterId": 267,
+      "wmoGroupIndex": 54,
+      "wmoGroupId": 84094,
+      "areaZh": "摩多姆",
+      "file": "blackrock-267.json",
+      "vertices": 1366,
+      "faces": 1640,
+      "walkableFaces": 865,
+      "bytes": 56645,
+      "worldAnchor": [
+        -22.79,
+        -300.68,
+        31.8
+      ],
+      "sampleHeight": 31.62,
+      "sceneBounds": {
+        "min": [
+          293.94,
+          -68.16,
+          30.62
+        ],
+        "max": [
+          360.56,
+          -9.2,
+          36.67
+        ]
+      }
+    },
+    {
+      "encounterId": 268,
+      "wmoGroupIndex": 47,
+      "wmoGroupId": 84087,
+      "areaZh": "塔萨洛尔",
+      "file": "blackrock-268.json",
+      "vertices": 831,
+      "faces": 1272,
+      "walkableFaces": 675,
+      "bytes": 39595,
+      "worldAnchor": [
+        -121.19,
+        -482.18,
+        24.71
+      ],
+      "sampleHeight": 24.53,
+      "sceneBounds": {
+        "min": [
+          466.98,
+          -128.72,
+          24.13
+        ],
+        "max": [
+          493.64,
+          -84.49,
+          27.51
+        ]
+      }
+    },
+    {
+      "encounterId": 269,
+      "wmoGroupIndex": 43,
+      "wmoGroupId": 84083,
+      "areaZh": "塔萨洛尔",
+      "file": "blackrock-269.json",
+      "vertices": 543,
+      "faces": 870,
+      "walkableFaces": 418,
+      "bytes": 26042,
+      "worldAnchor": [
+        -10.045,
+        -458.635,
+        -18.645
+      ],
+      "sampleHeight": -18.64,
+      "sceneBounds": {
+        "min": [
+          443,
+          -30.43,
+          -18.64
+        ],
+        "max": [
+          467.98,
+          -7.04,
+          -15.84
+        ]
+      }
+    },
+    {
+      "encounterId": 270,
+      "wmoGroupIndex": 37,
+      "wmoGroupId": 84077,
+      "areaZh": "蛛网隧道",
+      "file": "blackrock-270.json",
+      "vertices": 1506,
+      "faces": 2215,
+      "walkableFaces": 1027,
+      "bytes": 71853,
+      "worldAnchor": [
+        -135.51,
+        -565.85,
+        10.17
+      ],
+      "sampleHeight": 9.99,
+      "sceneBounds": {
+        "min": [
+          497.07,
+          -155.81,
+          3.29
+        ],
+        "max": [
+          578.28,
+          -97.73,
+          14.79
+        ]
+      }
+    },
+    {
+      "encounterId": 272,
+      "wmoGroupIndex": 69,
+      "wmoGroupId": 84109,
+      "areaZh": "仓库",
+      "file": "blackrock-272.json",
+      "vertices": 795,
+      "faces": 1410,
+      "walkableFaces": 828,
+      "bytes": 42584,
+      "worldAnchor": [
+        -191.052,
+        -475.636,
+        87.3902
+      ],
+      "sampleHeight": 87.39,
+      "sceneBounds": {
+        "min": [
+          444.56,
+          -214.48,
+          87.39
+        ],
+        "max": [
+          491.72,
+          -180.09,
+          90.19
+        ]
+      }
+    },
+    {
+      "encounterId": 274,
+      "wmoGroupIndex": 52,
+      "wmoGroupId": 84092,
+      "areaZh": "哈雷肯之巢",
+      "file": "blackrock-274.json",
+      "vertices": 932,
+      "faces": 1139,
+      "walkableFaces": 770,
+      "bytes": 41670,
+      "worldAnchor": [
+        -193.914,
+        -338.148,
+        64.4879
+      ],
+      "sampleHeight": 64.48,
+      "sceneBounds": {
+        "min": [
+          306.43,
+          -206.2,
+          63.81
+        ],
+        "max": [
+          356.8,
+          -176.83,
+          69.48
+        ]
+      }
+    },
+    {
+      "encounterId": 275,
+      "wmoGroupIndex": 59,
+      "wmoGroupId": 84099,
+      "areaZh": "战斗之厅",
+      "file": "blackrock-275.json",
+      "vertices": 1465,
+      "faces": 1555,
+      "walkableFaces": 472,
+      "bytes": 54122,
+      "worldAnchor": [
+        -22.6325,
+        -486.186,
+        90.7531
+      ],
+      "sampleHeight": 90.67,
+      "sceneBounds": {
+        "min": [
+          438.55,
+          -90.21,
+          83.9
+        ],
+        "max": [
+          540.47,
+          -2.71,
+          94.58
+        ]
+      }
+    },
+    {
+      "encounterId": 3062,
+      "wmoGroupIndex": 16,
+      "wmoGroupId": 84056,
+      "areaZh": "禁锢之厅",
+      "file": "blackrock-3062.json",
+      "vertices": 3069,
+      "faces": 5012,
+      "walkableFaces": 2001,
+      "bytes": 222071,
+      "worldAnchor": [
+        144.59,
+        -258.05,
+        96.5
+      ],
+      "sampleHeight": 96.32,
+      "sceneBounds": {
+        "min": [
+          228,
+          112,
+          91
+        ],
+        "max": [
+          290,
+          177,
+          100.52
+        ]
+      },
+      "groups": [
+        16
+      ],
+      "materials": [
+        127712,
+        127716,
+        127718,
+        127719,
+        128318,
+        129045,
+        129049,
+        129051,
+        129054,
+        129055,
+        129058,
+        129365,
+        129366,
+        129367,
+        129686,
+        129687
+      ]
+    },
+    {
+      "encounterId": 3063,
+      "wmoGroupIndex": 64,
+      "wmoGroupId": 84104,
+      "areaZh": "黑石竞技场",
+      "file": "blackrock-3063.json",
+      "vertices": 1507,
+      "faces": 2519,
+      "walkableFaces": 1320,
+      "bytes": 109756,
+      "worldAnchor": [
+        153.76300048828125,
+        -419.8330078125,
+        110.47200012207033
+      ],
+      "sampleHeight": 110.47,
+      "sceneBounds": {
+        "min": [
+          385,
+          108,
+          110
+        ],
+        "max": [
+          456,
+          223,
+          113.27
+        ]
+      },
+      "groups": [
+        64
+      ],
+      "materials": [
+        127712,
+        127713,
+        129054,
+        129057
+      ]
+    },
+    {
+      "encounterId": 3068,
+      "wmoGroupIndex": 63,
+      "wmoGroupId": 84103,
+      "areaZh": "熔炉",
+      "file": "blackrock-3068.json",
+      "vertices": 3254,
+      "faces": 5254,
+      "walkableFaces": 2265,
+      "bytes": 233919,
+      "worldAnchor": [
+        87.38,
+        -554.12,
+        111.1
+      ],
+      "sampleHeight": 110.92,
+      "sceneBounds": {
+        "min": [
+          439,
+          3,
+          106
+        ],
+        "max": [
+          582,
+          149,
+          116.02
+        ]
+      },
+      "groups": [
+        60,
+        63
+      ],
+      "materials": [
+        127718,
+        128407,
+        129045,
+        129057,
+        129686
+      ]
+    },
+    {
+      "encounterId": 3069,
+      "wmoGroupIndex": 57,
+      "wmoGroupId": 84097,
+      "areaZh": "尖塔王座",
+      "file": "blackrock-3069.json",
+      "vertices": 4086,
+      "faces": 6820,
+      "walkableFaces": 4096,
+      "bytes": 321844,
+      "worldAnchor": [
+        36.4509,
+        -285.994,
+        111.036
+      ],
+      "sampleHeight": 110.95,
+      "sceneBounds": {
+        "min": [
+          247,
+          -23,
+          106
+        ],
+        "max": [
+          501,
+          55,
+          114
+        ]
+      },
+      "groups": [
+        57,
+        56,
+        58,
+        34,
+        60
+      ],
+      "materials": [
+        127712,
+        127718,
+        127719,
+        128318,
+        129045,
+        129049,
+        129054,
+        129055,
+        129057,
+        129058,
+        129686,
+        129687,
+        190980
+      ]
+    }
+  ],
+  "upperSpire": {
+    "build": "1.60.1.71427",
+    "source": "Forever zhCN WMO 7952332, local CASC and cached CN data. Group indices are zero-based. Textures exported with LycheeDev 4.0.6.",
+    "recipe": "ui/scripts/pack-wmo-boss-rooms.py",
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "coverage": "Upper rooms use the listed groups and clipping bounds. Checked against player positions in WoWCombatLog-121426_211408.txt, encounters 3062, 3063, 3068 and 3069."
+  }
+}

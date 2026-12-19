@@ -14,6 +14,7 @@ import { reportSpellName, rosterIndex } from '../reports/reportData';
 import { PullHead } from '../set/PullHead';
 import { useSetPullViews } from '../set/useSetPullViews';
 import { type KickTotals, kickTotals } from './kickTotals';
+import { ReportScroll } from '../reports/ReportScroll';
 
 const KINDS = {
   interrupts: {
@@ -43,7 +44,7 @@ interface LogColumn<E> {
   cell: (entry: E) => ReactNode;
 }
 
-const kickLabel = (row: KickRow) => valueLabel(rowValue(row.key), row.name, row.number);
+const kickLabel = (row: KickRow) => valueLabel(rowValue(row.key), row.name, row.number, 'own', row.spellId);
 
 /** The tab's key figures sit in the fight header. A narrowed dimension has no column in the logs; a set's logs are split by pull. */
 export function InterruptsTab({ report }: { report: InterruptsReport | SetInterrupts }) {
@@ -79,7 +80,7 @@ export function InterruptsTab({ report }: { report: InterruptsReport | SetInterr
     );
   };
   const spellCell = (id: number, extra: ReactNode = null, warn = false) => (
-    <span role="cell" className="kick-cell">
+    <span role="cell" className="kick-cell" data-spell-id={id} data-spell-name={spell(id)}>
       <GameIcon name={spell(id)} icon={spellIcon(id)} size={18} />
       <span className={warn ? 'kick-text kick-text-warn' : 'kick-text'}>{spell(id)}</span>
       {extra}
@@ -199,7 +200,7 @@ function KickTable(props: { kind: KickKind; report: InterruptsReport | SetInterr
       ) : rows.length === 0 ? (
         <p className="muted pad">{nobody}</p>
       ) : (
-        <div className="scroll-x">
+        <ReportScroll label={title}>
           <div className="kick-prows" role="table" aria-label={title}>
             <div role="row" className="kick-prow kick-prow-head">
               <span role="columnheader">
@@ -219,7 +220,7 @@ function KickTable(props: { kind: KickKind; report: InterruptsReport | SetInterr
               <KickRowView key={JSON.stringify(row.key)} row={row} roster={roster} max={max} />
             ))}
           </div>
-        </div>
+        </ReportScroll>
       )}
     </section>
   );
@@ -266,7 +267,7 @@ function EventLog<E extends { t: number }>(props: {
   const grid = { gridTemplateColumns: `64px repeat(${columns.length}, minmax(150px, 1fr))` };
   const row = warn ? 'kick-ev kick-ev-warn' : 'kick-ev';
   return (
-    <div className="scroll-x">
+    <ReportScroll label={label}>
       <div className={ownScroll ? 'kick-log scroll-box' : 'kick-log'} role="table" aria-label={label} tabIndex={ownScroll ? 0 : undefined}>
         <div role="row" className="kick-ev kick-ev-head" style={grid}>
           {[t('ability.time'), ...columns.map((c) => c.head)].map((h) => (
@@ -284,7 +285,7 @@ function EventLog<E extends { t: number }>(props: {
           </div>
         ))}
       </div>
-    </div>
+    </ReportScroll>
   );
 }
 

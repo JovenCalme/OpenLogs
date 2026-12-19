@@ -1,0 +1,61 @@
+{
+  "product": "wowf",
+  "locale": "zhCN",
+  "build": "1.60.1.71346",
+  "raidMapId": 3052,
+  "encounterId": 3484,
+  "wmoFileDataId": 7556031,
+  "wmoGroupFileDataId": 7584222,
+  "wmoGroupIndex": 18,
+  "wmoGroupName": "Icecave",
+  "wmoExportSha256": "d5ea5d09273cbd478d0a98866067e7c306d37dd1b076cbcddc9b6a44e53a6c22",
+  "source": "Installed Chinese client WMO and materials. Material 7897106 exported from the same local CASC by Lycheedev 4.0.6.",
+  "projection": "North-up; image x increases east, image y increases south. Combat log x is north and y is west.",
+  "bounds": [
+    -118.0,
+    678.0,
+    74.0,
+    870.0
+  ],
+  "logBounds": {
+    "minX": 678.0,
+    "maxX": 870.0,
+    "minY": -74.0,
+    "maxY": 118.0
+  },
+  "image": "replay3d-forever-raids/barrow-deeps-amethrax.webp",
+  "anchorLogXYZ": [
+    774,
+    22,
+    639.619
+  ],
+  "anchorErrorYd": 0.00014,
+  "materialSha256": {
+    "128514": "953c02042dadc75c007693b2381b6f78f2bca1edab0c7dfa3e13f21561f2dacb",
+    "191351": "8aa6ebfec80b09c7a638e796ae902f75161d49e8b1c489fbfc04112adbc37979",
+    "235180": "add6868b6ec998b23b266b110fa40255c5219e80641fe2d49ca17c864a50f035",
+    "327688": "32c5ec010e3128f8ba6572a0f20592c7fdafc0dc99f8f15be93ed424b496386d",
+    "327691": "c2789e0ed0a215b8824dbf2a2b9617ee4f29526cc28ac775f113fb624689e277",
+    "1031577": "ecea678e39de19009abaeff7f72f0c823d64a607b56e007471628c355cb615cb",
+    "7897106": "e37c704169cc7d6fb0f0cc165bd601491b53d29aa53fa49be49131a825604981"
+  },
+  "imageSha256": "9df327cfbdf3391f569ef3255f662411a845605398a83d42f4282ff92e2609b6",
+  "vertices": 1763,
+  "triangles": 2246,
+  "floorTriangles": 788,
+  "texels": 2811061,
+  "verifiedReplay": {
+    "durationMs": 294615,
+    "coverage": {
+      "player": {
+        "positions": 5370,
+        "onFloor": 5369
+      },
+      "boss": {
+        "positions": 3266,
+        "onFloor": 3266
+      }
+    },
+    "limitation": "The combat log has planar coordinates and no measured elevation."
+  }
+}

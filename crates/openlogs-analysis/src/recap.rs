@@ -10,7 +10,8 @@ use crate::filter::{Overkill, ReportFilter};
 use crate::reports::taken::taken_amount;
 use crate::timeline::healing_amount;
 use crate::usage::{
-    ContextItem, ContextState, DeathContext, consumable_uses, death_context, defensive_uses,
+    ContextItem, ContextState, DeathContext, consumable_uses, consumables_for, death_context,
+    defensive_uses, shared_potion_block,
 };
 
 /// HP curve and event window before a death.
@@ -67,6 +68,19 @@ pub fn death_recaps(fight: &Fight, curated: &Curated, filter: &ReportFilter) -> 
     death_recaps_where(fight, curated, filter, |_| true)
 }
 
+/// The last few damage, healing and absorb events of this life, in time order.
+pub fn recent_death_events(fight: &Fight, death: &Death, limit: usize) -> Vec<RecapEvent> {
+    let mut events: Vec<_> = fight.events[recap_window(fight, death.t)]
+        .iter()
+        .rev()
+        .take_while(|event| event.t >= death.life_start_ms)
+        .filter_map(|event| recap_event(fight, event, death.player))
+        .take(limit)
+        .collect();
+    events.reverse();
+    events
+}
+
 /// The recaps of the deaths in the range that `wanted` keeps; `number` counts every death.
 pub(crate) fn death_recaps_where(
     fight: &Fight,
@@ -114,15 +128,29 @@ pub(crate) fn death_recaps_where(
             let mut context = death_context(fight, curated, death, &consumables, &defensives);
             // The recap always names the combat potion, even unused; the overview's context lists
             // it only while it runs.
-            if !context.iter().any(|c| c.item == ContextItem::CombatPotion) {
-                let last_potion = consumables
-                    .iter()
-                    .filter(|u| u.player == player && u.kind == ConsumableKind::CombatPotion)
-                    .max_by_key(|u| u.t)
-                    .map(|u| u.spell);
+            if let Some(list) = consumables_for(fight, curated)
+                && !context.iter().any(|c| c.item == ContextItem::CombatPotion)
+            {
+                let block =
+                    shared_potion_block(list, death, &consumables, ConsumableKind::CombatPotion);
+                let last_potion = if block.is_none() {
+                    consumables
+                        .iter()
+                        .filter(|u| {
+                            u.player == player
+                                && u.kind == ConsumableKind::CombatPotion
+                                && u.t <= death.t
+                        })
+                        .max_by_key(|u| u.t)
+                        .map(|u| u.spell)
+                } else {
+                    None
+                };
                 context.push(DeathContext {
                     item: ContextItem::CombatPotion,
-                    state: ContextState::Available,
+                    state: block.map_or(ContextState::Available, |used_at| {
+                        ContextState::OnCooldown { used_at }
+                    }),
                     spell: last_potion,
                 });
             }

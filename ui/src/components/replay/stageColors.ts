@@ -24,13 +24,13 @@ export interface StageColors {
 }
 
 /** The stage's colours from the `tokens.css` variables now on `root`; read again after the theme or mode changes. */
-export function readStageColors(root: HTMLElement): StageColors {
+export function readStageColors(root: HTMLElement, nativeClassColors = false): StageColors {
   const style = getComputedStyle(root);
   const token = (name: string) => style.getPropertyValue(`--${name}`).trim();
   const classes: Record<string, string> = {};
   for (const { token: classToken } of classesSpecs.classes) {
     const key = classToken.toLowerCase();
-    classes[key] = token(`class-${key}`);
+    classes[key] = token(`${nativeClassColors ? 'wow-class' : 'class'}-${key}`);
   }
   const markers = Object.fromEntries(MARKER_SYMBOLS.map((symbol) => [symbol, style.getPropertyValue(markerColorVar(symbol)).trim()])) as Record<MarkerSymbol, string>;
   return {

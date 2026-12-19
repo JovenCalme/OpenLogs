@@ -4,7 +4,8 @@
   "license": "AGPL-3.0-or-later",
   "scripts": {
     "tauri": "tauri",
-    "icons": "tauri icon brand/openlogs-mark.svg && node -e \"for (const d of ['android', 'ios']) require('fs').rmSync('src-tauri/icons/' + d, { recursive: true, force: true })\""
+    "package:windows": "node ui/scripts/package-windows.mjs",
+    "icons": "tauri icon brand/openlogs-app-icon.png --output target/app-icons && node -e \"const fs = require('node:fs'); for (const file of fs.readdirSync('target/app-icons', { withFileTypes: true })) if (file.isFile()) fs.copyFileSync('target/app-icons/' + file.name, 'src-tauri/icons/' + file.name);\""
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.12.1"

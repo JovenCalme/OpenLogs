@@ -2,6 +2,7 @@ import { useId, useMemo } from 'react';
 import type { SetDeaths } from '../../../api/types';
 import { formatInteger } from '../../../i18n/format';
 import { t } from '../../../i18n/i18n';
+import { localizeSpecName } from '../../../i18n/specNames';
 import { classColor } from '../../overview/players';
 import { PlayerName } from '../../reports/PlayerName';
 import { barWidth, rosterIndex } from '../../reports/reportData';
@@ -52,7 +53,7 @@ export function PlayerDeathsTable({ report }: { report: SetDeaths }) {
                   <th scope="row">
                     <span className="sd-name">
                       <PlayerName player={player} />
-                      {player?.specName && <span className="sd-sub">{player.specName}</span>}
+                      {player?.specName && <span className="sd-sub">{localizeSpecName(player.specName)}</span>}
                     </span>
                   </th>
                   <td>

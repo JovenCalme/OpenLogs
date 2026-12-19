@@ -1,8 +1,8 @@
 mod support;
 
 use openlogs_analysis::{
-    Attribution, Damage, DamageVia, EventKind, MissType, Missed, Overkill, ReportFilter, RowKind,
-    damage_done, load_fight,
+    Attribution, Damage, DamageVia, EventKind, Fight, MissType, Missed, Overkill, ReportFilter,
+    RowKind, damage_done, load_fight,
 };
 use openlogs_index::index_bytes;
 use support::{FightBuilder, HOSTILE_FLAGS, PET_FLAGS, damage};
@@ -349,6 +349,38 @@ fn a_killing_blow_counts_up_to_the_target_hp_unless_overkill_is_included() {
 }
 
 #[test]
+fn a_paired_swing_counts_the_overkill_reported_by_the_defender() {
+    let mut r = raid();
+    r.b.push(
+        1_000,
+        r.warrior,
+        r.boss,
+        0,
+        EventKind::Damage(damage(DamageVia::Swing, 1_000, 0)),
+    );
+    r.b.push(
+        1_001,
+        r.warrior,
+        r.boss,
+        0,
+        EventKind::Damage(damage(DamageVia::SwingLanded, 1_000, 300)),
+    );
+    let fight = r.b.build();
+    let total_with = |overkill| {
+        damage_done(
+            &fight,
+            &ReportFilter {
+                overkill,
+                ..ReportFilter::whole(AUG)
+            },
+        )
+        .total
+    };
+    assert_eq!(total_with(Overkill::Excluded), 700);
+    assert_eq!(total_with(Overkill::Included), 1_000);
+}
+
+#[test]
 fn the_support_share_of_a_killing_blow_follows_the_overkill_option() {
     let mut r = raid();
     r.b.push(
@@ -398,7 +430,7 @@ fn hit_line(
     )
 }
 
-fn logged_damage(lines: &[String]) -> Vec<(String, u64)> {
+fn logged_fight(lines: &[String]) -> Fight {
     let log = [
         "10/7/2026 19:03:02.0000  ENCOUNTER_START,3492,\"Ula'tek\",15,23,3004\n".to_string(),
         lines.concat(),
@@ -406,7 +438,11 @@ fn logged_damage(lines: &[String]) -> Vec<(String, u64)> {
     ]
     .concat();
     let index = index_bytes(log.as_bytes());
-    let fight = load_fight(log.as_bytes(), &index.fights[0]);
+    load_fight(log.as_bytes(), &index.fights[0])
+}
+
+fn logged_damage(lines: &[String]) -> Vec<(String, u64)> {
+    let fight = logged_fight(lines);
     let report = damage_done(&fight, &ReportFilter::whole(AUG));
     report
         .players
@@ -418,6 +454,43 @@ fn logged_damage(lines: &[String]) -> Vec<(String, u64)> {
 const WARRIOR: &str = "Player-1-0000000A";
 const ROGUE: &str = "Player-1-0000000B";
 const BOSS: &str = "Vehicle-0-1-1-1-257758-01";
+
+#[test]
+fn raid_vehicle_damage_is_separate_from_player_damage_and_uses_each_hit_flags() {
+    let owned = ("Vehicle-0-1-1-1-33067-01", "Gun Turret", "0x1114");
+    let unowned = ("Vehicle-0-1-1-1-33109-01", "Demolisher", "0x1114");
+    let hostile = ("Vehicle-0-1-1-1-33214-01", "Air Carrier", "0x10a48");
+    let friendly_npc = ("Creature-0-1-1-1-33109-01", "Ally", "0x1114");
+    let boss = (BOSS, "Boss", "0x10a48");
+    let player = (WARRIOR, "Player", "0x514");
+    let fight = logged_fight(&[
+        format!(
+            "10/7/2026 19:03:03.0000  SPELL_SUMMON,{WARRIOR},\"Player\",0x514,0x0,{},\"Gun Turret\",0x1114,0x0,1,\"Deploy\",0x1\n",
+            owned.0,
+        ),
+        hit_line("04.0000", player, boss, 50),
+        hit_line("05.0000", owned, boss, 200),
+        hit_line("06.0000", unowned, boss, 1_000),
+        hit_line("07.0000", (unowned.0, unowned.1, "0xa18"), boss, 2_000),
+        hit_line("08.0000", hostile, boss, 400),
+        hit_line("09.0000", friendly_npc, boss, 300),
+        hit_line("10.0000", unowned, player, 700),
+        hit_line("11.0000", unowned, boss, 600),
+    ]);
+    let report = damage_done(&fight, &ReportFilter::whole(AUG));
+    assert_eq!(report.raid_vehicle_damage, 1_600);
+    assert_eq!(report.total, 250);
+    assert_eq!(report.players.len(), 1);
+    assert_eq!(report.players[0].share, 1.0);
+    let report = damage_done(
+        &fight,
+        &ReportFilter {
+            end_ms: 8_000,
+            ..ReportFilter::whole(AUG)
+        },
+    );
+    assert_eq!(report.raid_vehicle_damage, 1_000);
+}
 
 /// The `i`th second after 19:03:03.
 fn at(i: usize) -> String {

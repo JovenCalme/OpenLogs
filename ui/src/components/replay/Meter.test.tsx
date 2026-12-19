@@ -62,6 +62,21 @@ describe('Meter', () => {
     expect(second).toHaveTextContent('Talwyn');
   });
 
+  it('uses the client class color for damage swatches and a neutral color without a class', async () => {
+    meter.mockResolvedValue(
+      meterData([
+        { player: 1, amount: 1_200_000, perSecond: 20_000 },
+        { player: 999, amount: 600_000, perSecond: 10_000 },
+      ]),
+    );
+    render(<Meter hud={hud} bounds={BOUNDS} />);
+    await screen.findByRole('button', { name: /Talwyn/ });
+    const [player, unknown] = playerRows();
+    expect(player).toHaveStyle({ '--meter-color': 'var(--wow-class-paladin, var(--muted))' });
+    expect(unknown).toHaveStyle({ '--meter-color': 'var(--muted)' });
+    expect(unknown.querySelector('.hud-meter-fill')).toHaveStyle({ width: '50%' });
+  });
+
   it('clicking a row selects the player and shows their breakdown', async () => {
     meter.mockImplementation(async (_log, _fight, _filter, _category, expand) =>
       meterData(

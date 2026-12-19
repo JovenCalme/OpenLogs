@@ -1,0 +1,312 @@
+{
+  "maps": [
+    {
+      "instanceId": 329,
+      "encounters": [
+        479
+      ],
+      "mesh": "forever-329-479",
+      "texture": "forever-329-479",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-329-479",
+      "topDownBounds": [
+        3642.75,
+        3782.34,
+        3788.75,
+        3928.34
+      ]
+    },
+    {
+      "instanceId": 329,
+      "encounters": [
+        480
+      ],
+      "mesh": "forever-329-480",
+      "texture": "forever-329-480",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-329-480",
+      "topDownBounds": [
+        3455.84,
+        3781.98,
+        3601.84,
+        3927.98
+      ]
+    },
+    {
+      "instanceId": 329,
+      "encounters": [
+        481
+      ],
+      "mesh": "forever-329-481",
+      "texture": "forever-329-481",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-329-481",
+      "topDownBounds": [
+        3574.78,
+        3962.81,
+        3720.78,
+        4108.81
+      ]
+    },
+    {
+      "instanceId": 329,
+      "encounters": [
+        482
+      ],
+      "mesh": "forever-329-482",
+      "texture": "forever-329-482",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-329-482",
+      "topDownBounds": [
+        3546.14,
+        3590.23,
+        3692.14,
+        3736.23
+      ]
+    },
+    {
+      "instanceId": 329,
+      "encounters": [
+        484
+      ],
+      "mesh": "forever-329-484",
+      "texture": "forever-329-484",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-329-484",
+      "topDownBounds": [
+        3263.31,
+        3962.83,
+        3409.31,
+        4108.83
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2804
+      ],
+      "mesh": "forever-289-2804",
+      "texture": "forever-289-2804",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2804",
+      "topDownBounds": [
+        -125.633,
+        216.223,
+        -21.633,
+        320.223
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2811
+      ],
+      "mesh": "forever-289-2811",
+      "texture": "forever-289-2811",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2811",
+      "topDownBounds": [
+        -223.676,
+        85.145,
+        -119.676,
+        189.145
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2809,
+        2813
+      ],
+      "mesh": "forever-289-2809",
+      "texture": "forever-289-2809",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2809",
+      "topDownBounds": [
+        -168.22,
+        98.368,
+        -64.22,
+        202.368
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2810,
+        3055
+      ],
+      "mesh": "forever-289-2810",
+      "texture": "forever-289-2810",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2810",
+      "topDownBounds": [
+        -193.28401,
+        -77.1079,
+        -89.28399,
+        26.8921
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2806
+      ],
+      "mesh": "forever-289-2806",
+      "texture": "forever-289-2806",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2806",
+      "topDownBounds": [
+        -52.90345,
+        213.956,
+        51.09658,
+        317.956
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2807
+      ],
+      "mesh": "forever-289-2807",
+      "texture": "forever-289-2807",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2807",
+      "topDownBounds": [
+        39.02314,
+        126.724,
+        143.0233,
+        230.724
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2812
+      ],
+      "mesh": "forever-289-2812",
+      "texture": "forever-289-2812",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2812",
+      "topDownBounds": [
+        -50.32248,
+        51.30499,
+        53.67752,
+        155.305
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2808
+      ],
+      "mesh": "forever-289-2808",
+      "texture": "forever-289-2808",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2808",
+      "topDownBounds": [
+        -53.33365,
+        222.877,
+        50.66633,
+        326.877
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2802
+      ],
+      "mesh": "forever-289-2802",
+      "texture": "forever-289-2802",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2802",
+      "topDownBounds": [
+        43.43708,
+        130.246,
+        147.43714,
+        234.246
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2803
+      ],
+      "mesh": "forever-289-2803",
+      "texture": "forever-289-2803",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2803",
+      "topDownBounds": [
+        -50.03961,
+        34.6634,
+        53.96039,
+        138.6634
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2801
+      ],
+      "mesh": "forever-289-2801",
+      "texture": "forever-289-2801",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2801",
+      "topDownBounds": [
+        -46.57142,
+        128.771,
+        57.42863,
+        232.771
+      ]
+    },
+    {
+      "instanceId": 289,
+      "encounters": [
+        2805
+      ],
+      "mesh": "forever-289-2805",
+      "texture": "forever-289-2805",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-289-2805",
+      "topDownBounds": [
+        -145.47,
+        257.65,
+        -41.47,
+        361.65
+      ]
+    },
+    {
+      "instanceId": 329,
+      "encounters": [
+        483
+      ],
+      "mesh": "forever-329-483",
+      "texture": "forever-329-483",
+      "directory": "replay3d-extended-maps",
+      "elevationOffset": 0,
+      "topDown": "forever-329-483",
+      "topDownBounds": [
+        3317.246,
+        3959.843,
+        3463.246,
+        4105.843
+      ]
+    }
+  ]
+}

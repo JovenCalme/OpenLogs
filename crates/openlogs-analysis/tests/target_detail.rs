@@ -98,19 +98,25 @@ fn target_detail_lifetimes_waves_and_players() {
                 actor: r1,
                 first_hit: 1_000,
                 last_hit: 7_000,
-                death: Some(8_000)
+                death: Some(8_000),
+                first_focused_hit: None,
+                focus_by_player: vec![],
             },
             UnitLife {
                 actor: r2,
                 first_hit: 3_000,
                 last_hit: 9_000,
-                death: None
+                death: None,
+                first_focused_hit: None,
+                focus_by_player: vec![],
             },
             UnitLife {
                 actor: r3,
                 first_hit: 20_000,
                 last_hit: 20_000,
-                death: Some(30_000)
+                death: Some(30_000),
+                first_focused_hit: None,
+                focus_by_player: vec![],
             },
         ]
     );
@@ -147,6 +153,49 @@ fn target_detail_lifetimes_waves_and_players() {
         [r3]
     );
     assert_eq!(detail.damage_taken, 200);
+}
+
+#[test]
+fn focus_delay_uses_each_instances_first_eligible_hit_per_player() {
+    let mut s = scene();
+    let [r1, r2, _] = s.rawlings;
+    let tagged = Damage {
+        single_target: true,
+        ..damage(DamageVia::Periodic, 100, 0)
+    };
+    let excluded = Damage {
+        supporter: s.warrior,
+        ..tagged
+    };
+    // The earlier untagged damage still contributes to totals, but cannot start the focus timer.
+    s.b.push(1_100, s.mage, r1, 1, EventKind::Damage(excluded));
+    s.b.push(1_500, s.mage, r1, 1, EventKind::Damage(tagged));
+    s.b.push(4_500, s.mage, r1, 1, EventKind::Damage(tagged));
+    s.b.push(
+        2_400,
+        s.warrior,
+        r1,
+        0,
+        EventKind::Damage(damage(DamageVia::Swing, 200, 0)),
+    );
+    s.b.push(5_000, s.warrior, r2, 1, EventKind::Damage(tagged));
+    let fight = s.b.build();
+    let result = target_detail(
+        &fight,
+        "Blightscale Rawling",
+        &whole(AUG),
+        &Scope::default(),
+    )
+    .unwrap();
+    assert_eq!(result.units[0].first_hit, 1_000);
+    assert_eq!(result.units[0].first_focused_hit, Some(1_500));
+    assert_eq!(
+        result.units[0].focus_by_player,
+        [(s.mage, 1_500), (s.warrior, 2_400)]
+    );
+    assert_eq!(result.units[1].first_focused_hit, Some(5_000));
+    assert_eq!(result.units[1].focus_by_player, [(s.warrior, 5_000)]);
+    assert_eq!(result.units[2].first_focused_hit, None);
 }
 
 #[test]

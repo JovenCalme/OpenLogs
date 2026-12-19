@@ -23,6 +23,7 @@ mod options;
 mod overview;
 mod phases;
 mod player;
+mod raid_bursts;
 mod recap;
 mod replay;
 mod reports;
@@ -40,7 +41,7 @@ mod views;
 pub use ability::{AbilityDetail, AbilityHit, TargetHits, ability_detail};
 pub use actors::{Actor, ActorId, ActorKind, Actors, NOBODY, ShownSpec, TalentSpec, spec_class};
 pub use aura_report::{AuraHolder, AuraLane, AuraRow, AurasReport, SourceSpec, auras_report};
-pub use auras::{AuraInterval, aura_intervals, coverage, union_ms};
+pub use auras::{AuraInterval, aura_intervals, aura_intervals_from, coverage, union_ms};
 pub use breakdown::{
     Breakdown, BreakdownRow, Dimension, GroupedRow, RowKey, Split, breakdown, effective_group,
     largest_first, top_spell,
@@ -83,25 +84,31 @@ pub use player::{
     PRESCIENCE, PlayerAbilities, PlayerAbility, PlayerDeath, PlayerDetail, PlayerOverview,
     SERIES_STEP_MS, SupportRecipient, player_detail, player_overview,
 };
-pub use recap::{DeathRecap, RECAP_WINDOW_MS, RecapEvent, RecapKind, death_recaps};
+pub use raid_bursts::{
+    RAID_BURST_DEATH_WINDOW_MS, RAID_BURST_MIN_PLAYERS, RAID_BURST_WINDOW_MS, RaidBurst,
+    RaidBursts, raid_bursts, raid_bursts_with_deaths,
+};
+pub use recap::{
+    DeathRecap, RECAP_WINDOW_MS, RecapEvent, RecapKind, death_recaps, recent_death_events,
+};
 pub use replay::{
     AffectedSpan, AuraCategory, EffectAnchorAt, EffectInstance, HealthTrack,
     PowerTrack as ReplayPowerTrack, Replay, ReplayAura, ReplayCast, ReplayCastOutcome, ReplayDeath,
-    ReplayUnit, StackChange, TargetTrack, Track, UnitKind, replay,
+    ReplaySpellImpactTrack, ReplayUnit, StackChange, TargetTrack, Track, UnitKind, replay,
 };
 pub use reports::damage::{DamageReport, PlayerDamage, damage_done, damage_done_set_part};
 pub use reports::healing::{HealingReport, PlayerHealing, healing};
 pub use reports::taken::{DamageTakenReport, TakenAbility, TakenPlayer, damage_taken};
 pub use reports::{
     AbilityRow, AbilityTargets, BuffShare, BuffedAbility, COLOR_GROUPS, GroupAbilities, RowKind,
-    SupportShare, TOP_ABILITIES_PER_GROUP, TargetKey, TargetShare, per_second,
+    SupportShare, TOP_ABILITIES_PER_GROUP, TargetKey, TargetShare, per_second, pull_throughput,
 };
 pub use resources::{
     HEALTH, PowerTrack, RESOURCE_STEP_MS, ResourcesReport, UnitResources, resources_report,
 };
 pub use run_result::{BossProgress, RunResult, run_result};
 pub use scope::{AbilityRef, Scope, Side, UnitRef, side_of, unit_of};
-pub use setup::{GearItem, Setup};
+pub use setup::{GearItem, OpeningAura, OpeningPreparation, Setup};
 pub use talent_specs::assign_talent_specs;
 pub use targets::{
     EnemyGroup, TargetDetail, UnitLife, WAVE_GAP_MS, Wave, enemy_groups, target_detail,
@@ -113,7 +120,8 @@ pub use timeline::{
 };
 pub use usage::{
     ConsumableUse, ContextItem, ContextState, CooldownUse, DeathContext, DefensiveUse,
-    RECENT_USE_MS, REPEAT_WINDOW_MS, consumable_uses, cooldown_uses, death_context, defensive_uses,
+    RECENT_USE_MS, REPEAT_WINDOW_MS, consumable_uses, consumables_for, cooldown_uses,
+    death_context, defensive_uses,
 };
 pub use views::{
     AmountRule, CastOutcome, Channel, EventRow, EventsPage, ItemAmount, ItemKind, Lane, LogLine,

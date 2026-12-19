@@ -87,6 +87,7 @@ export function FilterPicker({ dimension, caption, allLabel, value, playersByRol
       {open && (
         <PickerMenu
           id={menuId}
+          anchor={button}
           label={caption}
           searchLabel={t('picker.search')}
           query={query}

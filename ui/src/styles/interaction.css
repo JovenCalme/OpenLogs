@@ -1,0 +1,67 @@
+:root {
+  --feedback-duration: 150ms;
+  --feedback-ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+:lang(zh-CN) {
+  --font-label: 'Barlow Semi Condensed', 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
+  --font-text: 'IBM Plex Sans', 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
+}
+:where(.btn, .tab, .theme-switch button, .pull, .logbtn, .dd, .set-button, .diagnosis-row) {
+  transition: background-color var(--feedback-duration) var(--feedback-ease),
+    border-color var(--feedback-duration) var(--feedback-ease),
+    color var(--feedback-duration) var(--feedback-ease), box-shadow var(--feedback-duration) var(--feedback-ease);
+}
+:where(.btn, .theme-switch button, .dd, .set-button):active:not(:disabled, [aria-disabled='true']) {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.load-failure {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+.load-failure p {
+  margin-block: 0;
+}
+.appbar .crumbs {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.crumb-link {
+  min-width: 0;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 640px) {
+  .appbar,
+  .fight-head {
+    padding-inline: 16px;
+  }
+  .appbar-end {
+    flex-wrap: wrap;
+  }
+  .fight-page:not(.fight-page-full, .fight-page-wide),
+  .fight-page-full .fight-column,
+  .fight-page-wide .fight-column {
+    padding-inline: 14px;
+  }
+  .tab {
+    padding-inline: 10px;
+  }
+}
+@media (pointer: coarse) {
+  :where(.btn, .tab, .theme-switch button, .set-button) {
+    min-height: 55px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --feedback-duration: 0s;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

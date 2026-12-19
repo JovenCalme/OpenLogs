@@ -2,6 +2,8 @@ import type { CSSProperties } from 'react';
 import { formatSeconds } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
 import { spellIcon } from '../../icons';
+import { AuraSpellCard } from '../auras/AuraSpellCard';
+import { AuraTip, useAuraTip } from '../auras/AuraTip';
 import { GameIcon } from '../GameIcon';
 import { spellName } from '../overview/players';
 import type { HudIndex } from './hudIndex';
@@ -23,9 +25,14 @@ export function CastBar({ hud, actor, time, hideIdle = false }: { hud: HudIndex;
   const { cast, progress } = running;
   const name = spellName(hud.data, cast.spellId);
   const left = formatSeconds(cast.endMs - time);
+  return <ActiveCast key={`${cast.spellId}:${cast.startMs}`} spellId={cast.spellId} name={name} left={left} progress={progress} />;
+}
+
+function ActiveCast({ spellId, name, left, progress }: { spellId: number; name: string; left: string; progress: number }) {
+  const { anchor, id, handlers } = useAuraTip();
   return (
     <div className="hud-cast">
-      <GameIcon icon={spellIcon(cast.spellId)} size={ICON_PX} name={name} />
+      <GameIcon icon={spellIcon(spellId)} size={ICON_PX} name={name} />
       <div
         className="hud-cast-bar"
         style={{ '--fill': `${progress * 100}%` } as CSSProperties}
@@ -35,11 +42,20 @@ export function CastBar({ hud, actor, time, hideIdle = false }: { hud: HudIndex;
         aria-valuemax={100}
         aria-valuenow={Math.round(progress * 100)}
         aria-valuetext={t('replay.castLeft', { time: left })}
+        tabIndex={0}
+        {...handlers}
       >
         <span className="hud-cast-fill" style={{ width: `${progress * 100}%` }} />
         <span className="hud-cast-name">{name}</span>
       </div>
       <span className="hud-cast-time num">{left}</span>
+      {anchor && (
+        <AuraTip anchor={anchor} id={id}>
+          <AuraSpellCard spellId={spellId} name={name}>
+            <span className="num">{t('replay.castLeft', { time: left })}</span>
+          </AuraSpellCard>
+        </AuraTip>
+      )}
     </div>
   );
 }

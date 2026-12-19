@@ -11,6 +11,7 @@ import {
 } from '../../i18n/format';
 import { locale, t } from '../../i18n/i18n';
 import type { MessageKey } from '../../i18n/i18n';
+import { consumableName, contextSpellId } from '../overview/consumableModel';
 import { usedAtLabel } from '../overview/players';
 import { hitName } from '../reports/reportData';
 
@@ -232,7 +233,7 @@ export type ContextTone = 'st-cd' | 'st-us' | 'st-un';
 
 export interface ContextRow {
   key: string;
-  spellId: number;
+  spellId: number | null;
   name: string;
   /** "3:24 · −35 s": when it was used and how long before the death. */
   when: string | null;
@@ -242,12 +243,15 @@ export interface ContextRow {
 
 const ORDER: Record<ContextItem, number> = { defensive: 0, healthstone: 1, health_potion: 2, combat_potion: 3 };
 
-/** A drunk stone or potion is "used" whatever its cooldown; an unused combat potion is grey, other unused items orange. */
+/** A recorded use counts as spent. A shared potion cooldown alone does not. */
 export function contextRows(recap: DeathRecap, spellName: (id: number) => string): { defensives: ContextRow[]; consumables: ContextRow[] } {
   const row = (c: ContextEntry): ContextRow => {
-    const spent = c.state === 'used' || (c.item !== 'defensive' && c.state === 'on_cooldown');
+    const spellId = contextSpellId(c);
+    const spent = c.state === 'used' || (c.item !== 'defensive' && c.state === 'on_cooldown' && spellId !== null);
     const when = c.t !== null && (spent || c.state === 'on_cooldown') ? t('recap.when', { time: usedAtLabel(c.t), ago: formatAgo(recap.t - c.t) }) : null;
-    const base = { key: `${c.item}-${c.spellId}`, spellId: c.spellId, name: spellName(c.spellId), when };
+    const label = spellId === null ? '' : spellName(spellId);
+    const name = c.item === 'defensive' ? label : consumableName(c.item, spellId ?? 0, label);
+    const base = { key: `${c.item}-${c.spellId}`, spellId, name, when };
     if (spent) return { ...base, state: t('recap.state.used'), tone: 'st-us' };
     if (c.state === 'on_cooldown') return { ...base, state: t('recap.state.onCooldown'), tone: 'st-cd' };
     if (c.state === 'never_used') return { ...base, state: t('context.state.neverUsed'), tone: 'st-un' };

@@ -35,7 +35,7 @@ export interface HeaderTile {
 
 export interface HeaderInput {
   /** The replay's header has no key figures. */
-  tab: Exclude<FightTab, 'replay'>;
+  tab: Exclude<FightTab, 'replay' | 'diagnosis'>;
   playerCount: number;
   /** The pulls of a pull set, empty while its overview loads; `null` for a single pull. */
   setRows: SetRow[] | null;

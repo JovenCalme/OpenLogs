@@ -11,6 +11,7 @@ use openlogs_service::casts_dto::CastsReportDto;
 use openlogs_service::log_dto::log_view;
 use openlogs_service::meter_dto::MeterCategoryDto;
 use openlogs_service::player_dto::MetricDto;
+use openlogs_service::raid_overview_dto::RaidOverviewAcc;
 use openlogs_service::report_dto::{
     AttributionDto, DamageReportDto, DamageTakenReportDto, FilterDto, HealingReportDto, PullCuts,
 };
@@ -37,6 +38,8 @@ struct GameTables {
 struct TablesByGame {
     retail: GameTables,
     forever: GameTables,
+    titan: GameTables,
+    pandaria: GameTables,
 }
 
 impl TablesByGame {
@@ -44,6 +47,8 @@ impl TablesByGame {
         match DataGame::of(flavor) {
             DataGame::Retail => &self.retail,
             DataGame::Forever => &self.forever,
+            DataGame::Titan => &self.titan,
+            DataGame::Pandaria => &self.pandaria,
         }
     }
 
@@ -51,6 +56,8 @@ impl TablesByGame {
         match game {
             DataGame::Retail => &mut self.retail,
             DataGame::Forever => &mut self.forever,
+            DataGame::Titan => &mut self.titan,
+            DataGame::Pandaria => &mut self.pandaria,
         }
     }
 }
@@ -165,6 +172,11 @@ impl Engine {
         size_bytes: u64,
     ) -> Result<String, String> {
         let index: LogIndex = serde_json::from_str(index_json).map_err(|err| err.to_string())?;
+        // Older rules can produce valid JSON with incomplete pull data. A restore
+        // error makes the client rescan the source without discarding other logs.
+        if index.format_version != openlogs_index::INDEX_FORMAT_VERSION {
+            return Err("Incompatible log index version".to_owned());
+        }
         self.begin_index();
         self.index = index;
         Ok(self.view_json(log_id, file_name, size_bytes, true))
@@ -317,6 +329,18 @@ impl Engine {
                 json(openlogs_service::damage_taken(
                     self.fight(args.fight_index)?,
                     args.filter,
+                ))
+            }
+            "raid_bursts" => {
+                let args: PullArgs = parse(args_json)?;
+                json(openlogs_service::raid_bursts(self.fight(args.fight_index)?))
+            }
+            "raid_buff_evidence" => {
+                let args: RaidBuffEvidenceArgs = parse(args_json)?;
+                json(openlogs_service::raid_buff_evidence(
+                    self.fight(args.fight_index)?,
+                    &args.spell_ids,
+                    &self.summary(args.fight_index)?.roster,
                 ))
             }
             "breakdown_report" => {
@@ -576,6 +600,10 @@ struct SetPass {
     rename_all_fields = "camelCase"
 )]
 enum SetCommand {
+    RaidOverview {
+        #[serde(skip)]
+        set: RaidOverviewAcc,
+    },
     QuickOverview {
         filter: Option<FilterDto>,
         #[serde(skip)]
@@ -653,6 +681,7 @@ enum SetCommand {
 impl SetCommand {
     fn add(&mut self, fight_index: u32, fight: &Fight, curated: &Curated, cuts: &mut PullCuts) {
         match self {
+            Self::RaidOverview { set } => set.add(fight_index, fight, curated),
             Self::QuickOverview { filter, set } => set.add(
                 fight_index,
                 openlogs_service::quick_overview(fight, curated, filter.map(|f| cuts.resolve(f))),
@@ -770,6 +799,7 @@ impl SetCommand {
 
     fn finish(self, distinct_players: u32) -> Result<Value, String> {
         match self {
+            Self::RaidOverview { set } => set_value(Some(set.finish())),
             Self::QuickOverview { set, .. } => set_value(set.finish(distinct_players)),
             Self::DamageDoneReport { set, .. } => set_value(finished(set)),
             Self::HealingReport { set, .. } => set_value(finished(set)),
@@ -814,6 +844,13 @@ fn json<T: serde::Serialize>(value: T) -> Result<String, String> {
 #[serde(rename_all = "camelCase")]
 struct PullArgs {
     fight_index: u32,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct RaidBuffEvidenceArgs {
+    fight_index: u32,
+    spell_ids: Vec<u32>,
 }
 
 #[derive(Deserialize)]

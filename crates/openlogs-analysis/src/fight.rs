@@ -17,6 +17,8 @@ pub struct Fight {
     pub kind: FightKind,
     /// 0 for a run.
     pub encounter_id: u32,
+    /// Instance Map ID from the encounter or dungeon visit, distinct from the UI floor.
+    pub instance_id: u32,
     /// The boss, or the dungeon of a run.
     pub name: String,
     pub difficulty: u32,
@@ -214,6 +216,7 @@ pub struct WorldMarkerInterval {
     pub marker: u8,
     pub x: f32,
     pub y: f32,
+    pub ui_map_id: Option<u32>,
     pub start_ms: i32,
     pub end_ms: i32,
 }
@@ -240,6 +243,8 @@ pub struct Event {
     /// [`Fight::target_against_raid`].
     pub source_logged_hostile: bool,
     pub target_logged_hostile: bool,
+    /// The source was a vehicle explicitly logged as friendly and in the raid's group.
+    pub source_logged_raid_vehicle: bool,
     /// HP snapshot from the advanced block, of whichever unit it describes.
     pub unit_hp: Option<UnitHp>,
 }
@@ -319,6 +324,8 @@ impl FailReason {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Damage {
     pub via: DamageVia,
+    /// The parsed log explicitly classified the hit as single-target damage.
+    pub single_target: bool,
     pub amount: u64,
     pub overkill: u64,
     pub school: u32,

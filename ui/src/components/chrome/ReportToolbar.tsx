@@ -11,7 +11,7 @@ export function ReportToolbar() {
   const withReplay = useApp(replayOffered);
   const split = useApp((s) => s.replay.split);
   const setReplaySplit = useApp((s) => s.setReplaySplit);
-  if (tab === 'replay') return null;
+  if (tab === 'replay' || tab === 'diagnosis') return null;
   return (
     <div className="report-toolbar" role="toolbar" aria-label={t('toolbar.label')}>
       <ViewLens />

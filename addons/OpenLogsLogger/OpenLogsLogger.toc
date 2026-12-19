@@ -1,0 +1,12 @@
+## Interface: 120107, 16001, 38002
+## Title: Easylog
+## Notes: Record advanced combat logs automatically and control recording in an instance.
+## Notes-zhCN: 进入副本时自动开启高级战斗日志，可用按钮开始或停止录制。
+## Notes-zhTW: 進入副本時自動開啟進階戰鬥記錄，可用按鈕開始或停止錄製。
+## Author: [黑科研]童
+## Version: 1.1.4
+## SavedVariablesPerCharacter: OpenLogsLoggerDB
+
+Locale.lua
+RecordingButton.lua
+OpenLogsLogger.lua

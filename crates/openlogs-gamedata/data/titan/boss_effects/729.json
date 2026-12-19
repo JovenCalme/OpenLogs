@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "encounter_id": 729,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Armageddon Target NPC 25735 casts 45909 at its exact ground position; linked damage 45915 uses SpellRadius 40 (9 yd). Eight observed 45915 damage snapshots were within 8.92 yd, 8974–9021 ms after matching dummy casts. The fixed 9-second cast-to-impact interval is inferred from those events. Fire Bloom 45641 follows the logged aura holder, using its 45642 damage radius of 10 yd.",
+  "effects": [
+    {
+      "spell_ids": [45909],
+      "name": "末日决战",
+      "trigger": "cast",
+      "anchor": "caster_at_cast",
+      "radius_yd": 9,
+      "shape": {
+        "type": "circle"
+      },
+      "duration": {
+        "type": "fixed",
+        "ms": 9000
+      },
+      "approximate": true,
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [45915],
+        "tick_window_ms": 500
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [45641],
+      "name": "火焰之花",
+      "trigger": "aura_applied",
+      "anchor": "follows_target",
+      "radius_yd": 10,
+      "shape": {
+        "type": "circle"
+      },
+      "duration": {
+        "type": "until_aura_end",
+        "max_ms": 20100
+      },
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [45642],
+        "tick_window_ms": 2000
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

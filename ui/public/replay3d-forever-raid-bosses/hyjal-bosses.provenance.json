@@ -1,0 +1,347 @@
+{
+  "build": "1.60.1.71346",
+  "extraction": "Installed WoW Forever CASC; CreatureDisplayInfo \u2192 CreatureModelData and client NPC customizations, equipment, skin and M2 geometry.",
+  "encounters": "Local DungeonEncounter and CriteriaTree rows, matching names and verified NPC identities.",
+  "npcs": {
+    "249787": {
+      "npcId": 249787,
+      "name": "Anara Chillwind",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/249787",
+      "displayId": 136065,
+      "creatureModelDataId": 7300,
+      "fileDataId": 921844,
+      "npcScale": 1.75,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        7344021
+      ],
+      "attachmentFileDataIds": [
+        137503
+      ],
+      "baseHeightYards": 2.286,
+      "packedHeightYards": 4.0,
+      "vertices": 5746,
+      "triangles": 8264,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "249790": {
+      "npcId": 249790,
+      "name": "Bandalar, Summit Guardian",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/249790",
+      "displayId": 136071,
+      "creatureModelDataId": 16331,
+      "fileDataId": 7581813,
+      "npcScale": 2.5,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        7645512,
+        7645512,
+        7645512
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 5.062,
+      "packedHeightYards": 12.656,
+      "vertices": 6756,
+      "triangles": 9276,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "250070": {
+      "npcId": 250070,
+      "name": "Old Gloomlurker",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250070",
+      "displayId": 140148,
+      "creatureModelDataId": 16624,
+      "fileDataId": 586057,
+      "npcScale": 1,
+      "creatureDisplayScale": 3,
+      "exportedTextureFileDataIds": [
+        589866,
+        589867
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 6.001,
+      "packedHeightYards": 18.004,
+      "vertices": 5131,
+      "triangles": 5772,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "250074": {
+      "npcId": 250074,
+      "name": "Tracker Stillwind",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250074",
+      "displayId": 136167,
+      "creatureModelDataId": 7369,
+      "fileDataId": 974343,
+      "npcScale": 1.8,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        7344026
+      ],
+      "attachmentFileDataIds": [
+        7658595,
+        7579332,
+        7579333
+      ],
+      "baseHeightYards": 2.535,
+      "packedHeightYards": 4.564,
+      "vertices": 6050,
+      "triangles": 8923,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "250075": {
+      "npcId": 250075,
+      "name": "Gharalis the Abyssal",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250075",
+      "displayId": 138177,
+      "creatureModelDataId": 16715,
+      "fileDataId": 7579699,
+      "npcScale": 5,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        7748224
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 3.577,
+      "packedHeightYards": 17.883,
+      "vertices": 2898,
+      "triangles": 3732,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "250076": {
+      "npcId": 250076,
+      "name": "Ancient of Decay",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250076",
+      "displayId": 137771,
+      "creatureModelDataId": 188,
+      "fileDataId": 122895,
+      "npcScale": 2,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        122897,
+        122897
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 9.594,
+      "packedHeightYards": 19.189,
+      "vertices": 1287,
+      "triangles": 1354,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "250077": {
+      "npcId": 250077,
+      "name": "Kathris",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250077",
+      "displayId": 136184,
+      "creatureModelDataId": 16375,
+      "fileDataId": 1252028,
+      "npcScale": 2,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        1252066,
+        1252103
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 3.698,
+      "packedHeightYards": 7.396,
+      "vertices": 3369,
+      "triangles": 4340,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "250078": {
+      "npcId": 250078,
+      "name": "Nythus the Dreambound",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250078",
+      "displayId": 137726,
+      "creatureModelDataId": 16608,
+      "fileDataId": 7581805,
+      "npcScale": 1,
+      "creatureDisplayScale": 8.5,
+      "exportedTextureFileDataIds": [],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 8.887,
+      "packedHeightYards": 75.535,
+      "vertices": 4052,
+      "triangles": 5119,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "250079": {
+      "npcId": 250079,
+      "name": "Valdrus Blackthorne",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250079",
+      "displayId": 136172,
+      "creatureModelDataId": 7369,
+      "fileDataId": 974343,
+      "npcScale": 2.25,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        7344030
+      ],
+      "attachmentFileDataIds": [
+        143227,
+        143167,
+        7710242
+      ],
+      "baseHeightYards": 2.681,
+      "packedHeightYards": 6.033,
+      "vertices": 6384,
+      "triangles": 8617,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "250082": {
+      "npcId": 250082,
+      "name": "Elder Sendariel",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250082",
+      "displayId": 136168,
+      "creatureModelDataId": 7369,
+      "fileDataId": 974343,
+      "npcScale": 1.7,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        7344027
+      ],
+      "attachmentFileDataIds": [
+        7579309,
+        7579310
+      ],
+      "baseHeightYards": 2.453,
+      "packedHeightYards": 4.17,
+      "vertices": 6397,
+      "triangles": 8909,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "250083": {
+      "npcId": 250083,
+      "name": "Lady Starsong",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250083",
+      "displayId": 136169,
+      "creatureModelDataId": 7300,
+      "fileDataId": 921844,
+      "npcScale": 1.7,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        7367137
+      ],
+      "attachmentFileDataIds": [
+        143170,
+        143473
+      ],
+      "baseHeightYards": 2.29,
+      "packedHeightYards": 3.894,
+      "vertices": 6163,
+      "triangles": 8483,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "250084": {
+      "npcId": 250084,
+      "name": "Baelin Ashleaf",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250084",
+      "displayId": 136171,
+      "creatureModelDataId": 7369,
+      "fileDataId": 974343,
+      "npcScale": 1.75,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        7344029
+      ],
+      "attachmentFileDataIds": [
+        143171,
+        143474,
+        138733
+      ],
+      "baseHeightYards": 2.807,
+      "packedHeightYards": 4.912,
+      "vertices": 6741,
+      "triangles": 8863,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "250085": {
+      "npcId": 250085,
+      "name": "Mave Whisperwind",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/250085",
+      "displayId": 136170,
+      "creatureModelDataId": 7300,
+      "fileDataId": 921844,
+      "npcScale": 1.6,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        7344028
+      ],
+      "attachmentFileDataIds": [
+        7579262,
+        8018852
+      ],
+      "baseHeightYards": 2.285,
+      "packedHeightYards": 3.656,
+      "vertices": 6950,
+      "triangles": 9174,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "253861": {
+      "npcId": 253861,
+      "name": "Elder Minderel",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/253861",
+      "displayId": 138023,
+      "creatureModelDataId": 7369,
+      "fileDataId": 974343,
+      "npcScale": 1.7,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        7410885
+      ],
+      "attachmentFileDataIds": [
+        7658572,
+        7579309,
+        7579310
+      ],
+      "baseHeightYards": 2.739,
+      "packedHeightYards": 4.656,
+      "vertices": 7576,
+      "triangles": 10063,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "257638": {
+      "npcId": 257638,
+      "name": "Sylvestris Dusksong",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/257638",
+      "displayId": 140306,
+      "creatureModelDataId": 18310,
+      "fileDataId": 921844,
+      "npcScale": 2,
+      "creatureDisplayScale": 1,
+      "exportedTextureFileDataIds": [
+        7516843
+      ],
+      "attachmentFileDataIds": [
+        2368465
+      ],
+      "baseHeightYards": 2.285,
+      "packedHeightYards": 4.569,
+      "vertices": 6083,
+      "triangles": 8772,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "254472": {
+      "npcId": 254472,
+      "name": "Kathris",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/254472",
+      "displayId": 136184,
+      "creatureModelDataId": 16375,
+      "fileDataId": 1252028,
+      "npcScale": 3,
+      "creatureDisplayScale": 1.0,
+      "exportedTextureFileDataIds": [
+        1252066,
+        1252103
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 3.698,
+      "packedHeightYards": 11.094,
+      "vertices": 3369,
+      "triangles": 4340,
+      "portraitSource": "Rendered from the same local client mesh and materials.",
+      "build": "1.60.1.71427",
+      "creatureModelScale": 1.0,
+      "mesh": "hyjal-250077"
+    }
+  }
+}

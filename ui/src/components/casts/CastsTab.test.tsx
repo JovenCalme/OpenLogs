@@ -55,6 +55,18 @@ describe('CastsTab', () => {
     expect(spellRows('Pyrrin').map((row) => cells(row)[1])).toEqual(['Rejuvenation', 'Regrowth']);
   });
 
+  it('opens shared skill details from a spell icon', async () => {
+    const user = userEvent.setup();
+    render(<CastsTab report={castsReportFixture} />);
+    await pick('Pyrrin');
+    const icon = within(spellRows('Pyrrin')[0]).getByRole('img', { name: 'Rejuvenation' });
+    await user.hover(icon);
+    const tooltip = screen.getByRole('tooltip');
+    expect(within(tooltip).getByText('Spell ID 774')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  });
+
   it("shows the focused player's spells as the table, without a list of casters", () => {
     useApp.setState({ view: { kind: 'fight', fightIndex: 1 }, filters: { ...initialState().filters, own: [{ kind: 'player', actorId: 2 }] } });
     const spells = pyrrin.splits[0].rows.map((row) => ({ ...row, perSecond: 0, splits: [] }));

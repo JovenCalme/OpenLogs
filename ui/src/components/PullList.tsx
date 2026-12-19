@@ -4,6 +4,8 @@ import { formatClock, formatDuration, formatInteger, formatPercent } from '../i1
 import { t } from '../i18n/i18n';
 import {
   type BossGroup,
+  type PullView,
+  bossHpLabel,
   type CombatPullView,
   PULL_CHIP,
   RUN_CHIP,
@@ -29,6 +31,7 @@ interface Props {
   onOpenSet: (set: PullSet) => void;
   /** The pull or set shown, marked in the list. */
   shown?: OpenView | null;
+  onDiagnose?: (group: BossGroup) => void;
 }
 
 /** `aria-current` for the row of the pull or set shown. */
@@ -46,9 +49,37 @@ function bestLabel(group: BossGroup): string {
   return t('pulls.noKill');
 }
 
+function PullPlayers({ count }: { count: number }) {
+  return (
+    <span className="text-soft pull-players">
+      <span className="num pull-players-total">{formatInteger(count)}</span>
+      <span className="pull-players-compact">{t('fight.players', { count })}</span>
+    </span>
+  );
+}
+
+function PullStart({ time }: { time: number }) {
+  return (
+    <span className="num text-muted pull-start">
+      <span className="pull-start-caption">{t('pulls.column.startCompact')}{' '}</span>
+      {formatClock(time)}
+    </span>
+  );
+}
+
+function pullDescription(pull: PullView): string {
+  return [
+    t(`status.${pull.status}`),
+    pullViewTime(pull),
+    `${t('pulls.column.bossHp')} ${bossHpLabel(pull)}`,
+    t('fight.players', { count: pull.playerCount }),
+    `${t('pulls.column.start')} ${formatClock(pull.startUnixMs)}`,
+  ].join(' · ');
+}
+
 function Chevron({ open }: { open?: boolean }) {
   return (
-    <svg className={open ? 'chevron chevron-open' : 'chevron'} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <svg className={open ? 'chevron pull-chevron chevron-open' : 'chevron pull-chevron'} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
       <path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
@@ -78,7 +109,7 @@ function PullColumns() {
 }
 
 /** One boss card per boss and difficulty. */
-export function PullList({ groups, onOpen, onOpenSet, shown }: Props) {
+export function PullList({ groups, onOpen, onOpenSet, onDiagnose, shown }: Props) {
   return (
     <>
       {groups.map((group) => {
@@ -92,7 +123,7 @@ export function PullList({ groups, onOpen, onOpenSet, shown }: Props) {
         return (
           <section key={group.key} className="panel boss" aria-label={group.name}>
             <div className="boss-head">
-              <BossTile encounterId={group.encounterId} name={group.name} />
+              <BossTile encounterId={group.encounterId} name={group.name} raid={group.raid?.kind} />
               <div className="boss-title">
                 <h2 className="boss-name">{group.name}</h2>
                 <div className="boss-sub">{subtitle}</div>
@@ -119,6 +150,11 @@ export function PullList({ groups, onOpen, onOpenSet, shown }: Props) {
                 </nav>
               )}
               <span className={group.killPull !== null ? 'chip kill' : 'chip wipe'}>{bestLabel(group)}</span>
+              {onDiagnose && (
+                <button type="button" className="btn boss-diagnose" aria-label={t('diagnosis.openFromList', { boss: group.name })} onClick={() => onDiagnose(group)}>
+                  {t('tabs.diagnosis')}
+                </button>
+              )}
             </div>
             <PullColumns />
             {group.pulls.map((pull) => (
@@ -128,14 +164,15 @@ export function PullList({ groups, onOpen, onOpenSet, shown }: Props) {
                 className="pull"
                 aria-label={t('pulls.open', { n: pull.n, boss: group.name })}
                 {...shownMark(shown, pull.index)}
+                aria-description={pullDescription(pull)}
                 onClick={() => onOpen(pull.index)}
               >
                 <span className="num text-muted">#{pull.n}</span>
                 <span className={`chip ${PULL_CHIP[pull.status]}`}>{t(`status.${pull.status}`)}</span>
                 <span className="num">{pullViewTime(pull)}</span>
                 <PullHp pull={pull} />
-                <span className="num text-soft">{formatInteger(pull.playerCount)}</span>
-                <span className="num text-muted pull-start">{formatClock(pull.startUnixMs)}</span>
+                <PullPlayers count={pull.playerCount} />
+                <PullStart time={pull.startUnixMs} />
                 <Chevron />
               </button>
             ))}
@@ -176,8 +213,8 @@ export function CombatPullList({ pulls, onOpen, shown }: { pulls: CombatPullView
           <span className="combat-zone">{pull.zone ?? '—'}</span>
           <span className={`chip ${PULL_CHIP[pull.status]}`}>{t(`status.${pull.status}`)}</span>
           <span className="num">{pullTime(pull.durationMs, pull.aborted)}</span>
-          <span className="num text-soft">{formatInteger(pull.playerCount)}</span>
-          <span className="num text-muted pull-start">{formatClock(pull.startUnixMs)}</span>
+          <PullPlayers count={pull.playerCount} />
+          <PullStart time={pull.startUnixMs} />
           <Chevron />
         </button>
       ))}
@@ -218,8 +255,8 @@ function TrashRow({ pull, onOpen, shown }: { pull: CombatPullView; onOpen: (figh
       <span className="combat-enemies">
         <CombatName name={pull.name} more={pull.moreEnemies} />
       </span>
-      <span className="num text-muted">{formatInteger(pull.playerCount)}</span>
-      <span className="num text-muted pull-start">{formatClock(pull.startUnixMs)}</span>
+      <PullPlayers count={pull.playerCount} />
+      <PullStart time={pull.startUnixMs} />
       <Chevron />
     </button>
   );
@@ -236,7 +273,8 @@ function usePullFold(pulls: CombatPullView[], shown: OpenView | null | undefined
 /** Two or more combat pulls between two boss pulls of a run, folded into one row that opens to list them. */
 function TrashFold({ pulls, onOpen, shown }: { pulls: CombatPullView[]; onOpen: (fightIndex: number) => void; shown?: OpenView | null }) {
   const { open, listId, toggle } = usePullFold(pulls, shown);
-  const label = t('runs.combatPulls', { count: pulls.length });
+  const count = t('runs.combatPulls', { count: pulls.length });
+  const label = t(open ? 'runs.collapseCombatPulls' : 'runs.expandCombatPulls', { count });
   return (
     <>
       <button type="button" className="pull pull-trash pull-fold" aria-label={label} {...toggle}>
@@ -247,7 +285,7 @@ function TrashFold({ pulls, onOpen, shown }: { pulls: CombatPullView[]; onOpen: 
           <span className="combat-name">{label}</span>
         </span>
         <span />
-        <span className="num text-muted pull-start">{formatClock(pulls[0].startUnixMs)}</span>
+        <PullStart time={pulls[0].startUnixMs} />
         <Chevron open={open} />
       </button>
       {open && (
@@ -265,73 +303,117 @@ interface RunProps {
   runs: RunView[];
   onOpen: (fightIndex: number) => void;
   shown?: OpenView | null;
+  onDiagnose?: (fightIndex: number) => void;
 }
 
-/** One card per run, built like a boss card: the first row opens the whole run, the boss pulls and the folded combat pulls follow. */
-export function RunCards({ runs, onOpen, shown }: RunProps) {
+/** One card per run, with boss and combat pulls in log order. */
+export function RunCards({ runs, onOpen, shown, onDiagnose }: RunProps) {
+  return runs.map((run) => <RunCard key={run.index} run={run} onOpen={onOpen} shown={shown} onDiagnose={onDiagnose} />);
+}
+
+function RunCard({ run, onOpen, shown, onDiagnose }: Omit<RunProps, 'runs'> & { run: RunView }) {
+  const [bossesOpen, setBossesOpen] = useState(true);
+  const entriesId = useId();
+  const level = run.badge;
+  const canFoldBosses = run.key === null && run.entries.some((entry) => entry.kind === 'boss');
+  const killed = t('runs.bossesKilled', { count: run.killedBosses });
+  const reportLabel = t('runs.open', { dungeon: run.dungeon, level });
+  const status = <span className={`chip ${RUN_CHIP[run.status]}`}>{t(`runs.status.${run.status}`)}</span>;
+  const duration = <span className="num">{formatDuration(runTimeMs(run))}</span>;
   return (
-    <>
-      {runs.map((run) => {
-        const level = run.badge;
-        return (
-          <section key={run.index} className="panel boss run-card" aria-label={t('runs.heading', { dungeon: run.dungeon, level })}>
-            <div className="boss-head">
-              <BossTile encounterId={0} name={run.dungeon} />
-              <div className="boss-title">
-                <div className="boss-name-row">
-                  <h2 className="boss-name">{run.dungeon}</h2>
-                  <span className="chip chip-key">{level}</span>
-                </div>
-                <div className="boss-sub">{runSubtitle(run)}</div>
-              </div>
-              <span className={`chip ${RUN_CHIP[run.status]}`}>{runChipLabel(run)}</span>
-            </div>
-            <PullColumns />
+    <section className="panel boss run-card" aria-label={t('runs.heading', { dungeon: run.dungeon, level })}>
+      <div className="boss-head">
+        <BossTile encounterId={0} name={run.dungeon} />
+        <div className="boss-title">
+          <div className="boss-name-row">
+            <h2 className="boss-name">{run.dungeon}</h2>
+            <span className="chip chip-key">{level}</span>
+          </div>
+          <div className="boss-sub">{runSubtitle(run)}</div>
+        </div>
+        {onDiagnose && run.key === null && (
+          <button type="button" className="btn boss-diagnose" aria-label={t('diagnosis.openDungeon', { dungeon: run.dungeon })} onClick={() => onDiagnose(run.index)}>
+            {t('tabs.dungeonDiagnosis')}
+          </button>
+        )}
+        <span className={`chip ${RUN_CHIP[run.status]}`}>{runChipLabel(run)}</span>
+      </div>
+      <PullColumns />
+      {canFoldBosses ? (
+        <div className="pull run-summary">
+          <button
+            type="button"
+            className="cap run-label run-report"
+            aria-label={reportLabel}
+            title={reportLabel}
+            {...shownMark(shown, run.index)}
+            onClick={() => onOpen(run.index)}
+          >
+            {t('runs.wholeRun')}
+          </button>
+          {status}
+          {duration}
+          <button
+            type="button"
+            className="run-boss-toggle"
+            aria-expanded={bossesOpen}
+            aria-controls={entriesId}
+            onClick={() => setBossesOpen(!bossesOpen)}
+          >
+            {t(bossesOpen ? 'runs.collapseBossDetails' : 'runs.expandBossDetails', { count: killed })}
+            <Chevron open={bossesOpen} />
+          </button>
+          <PullPlayers count={run.playerCount} />
+          <PullStart time={run.startUnixMs} />
+          <Chevron />
+        </div>
+      ) : (
+        <button
+          type="button"
+          className="pull"
+          aria-label={reportLabel}
+          {...shownMark(shown, run.index)}
+          onClick={() => onOpen(run.index)}
+        >
+          <span className="cap run-label">{t('runs.run')}</span>
+          {status}
+          {duration}
+          <RunProgress run={run} />
+          <PullPlayers count={run.playerCount} />
+          <PullStart time={run.startUnixMs} />
+          <Chevron />
+        </button>
+      )}
+      <div id={entriesId}>
+        {run.entries.map((entry) =>
+          entry.kind === 'trash' ? (
+            entry.pulls.length === 1 ? (
+              <TrashRow key={entry.pulls[0].index} pull={entry.pulls[0]} onOpen={onOpen} shown={shown} />
+            ) : (
+              <TrashFold key={`trash-after-${entry.after}`} pulls={entry.pulls} onOpen={onOpen} shown={shown} />
+            )
+          ) : bossesOpen ? (
             <button
+              key={entry.pull.index}
               type="button"
               className="pull"
-              aria-label={t('runs.open', { dungeon: run.dungeon, level })}
-              {...shownMark(shown, run.index)}
-              onClick={() => onOpen(run.index)}
+              aria-label={t('runs.openPull', { boss: entry.pull.name, n: entry.pull.n })}
+              {...shownMark(shown, entry.pull.index)}
+              aria-description={pullDescription(entry.pull)}
+              onClick={() => onOpen(entry.pull.index)}
             >
-              <span className="cap run-label">{t('runs.run')}</span>
-              <span className={`chip ${RUN_CHIP[run.status]}`}>{t(`runs.status.${run.status}`)}</span>
-              <span className="num">{formatDuration(runTimeMs(run))}</span>
-              <RunProgress run={run} />
-              <span className="num text-soft">{formatInteger(run.playerCount)}</span>
-              <span className="num text-muted pull-start">{formatClock(run.startUnixMs)}</span>
+              <span className="num text-muted">#{entry.pull.n}</span>
+              <span className={`chip ${PULL_CHIP[entry.pull.status]}`}>{t(`status.${entry.pull.status}`)}</span>
+              <span className="num">{pullViewTime(entry.pull)}</span>
+              <PullHp pull={entry.pull} name={entry.pull.name} encounterId={entry.pull.encounterId} />
+              <PullPlayers count={entry.pull.playerCount} />
+              <PullStart time={entry.pull.startUnixMs} />
               <Chevron />
             </button>
-            {run.entries.map((entry) =>
-              entry.kind === 'trash' ? (
-                entry.pulls.length === 1 ? (
-                  <TrashRow key={entry.pulls[0].index} pull={entry.pulls[0]} onOpen={onOpen} shown={shown} />
-                ) : (
-                  <TrashFold key={`trash-after-${entry.after}`} pulls={entry.pulls} onOpen={onOpen} shown={shown} />
-                )
-              ) : (
-                <button
-                  key={entry.pull.index}
-                  type="button"
-                  className="pull"
-                  aria-label={t('runs.openPull', { boss: entry.pull.name, n: entry.pull.n })}
-                  {...shownMark(shown, entry.pull.index)}
-                  onClick={() => onOpen(entry.pull.index)}
-                >
-                  <span className="num text-muted">#{entry.pull.n}</span>
-                  <span className={`chip ${PULL_CHIP[entry.pull.status]}`}>{t(`status.${entry.pull.status}`)}</span>
-                  <span className="num">{pullViewTime(entry.pull)}</span>
-                  <PullHp pull={entry.pull} name={entry.pull.name} />
-                  <span className="num text-soft">{formatInteger(entry.pull.playerCount)}</span>
-                  <span className="num text-muted pull-start">{formatClock(entry.pull.startUnixMs)}</span>
-                  <Chevron />
-                </button>
-              ),
-            )}
-          </section>
-        );
-      })}
-    </>
+          ) : null,
+        )}
+      </div>
+    </section>
   );
 }
 

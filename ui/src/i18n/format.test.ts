@@ -47,6 +47,11 @@ describe('formatters (en-US)', () => {
       ['7:58', '-0:02', '2:29.0', '-0:01.5', '−35 s', '−1:31', '−0 s', '−0.07 s', '−0.00 s'],
     ],
     [
+      'small file sizes',
+      () => [0, 17, 1_024, 6_144, 1_048_576].map(formatBytes),
+      ['0 byte', '17 byte', '1 kB', '6 kB', '1.0 MB'],
+    ],
+    [
       'units and histogram bins',
       () => [formatBytes(230_331_451), formatSeconds(12_303), formatPercent(58.436), formatPercent(100), formatShare(0.004), formatCpm(1006.83), formatBinRange(50_000, 100_000), formatBinRange(500_000, 1_000_000)],
       ['219.7 MB', '12.3 s', '58.44%', '100%', '0.00%', '1006.8', '50–100k', '500k–1M'],

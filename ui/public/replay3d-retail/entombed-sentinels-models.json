@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "encounter": {
+    "name": "Entombed Sentinels",
+    "mapId": 3004,
+    "encounterId": 3445,
+    "journalEncounterID": 2874
+  },
+  "source": {
+    "product": "World of Warcraft Retail zhCN",
+    "build": "12.1.7.71319",
+    "archive": "local CASC",
+    "journalEncounterCreatureIDs": [
+      6181,
+      6180
+    ],
+    "creatureModelDataID": 17350,
+    "modelFileDataID": 7491708,
+    "skinFileDataID": 7648728,
+    "encounterEvidence": "Local 12.1.5 advanced log verifies map, encounter, and distinct NPC IDs. DB2 journal rows verify names and display IDs.",
+    "officialEncounterURL": "https://wow.blizzard.cn/news/24294062/",
+    "extraction": "Lycheedev 4.0.1 (DB2, BLP) and WoW MCP wow.export (M2 OBJ)."
+  },
+  "mesh": {
+    "file": "entombed-sentinel.json",
+    "vertices": 5124,
+    "triangles": 7824,
+    "axis": "Z up, local +X forward, feet at Z=0, height=1",
+    "sha256": "9a36d6174b1780049de76ec9a316c2feec7fb75ed00518470ef642c44a1c9581",
+    "heightBasis": "CreatureModelData.GeoBox 4.33687 yd and CreatureDisplayInfo.CreatureModelScale 1.5."
+  },
+  "skins": {
+    "entombed-breath": {
+      "npcId": 258557,
+      "creatureDisplayInfoID": 143437,
+      "mesh": "entombed-sentinel.json",
+      "texture": "entombed-breath.webp",
+      "heightYards": 6.5,
+      "nativeDiffuseFileDataID": 7648724,
+      "nativeGlowFileDataID": 7648726,
+      "unusedNativeAnimatedFXFileDataId": 7648723,
+      "sha256": "ab746888d1b1f14f28d26473291fb773c701f3772cbe3e060baad7049b9559cc"
+    },
+    "entombed-blood": {
+      "npcId": 258558,
+      "creatureDisplayInfoID": 143436,
+      "mesh": "entombed-sentinel.json",
+      "texture": "entombed-blood.webp",
+      "heightYards": 6.5,
+      "nativeDiffuseFileDataID": 7658832,
+      "nativeGlowFileDataID": 7658831,
+      "unusedNativeAnimatedFXFileDataId": 7658833,
+      "sha256": "525b609f2c5db39ca4750393fe24e05c689442c32034f01fb1ad51f5382a2645"
+    }
+  },
+  "conversion": "Shared native opaque LOD0 geometry, both separate native 1024x1024 diffuse maps, with a static blend of their corresponding game glow maps. Animated and additive auxiliary meshes omitted."
+}

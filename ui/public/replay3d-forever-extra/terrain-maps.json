@@ -1,0 +1,268 @@
+{
+  "maps": [
+    {
+      "instanceId": 209,
+      "name": "祖尔法拉克",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-209-terrain",
+      "topDownBounds": [
+        -1600.0,
+        -1066.666667,
+        0.0,
+        2666.666667
+      ],
+      "encounters": [
+        593,
+        594,
+        595,
+        596,
+        597,
+        598,
+        599,
+        600
+      ],
+      "coverage": "terrain"
+    },
+    {
+      "instanceId": 309,
+      "name": "祖尔格拉布",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-309-terrain",
+      "topDownBounds": [
+        533.333333,
+        -13333.333333,
+        3200.0,
+        -10666.666667
+      ],
+      "encounters": [
+        784,
+        785,
+        786,
+        787,
+        788,
+        789,
+        790,
+        791,
+        792,
+        793
+      ],
+      "coverage": "terrain"
+    },
+    {
+      "instanceId": 509,
+      "name": "安其拉废墟",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-509-terrain",
+      "topDownBounds": [
+        -3200.0,
+        -10666.666667,
+        -533.333333,
+        -7466.666667
+      ],
+      "encounters": [
+        718,
+        719,
+        720,
+        721,
+        722,
+        723
+      ],
+      "coverage": "terrain"
+    },
+    {
+      "instanceId": 2784,
+      "name": "屠魔峡谷",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-2784-terrain",
+      "topDownBounds": [
+        2133.333333,
+        1066.666667,
+        3733.333333,
+        2666.666667
+      ],
+      "encounters": [
+        3023,
+        3024,
+        3028,
+        3029,
+        3030,
+        3031,
+        3080
+      ],
+      "coverage": "terrain"
+    },
+    {
+      "instanceId": 2959,
+      "name": "达拉然城",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-2959-terrain",
+      "topDownBounds": [
+        -1600.0,
+        -1066.666667,
+        1066.666667,
+        1600.0
+      ],
+      "encounters": [
+        3298,
+        3299,
+        3300,
+        3301,
+        3302,
+        3303,
+        3310,
+        3311,
+        3312
+      ],
+      "coverage": "terrain"
+    },
+    {
+      "instanceId": 2974,
+      "name": "黑喉要塞",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-2974-terrain",
+      "topDownBounds": [
+        -4266.666667,
+        2133.333333,
+        -1600.0,
+        4266.666667
+      ],
+      "encounters": [
+        3315,
+        3316,
+        3322,
+        3323,
+        3327,
+        3334,
+        3336
+      ],
+      "coverage": "terrain"
+    },
+    {
+      "instanceId": 2998,
+      "name": "挖掘场：湿地",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-2998-terrain",
+      "topDownBounds": [
+        533.333333,
+        -5333.333333,
+        4266.666667,
+        -2666.666667
+      ],
+      "encounters": [
+        3480,
+        3481,
+        3482,
+        3644
+      ],
+      "coverage": "terrain"
+    },
+    {
+      "instanceId": 2999,
+      "name": "洛丹伦废墟",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-2999-terrain",
+      "topDownBounds": [
+        -1066.666667,
+        1066.666667,
+        533.333333,
+        2666.666667
+      ],
+      "encounters": [
+        3353,
+        3354,
+        3355,
+        3357,
+        3408,
+        3411,
+        3412
+      ],
+      "coverage": "terrain"
+    },
+    {
+      "instanceId": 3001,
+      "name": "塑造者之台",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-3001-terrain",
+      "topDownBounds": [
+        0.0,
+        -6933.333333,
+        2133.333333,
+        -4800.0
+      ],
+      "encounters": [
+        3498,
+        3499,
+        3500,
+        3501,
+        3502,
+        3503,
+        3504,
+        3505,
+        3507,
+        3597,
+        3600
+      ],
+      "coverage": "terrain"
+    },
+    {
+      "instanceId": 3039,
+      "name": "克罗多克要塞",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-3039-terrain",
+      "topDownBounds": [
+        3200.0,
+        -8000.0,
+        5333.333333,
+        -6400.0
+      ],
+      "encounters": [
+        3449,
+        3450,
+        3451,
+        3452,
+        3453
+      ],
+      "coverage": "terrain"
+    },
+    {
+      "instanceId": 3065,
+      "name": "领主大厅",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-3065-terrain",
+      "topDownBounds": [
+        -533.333333,
+        -533.333333,
+        533.333333,
+        1066.666667
+      ],
+      "encounters": [
+        3493,
+        3494,
+        3495,
+        3496
+      ],
+      "coverage": "terrain"
+    },
+    {
+      "instanceId": 2970,
+      "name": "沉没之城",
+      "directory": "replay3d-forever-extra",
+      "topDown": "forever-2970-terrain",
+      "topDownBounds": [
+        -4266.666667,
+        -14400.0,
+        -1066.666667,
+        -12266.666667
+      ],
+      "encounters": [
+        3474,
+        3475,
+        3476,
+        3478,
+        3479,
+        3511
+      ],
+      "coverage": "terrain"
+    }
+  ]
+}

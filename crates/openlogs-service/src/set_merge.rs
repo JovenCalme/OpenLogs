@@ -40,6 +40,7 @@ impl Merge for DamageReportDto {
     fn merge(&mut self, next: Self) {
         self.duration_ms += next.duration_ms;
         self.total += next.total;
+        self.raid_vehicle_damage += next.raid_vehicle_damage;
         merge_rows(
             &mut self.players,
             next.players,
@@ -204,6 +205,24 @@ impl Merge for BreakdownDto {
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
+pub struct DeathSpellDto {
+    pub spell_id: SpellId,
+    pub environmental: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeathSignalDto {
+    pub player: ActorId,
+    pub t: i32,
+    pub resurrected_at: Option<i32>,
+    pub dead_until: Option<i32>,
+    pub killing_blow: Option<DeathSpellDto>,
+    pub damage_last_5s: Vec<DeathSpellDto>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SetPullDto {
     pub fight_index: u32,
     pub kpis: KpisDto,
@@ -211,6 +230,7 @@ pub struct SetPullDto {
     pub boss_hp: Vec<Option<f32>>,
     pub cutoff_ms: Option<i32>,
     pub pull_duration_ms: u64,
+    pub death_signals: Vec<DeathSignalDto>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -235,6 +255,28 @@ impl SetOverviewAcc {
             boss_hp: part.timeline.boss_hp.clone(),
             cutoff_ms: part.timeline.cutoff_ms,
             pull_duration_ms: part.timeline.duration_ms,
+            death_signals: part
+                .deaths
+                .iter()
+                .map(|death| DeathSignalDto {
+                    player: death.player,
+                    t: death.t,
+                    resurrected_at: death.resurrected_at,
+                    dead_until: death.dead_until,
+                    killing_blow: death.killing_blow.as_ref().map(|hit| DeathSpellDto {
+                        spell_id: hit.spell_id,
+                        environmental: hit.environmental,
+                    }),
+                    damage_last_5s: death
+                        .damage_last_5s
+                        .iter()
+                        .map(|hit| DeathSpellDto {
+                            spell_id: hit.spell_id,
+                            environmental: hit.environmental,
+                        })
+                        .collect(),
+                })
+                .collect(),
         });
         let Some(set) = &mut self.overview else {
             self.overview = Some(part);
@@ -251,6 +293,10 @@ impl SetOverviewAcc {
         set.timeline.duration_ms += part.timeline.duration_ms;
         merge_roster(&mut set.players, part.players);
         merge_spells(&mut set.spells, part.spells);
+        set.boss_spell_ids.extend(part.boss_spell_ids);
+        set.encounter_spell_sources
+            .extend(part.encounter_spell_sources);
+        set.preparation.extend(part.preparation);
     }
 
     pub fn finish(self, distinct_players: u32) -> Option<SetOverviewDto> {
@@ -263,9 +309,26 @@ impl SetOverviewAcc {
         overview.timeline.raid_dps.clear();
         overview.timeline.phases.clear();
         overview.timeline.cutoff_ms = None;
+        overview.boss_spell_ids.sort_unstable();
+        overview.boss_spell_ids.dedup();
+        overview
+            .encounter_spell_sources
+            .sort_by_key(|source| (source.encounter_id, source.npc_id));
+        overview.encounter_spell_sources.dedup_by(|next, previous| {
+            if (next.encounter_id, next.npc_id) != (previous.encounter_id, previous.npc_id) {
+                return false;
+            }
+            previous.spell_ids.append(&mut next.spell_ids);
+            true
+        });
+        for source in &mut overview.encounter_spell_sources {
+            source.spell_ids.sort_unstable();
+            source.spell_ids.dedup();
+        }
         overview.timeline.markers = MarkersDto {
             deaths: Vec::new(),
             bloodlust: Vec::new(),
+            first_hit: None,
             boss_casts: Vec::new(),
         };
         overview.deaths.clear();
@@ -1302,6 +1365,7 @@ mod tests {
                     markers: MarkersDto {
                         deaths: Vec::new(),
                         bloodlust: Vec::new(),
+                        first_hit: None,
                         boss_casts: Vec::new(),
                     },
                     duration_ms: duration,
@@ -1309,9 +1373,12 @@ mod tests {
                 },
                 players: Vec::new(),
                 spells: BTreeMap::new(),
+                boss_spell_ids: Vec::new(),
+                encounter_spell_sources: Vec::new(),
                 deaths: Vec::new(),
                 consumables: Vec::new(),
                 cooldowns: Vec::new(),
+                preparation: Vec::new(),
             }
         };
         let mut acc = SetOverviewAcc::default();
@@ -1367,6 +1434,7 @@ mod tests {
             kind: EventKind::Died { unconscious: false },
             source_logged_hostile: false,
             target_logged_hostile: false,
+            source_logged_raid_vehicle: false,
             unit_hp: None,
         };
         let mut long = fight(

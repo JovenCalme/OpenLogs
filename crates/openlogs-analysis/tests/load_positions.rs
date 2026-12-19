@@ -151,6 +151,63 @@ fn a_position_keeps_its_floor() {
     assert_eq!(fight.positions[0].ui_map_id, 2608);
 }
 
+#[test]
+fn an_opening_hit_inherits_the_marker_at_the_hit_before_the_encounter_line() {
+    let block = "636358512,636367600,0,0,1470,0,0,0,3,75,100,0,439.95,-295.55,2608,4.7124";
+    let fight = load(&[
+        VERSION.into(),
+        ZONE.into(),
+        "9/6/2026 11:52:01.0000  WORLD_MARKER_PLACED,3004,0,10,20".into(),
+        hit_on_boss(0, "0x80000000", block),
+        "9/6/2026 11:53:00.5000  WORLD_MARKER_PLACED,3004,0,30,40".into(),
+        PULL.replace("00.0000", "00.7000"),
+        hit_on_boss(1, "0x80000000", block),
+        END.into(),
+    ]);
+    let spans: Vec<_> = fight
+        .world_markers
+        .iter()
+        .map(|m| (m.x, m.start_ms, m.end_ms))
+        .collect();
+    assert_eq!(spans, [(10., 0, 500), (30., 500, 10_000)]);
+}
+
+#[test]
+fn markers_keep_the_floor_of_placement_and_move_at_the_observed_instant() {
+    let fight = load(&[
+        VERSION.into(),
+        ZONE.into(),
+        map_change("11:50:02.0000", 567, 100., 0., 200., 0.),
+        "9/6/2026 11:51:00.0000  WORLD_MARKER_PLACED,3004,0,10,20".into(),
+        PULL.into(),
+        "9/6/2026 11:53:01.0000  WORLD_MARKER_PLACED,3004,3,20,30".into(),
+        map_change("11:53:02.0000", 569, 100., 0., 200., 0.),
+        "9/6/2026 11:53:03.0000  WORLD_MARKER_PLACED,3004,0,30,40".into(),
+        "9/6/2026 11:53:03.0000  WORLD_MARKER_PLACED,3004,0,35,45".into(),
+        "9/6/2026 11:53:04.0000  WORLD_MARKER_PLACED,9999,0,65,65".into(),
+        "9/6/2026 11:53:04.1000  WORLD_MARKER_REMOVED,9999,0".into(),
+        "9/6/2026 11:53:05.0000  WORLD_MARKER_REMOVED,0".into(),
+        "9/6/2026 11:53:06.0000  WORLD_MARKER_PLACED,3004,6,300,400".into(),
+        "9/6/2026 11:53:06.1000  WORLD_MARKER_PLACED,3004,6,NaN,400".into(),
+        "9/6/2026 11:53:06.2000  WORLD_MARKER_PLACED,3004,8,300,400".into(),
+        END.into(),
+    ]);
+    let intervals: Vec<_> = fight
+        .world_markers
+        .iter()
+        .map(|m| (m.marker, m.x, m.y, m.ui_map_id, m.start_ms, m.end_ms))
+        .collect();
+    assert_eq!(
+        intervals,
+        [
+            (0, 10., 20., Some(567), 0, 3000),
+            (3, 20., 30., Some(567), 1000, 10_000),
+            (0, 35., 45., Some(569), 3000, 5000),
+            (6, 300., 400., None, 6000, 10_000),
+        ]
+    );
+}
+
 fn map_change(
     time: &str,
     ui_map_id: u32,

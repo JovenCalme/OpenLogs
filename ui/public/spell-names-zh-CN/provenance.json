@@ -1,0 +1,68 @@
+{
+  "retail": {
+    "source": "lycheedev data db2 SpellName --locale zhCN --product retail --keys <public TACT list>",
+    "build": "12.1.7.71401",
+    "hotfixApplied": false,
+    "cache": "Installed DBCache build 71263 mismatches CASC build 71401, so only matching client DB2 was used.",
+    "count": {
+      "decoded": 420373,
+      "empty": 81,
+      "noHan": 95577,
+      "untranslatedMarker": 321,
+      "usable": 324394,
+      "identicalDuplicate": 0,
+      "encrypted": 70
+    },
+    "size": 8274285,
+    "gzipSize": 2546940,
+    "examples": {
+      "116": "寒冰箭",
+      "133": "火球术",
+      "139": "恢复",
+      "686": "暗影箭",
+      "20473": "神圣震击",
+      "30451": "奥术冲击",
+      "194153": "星火术",
+      "1250494": null,
+      "1277002": "劫掠",
+      "1281913": "瘟疫泡沫",
+      "1284103": "附身弹幕",
+      "1295651": null,
+      "1308190": null,
+      "1308207": null
+    }
+  },
+  "forever": {
+    "source": "Lycheedev 4.0.6 SpellName --product forever --cdn=cn --locale zhCN with public TACT list",
+    "build": "1.60.1.71427",
+    "hotfixApplied": false,
+    "cache": "Local DBCache belongs to 71346, excluded.",
+    "count": {
+      "decoded": 33185,
+      "empty": 14,
+      "noHan": 5347,
+      "untranslatedMarker": 1,
+      "usable": 27823,
+      "identicalDuplicate": 0,
+      "encrypted": 0
+    },
+    "size": 697414,
+    "gzipSize": 208006,
+    "examples": {
+      "116": "寒冰箭",
+      "133": "火球术",
+      "139": "恢复",
+      "686": "暗影箭",
+      "20473": "神圣震击",
+      "30451": null,
+      "194153": null,
+      "1250494": "狂野挥砍",
+      "1277002": null,
+      "1281913": null,
+      "1284103": null,
+      "1295651": "符文风暴",
+      "1308190": "麻痹毒液",
+      "1308207": "凝视"
+    }
+  }
+}

@@ -16,6 +16,7 @@ mod http_fetch;
 mod icon_name;
 mod items;
 mod map_art;
+mod preparation;
 mod specs;
 mod spell_classes;
 mod spell_icons;
@@ -27,14 +28,15 @@ pub use channel_spells::{ChannelSpellError, ChannelSpells};
 pub use csv_columns::MissingColumn;
 pub use curated::{
     ARENA_FRAMES_DIR, ArenaFrame, BOSS_EFFECTS_DIR, BossEffects, CONSUMABLES_FILE, Consumable,
-    ConsumableKind, ConsumableList, CooldownCategory, CooldownList, CooldownSpell, Curated,
-    DEFENSIVES_FILE, DefensiveList, ENEMY_DEBUFFS_FILE, EffectAnchor, EffectCategory, EffectDef,
-    EffectDuration, EffectKind, EffectList, EffectTrigger, EnemyDebuff, EnemyDebuffKind,
-    EnemyDebuffList, Evidence, LOCKOUT_DEBUFFS_FILE, LockoutDebuff, LockoutDebuffList,
-    MAJOR_CDS_FILE, NamePattern, PHASE_NAMES_FILE, PHASES_DIR, PLAYER_COOLDOWNS_FILE, PROCS_FILE,
+    ConsumableEvent, ConsumableKind, ConsumableList, CooldownCategory, CooldownList, CooldownSpell,
+    Curated, DEFENSIVES_FILE, DefensiveList, ENEMY_DEBUFFS_FILE, EffectAnchor, EffectCategory,
+    EffectDef, EffectDirection, EffectDuration, EffectKind, EffectList, EffectShape, EffectTrigger,
+    EnemyDebuff, EnemyDebuffKind, EnemyDebuffList, Evidence, FOREVER_CDS_FILE,
+    LOCKOUT_DEBUFFS_FILE, LockoutDebuff, LockoutDebuffList, MAJOR_CDS_FILE, NamePattern,
+    PANDARIA_CDS_FILE, PHASE_NAMES_FILE, PHASES_DIR, PLAYER_COOLDOWNS_FILE, PROCS_FILE,
     PersonalDefensive, PhaseConfig, PhaseNameList, PhaseNames, PhaseRule, PhaseTrigger,
     PlayerCooldown, PlayerCooldownKind, PlayerCooldownList, ProcList, ProcSpell, RAID_EFFECTS_FILE,
-    RAID_FRAME_AURAS_FILE, RaidFrameAura, RaidFrameAuras,
+    RAID_FRAME_AURAS_FILE, RaidFrameAura, RaidFrameAuras, ReplayEffectGame, TITAN_CDS_FILE,
 };
 pub use download::{
     DownloadError, FOREVER_PRODUCT, ForeverTables, GearTables, HotfixCrawl, HotfixError,
@@ -55,6 +57,7 @@ pub use http_fetch::HttpFetch;
 pub use icon_name::is_valid_icon_name;
 pub use items::{ItemCsvs, ItemRow, ItemTable, ItemTableError};
 pub use map_art::{BossPin, MapArt, MapArtError, MapArtTable};
+pub use preparation::preparation_aura_ids;
 pub use specs::{ClassInfo, PrimaryStat, Role, SpecInfo, class, classes, spec, specs};
 pub use spell_classes::{SpellClasses, SpellClassesError};
 pub use spell_icons::{SpellIconError, SpellIconTable};

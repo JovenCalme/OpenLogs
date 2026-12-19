@@ -1,0 +1,450 @@
+{
+  "maps": [
+    {
+      "instanceId": 3052,
+      "encounters": [
+        3483,
+        3484,
+        3485,
+        3486,
+        3487,
+        3488,
+        3489,
+        3490,
+        3491
+      ],
+      "mesh": "barrow-deeps",
+      "texture": "barrow-deeps",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -39.2,
+        341.5,
+        90.8,
+        471.5
+      ],
+      "topDown": "barrow-deeps-shaman-top-down",
+      "topDownBounds": [
+        -90,
+        322,
+        74,
+        486
+      ]
+    },
+    {
+      "instanceId": 3052,
+      "encounters": [
+        3483,
+        3484,
+        3485,
+        3486,
+        3487,
+        3488,
+        3489,
+        3490,
+        3491
+      ],
+      "mesh": "barrow-deeps-moonwell",
+      "texture": "barrow-deeps-moonwell",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -599.687,
+        980.606,
+        -390.701,
+        1226.606
+      ],
+      "topDown": "barrow-deeps-moonwell",
+      "topDownBounds": [
+        -599.687,
+        980.606,
+        -353.687,
+        1226.606
+      ]
+    },
+    {
+      "instanceId": 3052,
+      "encounters": [
+        3489
+      ],
+      "mesh": "barrow-deeps-spider-cave",
+      "texture": "barrow-deeps-spider-cave",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -378,
+        1103,
+        -200,
+        1281
+      ],
+      "topDown": "barrow-deeps-spider-cave",
+      "topDownBounds": [
+        -378,
+        1103,
+        -200,
+        1281
+      ]
+    },
+    {
+      "instanceId": 3052,
+      "encounters": [
+        3483,
+        3484,
+        3485,
+        3486,
+        3487,
+        3488,
+        3489,
+        3490,
+        3491
+      ],
+      "mesh": "barrow-deeps-ice-cave",
+      "texture": "barrow-deeps-ice-cave",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -509.311,
+        604.588,
+        -193.311,
+        892.545
+      ],
+      "topDown": "barrow-deeps-ice-cave",
+      "topDownBounds": [
+        -509.311,
+        582.2,
+        -193.311,
+        898.2
+      ]
+    },
+    {
+      "instanceId": 3052,
+      "encounters": [
+        3483,
+        3484,
+        3485,
+        3486,
+        3487,
+        3488,
+        3489,
+        3490,
+        3491
+      ],
+      "mesh": "barrow-deeps-boss-005",
+      "texture": "barrow-deeps-boss-005",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        69.356,
+        532.711,
+        158.866,
+        617.291
+      ],
+      "topDown": "barrow-deeps-boss-005",
+      "topDownBounds": [
+        62.616,
+        525.474,
+        172.616,
+        635.474
+      ]
+    },
+    {
+      "instanceId": 3052,
+      "encounters": [
+        3483,
+        3484,
+        3485,
+        3486,
+        3487,
+        3488,
+        3489,
+        3490,
+        3491
+      ],
+      "mesh": "barrow-deeps-boss-006",
+      "texture": "barrow-deeps-boss-006",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        388.802,
+        1276.024,
+        505.493,
+        1391.734
+      ],
+      "topDown": "barrow-deeps-boss-006",
+      "topDownBounds": [
+        382.134,
+        1270.689,
+        510.134,
+        1398.689
+      ]
+    },
+    {
+      "instanceId": 3052,
+      "encounters": [
+        3483,
+        3484,
+        3485,
+        3486,
+        3487,
+        3488,
+        3489,
+        3490,
+        3491
+      ],
+      "mesh": "barrow-deeps-boss-007",
+      "texture": "barrow-deeps-boss-007",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        41.222,
+        923.351,
+        159.535,
+        1041.659
+      ],
+      "topDown": "barrow-deeps-boss-007",
+      "topDownBounds": [
+        35.709,
+        916.246,
+        165.709,
+        1046.246
+      ]
+    },
+    {
+      "instanceId": 3052,
+      "encounters": [
+        3483,
+        3484,
+        3485,
+        3486,
+        3487,
+        3488,
+        3489,
+        3490,
+        3491
+      ],
+      "mesh": "barrow-deeps-last-boss",
+      "texture": "barrow-deeps-last-boss",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        386.122,
+        984.102,
+        508.685,
+        1106.424
+      ],
+      "topDown": "barrow-deeps-last-boss",
+      "topDownBounds": [
+        378.386,
+        984.102,
+        518.386,
+        1124.102
+      ]
+    },
+    {
+      "instanceId": 2981,
+      "encounters": [
+        3337,
+        3338,
+        3339,
+        3340,
+        3341,
+        3342,
+        3343,
+        3344,
+        3345,
+        3346,
+        3347,
+        3348,
+        3349
+      ],
+      "mesh": "hyjal-summit",
+      "texture": "hyjal-summit",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -6400,
+        -5866.667317708333,
+        -3733.3336588541665,
+        -4266.666015625
+      ],
+      "minGroundZ": -40,
+      "topDown": "hyjal-summit-top-down",
+      "topDownBounds": [
+        -6400,
+        -5866.667,
+        -3733.333,
+        -4266.667
+      ]
+    },
+    {
+      "instanceId": 2981,
+      "encounters": [
+        3337,
+        3338,
+        3339,
+        3340,
+        3341,
+        3342,
+        3343,
+        3344,
+        3345,
+        3346,
+        3347,
+        3348,
+        3349
+      ],
+      "mesh": "hyjal-summit-crown",
+      "texture": "hyjal-summit-crown",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -14366.483413,
+        -4835.924877,
+        -14214.483413,
+        -4683.924877
+      ],
+      "minGroundZ": 901.56,
+      "topDown": "hyjal-summit-crown",
+      "topDownBounds": [
+        -14366.484,
+        -4835.925,
+        -14214.484,
+        -4683.925
+      ]
+    },
+    {
+      "instanceId": 2981,
+      "encounters": [
+        3337,
+        3338,
+        3339,
+        3340,
+        3341,
+        3342,
+        3343,
+        3344,
+        3345,
+        3346,
+        3347,
+        3348,
+        3349
+      ],
+      "mesh": "hyjal-summit-verdant",
+      "texture": "hyjal-summit-verdant",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -17066.666015625,
+        -15999.999348958334,
+        -13866.666666666666,
+        -14933.33203125
+      ],
+      "topDown": "hyjal-summit-verdant-top-down",
+      "topDownBounds": [
+        -17066.667,
+        -16000,
+        -13866.667,
+        -14933.333
+      ]
+    },
+    {
+      "instanceId": 3052,
+      "encounters": [
+        3484
+      ],
+      "mesh": "barrow-deeps-amethrax",
+      "texture": "barrow-deeps-amethrax",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -118,
+        678,
+        74,
+        870
+      ],
+      "topDown": "barrow-deeps-amethrax",
+      "topDownBounds": [
+        -118,
+        678,
+        74,
+        870
+      ]
+    },
+    {
+      "instanceId": 3052,
+      "encounters": [
+        3483
+      ],
+      "mesh": "barrow-deeps-moonwell-arena",
+      "texture": "barrow-deeps-moonwell-arena",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -685,
+        948,
+        -555,
+        1078
+      ],
+      "topDown": "barrow-deeps-moonwell-arena",
+      "topDownBounds": [
+        -685,
+        948,
+        -555,
+        1078
+      ]
+    },
+    {
+      "instanceId": 2981,
+      "encounters": [
+        3337
+      ],
+      "mesh": "hyjal-bandalar",
+      "texture": "hyjal-bandalar",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -4938.05,
+        -5118.55,
+        -4802.05,
+        -4982.55
+      ],
+      "topDown": "hyjal-bandalar",
+      "topDownBounds": [
+        -4938.05,
+        -5118.55,
+        -4802.05,
+        -4982.55
+      ]
+    },
+    {
+      "instanceId": 2981,
+      "encounters": [
+        3345
+      ],
+      "mesh": "hyjal-gharalis",
+      "texture": "hyjal-gharalis",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -4496.064128,
+        -4997.981771,
+        -4320.064128,
+        -4821.981771
+      ],
+      "topDown": "hyjal-gharalis",
+      "topDownBounds": [
+        -4496.064128,
+        -4997.981771,
+        -4320.064128,
+        -4821.981771
+      ]
+    },
+    {
+      "instanceId": 2981,
+      "encounters": [
+        3346
+      ],
+      "mesh": "hyjal-kathris",
+      "texture": "hyjal-kathris",
+      "directory": "replay3d-forever-raids",
+      "bounds": [
+        -3836,
+        -5436,
+        -3660,
+        -5260
+      ],
+      "topDown": "hyjal-kathris",
+      "topDownBounds": [
+        -3836,
+        -5436,
+        -3660,
+        -5260
+      ]
+    }
+  ]
+}

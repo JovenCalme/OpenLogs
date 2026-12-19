@@ -124,13 +124,22 @@ pub struct EnemyGroupDto {
     pub shares_boss_hp: bool,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct UnitLifeDto {
     pub actor: ActorId,
     pub first_hit: i32,
     pub last_hit: i32,
     pub death: Option<i32>,
+    pub first_focused_hit: Option<i32>,
+    pub focus_by_player: Vec<TargetFocusDto>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TargetFocusDto {
+    pub player: ActorId,
+    pub first_focused_hit: i32,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -186,6 +195,15 @@ pub fn target_detail_dto(
                 first_hit: u.first_hit,
                 last_hit: u.last_hit,
                 death: u.death,
+                first_focused_hit: u.first_focused_hit,
+                focus_by_player: u
+                    .focus_by_player
+                    .iter()
+                    .map(|&(player, first_focused_hit)| TargetFocusDto {
+                        player,
+                        first_focused_hit,
+                    })
+                    .collect(),
             })
             .collect(),
         waves: detail

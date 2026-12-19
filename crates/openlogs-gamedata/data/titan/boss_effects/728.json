@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "encounter_id": 728,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Shadow Pulse 46087 damage from Void Sentinel NPC 25772 uses 10 yd, with six logged cast-success emitter snapshots. The true one-time impact is presented for 500 ms. Darkness summons and singularities lack reliable per-instance ground positions in this recording.",
+  "effects": [
+    {
+      "spell_ids": [46087],
+      "name": "暗影脉冲",
+      "trigger": "cast",
+      "anchor": "caster_at_cast",
+      "radius_yd": 10,
+      "shape": {
+        "type": "circle"
+      },
+      "duration": {
+        "type": "fixed",
+        "ms": 500
+      },
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [46087],
+        "tick_window_ms": 500
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

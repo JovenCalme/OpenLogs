@@ -2,7 +2,10 @@ use std::collections::BTreeMap;
 
 use openlogs_analysis::{BossProgress, run_result};
 use openlogs_gamedata::{DungeonTable, KeyTimer};
-use openlogs_index::{DataGame, FightSummary, GameFlavor, LogIndex, Outcome, difficulty_label};
+use openlogs_index::{
+    BlackrockSpireWing, DataGame, FightSummary, ForeverRaid, GameFlavor, LogIndex, Outcome,
+    difficulty_label_for,
+};
 use openlogs_parser::Timestamp;
 use serde::Serialize;
 
@@ -73,6 +76,8 @@ pub enum GameDto {
     Retail,
     ClassicEra,
     Forever,
+    Titan,
+    Pandaria,
     Other { project_id: u32 },
 }
 
@@ -82,6 +87,8 @@ impl From<GameFlavor> for GameDto {
             GameFlavor::Retail => Self::Retail,
             GameFlavor::ClassicEra => Self::ClassicEra,
             GameFlavor::Forever => Self::Forever,
+            GameFlavor::Titan => Self::Titan,
+            GameFlavor::Pandaria => Self::Pandaria,
             GameFlavor::Other(project_id) => Self::Other { project_id },
         }
     }
@@ -94,6 +101,11 @@ pub struct RunDto {
     /// Set for a Mythic+ run.
     pub key: Option<KeyDto>,
     pub instance_id: u32,
+    /// Recommended group finder size, independent of the observed roster.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub group_size: Option<u32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blackrock_spire_wing: Option<BlackrockSpireWing>,
     /// Bosses with a killed boss pull in the run, each counted once.
     pub killed_bosses: u32,
     /// The log is still being written inside the run, so the row changes as it grows.
@@ -126,6 +138,14 @@ pub struct CombatDto {
     pub enemy_count: u32,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ForeverRaidDto {
+    pub kind: ForeverRaid,
+    pub group_size: u32,
+    pub encounter_count: u32,
+}
+
 /// A boss pull, a combat pull or a whole run; all open the same way by `index`.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -147,6 +167,9 @@ pub struct FightRow {
     pub run_index: Option<u32>,
     /// Set when the row is a combat pull; `None` for boss pulls and runs.
     pub combat: Option<CombatDto>,
+    /// Present for the first three Forever raid instances.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub raid: Option<ForeverRaidDto>,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -185,12 +208,13 @@ pub fn fight_row(
 ) -> FightRow {
     let result = run_result(fight, &index.fights, dungeons);
     let provisional = index.provisional.contains(&fight.index);
+    let forever = index.flavor == Some(GameFlavor::Forever);
     FightRow {
         index: fight.index,
         encounter_id: fight.encounter_id,
         name: fight.name.clone(),
         difficulty: fight.difficulty,
-        difficulty_label: difficulty_label(fight.difficulty).map(str::to_string),
+        difficulty_label: difficulty_label_for(index.flavor, fight.difficulty).map(str::to_string),
         outcome: result.outcome.into(),
         duration_ms: fight.duration_ms,
         boss_hp_percent: fight.boss_hp_percent,
@@ -207,6 +231,10 @@ pub fn fight_row(
                 timer: result.timer.map(Into::into),
             }),
             instance_id: fight.instance_id,
+            group_size: forever
+                .then(|| fight.forever_dungeon_group_size())
+                .flatten(),
+            blackrock_spire_wing: forever.then(|| fight.blackrock_spire_wing()).flatten(),
             killed_bosses: result.killed_bosses,
             running: provisional && fight.outcome == Outcome::Incomplete,
             provisional,
@@ -214,6 +242,11 @@ pub fn fight_row(
         run_index: fight.run_index,
         combat: fight.combat.as_ref().map(|combat| CombatDto {
             enemy_count: combat.enemy_count,
+        }),
+        raid: fight.forever_raid(index.flavor).map(|kind| ForeverRaidDto {
+            kind,
+            group_size: kind.group_size(),
+            encounter_count: kind.encounter_count(),
         }),
     }
 }
@@ -229,7 +262,7 @@ pub fn log_view(
     dungeons: Option<&DungeonTable>,
 ) -> LogView {
     let mut warnings = index.warnings.clone();
-    if index.log_version.is_none() {
+    if index.log_version.is_none() && index.flavor.is_none() {
         warnings.push(NOT_A_LOG_WARNING.to_string());
     }
     let first = index.fights.first();

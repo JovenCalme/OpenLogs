@@ -15,8 +15,10 @@ import { SetProgressPanel } from './chrome/SetProgressPanel';
 import { PANEL_ID, TabBar, tabId } from './chrome/TabBar';
 import { PullComparisonView } from './compare/PullComparisonView';
 import { DeathsTab } from './deaths/DeathsTab';
+import { RaidDiagnosis } from './diagnosis/RaidDiagnosis';
 import { ErrorBoundary } from './ErrorBoundary';
 import { InterruptsTab } from './interrupts/InterruptsTab';
+import { PreparationOverview } from './overview/PreparationPanel';
 import { ConsumablesPanel } from './overview/ConsumablesPanel';
 import { CooldownsPanel } from './overview/CooldownsPanel';
 import { DeathsPanel } from './overview/DeathsPanel';
@@ -44,6 +46,7 @@ export function FightView() {
   const view = useApp((s) => s.view);
   const log = useApp((s) => s.log);
   const overview = useApp((s) => s.overview);
+  const openFight = useApp((s) => s.openFight);
   const loading = useApp((s) => s.fightLoading);
   const failed = useApp((s) => s.fightError) !== null;
   const tab = useApp((s) => s.tab);
@@ -81,20 +84,24 @@ export function FightView() {
 
   const pullOverview = tab === 'overview' && !playerShown;
   const onReplay = tab === 'replay';
+  const onDiagnosis = tab === 'diagnosis';
   const tiles =
-    details.length > 0 || onReplay || playerShown
+    details.length > 0 || onReplay || onDiagnosis || playerShown
       ? null
       : headerTiles({ tab, playerCount: row.playerCount, setRows: null, overview, range, report, reportLoading, reportFailed, rangeKpis, breakdown, scope });
 
   const body = failed ? (
-    <p className="muted">{t('fight.loadFailed')}</p>
+    <LoadFailure message={t('fight.loadFailed')} retry={() => void openFight(row.index, onDiagnosis ? 'diagnosis' : undefined)} />
   ) : loading || !overview ? (
-    <p className="muted">{t('fight.loading')}</p>
+    <p className="panel panel-pad muted" role="status">{t('fight.loading')}</p>
+  ) : onDiagnosis ? (
+    <RaidDiagnosis overview={overview} fight={row} />
   ) : pullOverview ? (
     <>
       {/* The timeline is the Overview's brush and always shows the whole pull. */}
       <Timeline overview={overview} run={row.run !== null} />
       <RangeOverview whole={overview} />
+      {!row.run && <PreparationOverview key={row.index} overview={overview} />}
       <SetupPanel logId={log.id} fightIndex={row.index} whole={overview} />
     </>
   ) : (
@@ -116,7 +123,7 @@ export function FightView() {
       </ErrorBoundary>
     </>
   );
-  const alongside = splitOn && !onReplay && !failed && !loading && overview !== null;
+  const alongside = splitOn && !onReplay && !onDiagnosis && !failed && !loading && overview !== null;
   const page = ['fight-page', pullOverview && 'fight-page-overview', onReplay && 'fight-page-full', alongside && 'fight-page-wide'].filter(Boolean).join(' ');
 
   return (
@@ -124,7 +131,7 @@ export function FightView() {
       <FightTopBar row={row} currentRef={crumbRef} />
       <main className={page}>
         <div className="fight-column">
-          {!onReplay && <FightHeader heading={pullHeading(row)} tiles={tiles} titleRef={titleRef} />}
+          {!onReplay && <FightHeader heading={pullHeading(row, onDiagnosis && overview?.timeline.cutoffMs === null && overview.kpis.deaths === 0)} tiles={tiles} titleRef={titleRef} />}
           <TabBar lead={onReplay && <FightHeading row={row} titleRef={titleRef} />} />
           <ReportToolbar />
         </div>
@@ -150,6 +157,7 @@ function SetScreen({
   crumbRef: RefObject<HTMLSpanElement | null>;
 }) {
   const overview = useApp((s) => s.overview);
+  const openSet = useApp((s) => s.openSet);
   const pulls = useApp((s) => s.setPulls);
   const failed = useApp((s) => s.fightError) !== null;
   const progress = useApp((s) => s.setProgress);
@@ -162,22 +170,25 @@ function SetScreen({
   const scope = useApp((s) => s.scope);
   const closeDetail = useApp((s) => s.closeDetail);
   const onOverview = tab === 'overview';
+  const onDiagnosis = tab === 'diagnosis';
   const players = overview?.kpis.players ?? null;
   const rows = useMemo(() => (pulls ? setRows(log.fights, pulls) : null), [log, pulls]);
   const tiles =
-    tab === 'replay'
+    tab === 'replay' || tab === 'diagnosis'
       ? null
       : headerTiles({ tab, playerCount: players ?? 0, setRows: rows ?? [], overview, range: null, report, reportLoading, reportFailed, rangeKpis, breakdown, scope });
-  const nothingShown = overview === null || (!onOverview && report === null);
+  const nothingShown = overview === null || (!onOverview && !onDiagnosis && report === null);
 
   const body = failed ? (
-    <p className="muted">{t('set.loadFailed')}</p>
+    <LoadFailure message={t('set.loadFailed')} retry={() => void openSet(set, onDiagnosis ? 'diagnosis' : undefined)} />
   ) : progress && nothingShown ? (
     <SetProgressPanel progress={progress} fights={log.fights} pulls={set.fights} />
   ) : !overview ? (
-    <p className="muted">{t('set.loading')}</p>
+    <p className="panel panel-pad muted" role="status">{t('set.loading')}</p>
+  ) : onDiagnosis ? (
+    rows && <RaidDiagnosis overview={overview} rows={rows} />
   ) : onOverview ? (
-    rows && <SetOverview set={set} rows={rows} kpis={overview.kpis} />
+    rows && <><SetOverview set={set} rows={rows} kpis={overview.kpis} /><PreparationOverview key={set.fights.join()} overview={overview} attempts={rows} /></>
   ) : (
     <ErrorBoundary key={tab} onReset={() => void closeDetail()}>
       <ReportView />
@@ -201,6 +212,15 @@ function SetScreen({
   );
 }
 
+function LoadFailure({ message, retry }: { message: string; retry: () => void }) {
+  return (
+    <div className="panel panel-pad load-failure">
+      <p>{message}</p>
+      <button type="button" className="btn" onClick={retry}>{t('view.retry')}</button>
+    </div>
+  );
+}
+
 function ReportView() {
   const report = useApp((s) => s.report);
   const loading = useApp((s) => s.reportLoading);
@@ -209,13 +229,15 @@ function ReportView() {
   const back = useApp((s) => s.back);
   const breakdown = useApp((s) => s.breakdown);
   const tab = useApp((s) => s.tab);
+  const setTab = useApp((s) => s.setTab);
   const view = useApp((s) => effectiveView(s.tab, s.details.length > 0, s.reportView));
   if (view === 'events' && isFilterTab(tab)) return <EventsView key={tab} tab={tab} />;
   if (view === 'timeline' && isFilterTab(tab)) return <TimelineView key={tab} tab={tab} />;
   if (error)
     return (
-      <div className="report-error">
+      <div className="report-error" role="alert">
         <p className="muted">{t('report.failed', { reason: error })}</p>
+        {details.length === 0 && <button type="button" className="btn" onClick={() => void setTab(tab, 'tab')}>{t('view.retry')}</button>}
         {details.length > 0 && (
           <button type="button" className="btn" onClick={() => void back()}>
             {t('detail.back')}
@@ -223,7 +245,7 @@ function ReportView() {
         )}
       </div>
     );
-  if (!report) return <p className="muted">{loading ? t('report.loading') : ''}</p>;
+  if (!report) return loading ? <p className="panel panel-pad muted" role="status">{t('report.loading')}</p> : null;
   switch (report.tab) {
     case 'damage':
       return breakdown ? <DamageDoneTab report={report.data} breakdown={breakdown} /> : <p className="muted">{t('report.loading')}</p>;

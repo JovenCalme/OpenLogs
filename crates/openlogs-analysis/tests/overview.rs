@@ -1,11 +1,77 @@
 mod support;
 
 use openlogs_analysis::{
-    Attribution, DamageVia, EventKind, MissType, Missed, NOBODY, Overkill, ReportFilter,
-    damage_done, quick_overview, quick_overview_in,
+    Attribution, AuraAction, AuraType, DamageVia, EventKind, FightKind, MissType, Missed, NOBODY,
+    Overkill, ReportFilter, RunEncounter, damage_done, quick_overview, quick_overview_in,
 };
 use openlogs_gamedata::Curated;
+use openlogs_index::Outcome;
 use support::{FightBuilder, HOSTILE_FLAGS, MELEE, damage};
+
+#[test]
+fn encounter_spell_attribution_uses_actual_hostile_sources_without_boss_hp() {
+    let mut b = FightBuilder::new(30_000);
+    let player = b.player("Player-1", "Tester", 62);
+    let boss = b.unit("Creature-0-1-1-1-371-01", "Boss", HOSTILE_FLAGS);
+    let minion = b.unit("Creature-0-1-1-1-372-01", "Minion", HOSTILE_FLAGS);
+    b.push(-1, boss, player, 10, EventKind::CastSuccess);
+    b.push(2_000, boss, player, 20, EventKind::CastSuccess);
+    b.push(2_100, boss, player, 20, EventKind::CastSuccess);
+    b.push(3_000, minion, player, 20, EventKind::CastSuccess);
+    b.push(4_000, player, boss, 30, EventKind::CastSuccess);
+    b.push(
+        5_000,
+        boss,
+        player,
+        40,
+        EventKind::Aura {
+            action: AuraAction::BrokenSpell,
+            aura_type: AuraType::Buff,
+            stacks: None,
+            broken_by: 50,
+        },
+    );
+    let overview = quick_overview(&b.build(), &Curated::bundled());
+    assert!(overview.boss_spell_ids.is_empty());
+    let sources = overview.encounter_spell_sources;
+    assert_eq!(sources.len(), 2);
+    assert_eq!((sources[0].encounter_id, sources[0].npc_id), (3492, 371));
+    assert_eq!(sources[0].name, "Boss");
+    assert_eq!(sources[0].spell_ids, vec![20]);
+    assert_eq!(sources[1].npc_id, 372);
+    assert_eq!(sources[1].spell_ids, vec![20]);
+}
+
+#[test]
+fn run_spell_attribution_requires_an_unambiguous_encounter_window() {
+    let mut b = FightBuilder::new(30_000);
+    b.fight.kind = FightKind::Run;
+    b.fight.encounter_id = 0;
+    b.fight.encounters = [(1, 5_000, 12_000), (2, 10_000, 20_000)]
+        .into_iter()
+        .map(|(encounter_id, start_ms, end_ms)| RunEncounter {
+            encounter_id,
+            start_ms,
+            end_ms,
+            name: String::new(),
+            outcome: Outcome::Kill,
+        })
+        .collect();
+    let enemy = b.unit("Creature-0-1-1-1-371-01", "Enemy", HOSTILE_FLAGS);
+    for (t, spell) in [
+        (1_000, 1),
+        (7_000, 2),
+        (11_000, 3),
+        (16_000, 4),
+        (25_000, 5),
+    ] {
+        b.push(t, enemy, NOBODY, spell, EventKind::CastSuccess);
+    }
+    let overview = quick_overview(&b.build(), &Curated::bundled());
+    assert_eq!(overview.encounter_spell_sources.len(), 2);
+    assert_eq!(overview.encounter_spell_sources[0].spell_ids, vec![2]);
+    assert_eq!(overview.encounter_spell_sources[1].spell_ids, vec![4]);
+}
 
 #[test]
 fn kpis_summarise_the_pull() {
@@ -102,6 +168,7 @@ fn overview_range_filters_lists_but_keeps_the_timeline() {
     let time_warp = b.spell(80353, "Time Warp");
     b.push(1_000, mage, NOBODY, time_warp, EventKind::CastSuccess);
     b.push(20_000, boss, NOBODY, 7, EventKind::CastStart);
+    b.push(30_000, boss, mage, 8, EventKind::CastSuccess);
     b.push(50_000, boss, NOBODY, 7, EventKind::CastStart);
     b.push(
         40_000,
@@ -142,6 +209,7 @@ fn overview_range_filters_lists_but_keeps_the_timeline() {
         whole.timeline.markers.boss_casts,
         vec![(20_000, 7), (50_000, 7)]
     );
+    assert_eq!(whole.boss_spell_ids, vec![7, 8]);
 
     let quiet = quick_overview_in(
         &fight,

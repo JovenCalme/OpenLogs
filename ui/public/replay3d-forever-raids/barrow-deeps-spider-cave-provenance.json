@@ -1,0 +1,64 @@
+{
+  "product": "wowf",
+  "locale": "zhCN",
+  "build": "1.60.1.71427",
+  "raidMapId": 3052,
+  "encounterId": 3489,
+  "wmoFileDataId": 7556031,
+  "wmoGroupFileDataId": 7584210,
+  "wmoGroupFileDataIds": [
+    7584210,
+    7584206
+  ],
+  "wmoGroupIndex": 6,
+  "wmoGroupName": "SpiderCave",
+  "wmoExportSha256": "24bc426e29b4f6bd144b84fe1a73f231c7bec0088086835b7a8e7a246f272216",
+  "source": "Installed Chinese client WMO and materials. Additional material PNGs exported from the same local CASC by Lycheedev 4.0.6.",
+  "projection": "North-up; image x increases east, image y increases south. Combat log x is north and y is west.",
+  "bounds": [
+    -378.0,
+    1103.0,
+    -200.0,
+    1281.0
+  ],
+  "logBounds": {
+    "minX": 1103.0,
+    "maxX": 1281.0,
+    "minY": 200.0,
+    "maxY": 378.0
+  },
+  "image": "replay3d-forever-raids/barrow-deeps-spider-cave.webp",
+  "anchorLogXYZ": [
+    1192,
+    289,
+    529.271
+  ],
+  "anchorErrorYd": 8.3e-05,
+  "materialSha256": {
+    "127819": "5101a4e0d84eefbb5f9471e4138fdf8cd6b0cf00271c7a2c2698cf823c1b763b",
+    "7839834": "ea570baf1a780b3ab9cb7a2f48832c2b76bcbefb9cd070ae73769831f2c7d851",
+    "7845177": "30fab93d46c4c0c8d7a4f9d7f4d5f3e6eb40870716b5df81baa67e47f6fc1ab7",
+    "7845178": "e025fec1289f3930150e35245b44e49bfee21bd3de4eab41af3792b9d6b7cd6c",
+    "7845180": "64aff124553e2497ff02e6ba62291ba0d27721621279760f8aabc1f89bb08fc7",
+    "7897105": "37e7f1d07bd248216ab61b8af9218454357a705549cc5d4b54c8bdaff3eeafdb"
+  },
+  "imageSha256": "f35085bb88fd9aed76cac5cfd02e8f8d12e3e0aff19965448fb30d1b1082a689",
+  "vertices": 398,
+  "triangles": 653,
+  "floorTriangles": 454,
+  "texels": 2047401,
+  "verifiedReplay": {
+    "coverage": {
+      "player": {
+        "positions": 13233,
+        "onFloor": 13233
+      },
+      "boss": {
+        "positions": 11119,
+        "onFloor": 11119
+      }
+    },
+    "sampledOnly": true,
+    "limitation": "The combat log has planar coordinates and no measured elevation."
+  }
+}

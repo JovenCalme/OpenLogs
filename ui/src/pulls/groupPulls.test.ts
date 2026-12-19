@@ -4,6 +4,7 @@ import {
   comparablePulls,
   groupPulls,
   groupRuns,
+  isDungeonContext,
   pullStatus,
   pullSteps,
   pullView,
@@ -338,6 +339,26 @@ describe('dungeon runs', () => {
     const [row] = dungeonRunFixture.fights;
     expect(rangeKey(row)).toBe('dungeon:230:1');
     expect(runBadge({ ...row, run: row.run! })).toBe('Normal');
+  });
+
+  it('identifies Blackrock Spire wings separately even when both visits have five players', () => {
+    const [row, ...pulls] = dungeonRunFixture.fights;
+    const [upper, lower] = (['upper', 'lower'] as const).map((wing, index) => ({
+      ...row,
+      index: row.index + index,
+      instanceId: 229,
+      name: 'Blackrock Spire',
+      playerCount: 5,
+      run: { ...row.run!, instanceId: 229, blackrockSpireWing: wing, groupSize: index === 0 ? 10 : 5 },
+    }));
+    expect(groupRuns([upper, lower], false).map(({ dungeon, badge }) => [dungeon, badge])).toEqual([
+      ['Upper Blackrock Spire', '10 players recommended'],
+      ['Lower Blackrock Spire', '5 players recommended'],
+    ]);
+    expect([upper, lower].map(rangeKey)).toEqual(['dungeon:229:1:upper', 'dungeon:229:1:lower']);
+    expect(isDungeonContext(upper, [upper, lower])).toBe(true);
+    expect(isDungeonContext({ ...pulls[1], runIndex: lower.index }, [upper, lower])).toBe(true);
+    expect(isDungeonContext({ ...pulls[1], runIndex: null }, [upper, lower])).toBe(false);
   });
 });
 

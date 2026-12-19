@@ -1,9 +1,10 @@
 import { type CSSProperties, memo, useId } from 'react';
-import type { DataGame, PlayerRef, QuickOverview, Setup, SetupRow, SetupSnapshot } from '../../api/types';
+import type { PlayerRef, QuickOverview, Setup, SetupRow, SetupSnapshot } from '../../api/types';
 import { currentDataGame } from '../../currentGame';
 import { type EnchantInfo, type ItemInfo, type TalentLayout, enchantTable, itemTable, talentLayouts } from '../../gameData';
 import { formatInteger } from '../../i18n/format';
 import { type MessageKey, t, tAround } from '../../i18n/i18n';
+import { localizeSpecName } from '../../i18n/specNames';
 import { useApp } from '../../store';
 import { snapshotLabel } from '../player/overview/StatsStrip';
 import type { Table } from '../player/overview/gearModel';
@@ -22,7 +23,7 @@ const SNAPSHOT_PHRASES: Record<SetupSnapshot['kind'], MessageKey> = {
 };
 
 const RETAIL_HEADS: MessageKey[] = ['setupTable.classTalents', 'setupTable.heroTalents', 'setupTable.specTalents'];
-const TALENT_WIDTHS: Record<DataGame, number[]> = { retail: [30, 13, 30], forever: [24, 24, 25] };
+const TALENT_WIDTHS: Record<Setup['game'], number[]> = { retail: [30, 13, 30], forever: [24, 24, 25] };
 const PLAYER_WIDTH = 14;
 const GEAR_WIDTH = 13;
 const TREE_COLUMNS = 3;
@@ -43,6 +44,7 @@ interface Props {
 export const SetupPanel = memo(function SetupPanel({ logId, fightIndex, whole }: Props) {
   const game = currentDataGame();
   const { rows, failed } = useSetupTable(logId, fightIndex, whole);
+  if (game !== 'retail' && game !== 'forever') return null;
   const answered = rows ? [...rows.values()] : [];
   if (rows && answered.every((row) => row.setup.kind === 'unsupported')) return null;
   const common = commonSnapshot(answered);
@@ -67,7 +69,7 @@ export const SetupPanel = memo(function SetupPanel({ logId, fightIndex, whole }:
   );
 });
 
-function Groups({ players, rows, common, game }: { players: PlayerRef[]; rows: Map<number, SetupRow>; common: SetupSnapshot['kind'] | null; game: DataGame }) {
+function Groups({ players, rows, common, game }: { players: PlayerRef[]; rows: Map<number, SetupRow>; common: SetupSnapshot['kind'] | null; game: Setup['game'] }) {
   const tables: Tables = {
     layouts: useGameTable(talentLayouts, game),
     items: useGameTable(itemTable, game),
@@ -88,7 +90,7 @@ function classNames(rows: SetupRow[]): Map<number, string> {
   return names;
 }
 
-function Legend({ game }: { game: DataGame }) {
+function Legend({ game }: { game: Setup['game'] }) {
   const layouts = useGameTable(talentLayouts, game);
   if (layouts === undefined) return null;
   if (layouts === null) return <span className="po-legend">{t('setup.noTrees')}</span>;
@@ -112,7 +114,7 @@ function Legend({ game }: { game: DataGame }) {
 
 interface GroupProps {
   group: SetupGroup;
-  game: DataGame;
+  game: Setup['game'];
   rows: Map<number, SetupRow>;
   common: SetupSnapshot['kind'] | null;
   tables: Tables;
@@ -160,7 +162,7 @@ function GroupTable({ group, game, rows, common, tables }: GroupProps) {
 interface RowProps {
   player: PlayerRef;
   row: SetupRow | undefined;
-  game: DataGame;
+  game: Setup['game'];
   common: SetupSnapshot['kind'] | null;
   tables: Tables;
 }
@@ -169,7 +171,7 @@ function PlayerRow({ player, row, game, common, tables }: RowProps) {
   const focusPlayer = useApp((s) => s.focusPlayer);
   const setup = row?.setup.kind === 'logged' ? row.setup : null;
   const color = classColor(player.classToken);
-  const subline = game === 'forever' ? row?.className : player.specName;
+  const subline = game === 'forever' ? row?.className : localizeSpecName(player.specName);
   const [ilvlBefore, ilvlAfter] = tAround('setupTable.itemLevel', 'ilvl');
   return (
     <tr style={{ '--setup-class': color } as CSSProperties}>
@@ -195,7 +197,7 @@ function PlayerRow({ player, row, game, common, tables }: RowProps) {
       {setup ? (
         <>
           <TalentCells setup={setup} game={game} layouts={tables.layouts} />
-          <GearCell gear={setup.gear} items={tables.items} enchants={tables.enchants} />
+          <GearCell setup={setup} game={game} gear={setup.gear} items={tables.items} enchants={tables.enchants} />
         </>
       ) : (
         <td colSpan={TREE_COLUMNS + 1} className="muted">
@@ -206,7 +208,7 @@ function PlayerRow({ player, row, game, common, tables }: RowProps) {
   );
 }
 
-function TalentCells({ setup, game, layouts }: { setup: Setup; game: DataGame; layouts: Tables['layouts'] }) {
+function TalentCells({ setup, game, layouts }: { setup: Setup; game: Setup['game']; layouts: Tables['layouts'] }) {
   const layout = setup.layoutKey === null ? undefined : layouts?.[String(setup.layoutKey)];
   if (!layout && layouts !== undefined && setup.talents.length > 0) {
     return (

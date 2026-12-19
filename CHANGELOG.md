@@ -1,6 +1,28 @@
 # Changelog
 
-Notable changes in each OpenLogs release. Earlier releases are described on the [releases page](https://github.com/Shaydera/OpenLogs/releases).
+[Chinese edition releases](https://github.com/JovenCalme/OpenLogs/releases) · [Upstream history](https://github.com/Shaydera/OpenLogs/releases)
+
+## 1.1.22 - 2026-12-19
+
+### 黑科研专版
+
+**首次从旧版升级，请手动安装 1.1.22。** 旧版检查的是原版仓库。新版从 [JovenCalme/OpenLogs](https://github.com/JovenCalme/OpenLogs) 获取更新。
+
+- 打开 **设置 → 更新 → 立即检查** 即可查询。开启自动检查后，启动时及每隔 30 分钟查询一次，默认关闭。检查失败可重试或打开发行页。
+- 稳定版跳过草稿和预发布版。有匹配的 Windows x64 安装包时提供下载按钮，下载后由用户安装。
+- 相比原版 v0.4.1，本分支增加简体中文界面、中文装备与天赋提示、本地图标、无限服副本和团本诊断、分版本消耗品与主要冷却统计、二维地图校准和 WebGL 2 三维回放。
+
+下载 `OpenLogs-1.1.22-zh-CN-x64-setup.exe` 安装 Windows 中文版。安装包未签名，附带 Easylog 1.1.4。仅更新游戏插件可下载 `Easylog-1.1.4.zip`。两份文件的校验值见 `SHA256SUMS.txt`。详见[中文说明](https://github.com/JovenCalme/OpenLogs/blob/v1.1.22/README.zh-CN.md)。
+
+### English
+
+**Install 1.1.22 manually once if you are upgrading an earlier Chinese build.** Earlier versions checked the upstream repository. This release checks the Chinese edition’s GitHub releases.
+
+- Use **设置 → 更新 → 立即检查** to check on demand. Optional automatic checks run at launch and every 30 minutes. Failed checks offer a retry and a link to GitHub.
+- Stable builds skip drafts and prereleases. A matching x64 installer opens in your browser for manual installation.
+- Compared with upstream v0.4.1, this edition adds Simplified Chinese UI and tooltips, local icons, Forever dungeon and raid reviews, client-specific preparation and cooldown reports, calibrated 2D maps and WebGL 2 replay.
+
+The unsigned Windows x64 installer includes Easylog 1.1.4. The standalone add-on ZIP and SHA-256 checksums are attached below. See the [English guide](https://github.com/JovenCalme/OpenLogs/blob/v1.1.22/README.md) and [license](https://github.com/JovenCalme/OpenLogs/blob/v1.1.22/LICENSE).
 
 ## 0.4.1 - 2026-12-14
 

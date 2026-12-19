@@ -6,7 +6,7 @@ use crate::actors::{ActorId, NOBODY};
 use crate::casts::follow_up_casts;
 use crate::fight::{Fight, SpellId};
 use crate::replay::from_pull_start;
-use crate::replay::units::Roster;
+use crate::replay::units::{Roster, UnitKind};
 use crate::views::casts::{CastKind, cast_items};
 use crate::views::spans::SpanIndex;
 
@@ -27,6 +27,8 @@ pub struct ReplayCast {
     pub target: Option<ActorId>,
     pub start_ms: i32,
     pub end_ms: i32,
+    /// Logged success when it precedes the end of a channel.
+    pub launch_ms: Option<i32>,
     pub outcome: ReplayCastOutcome,
 }
 
@@ -40,14 +42,17 @@ pub(super) fn casts(
     roster: &Roster,
 ) -> (Vec<ReplayCast>, ChannelEnds) {
     let is_unit = |actor: ActorId| roster.kind(actor).is_some();
-    let follow_ups = follow_up_casts(fight, curated, is_unit);
+    let enemy = |actor: ActorId| matches!(roster.kind(actor), Some(UnitKind::Boss | UnitKind::Add));
+    // Player reports group same-named follow-ups into a press. Enemy spell variants can have
+    // distinct dispatch/impact kits and must keep their own observed timestamps in replay.
+    let follow_ups = follow_up_casts(fight, curated, |actor| is_unit(actor) && !enemy(actor));
     let items = cast_items(fight, curated, &follow_ups, is_unit);
     let spans = SpanIndex::new(fight, curated, channels, &items);
     let mut channel_ends = ChannelEnds::new();
     let casts = items
         .iter()
         .filter_map(|item| {
-            if curated.is_proc(item.spell) {
+            if curated.is_proc(item.spell) && !enemy(item.caster) {
                 return None;
             }
             let outcome = match item.kind {
@@ -70,6 +75,10 @@ pub(super) fn casts(
                 target: (item.target != NOBODY).then_some(item.target),
                 start_ms,
                 end_ms,
+                launch_ms: item
+                    .success
+                    .map(|index| fight.events[index].t)
+                    .filter(|&t| t >= 0 && t < end_ms),
                 outcome,
             })
         })

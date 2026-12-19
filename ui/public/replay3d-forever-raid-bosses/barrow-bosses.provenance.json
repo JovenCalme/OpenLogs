@@ -1,0 +1,215 @@
+{
+  "build": "1.60.1.71346",
+  "extraction": "Installed WoW Forever CASC; CreatureDisplayInfo \u2192 CreatureModelData and client NPC customizations, equipment, skin and M2 geometry.",
+  "encounters": "Local DungeonEncounter and CriteriaTree rows, matching names and verified NPC identities.",
+  "unverified": [
+    {
+      "encounterId": 3485,
+      "name": "Darlissa",
+      "reason": "The catalog maps Ravus only. The second NPC and display mapping have not been verified."
+    },
+    {
+      "encounterId": 3488,
+      "npcId": 259913,
+      "name": "Umbrinoth",
+      "reason": "Native encounter and kill criteria identify the NPC. The catalog has no display for this ID."
+    }
+  ],
+  "npcs": {
+    "259866": {
+      "npcId": 259866,
+      "name": "Well of Sorrow",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/259866",
+      "displayId": 144287,
+      "creatureModelDataId": 17500,
+      "fileDataId": 7579236,
+      "npcScale": 4,
+      "creatureDisplayScale": 1,
+      "creatureModelScale": 1.0,
+      "textureFileDataIds": [
+        7754564,
+        1069039,
+        893775
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 3.97,
+      "packedHeightYards": 15.878,
+      "vertices": 1776,
+      "triangles": 2720,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "259867": {
+      "npcId": 259867,
+      "name": "Chillhowl",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/259867",
+      "displayId": 141938,
+      "creatureModelDataId": 17070,
+      "fileDataId": 126547,
+      "npcScale": 3,
+      "creatureDisplayScale": 1,
+      "creatureModelScale": 1.0,
+      "textureFileDataIds": [
+        126548,
+        126554,
+        1044317
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 5.719,
+      "packedHeightYards": 17.157,
+      "vertices": 2655,
+      "triangles": 3470,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "259902": {
+      "npcId": 259902,
+      "name": "Khalith the Dreadspinner",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/259902",
+      "displayId": 144154,
+      "creatureModelDataId": 2243,
+      "fileDataId": 124166,
+      "npcScale": 1,
+      "creatureDisplayScale": 4.0,
+      "creatureModelScale": 1.0,
+      "textureFileDataIds": [
+        124168
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 1.903,
+      "packedHeightYards": 7.611,
+      "vertices": 1450,
+      "triangles": 2029,
+      "portraitSource": "Rendered from the same local client mesh and materials.",
+      "build": "1.60.1.71427",
+      "mesh": "barrow-259902"
+    },
+    "259904": {
+      "npcId": 259904,
+      "name": "Elder Tangleclaw",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/259904",
+      "displayId": 145087,
+      "creatureModelDataId": 17702,
+      "fileDataId": 7579238,
+      "npcScale": 1,
+      "creatureDisplayScale": 1,
+      "creatureModelScale": 4.0,
+      "textureFileDataIds": [
+        7788858,
+        7788859,
+        7788860
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 2.481,
+      "packedHeightYards": 9.923,
+      "vertices": 1389,
+      "triangles": 1760,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "259905": {
+      "npcId": 259905,
+      "name": "Ravus",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/259905",
+      "displayId": 105317,
+      "creatureModelDataId": 13195,
+      "fileDataId": 4382565,
+      "npcScale": 1.25,
+      "creatureDisplayScale": 1,
+      "creatureModelScale": 1.0,
+      "textureFileDataIds": [
+        4383261
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 7.036,
+      "packedHeightYards": 8.795,
+      "vertices": 2559,
+      "triangles": 3354,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "259907": {
+      "npcId": 259907,
+      "name": "Amethrax",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/259907",
+      "displayId": 144670,
+      "creatureModelDataId": 17159,
+      "fileDataId": 124957,
+      "npcScale": 2,
+      "creatureDisplayScale": 1,
+      "creatureModelScale": 1.0,
+      "textureFileDataIds": [
+        124968,
+        124960
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 11.737,
+      "packedHeightYards": 23.473,
+      "vertices": 3585,
+      "triangles": 2811,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "259911": {
+      "npcId": 259911,
+      "name": "Del'lynar Songwood",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/259911",
+      "displayId": 142070,
+      "creatureModelDataId": 7369,
+      "fileDataId": 974343,
+      "npcScale": 2,
+      "creatureDisplayScale": 1,
+      "creatureModelScale": 1.0,
+      "textureFileDataIds": [
+        7644029,
+        7672477
+      ],
+      "attachmentFileDataIds": [
+        7579286,
+        7579287
+      ],
+      "baseHeightYards": 2.463,
+      "packedHeightYards": 4.927,
+      "vertices": 6467,
+      "triangles": 8607,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "259912": {
+      "npcId": 259912,
+      "name": "Sonya Darkhallow",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/259912",
+      "displayId": 142071,
+      "creatureModelDataId": 16371,
+      "fileDataId": 7581814,
+      "npcScale": 2,
+      "creatureDisplayScale": 1,
+      "creatureModelScale": 1.0,
+      "textureFileDataIds": [
+        7645411
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 2.267,
+      "packedHeightYards": 4.534,
+      "vertices": 5818,
+      "triangles": 6009,
+      "portraitSource": "Rendered from the same local client mesh and materials."
+    },
+    "271308": {
+      "npcId": 271308,
+      "name": "Broodweaver Arrax",
+      "npcDisplaySource": "https://db.icy-veins.com/api/catalog/wowf/npc/271308",
+      "displayId": 146609,
+      "creatureModelDataId": 2243,
+      "fileDataId": 124166,
+      "npcScale": 1,
+      "creatureDisplayScale": 7.0,
+      "creatureModelScale": 1.0,
+      "textureFileDataIds": [
+        124167
+      ],
+      "attachmentFileDataIds": [],
+      "baseHeightYards": 1.903,
+      "packedHeightYards": 13.32,
+      "vertices": 1450,
+      "triangles": 2029,
+      "portraitSource": "Rendered from the same local client mesh and materials.",
+      "build": "1.60.1.71427",
+      "mesh": "barrow-259902"
+    }
+  }
+}

@@ -45,6 +45,7 @@ fn plain_item(item_id: u32, enchants: [u32; 3]) -> GearItem {
         item_id,
         item_level: 300,
         enchants,
+        bonus_ids: Vec::new(),
         gems: Vec::new(),
     }
 }
@@ -56,6 +57,49 @@ fn boss_pull_setup_is_its_own_snapshot() {
     let setup = &fight.setups[&id];
     assert_eq!(setup.logged_ms, 0);
     assert_eq!(setup.gear, [plain_item(1001, [0, 7001, 0])]);
+}
+
+#[test]
+fn preparation_uses_only_fresh_opening_combatant_lines_in_both_games() {
+    let record = MYTHIC_PLUS
+        .lines()
+        .find(|line| line.starts_with(&format!("{SECOND_BOSS}  COMBATANT_INFO,{FAELAN},")))
+        .unwrap();
+    for log in [
+        MYTHIC_PLUS.to_string(),
+        MYTHIC_PLUS.replace(
+            "BUILD_VERSION,12.1.0,PROJECT_ID,1",
+            "BUILD_VERSION,1.60.1,PROJECT_ID,18",
+        ),
+    ] {
+        let early = log.replace(
+            record,
+            &record.replacen(SECOND_BOSS, "10/8/2026 20:04:00.0700", 1),
+        );
+        let (fight, id) = loaded(&early, |f| f.start == ts(SECOND_BOSS) && !f.is_combat());
+        let prep = fight.setups[&id].preparation.as_ref().unwrap();
+        assert_eq!(prep.at_ms, 70);
+        assert!(
+            prep.aura_ids
+                .as_ref()
+                .is_some_and(|ids| ids.contains(&1126))
+        );
+        let aura = prep
+            .auras
+            .as_ref()
+            .unwrap()
+            .iter()
+            .find(|aura| aura.spell_id == 1126)
+            .unwrap();
+        assert!(aura.caster_guid.starts_with("Player-"));
+        assert_eq!(aura.stacks, 1);
+        let late = early.replace(
+            "20:04:00.0700  COMBATANT_INFO",
+            "20:04:00.3500  COMBATANT_INFO",
+        );
+        let (fight, id) = loaded(&late, |f| f.start == ts(SECOND_BOSS) && !f.is_combat());
+        assert!(fight.setups[&id].preparation.is_none());
+    }
 }
 
 #[test]
@@ -72,12 +116,19 @@ fn run_setup_is_the_key_start_snapshot() {
 
 #[test]
 fn combat_pull_setup_comes_from_the_index() {
-    let log = with_gear(&[(FIRST_BOSS, "[(1003,300,(),(),())]")]);
+    let log = with_gear(&[(FIRST_BOSS, "[(1003,300,(),(6652,13696,12854),())]")]);
     let (fight, id) = loaded(&log, |f| {
         f.is_combat() && f.start == ts(TRASH_AFTER_FIRST_BOSS)
     });
     let setup = &fight.setups[&id];
     assert!(setup.logged_ms < 0);
     assert_eq!(setup.logged_at, ts(FIRST_BOSS));
-    assert_eq!(setup.gear, [plain_item(1003, [0, 0, 0])]);
+    assert!(setup.preparation.is_none());
+    assert_eq!(
+        setup.gear,
+        [GearItem {
+            bonus_ids: vec![6652, 13696, 12854],
+            ..plain_item(1003, [0, 0, 0])
+        }]
+    );
 }

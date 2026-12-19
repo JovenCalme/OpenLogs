@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "encounter_id": 724,
+  "difficulty_ids": [244],
+  "note": "Titan zhCN 3.80.2.71312. Frost Breath 44799 and Tail Lash 45122 use SpellRadius 10 (30 yd). SpellTargetRestrictions records 60 for the front and -60 for the rear. Both cast-success snapshots and their hits occur in the supplied raid. A 500 ms rear flash presents its instantaneous impact.",
+  "effects": [
+    {
+      "spell_ids": [44799],
+      "name": "冰霜吐息",
+      "trigger": "cast_start",
+      "anchor": "caster_at_cast",
+      "radius_yd": 30,
+      "shape": {
+        "type": "cone",
+        "angle_deg": 60,
+        "direction": "caster_facing_during_cast"
+      },
+      "duration": {
+        "type": "until_cast_end"
+      },
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [44799]
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    },
+    {
+      "spell_ids": [45122],
+      "name": "尾击",
+      "trigger": "cast",
+      "anchor": "caster_at_cast",
+      "radius_yd": 30,
+      "shape": {
+        "type": "cone",
+        "angle_deg": 60,
+        "direction": "caster_rear"
+      },
+      "duration": {
+        "type": "fixed",
+        "ms": 500
+      },
+      "evidence": {
+        "aura_ids": [],
+        "hit_ids": [45122],
+        "tick_window_ms": 500
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

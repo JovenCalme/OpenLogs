@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::fmt::Write;
 
 use openlogs_index::GameFlavor;
-use openlogs_parser::{Event, Lines, ParseError, parse_line};
+use openlogs_parser::{Event, Lines, ParseError, parse_line_with_version};
 
 use crate::format::thousands;
 
@@ -48,7 +48,11 @@ pub fn census(data: &[u8]) -> Census<'_> {
             census.unreadable += 1;
             continue;
         };
-        let (unhandled, error) = match parse_line(text, &mut fields) {
+        let version = match census.header {
+            Some(Event::CombatLogVersion { version, .. }) => Some(version),
+            _ => None,
+        };
+        let (unhandled, error) = match parse_line_with_version(text, &mut fields, version) {
             Ok(line) => {
                 census.observe(&line.event);
                 (matches!(line.event, Event::Unhandled { .. }), None)
@@ -117,7 +121,7 @@ pub fn report(census: &Census<'_>) -> String {
             build,
             project_id,
         }) => {
-            let game = GameFlavor::describe(project_id.map(GameFlavor::from_project_id));
+            let game = GameFlavor::describe(GameFlavor::from_log_header(project_id, build));
             let advanced = if advanced { "on" } else { "off" };
             let _ = writeln!(
                 out,

@@ -1,3 +1,11 @@
+import { wheelZoomFactor } from '../views/zoomGeometry';
+
+// Camera magnification is the inverse of the visible span.
+export function replayWheelZoom({ deltaY, deltaMode }: Pick<WheelEvent, 'deltaY' | 'deltaMode'>, pagePx: number): number {
+  const unit = deltaMode === 1 ? 16 : deltaMode === 2 ? pagePx : 1;
+  return 1 / wheelZoomFactor(deltaY * unit);
+}
+
 /** Where the stage looks: the world point at its centre and the zoom in px per yard. */
 export type Camera = { cx: number; cy: number; scale: number };
 export type Bounds = { minX: number; minY: number; maxX: number; maxY: number };

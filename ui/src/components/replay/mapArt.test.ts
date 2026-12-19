@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { MapArtEntry, MapArtTable, ReplayData, ReplayDeath, ReplayTrack } from '../../api/types';
 import { replayFixture } from '../../test/replayFixture';
-import { ARENA_SIZE_YD, mapImageUrl, pinToWorld, robustBounds, stageMap } from './mapArt';
+import { ARENA_SIZE_YD, mapImageUrl, pinToWorld, replayFloorAt, replayFloors, robustBounds, stageMap } from './mapArt';
 
 const RAID_FLOOR = 2001;
 const OTHER_FLOOR = 2002;
@@ -41,6 +41,14 @@ const pull = (tracks: ReplayTrack[], overrides: Partial<ReplayData> = {}): Repla
 const square = (x: number, y: number, size: number) => ({ minX: x - size / 2, maxX: x + size / 2, minY: y - size / 2, maxY: y + size / 2 });
 
 describe('the stage map of a pull', () => {
+  it('fits nearby floor markers without pulling the camera toward another room or floor', () => {
+    const mark = { marker: 0, startMs: 0, endMs: 500, x: 110, y: 70, uiMapId: RAID_FLOOR };
+    const data = pull([track(1, [[100, 100], [105, 105]])], {
+      worldMarkers: [mark, { ...mark, x: 151, uiMapId: OTHER_FLOOR }, { ...mark, y: -5000 }],
+    });
+    expect(stageMap(data, null).frame).toEqual({ minX: 100, maxX: 110, minY: 70, maxY: 105 });
+  });
+
   it('converts a journal pin to world yards through the map bounds', () => {
     const world = pinToWorld({ u: 0.545999, v: 0.723873 }, { minX: 175, maxX: 940, minY: -113.75, maxY: 1033.75 });
     expect(world.x).toBeCloseTo(386.2, 1);
@@ -67,6 +75,61 @@ describe('the stage map of a pull', () => {
     const map = stageMap(data, art);
     expect(map.uiMapId).toBe(OTHER_FLOOR);
     expect(map.frame).toEqual({ minX: 50, maxX: 56, minY: 60, maxY: 66 });
+  });
+
+  it('shows the selected floor and fits only its samples during a multi-floor pull', () => {
+    const art = table({
+      [RAID_FLOOR]: entry(),
+      [OTHER_FLOOR]: entry({ localImage: 'below.webp', minX: 400, maxX: 800 }),
+    });
+    const data = pull([
+      track(1, [[195, 200], [200, 202], [205, 204]], RAID_FLOOR),
+      track(2, [[500, 60], [520, 62]], OTHER_FLOOR),
+    ]);
+
+    expect(replayFloors(data)).toEqual([RAID_FLOOR, OTHER_FLOOR]);
+    expect(stageMap(data, art).uiMapId).toBe(RAID_FLOOR);
+    expect(stageMap(data, art, OTHER_FLOOR)).toMatchObject({
+      uiMapId: OTHER_FLOOR,
+      imageUrl: '/below.webp',
+      frame: { minX: 500, maxX: 520, minY: 60, maxY: 62 },
+    });
+  });
+
+  it('follows the living raid into another floor and back when seeking', () => {
+    const main = 567;
+    const vision = 569;
+    const route = [main, vision, vision, main];
+    const points: [number, number][] = [[1120, -5620], [1060, -5390], [1070, -5400], [1121, -5625]];
+    const data = pull([
+      { ...track(1, points), map: route },
+      { ...track(2, points), map: route },
+      track(3, points, main),
+    ], { deaths: [{ actor: 3, t: 100, until: null }] });
+    const floorAt = replayFloorAt(data);
+    expect([floorAt(0), floorAt(1500), floorAt(3000), floorAt(2000), floorAt(10)]).toEqual([main, vision, main, vision, main]);
+  });
+
+  it('keeps the last known raid floor when its players stop logging positions', () => {
+    const route = { ...track(1, [[1120, -5620], [1060, -5390]]), map: [567, 569] };
+    const floorAt = replayFloorAt(pull([route], { deaths: [{ actor: 1, t: 1200, until: null }] }));
+    expect(floorAt(6000)).toBe(569);
+  });
+
+  it('fits and projects disconnected regions that use the same floor ID independently', () => {
+    const data = pull([track(1, [[1110, -5610], [1120, -5620], [-8480, 1110], [-8490, 1120]], 567)]);
+    const art = table({ 567: entry({ minX: 960, maxX: 1275, minY: -5876, maxY: -5404, localImage: 'main.webp' }) });
+    const main = { minX: 960, maxX: 1275, minY: -5876, maxY: -5404 };
+    const harbor = { minX: -8600, maxX: -8384, minY: 1015, maxY: 1236 };
+    expect(stageMap(data, art, 567, { bounds: main, alternate: false })).toMatchObject({
+      imageUrl: '/main.webp',
+      frame: { minX: 1110, maxX: 1120, minY: -5620, maxY: -5610 },
+    });
+    expect(stageMap(data, art, 567, { bounds: harbor, alternate: true, imageUrl: '/stormwind.webp' })).toMatchObject({
+      bounds: harbor,
+      imageUrl: '/stormwind.webp',
+      frame: { minX: -8490, maxX: -8480, minY: 1110, maxY: 1120 },
+    });
   });
 
   it('an arena frame correction wins over the pin', () => {

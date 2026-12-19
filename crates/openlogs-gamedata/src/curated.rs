@@ -8,6 +8,10 @@ use serde::{Deserialize, Serialize};
 use crate::specs::spec;
 
 pub const CONSUMABLES_FILE: &str = "consumables.json";
+pub const FOREVER_CONSUMABLES_FILE: &str = "forever-consumables.json";
+pub const PANDARIA_CDS_FILE: &str = "pandaria-cooldowns.json";
+pub const TITAN_CDS_FILE: &str = "titan-cooldowns.json";
+pub const FOREVER_CDS_FILE: &str = "forever-cooldowns.json";
 pub const MAJOR_CDS_FILE: &str = "major_cds.json";
 pub const DEFENSIVES_FILE: &str = "personal_defensives.json";
 pub const ENEMY_DEBUFFS_FILE: &str = "enemy_debuffs.json";
@@ -26,7 +30,40 @@ pub const BOSS_EFFECTS_DIR: &str = "boss_effects";
 pub const ARENA_FRAMES_DIR: &str = "arena_frames";
 
 /// Bundled boss effect lists, one file per encounter.
-const BUNDLED_BOSS_EFFECTS: &[&str] = &[include_str!("../data/boss_effects/3455.json")];
+const BUNDLED_BOSS_EFFECTS: &[&str] = &[
+    include_str!("../data/boss_effects/3420.json"),
+    include_str!("../data/boss_effects/3445.json"),
+    include_str!("../data/boss_effects/3455.json"),
+];
+const FOREVER_BOSS_EFFECTS: &[&str] = &[
+    include_str!("../data/forever/boss_effects/2802.json"),
+    include_str!("../data/forever/boss_effects/2804.json"),
+    include_str!("../data/forever/boss_effects/3069.json"),
+    include_str!("../data/forever/boss_effects/3337.json"),
+    include_str!("../data/forever/boss_effects/3345.json"),
+    include_str!("../data/forever/boss_effects/3487.json"),
+];
+const TITAN_BOSS_EFFECTS: &[&str] = &[
+    include_str!("../data/titan/boss_effects/724.json"),
+    include_str!("../data/titan/boss_effects/725.json"),
+    include_str!("../data/titan/boss_effects/726.json"),
+    include_str!("../data/titan/boss_effects/727.json"),
+    include_str!("../data/titan/boss_effects/728.json"),
+    include_str!("../data/titan/boss_effects/729.json"),
+    include_str!("../data/titan/boss_effects/744.json"),
+    include_str!("../data/titan/boss_effects/745.json"),
+    include_str!("../data/titan/boss_effects/746.json"),
+    include_str!("../data/titan/boss_effects/747.json"),
+    include_str!("../data/titan/boss_effects/1190.json"),
+    include_str!("../data/titan/boss_effects/1191.json"),
+    include_str!("../data/titan/boss_effects/1193.json"),
+    include_str!("../data/titan/boss_effects/1194.json"),
+];
+const PANDARIA_BOSS_EFFECTS: &[&str] = &[
+    include_str!("../data/pandaria/boss_effects/1595.json"),
+    include_str!("../data/pandaria/boss_effects/1623.json"),
+];
+const EMPTY_EFFECT_LIST: &str = r#"{"version":1,"effects":[]}"#;
 /// Bundled arena frames, one file per encounter (`../data/arena_frames/<encounter>.json`).
 const BUNDLED_ARENA_FRAMES: &[&str] = &[include_str!("../data/arena_frames/3455.json")];
 
@@ -57,6 +94,7 @@ pub enum ConsumableKind {
 pub enum CooldownCategory {
     Offensive,
     RaidDefensive,
+    PersonalDefensive,
     Bloodlust,
 }
 
@@ -65,6 +103,23 @@ pub struct Consumable {
     pub spell_id: u32,
     pub name: String,
     pub kind: ConsumableKind,
+    #[serde(default)]
+    pub event: ConsumableEvent,
+    /// Overrides the list default for a potion whose item effect uses a different category.
+    #[serde(default)]
+    pub shares_potion_cooldown: Option<bool>,
+    #[serde(default)]
+    pub cooldown_s: Option<u32>,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ConsumableEvent {
+    #[default]
+    Cast,
+    Heal,
+    Energize,
+    Aura,
 }
 
 /// Fallback for consumables of a newer tier whose spell IDs are not in the list yet.
@@ -80,8 +135,36 @@ pub struct ConsumableList {
     /// Cooldown of each potion kind; health and combat potions do not block each other (12.x logs).
     pub potion_cooldown_s: u32,
     pub healthstone_cooldown_s: u32,
+    #[serde(default)]
+    pub shared_potion_cooldown: bool,
     pub consumables: Vec<Consumable>,
     pub name_patterns: Vec<NamePattern>,
+}
+
+impl ConsumableList {
+    pub fn entry(&self, spell_id: u32) -> Option<&Consumable> {
+        self.consumables
+            .iter()
+            .find(|item| item.spell_id == spell_id)
+    }
+
+    pub fn kind(
+        &self,
+        spell_id: u32,
+        spell_name: &str,
+        event: ConsumableEvent,
+    ) -> Option<ConsumableKind> {
+        match self.entry(spell_id) {
+            Some(item) => (item.event == event).then_some(item.kind),
+            // Name fallback is only for explicit, successful casts.
+            None if event == ConsumableEvent::Cast => self
+                .name_patterns
+                .iter()
+                .find(|pattern| spell_name.contains(&pattern.contains))
+                .map(|pattern| pattern.kind),
+            None => None,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
@@ -257,8 +340,11 @@ pub struct PhaseNameList {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum EffectTrigger {
+    CastStart,
     Cast,
     AuraApplied,
+    /// The log records a direct ground impact but omits the preceding cast.
+    Impact,
     Summon,
 }
 
@@ -266,10 +352,13 @@ pub enum EffectTrigger {
 #[serde(rename_all = "snake_case")]
 pub enum EffectAnchor {
     SummonedUnit,
+    TrackedSummonedUnit,
     CasterAtCast,
     FollowsCaster,
     TargetAtCast,
     FollowsTarget,
+    /// The mechanic has a ground impact, but the log does not locate it.
+    Unlocated,
     /// The log has no position for the effect: the centre of its first recipients.
     EstimatedFromAffected,
 }
@@ -284,9 +373,67 @@ pub enum EffectDuration {
     UntilAuraEnd {
         #[serde(default)]
         after_ms: u32,
+        /// Maximum span including the landing grace, also used if the log lacks an end.
+        #[serde(default)]
+        max_ms: Option<u32>,
     },
     UntilChannelEnd,
+    UntilCastEnd,
+    UntilImpact {
+        max_ms: u32,
+    },
     UntilUnitGone,
+    UntilCasterGone,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum EffectDirection {
+    #[default]
+    CasterFacing,
+    CasterRear,
+    CasterFacingDuringCast,
+    TowardTarget,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Deserialize)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum EffectShape {
+    #[default]
+    Circle,
+    Cone {
+        angle_deg: f32,
+        #[serde(default)]
+        direction: EffectDirection,
+    },
+    Line {
+        width_yd: f32,
+        #[serde(default)]
+        direction: EffectDirection,
+        #[serde(default)]
+        length_to_target: bool,
+    },
+    Annulus {
+        inner_radius_yd: f32,
+    },
+}
+
+impl EffectShape {
+    pub fn direction(self) -> Option<EffectDirection> {
+        match self {
+            Self::Cone { direction, .. } | Self::Line { direction, .. } => Some(direction),
+            _ => None,
+        }
+    }
+
+    fn valid(self, radius: f32) -> bool {
+        match self {
+            Self::Circle => true,
+            Self::Cone { angle_deg, .. } => angle_deg > 0.0 && angle_deg < 360.0,
+            Self::Line { width_yd, .. } => width_yd.is_finite() && width_yd > 0.0,
+            Self::Annulus { inner_radius_yd } => inner_radius_yd > 0.0 && inner_radius_yd < radius,
+        }
+    }
 }
 
 fn default_tick_window_ms() -> u32 {
@@ -318,14 +465,19 @@ pub enum EffectCategory {
     BossMechanic,
 }
 
-/// An area effect the replay draws as a circle.
+/// A combat-log area with verified or explicitly estimated dimensions.
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 pub struct EffectDef {
     pub spell_ids: Vec<u32>,
     pub name: String,
     pub trigger: EffectTrigger,
     pub anchor: EffectAnchor,
+    /// Outer radius, or forward length for a line.
     pub radius_yd: f32,
+    #[serde(default)]
+    pub shape: EffectShape,
+    #[serde(default)]
+    pub approximate: bool,
     pub duration: EffectDuration,
     pub evidence: Evidence,
     pub kind: EffectKind,
@@ -342,7 +494,38 @@ pub struct EffectList {
 pub struct BossEffects {
     pub version: u32,
     pub encounter_id: u32,
+    #[serde(default)]
+    pub difficulty_ids: Vec<u32>,
     pub effects: Vec<EffectDef>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ReplayEffectGame {
+    Retail,
+    Forever,
+    Titan,
+    Pandaria,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+struct GameEffects {
+    raid: Vec<EffectDef>,
+    bosses: Vec<BossEffects>,
+}
+
+impl GameEffects {
+    fn load(
+        override_dir: Option<&Path>,
+        game: &str,
+        bundled: &[&str],
+        warnings: &mut Vec<String>,
+    ) -> Self {
+        let directory = override_dir.map(|root| root.join(game));
+        Self {
+            raid: load_raid_effects(directory.as_deref(), EMPTY_EFFECT_LIST, warnings),
+            bosses: load_boss_effects(directory.as_deref(), bundled, warnings),
+        }
+    }
 }
 
 /// The square of the map a boss is fought in, where the replay's view starts.
@@ -437,6 +620,12 @@ fn drawable_effects(
                 "has no spell_ids".to_owned()
             } else if !(effect.radius_yd.is_finite() && effect.radius_yd > 0.0) {
                 format!("has radius_yd {}", effect.radius_yd)
+            } else if !effect.shape.valid(effect.radius_yd) {
+                "has invalid shape dimensions".to_owned()
+            } else if effect.duration == EffectDuration::UntilCastEnd
+                && effect.trigger != EffectTrigger::CastStart
+            {
+                "uses until_cast_end without a cast_start trigger".to_owned()
             } else {
                 return true;
             };
@@ -447,6 +636,19 @@ fn drawable_effects(
             false
         })
         .collect()
+}
+
+fn load_raid_effects(
+    override_dir: Option<&Path>,
+    bundled: &str,
+    warnings: &mut Vec<String>,
+) -> Vec<EffectDef> {
+    let list = load_list::<EffectList>(override_dir, RAID_EFFECTS_FILE, bundled, warnings);
+    drawable_effects(
+        list.effects,
+        &list_label(override_dir, RAID_EFFECTS_FILE),
+        warnings,
+    )
 }
 
 /// Per-encounter files from `<override>/<folder>/*.json` in file-name order, with their paths.
@@ -504,7 +706,11 @@ fn load_encounter_files<T: DeserializeOwned>(
 #[derive(Debug, Clone, PartialEq)]
 pub struct Curated {
     pub consumables: ConsumableList,
+    pub forever_consumables: ConsumableList,
     pub cooldowns: CooldownList,
+    pub forever_cooldowns: CooldownList,
+    pub titan_cooldowns: CooldownList,
+    pub pandaria_cooldowns: CooldownList,
     pub defensives: DefensiveList,
     pub procs: ProcList,
     /// Rotational cooldowns, shields and key procs of the player page (bundled, overridable).
@@ -519,14 +725,48 @@ pub struct Curated {
     pub phase_names: PhaseNameList,
     /// The user's phase configs; none are bundled.
     pub phases: Vec<PhaseConfig>,
-    /// Area effects of player spells the replay draws in every fight (bundled, overridable).
+    /// Area effects of player spells for Retail (bundled, overridable).
     pub effects: Vec<EffectDef>,
-    /// Area effects of boss mechanics per encounter (bundled, each overridable per encounter).
+    /// Area effects of Retail boss mechanics (bundled, each overridable per encounter).
     pub boss_effects: Vec<BossEffects>,
+    forever_effects: GameEffects,
+    titan_effects: GameEffects,
+    pandaria_effects: GameEffects,
     /// Arena frames per encounter (bundled, each overridable per encounter).
     pub arena_frames: Vec<ArenaFrame>,
     /// Override files that were present but unusable; the bundled list was used instead.
     pub warnings: Vec<String>,
+}
+
+impl CooldownList {
+    /// The cooldown entry for `spell_id` cast by a player of `spec_id`. An entry for the
+    /// caster's spec wins over a class-wide one; entries of other classes never match.
+    pub fn cooldown(&self, spell_id: u32, spec_id: Option<u32>) -> Option<&CooldownSpell> {
+        let class_id = spec_id.and_then(spec).map(|spec| spec.class_id);
+        let mut class_wide = None;
+        for entry in self
+            .cooldowns
+            .iter()
+            .filter(|entry| entry.spell_id == spell_id)
+        {
+            if spec_id.is_some_and(|id| entry.specs.contains(&id)) {
+                return Some(entry);
+            }
+            if entry.specs.is_empty() && class_id.is_none_or(|id| id == entry.class_id) {
+                class_wide = class_wide.or(Some(entry));
+            }
+        }
+        class_wide
+    }
+
+    /// The cooldown entry named `name` for a player of `spec_id`: a cooldown's buff often has
+    /// another ID than its cast (Arcane Surge casts as 365350 and buffs as 365362).
+    pub fn cooldown_named(&self, name: &str, spec_id: Option<u32>) -> Option<&CooldownSpell> {
+        self.cooldowns
+            .iter()
+            .filter(|entry| entry.name == name)
+            .find_map(|entry| self.cooldown(entry.spell_id, spec_id))
+    }
 }
 
 impl Curated {
@@ -542,10 +782,34 @@ impl Curated {
             include_str!("../data/consumables.json"),
             &mut warnings,
         );
+        let forever_consumables = load_list(
+            override_dir,
+            FOREVER_CONSUMABLES_FILE,
+            include_str!("../data/forever-consumables.json"),
+            &mut warnings,
+        );
         let cooldowns = load_list(
             override_dir,
             MAJOR_CDS_FILE,
             include_str!("../data/major_cds.json"),
+            &mut warnings,
+        );
+        let pandaria_cooldowns = load_list(
+            override_dir,
+            PANDARIA_CDS_FILE,
+            include_str!("../data/pandaria-cooldowns.json"),
+            &mut warnings,
+        );
+        let titan_cooldowns = load_list(
+            override_dir,
+            TITAN_CDS_FILE,
+            include_str!("../data/titan-cooldowns.json"),
+            &mut warnings,
+        );
+        let forever_cooldowns = load_list(
+            override_dir,
+            FOREVER_CDS_FILE,
+            include_str!("../data/forever-cooldowns.json"),
             &mut warnings,
         );
         let defensives = load_list(
@@ -591,22 +855,30 @@ impl Curated {
             &mut warnings,
         );
         let phases = load_phase_configs(override_dir, &mut warnings);
-        let effects = drawable_effects(
-            load_list::<EffectList>(
-                override_dir,
-                RAID_EFFECTS_FILE,
-                include_str!("../data/raid_effects.json"),
-                &mut warnings,
-            )
-            .effects,
-            &list_label(override_dir, RAID_EFFECTS_FILE),
+        let effects = load_raid_effects(
+            override_dir,
+            include_str!("../data/raid_effects.json"),
             &mut warnings,
         );
         let boss_effects = load_boss_effects(override_dir, BUNDLED_BOSS_EFFECTS, &mut warnings);
+        let forever_effects =
+            GameEffects::load(override_dir, "forever", FOREVER_BOSS_EFFECTS, &mut warnings);
+        let titan_effects =
+            GameEffects::load(override_dir, "titan", TITAN_BOSS_EFFECTS, &mut warnings);
+        let pandaria_effects = GameEffects::load(
+            override_dir,
+            "pandaria",
+            PANDARIA_BOSS_EFFECTS,
+            &mut warnings,
+        );
         let arena_frames = load_arena_frames(override_dir, BUNDLED_ARENA_FRAMES, &mut warnings);
         Self {
             consumables,
+            forever_consumables,
             cooldowns,
+            forever_cooldowns,
+            titan_cooldowns,
+            pandaria_cooldowns,
             defensives,
             procs,
             player_cooldowns,
@@ -617,19 +889,41 @@ impl Curated {
             phases,
             effects,
             boss_effects,
+            forever_effects,
+            titan_effects,
+            pandaria_effects,
             arena_frames,
             warnings,
         }
     }
 
-    /// The raid effects followed by the encounter's boss effects.
+    /// The Retail raid effects followed by the encounter's boss effects.
     pub fn effects_for(&self, encounter_id: u32) -> impl Iterator<Item = &EffectDef> {
-        let boss = self
-            .boss_effects
+        self.replay_effects(ReplayEffectGame::Retail, encounter_id, 0)
+    }
+
+    pub fn replay_effects(
+        &self,
+        game: ReplayEffectGame,
+        encounter_id: u32,
+        difficulty: u32,
+    ) -> impl Iterator<Item = &EffectDef> {
+        let (raid, bosses) = match game {
+            ReplayEffectGame::Retail => (&self.effects, &self.boss_effects),
+            ReplayEffectGame::Forever => (&self.forever_effects.raid, &self.forever_effects.bosses),
+            ReplayEffectGame::Titan => (&self.titan_effects.raid, &self.titan_effects.bosses),
+            ReplayEffectGame::Pandaria => {
+                (&self.pandaria_effects.raid, &self.pandaria_effects.bosses)
+            }
+        };
+        let boss = bosses
             .iter()
-            .filter(move |b| b.encounter_id == encounter_id)
+            .filter(move |b| {
+                b.encounter_id == encounter_id
+                    && (b.difficulty_ids.is_empty() || b.difficulty_ids.contains(&difficulty))
+            })
             .flat_map(|b| &b.effects);
-        self.effects.iter().chain(boss)
+        raid.iter().chain(boss)
     }
 
     pub fn arena_frame(&self, encounter_id: u32) -> Option<&ArenaFrame> {
@@ -681,48 +975,16 @@ impl Curated {
     }
 
     pub fn consumable_kind(&self, spell_id: u32, spell_name: &str) -> Option<ConsumableKind> {
-        let list = &self.consumables;
-        list.consumables
-            .iter()
-            .find(|item| item.spell_id == spell_id)
-            .map(|item| item.kind)
-            .or_else(|| {
-                list.name_patterns
-                    .iter()
-                    .find(|pattern| spell_name.contains(&pattern.contains))
-                    .map(|pattern| pattern.kind)
-            })
+        self.consumables
+            .kind(spell_id, spell_name, ConsumableEvent::Cast)
     }
 
-    /// The cooldown entry for `spell_id` cast by a player of `spec_id`. An entry for the
-    /// caster's spec wins over a class-wide one; entries of other classes never match.
     pub fn cooldown(&self, spell_id: u32, spec_id: Option<u32>) -> Option<&CooldownSpell> {
-        let class_id = spec_id.and_then(spec).map(|spec| spec.class_id);
-        let mut class_wide = None;
-        for entry in self
-            .cooldowns
-            .cooldowns
-            .iter()
-            .filter(|entry| entry.spell_id == spell_id)
-        {
-            if spec_id.is_some_and(|id| entry.specs.contains(&id)) {
-                return Some(entry);
-            }
-            if entry.specs.is_empty() && class_id.is_none_or(|id| id == entry.class_id) {
-                class_wide = class_wide.or(Some(entry));
-            }
-        }
-        class_wide
+        self.cooldowns.cooldown(spell_id, spec_id)
     }
 
-    /// The cooldown entry named `name` for a player of `spec_id`: a cooldown's buff often has
-    /// another ID than its cast (Arcane Surge casts as 365350 and buffs as 365362).
     pub fn cooldown_named(&self, name: &str, spec_id: Option<u32>) -> Option<&CooldownSpell> {
-        self.cooldowns
-            .cooldowns
-            .iter()
-            .filter(|entry| entry.name == name)
-            .find_map(|entry| self.cooldown(entry.spell_id, spec_id))
+        self.cooldowns.cooldown_named(name, spec_id)
     }
 
     /// Whether the player-page catalogue has rotation entries for `spec_id`; specs without any

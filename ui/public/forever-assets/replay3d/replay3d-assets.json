@@ -1,0 +1,39 @@
+{
+  "source": "World of Warcraft: Forever, zhCN 1.60.1.71346, local CASC (Blizzard Entertainment)",
+  "meshFormat": "Indexed triangles with XYZ positions and optional UV pairs with a top origin",
+  "actors": {
+    "onyxia": { "files": ["onyxia.json", "onyxia.webp"], "npcId": 10184, "displayId": 8570, "modelFileDataId": 123465, "textureFileDataIds": [123466, 123467, 123468], "vertices": 2424, "triangles": 3606, "textureSize": [512, 512] },
+    "drakkisath": { "files": ["drakkisath.json", "drakkisath.webp"], "encounterId": 3069, "npcId": 10363, "displayId": 10115, "creatureModelDataId": 1411, "modelFileDataId": 123554, "textureFileDataIds": [123556, 123557, 123558], "vertices": 1722, "triangles": 2199, "textureSize": [512, 512], "npcDisplaySource": "https://guide.wow4ever.se/en/npc/10363", "extractionNote": "NPC ID verified from supplied Forever combat events. Same-build CreatureDisplayInfo resolves the chosen display to the model and skins. Where the M2 exporter omitted BLPs, those textures were decoded with Lycheedev and assigned from the model's skin texture combo indices." },
+    "human": { "files": ["human.json", "human.webp"], "modelFileDataId": 119940, "modelVariant": "Generic human male used for player markers", "textureFileDataIds": [1051228], "vertices": 699, "triangles": 948, "textureSize": [256, 256] },
+    "wolf": { "files": ["wolf.json", "wolf.webp"], "displayId": 165, "modelVariant": "Generic wolf used for pet markers", "modelFileDataId": 126487, "textureFileDataIds": [126498, 126499], "vertices": 552, "triangles": 608, "textureSize": [512, 256] },
+    "skeleton": { "files": ["skeleton.json", "skeleton.webp"], "displayId": 158, "modelFileDataId": 125942, "textureFileDataIds": [125943], "vertices": 757, "triangles": 890, "textureSize": [256, 256] }
+  },
+  "actorCoordinates": "Static poses with height 1, feet at z=0 and +x forward",
+  "environment": {
+    "files": ["onyxias-lair.json", "onyxias-lair.webp", "onyxias-lair-floor.json"],
+    "mapId": 249,
+    "wdtFileDataId": 789922,
+    "modf": { "wmoFileDataId": 109474, "flags": 8, "position": [0, 0, 0], "rotation": [0, 0, 0], "scale": 1024 },
+    "wmoPath": "world/wmo/dungeon/kl_onyxiaslair/kl_onyxiaslair_b.wmo",
+    "coordinates": "Native yards in east/north/up axes, equivalent to x=-combatLogY, y=combatLogX, z=height",
+    "bounds": { "min": [-26.084, -218.805, -96.447], "max": [284.425, 63.218, 11.632] },
+    "vertices": 10876,
+    "triangles": 20187,
+    "floorTriangles": 3110,
+    "textureSize": [2048, 2048],
+    "description": "Native floor, lava and low cave geometry with the shell clipped above each area's floor for overhead visibility. The texture is a top-down atlas of the native WMO materials. The separate unmodified floor mesh is available for height lookup."
+  },
+  "effects": {
+    "effect-fire.webp": { "fileDataId": 166151, "path": "spells/firering128.blp", "textureSize": [128, 128] },
+    "effect-holy.webp": { "fileDataId": 166341, "path": "spells/holy_rune_128.blp", "textureSize": [128, 128] }
+  },
+  "conversion": {
+    "extractors": "Lycheedev 4.0.1 for build, DB2, and spell textures. WoW MCP's local wow.export driver for M2 and WMO OBJ and PNG extraction.",
+    "repack": "node ui/scripts/pack-forever-replay3d.mjs <export-directory> <chrome-executable>",
+    "inputs": "Use textured/{onyxia,drakkisath,human,wolf,skeleton}/<name>.obj with its MTL and referenced PNGs. Export the WMO to maps/789922/world/wmo/dungeon/kl_onyxiaslair/kl_onyxiaslair_b.obj with its MTL and textures. Put both exported effect WebPs at the root."
+  },
+  "verification": {
+    "method": "Transform checked with 12 Classic Onyxia ground-effect anchors. Eleven hit the client floor surfaces at 0.58 yard root-mean-square height error. No advanced Forever 1.60.1 Onyxia logs were available for runtime position calibration.",
+    "classicAnchorSource": "https://github.com/cmangos/mangos-classic/blob/master/src/game/AI/ScriptDevAI/scripts/kalimdor/onyxias_lair/boss_onyxia.cpp"
+  }
+}

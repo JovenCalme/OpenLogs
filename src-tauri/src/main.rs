@@ -1,15 +1,36 @@
 // Prevents an extra console window on Windows in release builds.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod log_folders;
+mod wcl;
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
+        .manage(wcl::WclState::default())
+        .manage(log_folders::FolderState::default())
+        .invoke_handler(tauri::generate_handler![
+            wcl::wcl_configured,
+            wcl::wcl_configure,
+            wcl::wcl_disconnect,
+            wcl::wcl_report,
+            wcl::wcl_events,
+            log_folders::log_folder_choose,
+            log_folders::log_folder_scan,
+            log_folders::log_folder_stat,
+            log_folders::log_folder_read,
+            log_folders::log_folder_clear
+        ])
         .run(context())
         .expect("error while running OpenLogs");
 }
 
 fn context() -> tauri::Context {
     let mut context = tauri::generate_context!();
+    let version = context.package_info().version.to_string();
+    for window in &mut context.config_mut().app.windows {
+        window.title = format!("{} {version}", window.title);
+    }
     if std::env::var_os("OPENLOGS_OFFSCREEN").is_some() {
         keep_off_screen(context.config_mut());
     }

@@ -15,6 +15,28 @@ beforeEach(() => {
 const rows = () => within(screen.getByRole('group', { name: 'Damage Done rows' }));
 
 describe('DamageDoneTab', () => {
+  it('uses client class colors for player bars with a neutral fill for unknown classes', () => {
+    const breakdown = {
+      ...breakdownFixture,
+      roster: breakdownFixture.roster.map((player) => (player.actorId === 3 ? { ...player, classToken: null } : player)),
+    };
+    render(<DamageDoneTab report={damageReportFixture} breakdown={breakdown} />);
+    expect(rows().getByRole('button', { name: /Speronis/ }).querySelector('.bar-fill-class')).toHaveStyle({
+      background: 'var(--wow-class-evoker, var(--faint))',
+      width: '50%',
+    });
+    expect(rows().getByRole('button', { name: /Wendel/ }).querySelector('.bar-fill-normal')).toBeInTheDocument();
+    expect(screen.getByRole('complementary').querySelector('.bar-fill-normal')).toBeInTheDocument();
+  });
+
+  it('retains target segments when the target color option is on', () => {
+    useApp.setState({ colorByTarget: true });
+    render(<DamageDoneTab report={damageReportFixture} breakdown={breakdownFixture} />);
+    const row = rows().getByRole('button', { name: /Speronis/ });
+    expect(row.querySelector('.tstack')).toBeInTheDocument();
+    expect(row.querySelector('.bar-fill-class')).toBeNull();
+  });
+
   it('shows the Aug extras of the selected player only in the unfiltered source view', async () => {
     const { rerender } = render(<DamageDoneTab report={damageReportFixture} breakdown={breakdownFixture} />);
     await userEvent.click(rows().getByRole('button', { name: /Speronis/ }));

@@ -21,6 +21,7 @@ fn death_with_killing_blow_window_and_hp_before() {
         kind: EventKind::Damage(damage(DamageVia::Periodic, 10, 0)),
         source_logged_hostile: true,
         target_logged_hostile: false,
+        source_logged_raid_vehicle: false,
         unit_hp: Some(UnitHp {
             actor: player,
             current: 830,
@@ -270,6 +271,7 @@ fn only_a_lethal_last_hit_is_a_killing_blow() {
             kind,
             source_logged_hostile: true,
             target_logged_hostile: false,
+            source_logged_raid_vehicle: false,
             unit_hp: hp_left.map(|current| UnitHp {
                 actor: player,
                 current,
@@ -495,6 +497,7 @@ fn own_hp(b: &mut FightBuilder, t: i32, player: u32, current: u64) {
         kind: EventKind::CastSuccess,
         source_logged_hostile: false,
         target_logged_hostile: false,
+        source_logged_raid_vehicle: false,
         unit_hp: Some(UnitHp {
             actor: player,
             current,

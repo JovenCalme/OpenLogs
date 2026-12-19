@@ -1,151 +1,64 @@
-<h1 align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/openlogs-wordmark-on-dark.svg">
-    <img src="brand/openlogs-wordmark-on-light.svg" alt="OpenLogs" width="440">
-  </picture>
-</h1>
+# OpenLogs · 黑科研专版
 
-<p align="center"><b>Know why you wiped before you pull again.</b></p>
+**English** · [简体中文](README.zh-CN.md) · [Changelog](CHANGELOG.md) · [Privacy](PRIVACY.md)
 
-<p align="center">
-  <a href="https://app.openlogs.gg">Open in browser</a> ·
-  <a href="https://github.com/Shaydera/OpenLogs/releases">Download for Windows</a> ·
-  <a href="https://openlogs.gg">openlogs.gg</a>
-</p>
+Open a World of Warcraft combat log on Windows to review a pull, trace a death or compare attempts across a raid night. Analysis runs on your computer without an account or a log upload. This repository distributes the Simplified Chinese desktop edition.
 
-![OpenLogs showing a Vashnik the Malignant kill: overview, deaths, damage done and one player's casts, with the replay running beside them](.github/readme/clip.gif)
+**[Windows x64 installer 1.1.22](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/OpenLogs-1.1.22-zh-CN-x64-setup.exe)** · [Easylog 1.1.4](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/Easylog-1.1.4.zip) · [SHA-256 checksums](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/SHA256SUMS.txt) · [Latest release](https://github.com/JovenCalme/OpenLogs/releases/latest)
 
-OpenLogs reads your World of Warcraft combat log straight from disk and analyses it on your own machine, in the browser or as a desktop app. Nothing is uploaded, there is no account, and a raid night of several gigabytes is ready in a few seconds. It reads raids and Mythic+ runs, and it is free and open source.
+The installer is unsigned. If you use an older Chinese build, install 1.1.22 manually once to switch to this repository’s update channel.
 
-## Raid night, pull by pull
+## What this edition adds
 
-Open the log after a wipe and the new pull is already in the list. Everything else works on one pull, on all pulls of a boss together, or on any stretch of time you drag over the timeline.
+This fork builds on [Shaydera/OpenLogs v0.4.1](https://github.com/Shaydera/OpenLogs/tree/v0.4.1). The original provides local Rust and WebAssembly analysis, indexed pulls, damage and healing breakdowns, death recaps, time selections, grouped attempts, comparisons and 2D position replay.
 
-### Why someone died
+| Area | Additions in this fork |
+| --- | --- |
+| Chinese interface and data | Chinese labels for specializations, abilities, gear, enchants, talents and consumables. Supported item, ability and talent tooltips try Chinese Wowhead data first, then local DB2 tables. Icons load locally first, with Blizzard and Wowhead as fallbacks. |
+| WoW Forever | Dungeon runs, trash groups and boss attempts for the Chinese 1.60.1 client. Known bosses distinguish Upper and Lower Blackrock Spire on their shared map. Open a pull directly from the dungeon review. |
+| Raid diagnostics | Review wipe progress, first deaths, killing blows, boss abilities and raid preparation. Follow a death back to the incoming damage, healing and active buffs. |
+| Consumables and cooldowns | Rules vary by client, including Retail, Forever, Titan Time and Mists of Pandaria. The overview checks flasks, elixirs, food and temporary weapon enchants. Forever tracks flasks and elixirs independently, with evidence for persistent flasks carried across pulls. |
+| Replay | Calibrated 2D maps for supported encounters, including Barrow Deeps and Hyjal. WebGL 2 adds 3D terrain, models, ability areas, camera controls, automatic and performance presets and an FPS readout. |
+| Logging and distribution | Bundled Easylog, a way to rebuild a recent log’s index and an update checker for this release channel. |
 
-The last seconds before a death: every hit and heal, the HP line, and which defensives and potions were still available or on cooldown.
+Coverage varies by client and encounter. A missing buff in the available log does not prove a player skipped it. Inferred buffs are labeled separately, and insufficient records do not count as missing. Replay requires recorded positions. Terrain provides estimated height and some units use substitute models. See the scene notes for [Barrow Deeps](ui/public/replay3d-forever-raids/barrow-deeps-provenance.json) and [Hyjal](ui/public/replay3d-forever-raids/hyjal-summit-provenance.json).
 
-![Death recap of a Demon Hunter on Sszorak: the HP line over the last seconds, the events before the death and the unused healthstone](.github/readme/death-recap.webp)
+## Review a raid
 
-### All pulls of a boss in one table
+1. Enable Advanced Combat Logging in WoW. Type `/combatlog` before the pull and again to stop. For automatic recording, extract the `OpenLogsLogger` folder from [Easylog](addons/README.md) to the client’s `Interface\AddOns` folder and configure it with `/easylog`.
+2. Click **打开日志** or drag a file onto the home screen. Forever writes to `World of Warcraft\_forever_\Logs\WoWCombatLog*.txt`. For Retail or Titan Time, check the `Logs` folder under `_retail_` or `_classic_titan_`.
+3. Choose a pull. Check preparation and major cooldowns under **总览**, then open **战斗回放**. Choose 2D if your graphics driver lacks WebGL 2 support.
+4. When comparing with Warcraft Logs, match the pull, time range, targets and pet attribution. **全部战斗** groups attempts together, while `fight=last` selects the last pull. Use **重新解析** on a recent log to rebuild an outdated index.
 
-Boss HP over each pull, deaths, first death, raid DPS and potions side by side, so you see whether the raid is getting closer and what keeps ending the pull.
+## Updates
 
-![Nine wipes and the kill on Sszorak side by side, with boss HP, deaths, first death, raid DPS and combat potions per pull](.github/readme/all-pulls.webp)
+Open **设置 → 更新 → 立即检查** for a manual check, even when automatic checks are off. A newer release offers a link to its notes and, when available, a **下载安装包** button for the matching Windows x64 installer. The browser handles the download. Run the installer yourself.
 
-## Features
+Automatic checks are off by default. Enabling **检查更新** checks [this fork’s releases](https://github.com/JovenCalme/OpenLogs/releases) at startup and every 30 minutes. Stable builds skip drafts and prereleases. If the request fails, retry or open the releases page.
 
-- **Pull list** grouped by boss and Mythic+ run, with kill/wipe, duration and boss HP at the end; while the game is still writing the log, new pulls appear on their own (desktop app, Chrome and Edge)
-- **Quick overview** of a pull: timeline with boss HP, raid DPS, deaths and Bloodlust; the first deaths with their killing blow; consumables; major cooldowns per player
-- **All pulls, all wipes or all kills** of a boss analysed together
-- **Damage done, healing and damage taken** with breakdowns by ability and target, per-player and per-ability pages, and full Augmentation Evoker support: their support damage shown as logged or credited back to the Evoker
-- **Deaths** with a recap of the last seconds: hits, heals, HP and the defensives that were (not) used
-- **Buffs & debuffs, casts, interrupts & dispels and resources** tabs
-- **Time ranges**: drag over the timeline or pick a phase, and every view recalculates for that range; ranges can be saved per boss. Pulls can also be cut off at the Nth player death
-- **Replay** of positions on the boss map, on its own or next to any report
-- **Compare two pulls** side by side
-- Light and dark themes
+## Build locally
 
-## Your log stays on your PC
+Use Windows x64 with the MSVC C++ build tools, WebView2, Rust MSVC and Node.js 22.18 or newer. The repository includes a game data snapshot. Run these commands from the repository root.
 
-The analysis runs right where the file is: in your browser as WebAssembly or in the desktop app. OpenLogs never sends the log anywhere. It is indexed once and the index is kept locally, so opening it again is instant; a 3–4 GiB raid log is indexed in under 5 seconds.
-
-- **In the browser** at [app.openlogs.gg](https://app.openlogs.gg): nothing to install. Works in current Chrome, Edge and Firefox; Chrome and Edge reopen recent logs with one click (the browser may ask to allow reading the file), other browsers ask you to choose the file again.
-- **Desktop app** from the [releases](https://github.com/Shaydera/OpenLogs/releases): the same app in its own window (Tauri). Installs like any Windows program on Windows 10 and 11, works offline and tells you when a new release is out (you can turn that off in the settings).
-
-## Get started
-
-1. In the game, turn on *Advanced Combat Logging* under System, Network.
-2. Type `/combatlog` before the pull. The game writes the log to `World of Warcraft/_retail_/Logs`.
-3. Open the `WoWCombatLog` file in OpenLogs, in the browser or the desktop app.
-
-A pull shows up once its encounter has ended.
-
-## Building
-
-Requirements: Rust 1.95 or newer with the `wasm32-unknown-unknown` target, [`wasm-bindgen-cli`](https://github.com/wasm-bindgen/wasm-bindgen) in the version `crates/openlogs-wasm/Cargo.toml` pins, and Node.js 22.18 or newer. The desktop app also needs the [Tauri prerequisites](https://tauri.app/start/prerequisites/) (on Windows: WebView2 and the MSVC build tools).
-
-```sh
+```powershell
 rustup target add wasm32-unknown-unknown
-cargo install wasm-bindgen-cli --version 0.2.129
-npm install
-npm --prefix ui install
-npm --prefix ui run gamedata   # download spell icons, dungeons and boss portraits
+cargo install wasm-bindgen-cli --version 0.2.129 --locked
+npm ci
+npm --prefix ui ci
+npm run tauri dev
 ```
 
-Website:
+| Task | Command |
+| --- | --- |
+| Frontend dev server | `npm --prefix ui run dev` |
+| Type check and test | `npm --prefix ui run lint` and `npm --prefix ui test` |
+| Rust tests | `cargo test --workspace --exclude openlogs --locked` |
+| Validate data and generate the Chinese installer in `dist` | `npm run package:windows` |
 
-```sh
-npm --prefix ui run dev        # run with hot reload on http://localhost:5173
-npm --prefix ui run images     # download the game images the website serves itself
-npm --prefix ui run build:web  # static site in ui/dist, with the images
-```
+The optional online Warcraft Logs report UI is disabled in the default build. The engine lives in [crates](crates), the desktop shell in [src-tauri](src-tauri) and the React interface in [ui](ui). Game data comes from client exports and [wago.tools](https://wago.tools). Missing images, tooltips and release checks can use the network. See [Privacy](PRIVACY.md) for details.
 
-`npm --prefix ui run build` builds the same site without the images; it loads them from the Wowhead CDN instead, like the desktop app.
+## Credits and license
 
-Desktop app:
+Copyright 2026 Shaydera. OpenLogs is free software distributed under the [GNU Affero General Public License, version 3 or later](LICENSE), without warranty. If you make a modified version available to users over a network, offer them its corresponding source in accordance with the license. See the [original project](https://github.com/Shaydera/OpenLogs/tree/v0.4.1) for upstream credits and AI disclosure.
 
-```sh
-npm run tauri dev              # run the app with hot reload
-npm run tauri build            # build an installer
-```
-
-Tests:
-
-```sh
-cargo test --workspace
-npm --prefix ui test
-```
-
-The workspace also contains a small CLI that lists the fights in a log:
-
-```sh
-cargo run -p openlogs-cli -- dump-fights path/to/WoWCombatLog.txt
-```
-
-## Project layout
-
-| Path | Contents |
-|---|---|
-| `crates/openlogs-parser` | Streaming combat log parser |
-| `crates/openlogs-index` | Encounter and Mythic+ index of a log |
-| `crates/openlogs-analysis` | Fight model and all reports |
-| `crates/openlogs-service` | The reports in the shape the UI shows |
-| `crates/openlogs-wasm` | The engine the app runs as WebAssembly |
-| `crates/openlogs-gamedata` | Spell icons, dungeon data and curated cooldown lists |
-| `crates/openlogs-cli` | Command-line tools, including the game data export |
-| `src-tauri` | Desktop app window (Tauri) |
-| `ui` | User interface (React, TypeScript) |
-| `brand` | Logo files |
-
-## Data sources
-
-Spell, class and boss images and map art come from the Wowhead CDN; spell icon names, dungeon and boss data from [wago.tools](https://wago.tools). The game data is exported with each release (`npm --prefix ui run gamedata`) and ships with the app. Each complete export also replaces the package on the `game-data` release, which a release ships when its own export fails. A package uploaded the same day (UTC) is used without exporting; to upload one, run `python .github/scripts/game-data-package.py upload ui/public/game-data` after the export. The website also ships the images, so it sends no requests to third parties; the desktop app loads them from the Wowhead CDN. Without a network connection the app still works; missing images show the initials of their name instead.
-
-World of Warcraft is a trademark of Blizzard Entertainment. OpenLogs is not affiliated with Blizzard or RPGLogs.
-
-## AI disclosure
-
-How much AI went into OpenLogs differs between its two parts.
-
-In the Rust engine in `crates`, which parses and analyses the logs, AI only plays a supporting role: mainly for chores such as refactoring, code reviews, bug hunting and parts of the documentation. Nothing lands there that I have not reviewed by hand.
-
-The user interface relies on AI much more heavily: most of the React code in `ui` is AI-generated.
-
-This describes my own code (Shaydera). For contributions by others, I can't say how they were written.
-
-## Privacy
-
-Logs, settings and indexes stay on your device; there are no cookies and no tracking. The website and web app are covered by the [privacy notice on openlogs.gg](https://openlogs.gg/privacy.html), the desktop app and your own builds by [PRIVACY.md](PRIVACY.md).
-
-## Contributing
-
-Pull requests go against `development`; `main` holds the latest release. See [CONTRIBUTING.md](CONTRIBUTING.md), including the contributor license agreement.
-
-## License
-
-Copyright 2026 Shaydera
-
-OpenLogs is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. It comes without any warranty; see [LICENSE](LICENSE) for the full terms. If you run a modified version for others over a network, you have to offer them its source code.
-
-The license covers OpenLogs itself. Third-party components such as the fonts keep their own licenses, and World of Warcraft game data and images belong to Blizzard Entertainment.
+Third-party components retain their own licenses. World of Warcraft and its game data and images belong to Blizzard Entertainment. This independently maintained fork is unaffiliated with Blizzard Entertainment or Warcraft Logs.

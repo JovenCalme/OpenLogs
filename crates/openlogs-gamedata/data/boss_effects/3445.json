@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "encounter_id": 3445,
+  "note": "Entombed Sentinels. Local Retail DB2 12.1.7.71319: Unstable Miasma aura 1288260 uses SpellDuration 31 (8000 ms); impact 1288282 uses SpellRadius 359 (7.5 yd). Heroic Retail 12.1.5 combat log records ten target aura application/removal pairs and 94 damage events. The marker follows the tagged player until the observed aura removal. https://www.method.gg/guides/the-venomous-abyss/entombed-sentinels-heroic",
+  "effects": [
+    {
+      "spell_ids": [1288260], "name": "Unstable Miasma", "trigger": "aura_applied", "anchor": "follows_target",
+      "shape": { "type": "circle" },
+      "radius_yd": 7.5, "duration": { "type": "until_aura_end" },
+      "evidence": { "aura_ids": [], "hit_ids": [1288282] },
+      "kind": "harmful", "category": "boss_mechanic"
+    }
+  ]
+}

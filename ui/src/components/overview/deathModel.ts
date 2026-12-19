@@ -3,6 +3,7 @@ import { formatAgo, formatAmountWhole } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
 import type { MessageKey } from '../../i18n/i18n';
 import { hitIcon, hitName } from '../reports/reportData';
+import { contextSpellId } from './consumableModel';
 import { spellName, usedAtLabel } from './players';
 
 /** Parts of the last 5 s shown, one per segment tone; smaller parts leave the track colour. */
@@ -39,7 +40,7 @@ export type BadgeTone = 'b-used' | 'b-cd' | 'b-unused';
 
 export interface ContextBadge {
   key: string;
-  spellId: number;
+  spellId: number | null;
   name: string;
   state: string;
   tone: BadgeTone;
@@ -62,12 +63,12 @@ function badge(overview: QuickOverview, death: DeathEntry, entry: ContextEntry):
   const consumable = entry.item !== 'defensive';
   const base = {
     key: `${entry.item}-${entry.spellId}`,
-    spellId: entry.spellId,
+    spellId: contextSpellId(entry),
     name: entry.item === 'defensive' ? spellName(overview, entry.spellId) : t(CONSUMABLE_NAME[entry.item]),
   };
   const usedAt = entry.t ?? death.t;
   // A consumable drunk earlier counts as used whatever its cooldown, so the badge shows its time.
-  if (entry.state === 'used' || (consumable && entry.state === 'on_cooldown')) {
+  if (entry.state === 'used' || (consumable && base.spellId !== null && entry.state === 'on_cooldown')) {
     return { ...base, state: usedAtLabel(usedAt), tone: 'b-used' };
   }
   if (entry.state === 'on_cooldown') {

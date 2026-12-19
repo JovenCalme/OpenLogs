@@ -16,11 +16,45 @@
 .run-label {
   font-size: 11px;
 }
+.run-summary {
+  position: relative;
+}
+.run-report,
+.run-boss-toggle {
+  justify-self: start;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.run-report::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+.run-boss-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font: 13px var(--font-text);
+  text-align: left;
+}
+.run-boss-toggle .chevron.chevron-open {
+  transform: rotate(90deg);
+}
 .run-boss {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   flex: none;
   width: 160px;
   font: 600 14px var(--font-label);
   color: var(--text);
+}
+.run-boss > :last-child {
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

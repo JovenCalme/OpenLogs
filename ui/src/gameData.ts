@@ -1,5 +1,6 @@
 import type { DataGame, MapArtTable } from './api/types';
 import { currentDataGame, subscribeCurrentGame } from './currentGame';
+import { isClassicRaidGame, type ClassicRaidGame } from './classicRaidData';
 
 /** Game data shipped next to the app in `game-data/`, written by `openlogs-cli export-game-data`. */
 export interface GameDataManifest {
@@ -81,11 +82,27 @@ export interface SpellIcons {
 }
 
 export interface IconTables {
+  game?: DataGame;
   /** Of the open log's game. */
   spells: SpellIcons | null;
+  classicSpellIcons?: ClassicSpellIcons;
+  /** null while the local catalogue is pending, to avoid starting external requests first. */
+  localIcons?: LocalIcons | null;
   /** Encounter ID → Encounter Journal portrait name. */
   portraits: Record<string, string> | null;
   mapArt: MapArtTable | null;
+}
+
+interface LocalIcons {
+  png?: ReadonlySet<string>;
+  webp?: ReadonlySet<string>;
+}
+
+interface ClassicSpellIcons {
+  build: string;
+  unknown: number;
+  melee: number;
+  spells: Readonly<Record<number, number>>;
 }
 
 const DIRECTORY = `${import.meta.env.BASE_URL}game-data/`;
@@ -111,6 +128,11 @@ export function gameDataManifest(): Promise<GameDataManifest | null> {
 
 /** A table named by the manifest; the manifest's time keeps browser caches from serving an older export. */
 async function tableText(file: string, game: DataGame = 'retail'): Promise<string | null> {
+  if (isClassicRaidGame(game)) {
+    if (file === 'spell-classes.json' || file === 'channel-spells.json') return fetchText(`classic-clients/${game}-${file}`);
+    if (file === 'map-art.json' || file === 'spell-icons.json') return fetchText(`classic-clients/${game}/${file}`);
+    return null;
+  }
   const manifest = await gameDataManifest();
   if (!manifest || (game === 'forever' && !manifest.forever)) return null;
   const path = game === 'forever' ? `forever/${file}` : file;
@@ -226,20 +248,51 @@ export function spellIconName(spells: SpellIcons, spellId: number): string | nul
 /** A table that could not be loaded is asked for again after this long. */
 const RETRY_MS = 30_000;
 
-const spellIcons: Record<DataGame, SpellIcons | null> = { retail: null, forever: null };
+const spellIcons: Record<DataGame, SpellIcons | null> = { retail: null, forever: null, titan: null, pandaria: null };
+const classicSpellIcons: Partial<Record<ClassicRaidGame, ClassicSpellIcons>> = {};
+const localIcons: Partial<Record<DataGame, LocalIcons>> = {};
+
+async function readLocalIcons(game: 'forever' | 'retail'): Promise<LocalIcons> {
+  const read = async (file: string) => {
+    try {
+      const manifest = await gameDataManifest();
+      const build = game === 'forever' ? manifest?.forever?.build : manifest?.build;
+      if (!build) return undefined;
+      const text = await tableText(file, game);
+      if (!text) return undefined;
+      const index: { build: string; names: string[] } = JSON.parse(text);
+      return index.build === build ? new Set(index.names) : undefined;
+    } catch {
+      // Older exports may omit either pack. Keep the other pack usable.
+      return undefined;
+    }
+  };
+  const [png, webp] = await Promise.all([
+    game === 'forever' ? read('spell-icons/index.json') : undefined,
+    read('icons/index.json'),
+  ]);
+  return { png, webp };
+}
+
 let portraits: IconTables['portraits'] = null;
-let mapArt: IconTables['mapArt'] = null;
-let tables: IconTables = { spells: null, portraits: null, mapArt: null };
+const mapArt: Partial<Record<DataGame, MapArtTable>> = {};
+let tables: IconTables = { spells: null, portraits: null, mapArt: null, localIcons: null };
 const listeners = new Set<() => void>();
 /** By table, and for spell icons by game too, such as `spells:forever`. */
 const nextAttempt = new Map<string, number>();
 
 function publish() {
-  tables = { spells: spellIcons[currentDataGame()], portraits, mapArt };
+  const game = currentDataGame();
+  const classic = isClassicRaidGame(game);
+  tables = {
+    game, spells: spellIcons[game], portraits, mapArt: mapArt[classic ? game : 'retail'] ?? null,
+    localIcons: classic ? undefined : localIcons[game] ?? null,
+    classicSpellIcons: classic ? classicSpellIcons[game] : undefined,
+  };
   listeners.forEach((listener) => listener());
 }
 
-function loadTable(table: string, loaded: boolean, read: () => Promise<string | null>, keep: (text: string) => void) {
+function loadTable<T>(table: string, loaded: boolean, read: () => Promise<T | null>, keep: (text: T) => void) {
   if (loaded || Date.now() < (nextAttempt.get(table) ?? 0)) return;
   nextAttempt.set(table, Number.POSITIVE_INFINITY);
   void read()
@@ -254,14 +307,24 @@ function loadTable(table: string, loaded: boolean, read: () => Promise<string | 
 /** Components re-render through `subscribeIconTables` when the tables arrive or the open log's game changes. */
 export function loadIconTables() {
   const game = currentDataGame();
+  const mapGame = isClassicRaidGame(game) ? game : 'retail';
+  loadTable(`mapArt:${mapGame}`, mapArt[mapGame] !== undefined, () => tableText('map-art.json', mapGame), (text) => {
+    mapArt[mapGame] = JSON.parse(text);
+  });
+  if (isClassicRaidGame(game)) {
+    loadTable(`spells:${game}`, classicSpellIcons[game] !== undefined, () => tableText('spell-icons.json', game), (text) => {
+      classicSpellIcons[game] = JSON.parse(text);
+    });
+    return;
+  }
   loadTable(`spells:${game}`, spellIcons[game] !== null, () => tableText('spell-icons.json', game), (text) => {
     spellIcons[game] = decodeSpellIcons(JSON.parse(text));
   });
+  loadTable(`localIcons:${game}`, localIcons[game] !== undefined, () => readLocalIcons(game), icons => {
+    localIcons[game] = icons;
+  });
   loadTable('portraits', portraits !== null, () => tableText('boss-portraits.json'), (text) => {
     portraits = JSON.parse(text);
-  });
-  loadTable('mapArt', mapArt !== null, () => tableText('map-art.json'), (text) => {
-    mapArt = JSON.parse(text);
   });
 }
 

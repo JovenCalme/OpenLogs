@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "source": {
+    "product": "forever",
+    "build": "1.60.1.71346",
+    "verifiedWith": "LycheeDev 4.0.1 data build-info",
+    "storage": "Local CASC",
+    "export": [
+      "wow_model_export format obj",
+      "wow_texture_export"
+    ]
+  },
+  "purpose": "Representative weapon models for combat replay. The models and chosen color variants are client assets. Equipment links and display IDs in the combat log may not identify the visible outfit or transmogrification.",
+  "axes": "Right-handed local coordinates. The original model attachment pivot is (0, 0, 0). +Z points to the staff/bow upper end, blade tip, mace head, or muzzle. The shield front faces +X and is upright along +Z. A span of 1 equals a normalized standing character height.",
+  "profiles": {
+    "staff": {
+      "description": "Gem-tipped wooden staff",
+      "meshFile": "staff.json",
+      "textureFile": "staff.webp",
+      "modelFileDataId": 147505,
+      "modelPath": "item/objectcomponents/weapon/stave_2h_jeweled_a_01.m2",
+      "textureFileDataId": 147506,
+      "texturePath": "item/objectcomponents/weapon/stave_2h_jeweled_a_01blue.blp",
+      "grip": [
+        0,
+        0,
+        0
+      ],
+      "spanInBodyHeights": 0.98,
+      "axisFromObj": [
+        "-Z",
+        "+Y",
+        "+X"
+      ],
+      "vertices": 48,
+      "triangles": 64,
+      "textureSize": [
+        256,
+        128
+      ],
+      "modelExportSha256": "2c0578dcaf022dc5e69f1ad5c43b2b0f820144deb7502b1f1ab5d023d5657e51",
+      "textureExportSha256": "35f5ed5de898a7fc8407b49b70bf9a935a7a9ccd33c823f49c0b9142e91bc513"
+    },
+    "sword": {
+      "description": "Steel longsword",
+      "meshFile": "sword.json",
+      "textureFile": "sword.webp",
+      "modelFileDataId": 147953,
+      "modelPath": "item/objectcomponents/weapon/sword_1h_long_a_01.m2",
+      "textureFileDataId": 147954,
+      "texturePath": "item/objectcomponents/weapon/sword_1h_long_a_01_v01.blp",
+      "grip": [
+        0,
+        0,
+        0
+      ],
+      "spanInBodyHeights": 0.6,
+      "axisFromObj": [
+        "-Z",
+        "+Y",
+        "+X"
+      ],
+      "vertices": 46,
+      "triangles": 64,
+      "textureSize": [
+        256,
+        128
+      ],
+      "modelExportSha256": "26d5b3c00035431dbd3b6c0e76b3ea79d5d524e2a1236ed693cc19c9e99e91de",
+      "textureExportSha256": "54df2f0d61298d5a83a984aa3303ae51be63f573f6e3f7dcee462e8b19661bbc"
+    },
+    "bow": {
+      "description": "Curved wooden bow",
+      "meshFile": "bow.json",
+      "textureFile": "bow.webp",
+      "modelFileDataId": 144952,
+      "modelPath": "item/objectcomponents/weapon/bow_1h_advanced_a_01.m2",
+      "textureFileDataId": 7939087,
+      "texturePath": "item/objectcomponents/weapon/bow_1h_advanced_a_01_7939087.blp",
+      "grip": [
+        0,
+        0,
+        0
+      ],
+      "spanInBodyHeights": 0.72,
+      "axisFromObj": [
+        "-Z",
+        "+Y",
+        "+X"
+      ],
+      "vertices": 38,
+      "triangles": 64,
+      "textureSize": [
+        256,
+        32
+      ],
+      "modelExportSha256": "510750eb99c658944ae14dbacec9a84159e11179f24e920b655bda8b05031eba",
+      "textureExportSha256": "11c1e3950cc3e16eb9356337b154a07ede91330cbf221ded8e2f86cb9aa3cdb6"
+    },
+    "gun": {
+      "description": "Long silver-barrel rifle",
+      "meshFile": "gun.json",
+      "textureFile": "gun.webp",
+      "modelFileDataId": 145319,
+      "modelPath": "item/objectcomponents/weapon/firearm_2h_rifle_a_01.m2",
+      "textureFileDataId": 145322,
+      "texturePath": "item/objectcomponents/weapon/firearm_2h_rifle_a_01silver.blp",
+      "grip": [
+        0,
+        0,
+        0
+      ],
+      "spanInBodyHeights": 0.67,
+      "axisFromObj": [
+        "-Z",
+        "+Y",
+        "+X"
+      ],
+      "vertices": 104,
+      "triangles": 154,
+      "textureSize": [
+        256,
+        128
+      ],
+      "modelExportSha256": "d7670ea1f7a3b6612047d2dbe8b9c2690e60daac733f25e4aabe1f5c2881fa25",
+      "textureExportSha256": "52d4ad32586cf62305c4ff927e16be75d4a8b40ecd3f27f084e6417e1de08b40"
+    },
+    "dagger": {
+      "description": "Silver dagger",
+      "meshFile": "dagger.json",
+      "textureFile": "dagger.webp",
+      "modelFileDataId": 146068,
+      "modelPath": "item/objectcomponents/weapon/knife_1h_dagger_a_01.m2",
+      "textureFileDataId": 146071,
+      "texturePath": "item/objectcomponents/weapon/knife_1h_dagger_a_01silver.blp",
+      "grip": [
+        0,
+        0,
+        0
+      ],
+      "spanInBodyHeights": 0.31,
+      "axisFromObj": [
+        "-Z",
+        "+Y",
+        "+X"
+      ],
+      "vertices": 36,
+      "triangles": 52,
+      "textureSize": [
+        256,
+        128
+      ],
+      "modelExportSha256": "297e4e986cbba9af962d6401b2fac90028b222fc8d2b9a24104735e245141b82",
+      "textureExportSha256": "c3f2e3f821db8a3d5274411e8522e8182969879e5ebd0fe95215ae4834965d13"
+    },
+    "mace": {
+      "description": "Steel flanged mace",
+      "meshFile": "mace.json",
+      "textureFile": "mace.webp",
+      "modelFileDataId": 146531,
+      "modelPath": "item/objectcomponents/weapon/mace_1h_flanged_a_01.m2",
+      "textureFileDataId": 146532,
+      "texturePath": "item/objectcomponents/weapon/mace_1h_flanged_a_01silver.blp",
+      "grip": [
+        0,
+        0,
+        0
+      ],
+      "spanInBodyHeights": 0.54,
+      "axisFromObj": [
+        "-Z",
+        "+Y",
+        "+X"
+      ],
+      "vertices": 58,
+      "triangles": 88,
+      "textureSize": [
+        128,
+        256
+      ],
+      "modelExportSha256": "d4dad23409d701610e66fdd4772c8b0ba472c2f7a97f3385a15b8af812392572",
+      "textureExportSha256": "a385cab75f737905d9321632b8b0a2467ad9064f27c875fdc970354fc205e436"
+    },
+    "polearm": {
+      "description": "Long bladed polearm",
+      "meshFile": "polearm.json",
+      "textureFile": "polearm.webp",
+      "modelFileDataId": 147208,
+      "modelPath": "item/objectcomponents/weapon/polearm_2h_bladed_a_01.m2",
+      "textureFileDataId": 147207,
+      "texturePath": "item/objectcomponents/weapon/polearm_2h_bladed_a_01.blp",
+      "grip": [
+        0,
+        0,
+        0
+      ],
+      "spanInBodyHeights": 1.1,
+      "axisFromObj": [
+        "-Z",
+        "+Y",
+        "+X"
+      ],
+      "vertices": 46,
+      "triangles": 56,
+      "textureSize": [
+        256,
+        128
+      ],
+      "modelExportSha256": "834b6abd7a0ddaa467c5d21fe23d56029dede40ea57db11110128990d298a6eb",
+      "textureExportSha256": "0ad7493bf72593e9d02eb7df188293192bc3809d550a6898a6f328204a3d8925"
+    },
+    "shield": {
+      "description": "Blue round shield",
+      "meshFile": "shield.json",
+      "textureFile": "shield.webp",
+      "modelFileDataId": 143001,
+      "modelPath": "item/objectcomponents/shield/shield_round_a_01.m2",
+      "textureFileDataId": 143003,
+      "texturePath": "item/objectcomponents/shield/shield_round_a_01blue.blp",
+      "grip": [
+        0,
+        0,
+        0
+      ],
+      "spanInBodyHeights": 0.5,
+      "axisFromObj": [
+        "-Z",
+        "-X",
+        "+Y"
+      ],
+      "vertices": 21,
+      "triangles": 38,
+      "textureSize": [
+        128,
+        256
+      ],
+      "modelExportSha256": "894e321c7e6e19817d5839b72a8cc9d0f9bed394f720fb0e4f503677a02d52a8",
+      "textureExportSha256": "0b179cdcff50a73bc027881727889a461db49c30ce7a72a754828915fda73919"
+    }
+  }
+}

@@ -15,18 +15,18 @@ export function CompareDeaths({ data, labelA, labelB }: { data: PullComparison; 
         </h2>
       </div>
       <div className="cmp-deaths">
-        <DeathColumn label={labelA} overview={data.a.overview} />
-        <DeathColumn label={labelB} overview={data.b.overview} />
+        <DeathColumn side="a" label={labelA} overview={data.a.overview} />
+        <DeathColumn side="b" label={labelB} overview={data.b.overview} />
       </div>
     </section>
   );
 }
 
-function DeathColumn({ label, overview }: { label: string; overview: QuickOverview }) {
+function DeathColumn({ side, label, overview }: { side: 'a' | 'b'; label: string; overview: QuickOverview }) {
   const players = playerIndex(overview);
   const title = t('compare.deathCount', { pull: label, count: overview.deaths.length });
   return (
-    <section aria-label={title}>
+    <section className={`cmp-death-column cmp-side-${side}`} aria-label={title}>
       <h3 className="h3">{title}</h3>
       {overview.deaths.length === 0 ? (
         <p className="muted">{t('deaths.none')}</p>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { EffectInstance, ReplayData } from '../../api/types';
 import { replayFixture } from '../../test/replayFixture';
-import { effectsAt } from './effects';
+import { effectsAt, isPoisonPool } from './effects';
 
 const still = (actor: number, x: number) => ({ actor, t: [0, 60_000], x: [x, x], y: [0, 0], facing: [0, 0], map: [2001, 2001] });
 
@@ -26,6 +26,14 @@ const effect = (overrides: Partial<EffectInstance>): EffectInstance => ({
   tickWindowMs: 3000,
   affected: [],
   ...overrides,
+});
+
+it('distinguishes persistent poison from fire and beneficial circles', () => {
+  for (const spellId of [1263733, 17742]) {
+    expect(isPoisonPool(effect({ kind: 'harmful', spellId }))).toBe(true);
+    expect(isPoisonPool(effect({ kind: 'beneficial', spellId }))).toBe(false);
+  }
+  expect(isPoisonPool(effect({ kind: 'harmful', spellId: 16419 }))).toBe(false);
 });
 
 describe('effects', () => {

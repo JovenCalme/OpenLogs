@@ -109,6 +109,7 @@ pub struct GearDto {
     pub item_level: u32,
     /// The permanent, temporary and third enchant as logged; 0 for none.
     pub enchant_ids: [u32; 3],
+    pub bonus_ids: Vec<u32>,
     pub gems: Vec<GemDto>,
 }
 
@@ -251,6 +252,7 @@ fn stat_values(stats: &CombatantStats, key: StatKey) -> Vec<u32> {
 
 fn stat_dtos(stats: &CombatantStats, game: DataGame, spec_id: Option<u32>) -> Vec<StatDto> {
     let keys: Vec<(StatKey, bool)> = match game {
+        DataGame::Titan | DataGame::Pandaria => return Vec::new(),
         DataGame::Forever => FOREVER_STATS.iter().map(|&key| (key, false)).collect(),
         DataGame::Retail => {
             let leading = match spec_id.and_then(openlogs_gamedata::spec) {
@@ -282,13 +284,25 @@ fn snapshot(kind: FightKind, setup: &Setup) -> SnapshotDto {
     }
 }
 
-fn setup_dto(fight: &Fight, player: ActorId, setup: &Setup, game: DataGame) -> SetupDto {
+pub(crate) fn setup_state(
+    fight: &Fight,
+    player: ActorId,
+    game: DataGame,
+    setup_supported: bool,
+) -> SetupStateDto {
+    if !setup_supported {
+        return SetupStateDto::Unsupported;
+    }
     let actor = fight.actors.get(player);
     let (layout_key, slots) = match game {
         DataGame::Retail => (actor.spec_id, &RETAIL_SLOTS[..]),
         DataGame::Forever => (actor.class(), &FOREVER_SLOTS[..]),
+        DataGame::Titan | DataGame::Pandaria => return SetupStateDto::Unsupported,
     };
-    SetupDto {
+    let Some(setup) = fight.setups.get(&player) else {
+        return SetupStateDto::Missing;
+    };
+    SetupStateDto::Logged(SetupDto {
         game,
         layout_key,
         snapshot: snapshot(fight.kind, setup),
@@ -305,6 +319,7 @@ fn setup_dto(fight: &Fight, player: ActorId, setup: &Setup, game: DataGame) -> S
                     item_id: item.item_id,
                     item_level: item.item_level,
                     enchant_ids: item.enchants,
+                    bonus_ids: item.bonus_ids.clone(),
                     gems: item
                         .gems
                         .iter()
@@ -325,22 +340,7 @@ fn setup_dto(fight: &Fight, player: ActorId, setup: &Setup, game: DataGame) -> S
                 rank: pick.rank,
             })
             .collect(),
-    }
-}
-
-pub(crate) fn setup_state(
-    fight: &Fight,
-    player: ActorId,
-    game: DataGame,
-    setup_supported: bool,
-) -> SetupStateDto {
-    if !setup_supported {
-        return SetupStateDto::Unsupported;
-    }
-    match fight.setups.get(&player) {
-        Some(setup) => SetupStateDto::Logged(setup_dto(fight, player, setup, game)),
-        None => SetupStateDto::Missing,
-    }
+    })
 }
 
 fn ability_breakdown(
@@ -490,12 +490,14 @@ mod tests {
             item_id: 212_000 + u32::from(position),
             item_level: 639,
             enchants: [0; 3],
+            bonus_ids: Vec::new(),
             gems: Vec::new(),
         }
     }
 
     fn setup(logged_ms: i32, logged_at: &str, gear: Vec<GearItem>) -> Setup {
         Setup {
+            preparation: None,
             logged_ms,
             logged_at: Timestamp::parse(logged_at).unwrap(),
             stats: Some(stats()),
@@ -526,6 +528,7 @@ mod tests {
                 interrupted: 1_216_001,
             },
             source_logged_hostile: false,
+            source_logged_raid_vehicle: false,
             target_logged_hostile: true,
             unit_hp: None,
         }
@@ -594,6 +597,7 @@ mod tests {
     #[test]
     fn boss_pull_setup_is_logged_at_pull_start() {
         let head = GearItem {
+            bonus_ids: vec![6_652, 13_696, 12_854],
             gems: vec![(213_743, 658)],
             ..item(0)
         };
@@ -622,6 +626,7 @@ mod tests {
                     item_id: 212_000,
                     item_level: 639,
                     enchant_ids: [0; 3],
+                    bonus_ids: vec![6_652, 13_696, 12_854],
                     gems: vec![GemDto {
                         item_id: 213_743,
                         item_level: 658
@@ -632,6 +637,7 @@ mod tests {
                     item_id: 212_015,
                     item_level: 639,
                     enchant_ids: [7_364, 0, 0],
+                    bonus_ids: Vec::new(),
                     gems: Vec::new(),
                 },
                 GearDto {
@@ -639,9 +645,14 @@ mod tests {
                     item_id: 212_017,
                     item_level: 639,
                     enchant_ids: [0; 3],
+                    bonus_ids: Vec::new(),
                     gems: Vec::new(),
                 },
             ]
+        );
+        assert_eq!(
+            serde_json::to_value(&setup.gear[0]).unwrap()["bonusIds"],
+            serde_json::json!([6652, 13696, 12854])
         );
         assert_eq!(
             setup.talents,
@@ -790,9 +801,15 @@ mod tests {
             None,
             Some(setup(0, "12/11/2026 19:41:02.000", Vec::new())),
         );
-        let dto = overview(&raid, whole(), DataGame::Retail, false);
-        assert_eq!(dto.setup, SetupStateDto::Unsupported);
-        assert_eq!(dto.damage.total, 1_500);
+        for (game, supports_setup) in [
+            (DataGame::Retail, false),
+            (DataGame::Titan, true),
+            (DataGame::Pandaria, true),
+        ] {
+            let dto = overview(&raid, whole(), game, supports_setup);
+            assert_eq!(dto.setup, SetupStateDto::Unsupported);
+            assert_eq!(dto.damage.total, 1_500);
+        }
     }
 
     #[test]

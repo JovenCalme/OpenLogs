@@ -1,0 +1,967 @@
+{
+  "version": 1,
+  "db2_build": "1.60.1.71427",
+  "note": "Infinite Realm consumables use verified ItemEffect on-use spells. For modern items without an ItemEffect override, SpellCategories and SpellCooldowns identify the shared two-minute potion category. Healthstones use a separate two-minute item category. Potion items with no verified cooldown assignment and creation spells are deliberately excluded. Rage-restoring potions are combat potions per SpellEffect resource type. Potion of Demon Slaying uses the shared potion category despite its elixir inventory category. Oil of Immolation uses its own item cooldown category.",
+  "potion_cooldown_s": 120,
+  "healthstone_cooldown_s": 120,
+  "shared_potion_cooldown": true,
+  "consumables": [
+    {
+      "spell_id": 437,
+      "name": "Restore Mana",
+      "name_zh": "恢复法力",
+      "kind": "mana_potion",
+      "item_ids": [
+        2455,
+        2478,
+        287968
+      ]
+    },
+    {
+      "spell_id": 438,
+      "name": "Restore Mana",
+      "name_zh": "恢复法力",
+      "kind": "mana_potion",
+      "item_ids": [
+        1072,
+        3385,
+        287969
+      ]
+    },
+    {
+      "spell_id": 439,
+      "name": "Healing Potion",
+      "name_zh": "治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        118,
+        268881,
+        287966
+      ]
+    },
+    {
+      "spell_id": 440,
+      "name": "Healing Potion",
+      "name_zh": "治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        858,
+        2462,
+        268882,
+        287967
+      ]
+    },
+    {
+      "spell_id": 441,
+      "name": "Healing Potion",
+      "name_zh": "治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        929,
+        268883
+      ]
+    },
+    {
+      "spell_id": 806,
+      "name": "Fervor",
+      "name_zh": "热情",
+      "kind": "combat_potion",
+      "item_ids": [
+        1450
+      ],
+      "item_name_zh": "热情药水"
+    },
+    {
+      "spell_id": 2023,
+      "name": "Restore Mana",
+      "name_zh": "恢复法力",
+      "kind": "mana_potion",
+      "item_ids": [
+        3827,
+        17350
+      ]
+    },
+    {
+      "spell_id": 2024,
+      "name": "Healing Potion",
+      "name_zh": "治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        1710,
+        287977
+      ],
+      "item_name_zh": "强效治疗药水"
+    },
+    {
+      "spell_id": 2370,
+      "name": "Rejuvenation Potion",
+      "name_zh": "回春药水",
+      "kind": "health_potion",
+      "item_ids": [
+        2456
+      ],
+      "item_name_zh": "初级活力药水"
+    },
+    {
+      "spell_id": 2379,
+      "name": "Speed",
+      "name_zh": "速度",
+      "kind": "combat_potion",
+      "item_ids": [
+        2459,
+        287975,
+        288898
+      ],
+      "item_name_zh": "迅捷药水"
+    },
+    {
+      "spell_id": 2380,
+      "name": "Resistance",
+      "name_zh": "抗性",
+      "kind": "combat_potion",
+      "item_ids": [
+        3384
+      ],
+      "item_name_zh": "初级抗魔药水"
+    },
+    {
+      "spell_id": 3169,
+      "name": "Invulnerability",
+      "name_zh": "无敌",
+      "kind": "combat_potion",
+      "item_ids": [
+        3387
+      ],
+      "item_name_zh": "有限无敌药水"
+    },
+    {
+      "spell_id": 3680,
+      "name": "Lesser Invisibility",
+      "name_zh": "次级隐形术",
+      "kind": "combat_potion",
+      "item_ids": [
+        3823
+      ],
+      "cooldown_s": 600,
+      "item_name_zh": "次级隐形药水"
+    },
+    {
+      "spell_id": 4042,
+      "name": "Healing Potion",
+      "name_zh": "治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        3928,
+        18839,
+        288896
+      ]
+    },
+    {
+      "spell_id": 4941,
+      "name": "Stoneshield",
+      "name_zh": "石盾术",
+      "kind": "combat_potion",
+      "item_ids": [
+        4623
+      ],
+      "item_name_zh": "次级石盾药水"
+    },
+    {
+      "spell_id": 5720,
+      "name": "Healthstone",
+      "name_zh": "治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        5230,
+        5509
+      ]
+    },
+    {
+      "spell_id": 5723,
+      "name": "Greater Healthstone",
+      "name_zh": "强效治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        5231,
+        5510
+      ]
+    },
+    {
+      "spell_id": 6262,
+      "name": "Minor Healthstone",
+      "name_zh": "初级治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        5408,
+        5512
+      ]
+    },
+    {
+      "spell_id": 6263,
+      "name": "Lesser Healthstone",
+      "name_zh": "次级治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        5409,
+        5511
+      ]
+    },
+    {
+      "spell_id": 6612,
+      "name": "Rage",
+      "name_zh": "怒气",
+      "kind": "combat_potion",
+      "item_ids": [
+        5631
+      ],
+      "item_name_zh": "怒气药水"
+    },
+    {
+      "spell_id": 6613,
+      "name": "Great Rage",
+      "name_zh": "暴怒",
+      "kind": "combat_potion",
+      "item_ids": [
+        5633
+      ],
+      "item_name_zh": "暴怒药水"
+    },
+    {
+      "spell_id": 6615,
+      "name": "Free Action",
+      "name_zh": "自由行动",
+      "kind": "combat_potion",
+      "item_ids": [
+        5634,
+        287976
+      ],
+      "item_name_zh": "自由行动药剂"
+    },
+    {
+      "spell_id": 7233,
+      "name": "Fire Protection",
+      "name_zh": "防护火焰",
+      "kind": "combat_potion",
+      "item_ids": [
+        6049
+      ],
+      "item_name_zh": "火焰防护药水"
+    },
+    {
+      "spell_id": 7239,
+      "name": "Frost Protection",
+      "name_zh": "防护冰霜",
+      "kind": "combat_potion",
+      "item_ids": [
+        6050
+      ],
+      "item_name_zh": "冰霜防护药水"
+    },
+    {
+      "spell_id": 7242,
+      "name": "Shadow Protection",
+      "name_zh": "防护暗影",
+      "kind": "combat_potion",
+      "item_ids": [
+        6048
+      ],
+      "item_name_zh": "暗影防护药水"
+    },
+    {
+      "spell_id": 7245,
+      "name": "Holy Protection",
+      "name_zh": "防护神圣",
+      "kind": "combat_potion",
+      "item_ids": [
+        6051
+      ],
+      "item_name_zh": "神圣防护药水"
+    },
+    {
+      "spell_id": 7254,
+      "name": "Nature Protection",
+      "name_zh": "防护自然",
+      "kind": "combat_potion",
+      "item_ids": [
+        6052
+      ],
+      "item_name_zh": "自然防护药水"
+    },
+    {
+      "spell_id": 7840,
+      "name": "Swim Speed",
+      "name_zh": "游泳速度",
+      "kind": "combat_potion",
+      "item_ids": [
+        6372
+      ],
+      "item_name_zh": "速游药水"
+    },
+    {
+      "spell_id": 11350,
+      "name": "Fire Shield",
+      "name_zh": "火焰之盾",
+      "kind": "combat_potion",
+      "item_ids": [
+        8956
+      ],
+      "item_name_zh": "献祭之油",
+      "shares_potion_cooldown": false,
+      "cooldown_s": 3
+    },
+    {
+      "spell_id": 11359,
+      "name": "Restoration",
+      "name_zh": "恢复",
+      "kind": "combat_potion",
+      "item_ids": [
+        9030
+      ],
+      "item_name_zh": "滋补药剂"
+    },
+    {
+      "spell_id": 11364,
+      "name": "Resistance",
+      "name_zh": "抗性",
+      "kind": "combat_potion",
+      "item_ids": [
+        9036
+      ],
+      "item_name_zh": "抗魔药水"
+    },
+    {
+      "spell_id": 11387,
+      "name": "Wildvine Potion",
+      "name_zh": "野葡萄药水",
+      "kind": "health_potion",
+      "item_ids": [
+        9144
+      ]
+    },
+    {
+      "spell_id": 11392,
+      "name": "Invisibility",
+      "name_zh": "隐形术",
+      "kind": "combat_potion",
+      "item_ids": [
+        9172
+      ],
+      "cooldown_s": 600,
+      "item_name_zh": "隐形药水"
+    },
+    {
+      "spell_id": 11406,
+      "name": "Potion of Demon Slaying",
+      "name_zh": "屠魔药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        9224
+      ],
+      "item_name_zh": "屠魔药水"
+    },
+    {
+      "spell_id": 11732,
+      "name": "Major Healthstone",
+      "name_zh": "特效治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        9421
+      ]
+    },
+    {
+      "spell_id": 11903,
+      "name": "Restore Mana",
+      "name_zh": "恢复法力",
+      "kind": "mana_potion",
+      "item_ids": [
+        6149
+      ],
+      "item_name_zh": "强效法力药水"
+    },
+    {
+      "spell_id": 15822,
+      "name": "Dreamless Sleep",
+      "name_zh": "无梦睡眠",
+      "kind": "health_potion",
+      "item_ids": [
+        12190
+      ],
+      "item_name_zh": "昏睡药水"
+    },
+    {
+      "spell_id": 17528,
+      "name": "Mighty Rage",
+      "name_zh": "强效怒气",
+      "kind": "combat_potion",
+      "item_ids": [
+        13442
+      ],
+      "item_name_zh": "强效怒气药水"
+    },
+    {
+      "spell_id": 17530,
+      "name": "Restore Mana",
+      "name_zh": "恢复法力",
+      "kind": "mana_potion",
+      "item_ids": [
+        13443,
+        18841,
+        288897
+      ]
+    },
+    {
+      "spell_id": 17531,
+      "name": "Restore Mana",
+      "name_zh": "恢复法力",
+      "kind": "mana_potion",
+      "item_ids": [
+        13444,
+        23578
+      ]
+    },
+    {
+      "spell_id": 17534,
+      "name": "Healing Potion",
+      "name_zh": "治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        13446,
+        23579
+      ]
+    },
+    {
+      "spell_id": 17540,
+      "name": "Greater Stoneshield",
+      "name_zh": "强效石盾",
+      "kind": "combat_potion",
+      "item_ids": [
+        13455
+      ],
+      "item_name_zh": "强效石盾药水"
+    },
+    {
+      "spell_id": 17543,
+      "name": "Fire Protection",
+      "name_zh": "防护火焰",
+      "kind": "combat_potion",
+      "item_ids": [
+        13457
+      ],
+      "item_name_zh": "强效火焰防护药水"
+    },
+    {
+      "spell_id": 17544,
+      "name": "Frost Protection",
+      "name_zh": "防护冰霜",
+      "kind": "combat_potion",
+      "item_ids": [
+        13456
+      ],
+      "item_name_zh": "强效冰霜防护药水"
+    },
+    {
+      "spell_id": 17545,
+      "name": "Holy Protection",
+      "name_zh": "防护神圣",
+      "kind": "combat_potion",
+      "item_ids": [
+        13460
+      ],
+      "item_name_zh": "强效神圣防护药水"
+    },
+    {
+      "spell_id": 17546,
+      "name": "Nature Protection",
+      "name_zh": "防护自然",
+      "kind": "combat_potion",
+      "item_ids": [
+        13458
+      ],
+      "item_name_zh": "强效自然防护药水"
+    },
+    {
+      "spell_id": 17548,
+      "name": "Shadow Protection",
+      "name_zh": "防护暗影",
+      "kind": "combat_potion",
+      "item_ids": [
+        13459
+      ],
+      "item_name_zh": "强效暗影防护药水"
+    },
+    {
+      "spell_id": 17549,
+      "name": "Arcane Protection",
+      "name_zh": "奥术防护",
+      "kind": "combat_potion",
+      "item_ids": [
+        13461
+      ],
+      "item_name_zh": "强效奥术防护药水"
+    },
+    {
+      "spell_id": 17550,
+      "name": "Purification",
+      "name_zh": "净化",
+      "kind": "combat_potion",
+      "item_ids": [
+        13462
+      ],
+      "item_name_zh": "净化药水"
+    },
+    {
+      "spell_id": 21393,
+      "name": "Healing Draught",
+      "name_zh": "治疗药膏",
+      "kind": "health_potion",
+      "item_ids": [
+        17348
+      ],
+      "cooldown_s": 300,
+      "item_name_zh": "特效治疗药膏"
+    },
+    {
+      "spell_id": 21394,
+      "name": "Healing Draught",
+      "name_zh": "治疗药膏",
+      "kind": "health_potion",
+      "item_ids": [
+        17349
+      ],
+      "cooldown_s": 300,
+      "item_name_zh": "超强治疗药膏"
+    },
+    {
+      "spell_id": 21395,
+      "name": "Restore Mana",
+      "name_zh": "恢复法力",
+      "kind": "mana_potion",
+      "item_ids": [
+        17351
+      ],
+      "cooldown_s": 300,
+      "item_name_zh": "特效法力药膏"
+    },
+    {
+      "spell_id": 21396,
+      "name": "Restore Mana",
+      "name_zh": "恢复法力",
+      "kind": "mana_potion",
+      "item_ids": [
+        17352
+      ],
+      "cooldown_s": 300,
+      "item_name_zh": "超强法力药膏"
+    },
+    {
+      "spell_id": 22729,
+      "name": "Rejuvenation Potion",
+      "name_zh": "回春药水",
+      "kind": "health_potion",
+      "item_ids": [
+        18253
+      ],
+      "item_name_zh": "特效活力药水"
+    },
+    {
+      "spell_id": 23468,
+      "name": "Minor Healthstone",
+      "name_zh": "初级治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        19004
+      ]
+    },
+    {
+      "spell_id": 23469,
+      "name": "Minor Healthstone",
+      "name_zh": "初级治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        19005
+      ]
+    },
+    {
+      "spell_id": 23470,
+      "name": "Lesser Healthstone",
+      "name_zh": "次级治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        19006
+      ]
+    },
+    {
+      "spell_id": 23471,
+      "name": "Lesser Healthstone",
+      "name_zh": "次级治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        19007
+      ]
+    },
+    {
+      "spell_id": 23472,
+      "name": "Healthstone",
+      "name_zh": "治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        19008
+      ]
+    },
+    {
+      "spell_id": 23473,
+      "name": "Healthstone",
+      "name_zh": "治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        19009
+      ]
+    },
+    {
+      "spell_id": 23474,
+      "name": "Greater Healthstone",
+      "name_zh": "强效治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        19010
+      ]
+    },
+    {
+      "spell_id": 23475,
+      "name": "Greater Healthstone",
+      "name_zh": "强效治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        19011
+      ]
+    },
+    {
+      "spell_id": 23476,
+      "name": "Major Healthstone",
+      "name_zh": "特效治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        19012
+      ]
+    },
+    {
+      "spell_id": 23477,
+      "name": "Major Healthstone",
+      "name_zh": "特效治疗石",
+      "kind": "healthstone",
+      "item_ids": [
+        19013
+      ]
+    },
+    {
+      "spell_id": 24360,
+      "name": "Greater Dreamless Sleep",
+      "name_zh": "强效昏睡",
+      "kind": "health_potion",
+      "item_ids": [
+        20002
+      ],
+      "item_name_zh": "强效昏睡药水"
+    },
+    {
+      "spell_id": 24364,
+      "name": "Living Free Action",
+      "name_zh": "活力自由行动",
+      "kind": "combat_potion",
+      "item_ids": [
+        20008
+      ],
+      "item_name_zh": "活力行动药水"
+    },
+    {
+      "spell_id": 1231578,
+      "name": "Major Discolored Healing Potion",
+      "name_zh": "特效褪色的治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        241650
+      ]
+    },
+    {
+      "spell_id": 1244863,
+      "name": "Minor Discolored Healing Potion",
+      "name_zh": "初级透明治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        4596
+      ]
+    },
+    {
+      "spell_id": 1244864,
+      "name": "Lesser Discolored Healing Potion",
+      "name_zh": "次级透明治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        247239
+      ]
+    },
+    {
+      "spell_id": 1244865,
+      "name": "Discolored Healing Potion",
+      "name_zh": "透明治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        247240
+      ]
+    },
+    {
+      "spell_id": 1244866,
+      "name": "Greater Discolored Healing Potion",
+      "name_zh": "强效透明治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        247241
+      ]
+    },
+    {
+      "spell_id": 1244867,
+      "name": "Superior Discolored Healing Potion",
+      "name_zh": "超强透明治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        247242
+      ]
+    },
+    {
+      "spell_id": 1251919,
+      "name": "Minor Spellblasting Potion",
+      "name_zh": "初级法术爆破药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250932
+      ]
+    },
+    {
+      "spell_id": 1251922,
+      "name": "Lesser Spellblasting Potion",
+      "name_zh": "次级法术爆破药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250933
+      ]
+    },
+    {
+      "spell_id": 1251923,
+      "name": "Spellblasting Potion",
+      "name_zh": "法术爆破药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250934
+      ]
+    },
+    {
+      "spell_id": 1251924,
+      "name": "Greater Spellblasting Potion",
+      "name_zh": "强效法术爆破药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250935
+      ]
+    },
+    {
+      "spell_id": 1251931,
+      "name": "Superior Spellblasting Potion",
+      "name_zh": "超强法术爆破药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250936
+      ]
+    },
+    {
+      "spell_id": 1251932,
+      "name": "Major Spellblasting Potion",
+      "name_zh": "特效法术爆破药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250937
+      ]
+    },
+    {
+      "spell_id": 1251933,
+      "name": "Minor Frenzy Potion",
+      "name_zh": "初级狂乱药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250938
+      ]
+    },
+    {
+      "spell_id": 1251935,
+      "name": "Lesser Frenzy Potion",
+      "name_zh": "次级狂乱药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250939
+      ]
+    },
+    {
+      "spell_id": 1251936,
+      "name": "Frenzy Potion",
+      "name_zh": "狂乱药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250940
+      ]
+    },
+    {
+      "spell_id": 1251937,
+      "name": "Greater Frenzy Potion",
+      "name_zh": "强效狂乱药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250941
+      ]
+    },
+    {
+      "spell_id": 1251938,
+      "name": "Superior Frenzy Potion",
+      "name_zh": "超强狂乱药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250942
+      ]
+    },
+    {
+      "spell_id": 1251940,
+      "name": "Major Frenzy Potion",
+      "name_zh": "特效狂乱药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250943
+      ]
+    },
+    {
+      "spell_id": 1251942,
+      "name": "Minor Mender's Potion",
+      "name_zh": "初级修补药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250944
+      ]
+    },
+    {
+      "spell_id": 1251944,
+      "name": "Lesser Mender's Potion",
+      "name_zh": "次级修补药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250945
+      ]
+    },
+    {
+      "spell_id": 1251945,
+      "name": "Mender's Potion",
+      "name_zh": "修补药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250946
+      ]
+    },
+    {
+      "spell_id": 1251946,
+      "name": "Greater Mender's Potion",
+      "name_zh": "强效修补药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250947
+      ]
+    },
+    {
+      "spell_id": 1251947,
+      "name": "Superior Mender's Potion",
+      "name_zh": "超强修补药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250948
+      ]
+    },
+    {
+      "spell_id": 1251948,
+      "name": "Major Mender's Potion",
+      "name_zh": "特效修补药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250949
+      ]
+    },
+    {
+      "spell_id": 1251986,
+      "name": "Venomous Blood",
+      "name_zh": "漫毒之血",
+      "kind": "combat_potion",
+      "item_ids": [
+        250950
+      ],
+      "item_name_zh": "毒血药水"
+    },
+    {
+      "spell_id": 1252525,
+      "name": "Caustic Smog Potion",
+      "name_zh": "腐蚀烟雾药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250951
+      ]
+    },
+    {
+      "spell_id": 1252554,
+      "name": "Dragonfire Potion",
+      "name_zh": "龙火药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250953
+      ]
+    },
+    {
+      "spell_id": 1252558,
+      "name": "Potion of Elemental Purging",
+      "name_zh": "元素清除药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250954
+      ]
+    },
+    {
+      "spell_id": 1252559,
+      "name": "Potion of Beast Slaying",
+      "name_zh": "屠兽药水",
+      "kind": "combat_potion",
+      "item_ids": [
+        250955
+      ]
+    },
+    {
+      "spell_id": 1295688,
+      "name": "Tessa's Tonic",
+      "name_zh": "泰莎的补药",
+      "kind": "health_potion",
+      "item_ids": [
+        274935
+      ]
+    },
+    {
+      "spell_id": 1312698,
+      "name": "Restored Healing Potion",
+      "name_zh": "修复的治疗药水",
+      "kind": "health_potion",
+      "item_ids": [
+        282011
+      ]
+    },
+    {
+      "spell_id": 1312702,
+      "name": "Restored Mana Potion",
+      "name_zh": "修复的法力药水",
+      "kind": "mana_potion",
+      "item_ids": [
+        282013
+      ]
+    }
+  ],
+  "name_patterns": []
+}

@@ -1,4 +1,4 @@
-import { Fragment, useState } from 'react';
+import { type CSSProperties, Fragment, useState } from 'react';
 import type { EventRow, EventsPage, SharePart } from '../../api/types';
 import { formatEventTimeMs, formatInteger, formatScaled } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
@@ -99,7 +99,7 @@ export function EventsView({ tab }: { tab: FilterTab }) {
   const head = (summary?: string) => <ViewHead tab={tab} id="events-title" title={title} summary={summary && <span className="view-summary">{summary}</span>} toggles={TOGGLES[tab] ?? []} />;
   const failure = viewError ?? (page ? null : reportError);
   const status = (
-    <p className="sr-only" role="status">
+    <p className={page || !viewLoading ? 'sr-only' : 'muted pad'} role="status">
       {viewLoading ? t('report.loading') : ''}
     </p>
   );
@@ -209,12 +209,13 @@ function EventsGrid(props: { tab: FilterTab; page: EventsPage; names: ViewNames;
   const stacksInAbility = tab === 'buffs' && showAbility;
   const castTimeInAbility = tab === 'casts' && showAbility;
   const showValue = !stacksInAbility && !castTimeInAbility;
-  const columns = ['98px', '150px', showAbility && 'minmax(220px, 1.3fr)', showValue && 'minmax(200px, 1fr)', showUnits && 'minmax(200px, 1.2fr)'].filter(Boolean).join(' ');
+  const columns = ['108px', 'minmax(96px, .7fr)', showAbility && 'minmax(0, 1.3fr)', showValue && 'minmax(0, 1fr)', showUnits && 'minmax(0, 1.2fr)'].filter(Boolean).join(' ');
+  const style = { '--event-columns': columns } as CSSProperties;
   const captions = { source: captionOf(tab, 'source'), target: captionOf(tab, 'target'), ability: captionOf(tab, 'ability') };
   return (
     <div className="events-scroll">
-      <div className="events-grid" role="table" aria-busy={busy} aria-label={t('events.title', { tab: t(TAB_TITLE[tab]) })}>
-        <div className="erow head" role="row" style={{ gridTemplateColumns: columns }}>
+      <div className="events-grid" role="table" style={style} aria-busy={busy} aria-label={t('events.title', { tab: t(TAB_TITLE[tab]) })}>
+        <div className="erow head" role="row">
           <span className="cap" role="columnheader">{t('events.column.time')}</span>
           <span className="cap end" role="columnheader">{t('events.column.type')}</span>
           {showAbility && <span className="cap" role="columnheader">{captions.ability}</span>}
@@ -237,7 +238,7 @@ function EventsGrid(props: { tab: FilterTab; page: EventsPage; names: ViewNames;
           const stacks = stacksInAbility && isStackRow(row) ? row.stacks : null;
           return (
             <Fragment key={key}>
-              <div role="row" className={row.contextOf === null ? 'erow' : 'erow context'} style={{ gridTemplateColumns: columns }}>
+              <div role="row" className={row.contextOf === null ? 'erow' : 'erow context'}>
                 <span role="cell" className="erow-time num muted">
                   <button
                     type="button"
@@ -250,6 +251,7 @@ function EventsGrid(props: { tab: FilterTab; page: EventsPage; names: ViewNames;
                       if (split) setReplayTime(replayAt(row));
                     }}
                   >
+                    <span className="erow-chevron" aria-hidden="true" />
                     {sameTime ? null : time}
                   </button>
                 </span>
@@ -258,7 +260,7 @@ function EventsGrid(props: { tab: FilterTab; page: EventsPage; names: ViewNames;
                   <i className="ev-dot" data-kind={row.type} aria-hidden="true" />
                 </span>
                 {showAbility && (
-                  <span role="cell" className={stacks === null ? 'erow-spell' : 'erow-spell nested'}>
+                  <span role="cell" className={stacks === null ? 'erow-spell' : 'erow-spell nested'} data-spell-id={row.unknownBlow || row.environmental ? undefined : row.spellId} data-spell-name={spellText(row, names)}>
                     {stacks !== null && <StackCount count={stacks} />}
                     {!row.unknownBlow && <GameIcon icon={hitIcon({ spellId: row.spellId, environmental: row.environmental })} size={18} name={names.spell(row.spellId)} />}
                     <span className="nm">{spellText(row, names)}</span>
@@ -276,7 +278,7 @@ function EventsGrid(props: { tab: FilterTab; page: EventsPage; names: ViewNames;
                   </span>
                 )}
                 {showUnits && (
-                  <span role="cell" className="nm">
+                  <span role="cell" className="erow-units">
                     {showSource && <UnitName actorId={row.source} names={names} fallback={sourceFallback(row)} />}
                     {showSource && showTarget && <span className="erow-arrow"> → </span>}
                     {showTarget && <UnitName actorId={row.target} names={names} fallback={t('events.noTarget')} />}

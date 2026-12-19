@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "encounter_id": 3069,
+  "note": "Forever zhCN 1.60.1.71427 effective DB2. SpellEffects 692299 and 692300 use destination area targets 16 and 28 and SpellRadius 8 (5 yd). SpellMisc 325536 uses SpellDuration 31 (8 s). The log omits the destination, so estimate it from first applications.",
+  "effects": [
+    {
+      "spell_ids": [
+        16419
+      ],
+      "name": "Flamestrike",
+      "trigger": "cast",
+      "anchor": "estimated_from_affected",
+      "shape": {
+        "type": "circle"
+      },
+      "radius_yd": 5,
+      "duration": {
+        "type": "fixed",
+        "ms": 8000
+      },
+      "evidence": {
+        "aura_ids": [
+          16419
+        ],
+        "hit_ids": [
+          16419
+        ],
+        "tick_window_ms": 2000
+      },
+      "kind": "harmful",
+      "category": "boss_mechanic"
+    }
+  ]
+}

@@ -10,6 +10,11 @@ vi.mock('../../../gameData', async (importOriginal) => ({
   talentLayouts: vi.fn(),
 }));
 
+vi.mock('../../HoverCard', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../../HoverCard')>()),
+  HoverDescription: ({ game, entryId }: { game: string; entryId: number }) => <span>{`${game}:${entryId}`}</span>,
+}));
+
 const entry = (id: number, name: string, maxRank: number) => ({ id, name, icon: null, maxRank });
 
 const layout: TalentLayout = {
@@ -26,18 +31,48 @@ beforeEach(() => {
 });
 
 describe('TalentTrees', () => {
-  it('a talent toggles its tooltip and Escape closes it', async () => {
+  it('hover shows the default entry for an unchosen node and leaving closes it', async () => {
+    const user = userEvent.setup();
+    render(<TalentTrees talents={[]} game="forever" layoutKey={4} color="#fff468" />);
+    const talent = await screen.findByRole('button', { name: 'Quiet Step' });
+    await user.hover(talent);
+    const tip = screen.getByRole('tooltip');
+    expect(talent).toHaveAttribute('aria-describedby', tip.id);
+    expect(tip).toHaveTextContent('Ambush talent · rank 0/3');
+    expect(tip).toHaveTextContent('forever:10');
+    await user.unhover(talent);
+    expect(talent).not.toHaveAttribute('aria-describedby');
+    expect(screen.queryByRole('tooltip')).toBeNull();
+  });
+
+  it('focus opens and Escape dismisses the tooltip without moving keyboard focus', async () => {
+    const user = userEvent.setup();
+    render(<TalentTrees talents={[]} game="forever" layoutKey={4} color="#fff468" />);
+    const talent = await screen.findByRole('button', { name: 'Quiet Step' });
+    await user.hover(await screen.findByRole('button', { name: 'Riposte Drill' }));
+    await user.tab();
+    expect(talent).toHaveFocus();
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Quiet Step');
+    await user.keyboard('{Escape}');
+    expect(talent).toHaveFocus();
+    expect(screen.queryByRole('tooltip')).toBeNull();
+    await user.tab();
+    expect(screen.getByRole('tooltip')).toHaveTextContent('Riposte Drill');
+  });
+
+  it('clicking or pressing Enter pins the tooltip and repeating closes it', async () => {
+    const user = userEvent.setup();
     render(<TalentTrees talents={[{ node: 1, entry: 10, rank: 2 }]} game="forever" layoutKey={4} color="#fff468" />);
     const talent = await screen.findByRole('button', { name: 'Quiet Step' });
-    await userEvent.click(talent);
+    await user.click(talent);
+    await user.unhover(talent);
     expect(screen.getByRole('tooltip')).toHaveTextContent('Ambush talent · rank 2/3');
     expect(screen.getByRole('tooltip')).toHaveTextContent('Partly ranked in this pull');
-    await userEvent.click(talent);
+    await user.click(talent);
     expect(screen.queryByRole('tooltip')).toBeNull();
-    talent.focus();
-    await userEvent.keyboard('{Enter}');
+    await user.keyboard('{Enter}');
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
-    await userEvent.keyboard('{Escape}');
+    await user.keyboard('{Escape}');
     expect(screen.queryByRole('tooltip')).toBeNull();
   });
 

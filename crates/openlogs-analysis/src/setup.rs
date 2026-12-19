@@ -1,4 +1,4 @@
-use openlogs_parser::{CombatantInfo, CombatantStats, TalentPick, Timestamp};
+use openlogs_parser::{CombatantInfo, CombatantStats, TalentPick, Timestamp, WeaponImbue};
 
 /// A player's stats, gear and talents as one `COMBATANT_INFO` line logged them.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -10,6 +10,51 @@ pub struct Setup {
     pub stats: Option<CombatantStats>,
     pub gear: Vec<GearItem>,
     pub talents: Vec<TalentPick>,
+    /// Raw preparation evidence from an independently confirmed opening snapshot.
+    pub preparation: Option<OpeningPreparation>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct OpeningPreparation {
+    /// Forever natural flask observed before this pull and still within its lifetime.
+    pub prior_flask: Option<u32>,
+    pub prior_timed_buffs: Vec<u32>,
+    pub at_ms: i32,
+    pub aura_ids: Option<Vec<u32>>,
+    pub auras: Option<Vec<OpeningAura>>,
+    pub weapons: Option<Vec<WeaponImbue>>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct OpeningAura {
+    pub caster_guid: String,
+    pub spell_id: u32,
+    pub stacks: u32,
+}
+
+impl OpeningPreparation {
+    pub(crate) fn of(info: &CombatantInfo<'_>, at_ms: i32) -> Self {
+        let auras = info.initial_aura_entries().map(|entries| {
+            entries
+                .into_iter()
+                .map(|entry| OpeningAura {
+                    caster_guid: entry.caster_guid.to_string(),
+                    spell_id: entry.spell_id,
+                    stacks: entry.stacks,
+                })
+                .collect::<Vec<_>>()
+        });
+        Self {
+            prior_flask: None,
+            prior_timed_buffs: Vec::new(),
+            at_ms,
+            aura_ids: auras
+                .as_ref()
+                .map(|auras| auras.iter().map(|aura| aura.spell_id).collect()),
+            auras,
+            weapons: info.weapon_imbues(),
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -20,6 +65,8 @@ pub struct GearItem {
     pub item_level: u32,
     /// The permanent, temporary and third enchant as logged; 0 for none.
     pub enchants: [u32; 3],
+    /// Item bonus IDs in their logged order.
+    pub bonus_ids: Vec<u32>,
     /// `(gem item, gem item level)` pairs.
     pub gems: Vec<(u32, u32)>,
 }
@@ -37,10 +84,12 @@ impl Setup {
                     item_id: slot.item_id,
                     item_level: slot.item_level,
                     enchants: slot.enchants,
+                    bonus_ids: slot.bonus_ids().collect(),
                     gems: slot.gems().collect(),
                 })
                 .collect(),
             talents: info.talent_picks().collect(),
+            preparation: None,
         }
     }
 }

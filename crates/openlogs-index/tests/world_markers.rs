@@ -10,6 +10,17 @@ fn placed(time: &str, instance: u32, marker: u8, x: f32, y: f32) -> String {
     format!("10/7/2026 {time}  WORLD_MARKER_PLACED,{instance},{marker},{x:.2},{y:.2}")
 }
 
+#[test]
+fn marker_snapshots_are_instance_scoped_even_without_a_zone_change() {
+    let lines = [
+        VERSION.to_string(),
+        placed("18:53:00.0000", 3004, 3, 10., 20.),
+        placed("18:54:00.0000", 9999, 3, 33., 44.),
+        PULL.to_string(),
+    ];
+    assert_eq!(markers_at_pull(&lines), [marker(3, 10., 20.)]);
+}
+
 fn removed(time: &str, marker: u8) -> String {
     format!("10/7/2026 {time}  WORLD_MARKER_REMOVED,{marker}")
 }
@@ -23,7 +34,12 @@ fn markers_at_pull(lines: &[String]) -> Vec<WorldMarker> {
 }
 
 fn marker(marker: u8, x: f32, y: f32) -> WorldMarker {
-    WorldMarker { marker, x, y }
+    WorldMarker {
+        marker,
+        x,
+        y,
+        ui_map_id: None,
+    }
 }
 
 #[test]

@@ -69,6 +69,14 @@ pub struct ShownSpec<'a> {
 }
 
 impl Actor {
+    pub fn npc_id(&self) -> Option<u32> {
+        let mut parts = self.guid.split('-');
+        match parts.next()? {
+            "Creature" | "Vehicle" => parts.nth(4)?.parse().ok(),
+            _ => None,
+        }
+    }
+
     pub fn is_hostile(&self) -> bool {
         self.flags & REACTION_HOSTILE != 0
     }

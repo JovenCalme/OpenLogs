@@ -68,6 +68,7 @@ export function ReplaySplit({ children }: { children: ReactNode }) {
   const paneId = useId();
   const width = clampReplayWidth(dragWidth ?? storedWidth, splitPx);
   const maxWidth = splitPx > 0 ? clampReplayWidth(Infinity, splitPx) : undefined;
+  const stacked = splitPx > 0 && splitPx < MIN_PANE_PX * 2 + DIVIDER_PX;
 
   function down(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -89,48 +90,63 @@ export function ReplaySplit({ children }: { children: ReactNode }) {
     setDragWidth(null);
   }
   function key(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const widths: Partial<Record<string, number>> = {
+      ArrowLeft: width + KEY_STEP_PX,
+      ArrowRight: width - KEY_STEP_PX,
+      Home: MIN_PANE_PX,
+      End: maxWidth,
+    };
+    const target = widths[event.key];
+    if (typeof target !== 'number') return;
     event.preventDefault();
-    const next = clampReplayWidth(width + (event.key === 'ArrowLeft' ? KEY_STEP_PX : -KEY_STEP_PX), splitPx);
+    const next = clampReplayWidth(target, splitPx);
     if (next !== storedWidth) setReplaySplitWidth(next);
   }
 
+  const report = <div key="report" className="replay-split-report">{children}</div>;
+  const replay = (
+    <div key="replay" id={paneId} className="replay-split-pane">
+      <ErrorBoundary onReset={() => setReplaySplit(false)}>
+        <ReplayTab compact />
+      </ErrorBoundary>
+    </div>
+  );
+  const divider = (
+    <div
+      key="divider"
+      role="separator"
+      aria-orientation="vertical"
+      aria-label={t('replay.resize')}
+      aria-controls={paneId}
+      aria-valuenow={width}
+      aria-valuemin={MIN_PANE_PX}
+      aria-valuemax={maxWidth}
+      tabIndex={0}
+      className={dragWidth === null ? 'replay-divider' : 'replay-divider dragging'}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onLostPointerCapture={release}
+      onKeyDown={key}
+    >
+      <span className="replay-divider-line" aria-hidden="true" />
+      <span className="replay-divider-grip" aria-hidden="true">
+        <span />
+        <span />
+        <span />
+      </span>
+    </div>
+  );
   return (
     <div
       ref={split}
       className="replay-split"
-      style={{ gridTemplateColumns: `minmax(0, 1fr) ${DIVIDER_PX}px ${width}px`, '--replay-split-top': `${pageTop}px` } as CSSProperties}
+      data-stacked={stacked || undefined}
+      style={{ '--replay-columns': `minmax(0, 1fr) ${DIVIDER_PX}px ${width}px`, '--replay-split-top': `${pageTop}px` } as CSSProperties}
     >
-      <div className="replay-split-report">{children}</div>
-      <div
-        role="separator"
-        aria-orientation="vertical"
-        aria-label={t('replay.resize')}
-        aria-controls={paneId}
-        aria-valuenow={width}
-        aria-valuemin={MIN_PANE_PX}
-        aria-valuemax={maxWidth}
-        tabIndex={0}
-        className={dragWidth === null ? 'replay-divider' : 'replay-divider dragging'}
-        onPointerDown={down}
-        onPointerMove={move}
-        onPointerUp={release}
-        onPointerCancel={release}
-        onLostPointerCapture={release}
-        onKeyDown={key}
-      >
-        <span className="replay-divider-line" aria-hidden="true" />
-        <span className="replay-divider-grip" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </span>
-      </div>
-      <div id={paneId} className="replay-split-pane">
-        <ErrorBoundary onReset={() => setReplaySplit(false)}>
-          <ReplayTab compact />
-        </ErrorBoundary>
-      </div>
+      {stacked ? [replay, report] : [report, divider, replay]}
     </div>
   );
 }

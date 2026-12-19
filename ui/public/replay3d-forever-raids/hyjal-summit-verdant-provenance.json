@@ -1,0 +1,107 @@
+{
+  "name": "verdant",
+  "mapId": 2981,
+  "wdtFileDataId": 7096265,
+  "gameBuild": "1.60.1.71346",
+  "source": "local CASC",
+  "bounds": {
+    "min": [
+      -17066.666015625,
+      -15999.999348958334,
+      -102.4491195678711
+    ],
+    "max": [
+      -13866.666666666666,
+      -14933.33203125,
+      141.91943359375
+    ]
+  },
+  "vertices": 69341,
+  "triangles": 106896,
+  "textureSize": [
+    2048,
+    2048
+  ],
+  "cell": 512,
+  "padding": 4,
+  "tiles": [
+    {
+      "a": 0,
+      "b": 60,
+      "rootADT": 7211022,
+      "tex0ADT": 7211026,
+      "mapTexture": 7209295,
+      "col": 0,
+      "row": 0,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 1,
+      "b": 60,
+      "rootADT": 7211029,
+      "tex0ADT": 7211032,
+      "mapTexture": 7209317,
+      "col": 1,
+      "row": 0,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 0,
+      "b": 61,
+      "rootADT": 7211091,
+      "tex0ADT": 7211094,
+      "mapTexture": 7209321,
+      "col": 2,
+      "row": 0,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 1,
+      "b": 61,
+      "rootADT": 7211096,
+      "tex0ADT": 7211099,
+      "mapTexture": 7209323,
+      "col": 3,
+      "row": 0,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 4,
+      "b": 61,
+      "rootADT": 7208658,
+      "tex0ADT": 7208661,
+      "mapTexture": 7208214,
+      "col": 0,
+      "row": 1,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    },
+    {
+      "a": 5,
+      "b": 61,
+      "rootADT": 7209190,
+      "tex0ADT": 7209193,
+      "mapTexture": 7209177,
+      "col": 1,
+      "row": 1,
+      "sourceWidth": 512,
+      "sourceHeight": 512
+    }
+  ],
+  "files": [
+    "hyjal-summit-verdant.json",
+    "hyjal-summit-verdant.webp"
+  ],
+  "bounds2d": [
+    -17066.666015625,
+    -15999.999348958334,
+    -13866.666666666666,
+    -14933.33203125
+  ],
+  "geometry": "ADT MCNK/MCVT native heights and terrain holes; full triangles in validation tile and at holes, two-cell sampling elsewhere.",
+  "materials": "Native WDT mapTexture BLPs in an atlas, resampled within padded cells."
+}

@@ -1,8 +1,8 @@
-import { Fragment, type RefObject } from 'react';
-import type { FightRow, LogView, PullSet } from '../../api/types';
+import type { RefObject } from 'react';
+import type { FightRow, ForeverRaidInfo, LogView, PullSet } from '../../api/types';
 import { formatDuration } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
-import { PULL_CHIP, RUN_CHIP, isCombatPull, moreEnemies, pullStatus, runBadge, runStatus } from '../../pulls/groupPulls';
+import { PULL_CHIP, RUN_CHIP, isCombatPull, moreEnemies, pullStatus, runBadge, runName, runStatus } from '../../pulls/groupPulls';
 import { BossTile } from '../BossTile';
 import { CombatName } from '../CombatName';
 import { Kpi, KpiStrip } from '../Kpi';
@@ -17,7 +17,7 @@ import type { HeaderTile } from './headerTiles';
 function fightIdentity(row: FightRow): Pick<Heading, 'title' | 'moreEnemies' | 'chip'> {
   const run = row.run;
   const status = pullStatus(row);
-  const title = run ? t('runs.heading', { dungeon: row.name, level: runBadge({ ...row, run }) }) : row.name;
+  const title = run ? t('runs.heading', { dungeon: runName(row), level: runBadge({ ...row, run }) }) : row.name;
   const chip = run
     ? { className: RUN_CHIP[runStatus(row)], label: t(`runs.status.${runStatus(row)}`) }
     : { className: PULL_CHIP[status], label: t(`status.${status}`) };
@@ -31,13 +31,17 @@ export interface Heading {
   moreEnemies: number;
   chip: { className: string; label: string };
   meta: MetaItem[];
-  portrait: { encounterId: number; name: string };
+  portrait: { encounterId: number; name: string; raid?: ForeverRaidInfo['kind'] };
   /** A pull set: its facts line is longer than a pull's. */
   set: boolean;
 }
 
-export function pullHeading(row: FightRow): Heading {
-  return { ...fightIdentity(row), meta: fightMeta(row), portrait: { encounterId: row.run ? 0 : row.encounterId, name: row.name }, set: false };
+export function pullHeading(row: FightRow, noRecordedDeaths = false): Heading {
+  const identity = fightIdentity(row);
+  const chip = noRecordedDeaths && !row.run && pullStatus(row) === 'wipe'
+    ? { className: PULL_CHIP.ended, label: t('diagnosis.notKilled') }
+    : identity.chip;
+  return { ...identity, chip, meta: fightMeta(row), portrait: { encounterId: row.run ? 0 : row.encounterId, name: row.name, raid: row.raid?.kind }, set: false };
 }
 
 /** `players` is `null` until the set's overview is read. */
@@ -48,7 +52,7 @@ export function setHeading(log: LogView, set: PullSet, players: number | null): 
     moreEnemies: 0,
     chip: { className: 'chip-set', label: t('fight.setChip', { set: t(`pulls.set.${set.kind}`), count: set.fights.length }) },
     meta: setMeta(identity, players),
-    portrait: { encounterId: set.encounterId, name: identity.name },
+    portrait: { encounterId: set.encounterId, name: identity.name, raid: log.fights.find(({ index }) => index === set.fights[0])?.raid?.kind },
     set: true,
   };
 }
@@ -58,9 +62,10 @@ function Title({ title, moreEnemies: more }: Pick<Heading, 'title' | 'moreEnemie
 }
 
 function MetaText({ item }: { item: MetaItem }) {
-  if (!item.suffix) return <span className={item.mono ? 'num' : undefined}>{item.text}</span>;
+  const className = `log-chip log-chip-${item.kind}`;
+  if (!item.suffix) return <span className={item.mono ? `${className} num` : className}>{item.text}</span>;
   return (
-    <span>
+    <span className={className}>
       <span className={item.mono ? 'num' : undefined}>{item.text}</span> {item.suffix}
     </span>
   );
@@ -73,7 +78,7 @@ export function FightHeader({ heading, tiles, titleRef }: { heading: Heading; ti
   const className = ['fight-header', compact && 'fight-header-compact', heading.set && 'fight-header-set'].filter(Boolean).join(' ');
   return (
     <section className={className} aria-labelledby="fight-title">
-      <BossTile encounterId={portrait.encounterId} name={portrait.name} large={!compact} />
+      <BossTile encounterId={portrait.encounterId} name={portrait.name} raid={portrait.raid} large={!compact} />
       <div className="fight-id">
         {compact ? (
           <p id="fight-title" className="fight-name">
@@ -87,10 +92,7 @@ export function FightHeader({ heading, tiles, titleRef }: { heading: Heading; ti
         <div className="fight-meta">
           <span className={`chip ${chip.className}`}>{chip.label}</span>
           {meta.map((item, i) => (
-            <Fragment key={`${i}-${item.text}`}>
-              {i > 0 && <span aria-hidden="true">·</span>}
-              <MetaText item={item} />
-            </Fragment>
+            <MetaText key={`${i}-${item.text}`} item={item} />
           ))}
         </div>
       </div>
@@ -110,15 +112,14 @@ export function FightHeading({ row, titleRef }: { row: FightRow; titleRef: RefOb
   const { title, moreEnemies: more, chip } = fightIdentity(row);
   return (
     <div className="fight-heading">
-      <BossTile encounterId={row.run ? 0 : row.encounterId} name={row.name} />
+      <BossTile encounterId={row.run ? 0 : row.encounterId} name={row.name} raid={row.raid?.kind} />
       <h1 id="fight-title" ref={titleRef} tabIndex={-1} className="fight-heading-name">
         <Title title={title} moreEnemies={more} />
       </h1>
       <span className={`chip ${chip.className}`}>{chip.label}</span>
       <span className="fight-heading-facts">
-        {pullKind(row)}
-        <span aria-hidden="true"> · </span>
-        <span className="num">{formatDuration(row.durationMs)}</span>
+        <span className="log-chip log-chip-difficulty">{pullKind(row)}</span>
+        <span className="num log-chip log-chip-duration">{formatDuration(row.durationMs)}</span>
       </span>
     </div>
   );
