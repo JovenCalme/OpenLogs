@@ -1,3 +1,5 @@
+<p align="right"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
+
 <h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="brand/openlogs-wordmark-on-dark.svg">
@@ -5,102 +7,101 @@
   </picture>
 </h1>
 
-<p align="center"><strong>黑科研专版 1.1.22　·　Local WoW combat analysis and 3D replay</strong></p>
+<p align="center"><strong>黑科研专版 1.1.22　·　魔兽世界本地战斗日志分析与 3D 回放</strong></p>
 <p align="center">
-  <a href="README.zh-CN.md"><strong>简体中文图文指南</strong></a> ·
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/OpenLogs-1.1.22-zh-CN-x64-setup.exe"><strong>Windows x64 · 中文版下载</strong></a> ·
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/Easylog-1.1.4.zip">Easylog 1.1.4</a> ·
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/latest">Latest release</a>
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/OpenLogs-1.1.22-zh-CN-x64-setup.exe"><strong>下载 Windows x64 中文版</strong></a>　·　
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/Easylog-1.1.4.zip">Easylog 1.1.4</a>　·　
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/latest">最新发行版</a>
 </p>
 
-**Where was everyone standing when the raid went down?** Drop a World of Warcraft combat log into OpenLogs and jump from a death to the same moment in 3D. Rotate the camera, slow down the replay, then check the damage and healing that landed in that second. Your logs stay on your computer. No account required.
+**团灭前的几秒，大家都站在哪儿？** 把战斗日志拖进 OpenLogs，点开一条死亡记录，就能回到当时的战场。转动视角看站位，放慢速度看技能落点，再对照同一秒的伤害和治疗。无需账号，日志留在本机。
 
-[![Three green ability areas around Gharalis and the raid on the circular platform in Hyjal](.github/readme/zh-cn/replay-3d.png)](.github/readme/zh-cn/replay-3d.png)
+[![海加尔峰第 3 场的 3D 回放。首领居中，三个绿色范围圈覆盖部分队员的站位](.github/readme/zh-cn/replay-3d.png)](.github/readme/zh-cn/replay-3d.png)
 
-*Gharalis the Abyssal · pull 3 · 0:24. The active effects are listed on the right. The controls below change playback speed and camera angle. Screenshots show the Simplified Chinese 1.1.22 build with player names replaced.*
+*深渊者加拉里斯 · 第 3 场 · 0:24。右侧列出正在生效的「腐烂喷吐」，底栏可切换视角和播放速度。本文截图来自 1.1.22，玩家名已匿名化。*
 
-## Two wipes, then a kill
+## 两次团灭，一次击杀
 
-On pull two, this 20-player group wiped after **5:23**. On pull three, they killed the boss in **4:21**. Start with the second row to see where the longer attempt went wrong.
+同一支 20 人团队，第 2 场打了 **5 分 23 秒**，第 3 场却只用了 **4 分 21 秒** 就击杀。要复盘这两场，先从战斗列表点开第 2 场。
 
-![The pull list shows wipes at 1:08 and 5:23, followed by a kill at 4:21](.github/readme/zh-cn/pulls.png)
+![同一首领的三次尝试，前两次团灭，第三次击杀](.github/readme/zh-cn/pulls.png)
 
-### 0:54 · What killed the first player?
+### 0:54 · 第一个人怎么倒的？
 
-Each red diamond on the overview marks a death. Open the first one. In the last five seconds, the paladin **归舟** took **3,753 damage** and received **254 healing**. One effect hit five times in four seconds. The fifth hit was lethal. Select **在回放中显示** to inspect the player’s position at that moment.
+总览里的红色菱形标记每次死亡。第一枚出现在开战后 54 秒。点开「归舟」的死亡回顾，能看到最后 5 秒受到 **3,753** 点伤害，收到 **254** 点治疗。「恶臭瘴气」在 4 秒内命中 5 次，最后一次致死。点「在回放中显示」，就能检查当时的站位。
 
-![Death recap with the last eight seconds of health, the killing blow and unused consumables](.github/readme/zh-cn/deaths.png)
+![归舟的死亡回顾，含最后 8 秒生命曲线、致死技能和消耗品记录](.github/readme/zh-cn/deaths.png)
 
 <details>
-<summary><strong>See the full overview with boss health, raid DPS and the first five deaths</strong></summary>
+<summary><strong>展开完整总览，查看首领血量、团队 DPS 和前 5 次死亡</strong></summary>
 
-![The overview timeline and the damage breakdown for each of the first five deaths](.github/readme/zh-cn/overview.png)
+![战斗总览和时间轴，前五次死亡按发生时间排列](.github/readme/zh-cn/overview.png)
 
 </details>
 
-### 5:20 · Why did four players die together?
+### 5:20 · 为什么最后几秒连倒四人？
 
-Open **团本诊断**. All four killing blows came from the same ability, **沸水**. Select **集中减员** to inspect those events and replay the final seconds. Use **导出团本总结 PNG** to share the raid summary with your team.
+切到「团本诊断」，四条致死记录都指向 **沸水**。点击「集中减员」查看相关事件，再回放这一小段。需要发给队友时，点右上角的「导出团本总结 PNG」即可。
 
-![Raid diagnostics showing four deaths to the same ability at 5:20 and links to preparation and player performance](.github/readme/zh-cn/diagnosis.png)
+![团本诊断在 5 分 20 秒标出四次沸水致死，提供战前增益和团员表现入口](.github/readme/zh-cn/diagnosis.png)
 
-### Before the next pull · Which buffs expired?
+### 下一把开打前，还要补什么？
 
-Under **总览 → 战前增益检查**, filter by **中途失效**. The same paladin started with both a flask and an elixir. The elixir ended at **0:54**, the second the paladin died. Forever allows both effects at once. The report tracks them separately alongside food and temporary weapon enchants.
+在「总览 → 战前增益检查」筛选「中途失效」。同一个「归舟」，开场就有超级能量合剂和猫鼬药剂，药剂在 **0:54** 失效，恰好与首次死亡同一秒。无限服的合剂和药剂可以同时生效，程序会分开检查，也能看到食物和武器临时附魔。
 
-![Six players with expiring buffs, showing the times, remaining coverage and separate flask and elixir columns](.github/readme/zh-cn/prep.png)
+![战前增益检查筛出 6 人，标出合剂、药剂、烹饪与武器临时附魔及失效时刻](.github/readme/zh-cn/prep.png)
 
-**战前推定** marks buffs inferred from earlier log entries. **未检出** means the opening records contained no matching buff. Insufficient records do not count as a missing buff. Death, removal and replacement can all end an effect.
+「战前推定」表示根据之前的日志推断。「未检出」只表示开场记录里没找到匹配增益。记录不足不计为缺失。失效可能由死亡、移除或替换引起。
 
-## What this edition adds
+## 黑科研专版比原版增加了什么？
 
-[Shaydera/OpenLogs v0.4.1](https://github.com/Shaydera/OpenLogs/tree/v0.4.1) provides local parsing, indexed pulls, damage and healing breakdowns, death recaps, time selections, comparisons and 2D position replay. This fork adds the following tools.
+[Shaydera/OpenLogs v0.4.1](https://github.com/Shaydera/OpenLogs/tree/v0.4.1) 提供本地解析、战斗列表、伤害与治疗明细、死亡回顾、时间筛选、多场对比和二维回放。这个分支在原有分析功能上增加了以下内容。
 
-| For | Additions in this fork |
+| 使用场景 | 黑科研专版新增与增强 |
 | --- | --- |
-| Raid leaders | Raid and dungeon diagnostics, clusters of deaths, buff coverage, preparation checks and a PNG summary for the group |
-| Position reviews | Calibrated 2D maps for supported areas including Barrow Deeps and Hyjal. WebGL 2 adds 3D terrain, models, ability areas, camera controls, an FPS counter and automatic or performance presets |
-| Character reviews | Simplified Chinese specializations, gear, enchants, talents and spells with detailed tooltips. Icons load locally first, then from Blizzard and Wowhead if needed |
-| Different clients | Consumable and cooldown rules for Retail, Forever, Titan Time and Mists of Pandaria. Forever dungeon reports group trash, bosses and full runs |
-| Everyday use | Bundled Easylog, a way to rebuild a recent log’s index, manual update checks and an optional automatic check |
+| 团长复盘 | 团本和地下城诊断、集中减员、增益覆盖、战前准备检查与团本总结长图导出 |
+| 看站位 | 校准深穴、海加尔峰等场景的二维地图，增加 WebGL 2 三维地形、单位模型和技能范围，可选自动或流畅模式并查看帧率 |
+| 查角色 | 专精、装备、附魔、天赋和技能中文化，悬停查看详细提示，本地图标优先，缺图再尝试暴雪和 Wowhead |
+| 切换客户端 | 按正式服、无限服、泰坦时光服、熊猫人之谜版本匹配消耗品和主要冷却。无限服普通地下城支持首领、小怪和整趟汇总 |
+| 日常使用 | 随附 Easylog 自动记录插件，支持旧日志重新解析、手动检查更新与可选的定时检查 |
 
-### Inspect gear and talents side by side
+### 装备和天赋，放在一起看
 
-Select a player under **总览** and hover over an item, ability or talent. Supported entries request a Chinese tooltip from Wowhead and fall back to local DB2 tables if the request fails. The robe below shows the local tooltip with the enchant from this character’s gear.
+在「总览」选中一名玩家，悬停装备、技能或天赋即可查看中文提示。支持的条目优先查询 Wowhead，连接失败时使用本地 DB2 数据。下图的「冬夜法袍」就来自本地数据，面板还列出了这件装备的附魔。
 
-![A warlock’s 35/11/5 talent trees and an offline Chinese item tooltip showing the robe’s stats and enchant](.github/readme/zh-cn/gear.png)
+![术士的装备与 35/11/5 天赋树，冬夜法袍悬停显示中文属性、附魔和本地 DB2 来源](.github/readme/zh-cn/gear.png)
 
-## Record your first pull
+## 开始记录第一场战斗
 
-1. **Install** the [Simplified Chinese Windows x64 build](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/OpenLogs-1.1.22-zh-CN-x64-setup.exe) (428.72 MiB, unsigned). Check the download against [SHA256SUMS.txt](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/SHA256SUMS.txt).
-2. **Record** with Advanced Combat Logging enabled in WoW. Type `/combatlog` to start and again to stop. For automatic recording, extract the `OpenLogsLogger` folder from [Easylog](addons/README.md) into the client’s `Interface\AddOns` folder and configure it with `/easylog`.
-3. **Open** a `WoWCombatLog*.txt` file by dropping it onto the home screen. Forever writes to `World of Warcraft\_forever_\Logs`. Retail and Titan Time use the `Logs` folder under `_retail_` and `_classic_titan_` respectively.
+1. **安装**　下载 [Windows x64 中文版](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/OpenLogs-1.1.22-zh-CN-x64-setup.exe)（428.72 MiB，未签名）。可用 [SHA-256 校验值](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/SHA256SUMS.txt) 核对文件。
+2. **记录**　在游戏中开启「高级战斗日志」。开打前输入 `/combatlog`，结束后再输入一次停止。也可按 [Easylog 说明](addons/README.md) 把 `OpenLogsLogger` 文件夹放入对应客户端的 `Interface\AddOns`，输入 `/easylog` 配置自动记录。
+3. **打开**　将 `WoWCombatLog*.txt` 拖入首页。无限服日志在 `World of Warcraft\_forever_\Logs`，正式服和泰坦时光服分别查看 `_retail_`、`_classic_titan_` 下的 `Logs`。
 
 <details>
-<summary><strong>Upgrade an older build, check for updates or rebuild an index</strong></summary>
+<summary><strong>更新旧版、检查新版和重新解析日志</strong></summary>
 
-Earlier Chinese builds check the upstream repository. Install 1.1.22 manually once, then select **设置 → 更新 → 立即检查**. A newer version offers a link to its release notes and, when available, a **下载安装包** button for the matching x64 installer. The browser handles the download. Run the installer yourself.
+旧版仍查询原作者的仓库。请先手动安装一次 1.1.22，再打开 **设置 → 更新 → 立即检查**。有新版时可打开发行页，有匹配的 Windows x64 安装包时可点「下载安装包」。浏览器下载后，由你运行安装程序。
 
-![The 1.1.22 manual update check works even with automatic checks disabled](.github/readme/zh-cn/updates.png)
+![更新设置，自动检查关闭时也可以点击立即检查](.github/readme/zh-cn/updates.png)
 
-Automatic checks are off by default. Enable **检查更新** to check this fork’s releases at startup and every 30 minutes. Stable builds skip drafts and prereleases. If the request fails, retry or [open the releases page](https://github.com/JovenCalme/OpenLogs/releases). Choose **重新解析** on a recent log to rebuild a stale index.
+「检查更新」默认关闭。开启后，程序在启动时及每隔 30 分钟检查一次本仓库的发行版。稳定版会跳过草稿和预发布版。检查失败可重试或前往[发行页](https://github.com/JovenCalme/OpenLogs/releases)。旧记录显示异常时，在最近日志中选择「重新解析」。
 
 </details>
 
 <details>
-<summary><strong>Missing positions or different damage totals on Warcraft Logs?</strong></summary>
+<summary><strong>回放缺少位置，或伤害统计与 WCL 不同？</strong></summary>
 
-Replay requires recorded positions. Terrain provides estimated height, and some units use substitute models. Coverage varies by client. Choose 2D if your graphics driver lacks WebGL 2 support. See the scene notes for [Barrow Deeps](ui/public/replay3d-forever-raids/barrow-deeps-provenance.json) and [Hyjal](ui/public/replay3d-forever-raids/hyjal-summit-provenance.json).
+回放需要日志记录坐标。三维场景按地形估算高度，部分单位使用替代模型，各客户端覆盖范围不同。显卡或驱动不支持 WebGL 2 时可切换到二维回放。场景来源见[深穴](ui/public/replay3d-forever-raids/barrow-deeps-provenance.json)和[海加尔峰](ui/public/replay3d-forever-raids/hyjal-summit-provenance.json)。
 
-When comparing with Warcraft Logs, match the pull, time range, targets and pet attribution. **全部战斗** groups attempts together, while `fight=last` selects the last pull.
+对照 WCL 时，先统一场次、时间段、目标和宠物归属。「全部战斗」会合并多次尝试，WCL 的 `fight=last` 只选最后一场。
 
 </details>
 
 <details>
-<summary><strong>Build the Windows edition from source</strong></summary>
+<summary><strong>从源码构建 Windows 中文版</strong></summary>
 
 
-Use Windows x64 with the MSVC C++ build tools, WebView2, Rust MSVC and Node.js 22.18 or newer. The repository includes a game data snapshot. Run these commands from the repository root.
+Windows x64 需要 MSVC C++ 构建工具、WebView2、Rust MSVC 工具链及 Node.js 22.18 或更高版本。以下命令在仓库根目录运行。仓库随附本版本的游戏数据，日常构建无需重新导出。
 
 ```powershell
 rustup target add wasm32-unknown-unknown
@@ -110,19 +111,12 @@ npm --prefix ui ci
 npm run tauri dev
 ```
 
-| Task | Command |
-| --- | --- |
-| Frontend dev server | `npm --prefix ui run dev` |
-| Type check and test | `npm --prefix ui run lint` and `npm --prefix ui test` |
-| Rust tests | `cargo test --workspace --exclude openlogs --locked` |
-| Validate data and generate the Chinese installer in `dist` | `npm run package:windows` |
-
-The optional online Warcraft Logs report UI is disabled in the default build. The engine lives in [crates](crates), the desktop shell in [src-tauri](src-tauri) and the React interface in [ui](ui). Game data comes from client exports and [wago.tools](https://wago.tools). Missing images, tooltips and release checks can use the network. See [Privacy](PRIVACY.md) for details.
+仅调试前端可用 `npm --prefix ui run dev`。运行 `npm --prefix ui test`、`npm --prefix ui run lint` 和 `cargo test --workspace --exclude openlogs --locked` 进行检查。运行 `npm run package:windows` 验证数据并在 `dist` 生成中文安装包。默认构建关闭 WCL 在线报告功能。
 
 </details>
 
-## Credits and license
+## 项目与许可
 
-Copyright 2026 Shaydera. OpenLogs is free software distributed under the [GNU Affero General Public License, version 3 or later](LICENSE), without warranty. If you make a modified version available to users over a network, offer them its corresponding source in accordance with the license. See the [original project](https://github.com/Shaydera/OpenLogs/tree/v0.4.1) for upstream credits and AI disclosure.
+解析和分析引擎在 [crates](crates)，桌面容器在 [src-tauri](src-tauri)，界面在 [ui](ui)。游戏数据来自客户端导出和 [wago.tools](https://wago.tools)。缺失图标、中文提示和版本检查可能发起网络请求，详见[隐私说明](PRIVACY.md)。
 
-Third-party components retain their own licenses. World of Warcraft and its game data and images belong to Blizzard Entertainment. This independently maintained fork is unaffiliated with Blizzard Entertainment or Warcraft Logs.
+Copyright 2026 Shaydera。OpenLogs 按 [AGPL-3.0-or-later](LICENSE) 分发，不提供担保。通过网络向他人提供修改版本时，须按许可提供对应源码。第三方组件保留各自许可。《魔兽世界》及相关游戏数据和图像归暴雪娱乐所有。本项目独立维护，与暴雪娱乐、Warcraft Logs 无隶属关系。
