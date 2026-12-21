@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import capability from '../../src-tauri/capabilities/default.json';
 import tauriConfig from '../../src-tauri/tauri.conf.json';
-import { ARCHON_URL } from './components/overview/useArchonBuilds';
 import { RELEASES_API_URL, RELEASES_URL } from './build';
 import { compareVersions, fetchUpdate, isUpdateShown, pickUpdate, type Release } from './updateCheck';
 
@@ -167,8 +166,11 @@ describe('desktop app permissions', () => {
   it('let the app reach the releases of SOURCE_URL, so a fork has to update them along with it', () => {
     const opener = capability.permissions.find((permission) => typeof permission === 'object' && permission.identifier === 'opener:allow-open-url');
     expect(opener).toMatchObject({ allow: expect.arrayContaining([{ url: `${RELEASES_URL}*` }]) });
-    expect(tauriConfig.app.security.csp).toContain(ARCHON_URL);
-    expect(tauriConfig.app.security.devCsp).toContain(ARCHON_URL);
+    for (const game of ['forever', 'retail']) {
+      const url = `https://raw.githubusercontent.com/JovenCalme/OpenLogs/archon-data/${game}Builds.json`;
+      expect(tauriConfig.app.security.csp).toContain(url);
+      expect(tauriConfig.app.security.devCsp).toContain(url);
+    }
     const apiOrigin = new URL(RELEASES_API_URL).origin;
     expect(tauriConfig.app.security.csp).toContain(apiOrigin);
     expect(tauriConfig.app.security.devCsp).toContain(apiOrigin);

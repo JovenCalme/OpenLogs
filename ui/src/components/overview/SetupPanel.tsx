@@ -15,6 +15,8 @@ import { GearCell, TalentCell } from './SetupCells';
 import { classColor } from './players';
 import { type SetupGroup, commonSnapshot, setupGroups, talentColumns } from './setupTableModel';
 import { TalentCheck } from './TalentCheck';
+import { RetailTalentCheck } from './RetailTalentCheck';
+import type { RetailScope } from './retailTalents';
 import { useSetupTable } from './useSetupTable';
 
 const SNAPSHOT_PHRASES: Record<SetupSnapshot['kind'], MessageKey> = {
@@ -41,14 +43,15 @@ interface Props {
   fightIndex: number;
   whole: QuickOverview;
   groupSize?: number;
+  retailReference?: RetailScope;
 }
 
-export const SetupPanel = memo(function SetupPanel({ logId, fightIndex, whole, groupSize }: Props) {
+export const SetupPanel = memo(function SetupPanel({ logId, fightIndex, whole, groupSize, retailReference }: Props) {
   const game = currentDataGame();
   const { rows, failed } = useSetupTable(logId, fightIndex, whole);
   if (game !== 'retail' && game !== 'forever') return null;
   const answered = rows ? [...rows.values()] : [];
-  if (rows && answered.every((row) => row.setup.kind === 'unsupported')) return null;
+  if (rows && answered.every((row) => row.setup.kind === 'unsupported') && (game !== 'retail' || !retailReference)) return null;
   const common = commonSnapshot(answered);
   const summary = [t('setupTable.count', { count: whole.players.length }), ...(common ? [t(SNAPSHOT_PHRASES[common])] : [])].join(' · ');
   return (
@@ -65,13 +68,21 @@ export const SetupPanel = memo(function SetupPanel({ logId, fightIndex, whole, g
       ) : !rows ? (
         <p className="muted pad">{t('report.loading')}</p>
       ) : (
-        <Groups key={`${logId}:${fightIndex}`} groupSize={groupSize} players={whole.players} rows={rows} common={common} game={game} />
+        <Groups key={`${logId}:${fightIndex}`} groupSize={groupSize} retailReference={retailReference}
+          players={whole.players} rows={rows} common={common} game={game} />
       )}
     </section>
   );
 });
 
-function Groups({ players, rows, common, game, groupSize }: { groupSize?: number; players: PlayerRef[]; rows: Map<number, SetupRow>; common: SetupSnapshot['kind'] | null; game: Setup['game'] }) {
+function Groups({ players, rows, common, game, groupSize, retailReference }: {
+  players: PlayerRef[];
+  rows: Map<number, SetupRow>;
+  common: SetupSnapshot['kind'] | null;
+  game: Setup['game'];
+  groupSize?: number;
+  retailReference?: RetailScope;
+}) {
   const tables: Tables = {
     layouts: useGameTable(talentLayouts, game),
     items: useGameTable(itemTable, game),
@@ -81,6 +92,9 @@ function Groups({ players, rows, common, game, groupSize }: { groupSize?: number
     <div className="setup-groups">
       {game === 'forever' && tables.layouts !== undefined && (
         <TalentCheck players={players} rows={rows} layouts={tables.layouts} groupSize={groupSize} />
+      )}
+      {game === 'retail' && retailReference && tables.layouts !== undefined && (
+        <RetailTalentCheck players={players} rows={rows} layouts={tables.layouts} scope={retailReference} />
       )}
       {setupGroups(players, game, classNames([...rows.values()])).map((group) => (
         <GroupTable key={group.title} group={group} game={game} rows={rows} common={common} tables={tables} />

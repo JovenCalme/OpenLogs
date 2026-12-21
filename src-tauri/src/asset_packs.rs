@@ -44,6 +44,7 @@ impl PackedAsset {
             "webp" => "image/webp",
             "jpg" => "image/jpeg",
             "gz" => "application/gzip",
+            "zip" => "application/zip",
             _ => return None,
         };
         (MimeType::parse(&bytes, name) == expected).then_some(bytes)
@@ -65,6 +66,17 @@ fn allowed_asset(path: &str) -> bool {
     let Some((root, key)) = path.split_once('/') else {
         return false;
     };
+    if root == "addons" {
+        return key
+            .strip_prefix("Easylog-")
+            .and_then(|s| s.strip_suffix(".zip"))
+            .is_some_and(|version| {
+                version.split('.').count() == 3
+                    && version
+                        .split('.')
+                        .all(|part| !part.is_empty() && part.bytes().all(|b| b.is_ascii_digit()))
+            });
+    }
     safe_segment(root)
         && (matches!(
             root,
@@ -257,6 +269,19 @@ mod tests {
                 .read(&name)
                 .unwrap_or_else(|| panic!("Cannot serve {name}"));
             assert!(actual == std::fs::read(dist.join(&name)).unwrap(), "{name}");
+        }
+    }
+
+    #[test]
+    fn only_accepts_versioned_easylog_archives() {
+        assert!(allowed_asset("addons/Easylog-1.1.4.zip"));
+        for key in [
+            "addons/other.zip",
+            "addons/Easylog-../1.2.3.zip",
+            "addons/Easylog-1.2.3.lua",
+            "game-data/other.zip",
+        ] {
+            assert!(!allowed_asset(key));
         }
     }
 

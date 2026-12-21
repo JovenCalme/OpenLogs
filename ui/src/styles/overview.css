@@ -879,6 +879,19 @@
 .talent-check-note {
   margin: 0;
 }
+.retail-talent-code input {
+  flex: 1 1 22rem;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  color: var(--text);
+  background: var(--panel-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+}
+.retail-talent-code [role='status']:empty {
+  display: none;
+}
 .talent-check-scroll {
   overflow-x: auto;
 }

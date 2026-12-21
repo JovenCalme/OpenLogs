@@ -7,6 +7,7 @@ import { type Filters, initialState, useApp } from '../../../store';
 import { playerDetailFixture } from '../../../test/reportFixtures';
 import { layoutFor, picksFor } from '../../../test/foreverTalentFixture';
 import snapshot from '../../overview/foreverBuilds.json';
+import retailSnapshot from '../../overview/retailBuilds.json';
 import { PlayerOverviewView } from './PlayerOverviewView';
 
 vi.mock('../../../api/client', () => ({ api: {} }));
@@ -83,6 +84,18 @@ describe('PlayerOverviewView', () => {
     await userEvent.click(within(reference).getByRole('button', { name: /Recommended · 50.6%/ }));
     expect(within(current).getByText('9 / 33 / 9', { selector: '.po-talents-split' })).toBeInTheDocument();
     expect(within(reference).getByRole('region', { name: 'Archon reference talents' })).toHaveTextContent('8 / 33 / 10');
+  });
+
+  it('shows the real Retail reference under logged talents and keeps the import code when the layout is missing', async () => {
+    const build = retailSnapshot.builds.find(entry => entry.url.includes('/frost/mage/mythic-plus/overview/10/'))!;
+    const detail = overview({ ...setup, kind: 'logged', layoutKey: 64 });
+    detail.player = { ...detail.player, specName: 'Frost Mage', specId: 64 };
+    render(<PlayerOverviewView overview={detail} retailReference={{ kind: 'mythicPlus', level: 12, bracket: 'standard' }} />);
+    const talents = screen.getByRole('region', { name: 'Talents' });
+    const reference = within(talents).getByRole('region', { name: 'Archon popular talents' });
+    expect(within(reference).getByText('Logged key +12 · Archon reference +7 to +24')).toBeInTheDocument();
+    expect(within(reference).getByRole('textbox', { name: 'Talent import code' })).toHaveValue(build.code);
+    expect(within(reference).getByText('No rank comparison available')).toBeInTheDocument();
   });
 
   it('unsupported game shows the breakdowns and the note', () => {

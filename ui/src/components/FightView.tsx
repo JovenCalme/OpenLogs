@@ -24,6 +24,7 @@ import { CooldownsPanel } from './overview/CooldownsPanel';
 import { DeathsPanel } from './overview/DeathsPanel';
 import { SetOverview } from './overview/SetOverview';
 import { SetupPanel } from './overview/SetupPanel';
+import { retailScope, type RetailScope } from './overview/retailTalents';
 import { setRows } from './overview/setOverviewModel';
 import { Timeline } from './overview/Timeline';
 import { PlayerOverviewView } from './player/overview/PlayerOverviewView';
@@ -68,10 +69,12 @@ export function FightView() {
   const setReplayRangeOpen = useApp((s) => s.setReplayRangeOpen);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const crumbRef = useRef<HTMLSpanElement>(null);
+  const row = view.kind === 'fight' ? log?.fights.find((f) => f.index === view.fightIndex) : undefined;
+  const retailReference = useMemo(() =>
+    row && log?.dataGame === 'retail' ? retailScope(row, log.fights) : undefined, [row, log]);
   // The pull title; on detail pages (compact header) the current breadcrumb.
   useFocusRequest('fight', () => titleRef.current ?? crumbRef.current);
   if (view.kind === 'set') return log && <SetScreen log={log} set={view.set} titleRef={titleRef} crumbRef={crumbRef} />;
-  const row = view.kind === 'fight' ? log?.fights.find((f) => f.index === view.fightIndex) : undefined;
   if (!log || !row) return null;
   // The comparison replaces the tabs; tab, range and details wait in the store for "Back".
   if (comparing)
@@ -103,7 +106,8 @@ export function FightView() {
       <Timeline overview={overview} run={row.run !== null} />
       <RangeOverview whole={overview} />
       {!row.run && <PreparationOverview key={row.index} overview={overview} />}
-      <SetupPanel logId={log.id} fightIndex={row.index} whole={overview} groupSize={groupSize} />
+      <SetupPanel logId={log.id} fightIndex={row.index} whole={overview} groupSize={groupSize}
+        retailReference={retailReference} />
     </>
   ) : (
     <>
@@ -119,7 +123,7 @@ export function FightView() {
             }
           />
         ) : (
-          <ReportView groupSize={groupSize} />
+          <ReportView groupSize={groupSize} retailReference={retailReference} />
         )}
       </ErrorBoundary>
     </>
@@ -222,7 +226,10 @@ function LoadFailure({ message, retry }: { message: string; retry: () => void })
   );
 }
 
-function ReportView({ groupSize }: { groupSize?: number }) {
+function ReportView({ groupSize, retailReference }: {
+  groupSize?: number;
+  retailReference?: RetailScope;
+}) {
   const report = useApp((s) => s.report);
   const loading = useApp((s) => s.reportLoading);
   const error = useApp((s) => s.reportError);
@@ -267,7 +274,7 @@ function ReportView({ groupSize }: { groupSize?: number }) {
     case 'player':
       return <PlayerDetailView detail={report.data} />;
     case 'playerOverview':
-      return <PlayerOverviewView overview={report.data} groupSize={groupSize} />;
+      return <PlayerOverviewView overview={report.data} groupSize={groupSize} retailReference={retailReference} />;
     case 'ability':
       return <AbilityDetailView detail={report.data} />;
     case 'target':

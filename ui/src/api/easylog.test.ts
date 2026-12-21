@@ -12,6 +12,7 @@ function archive() {
 }
 
 function mockInstall(failOn?: string) {
+  const writeAttempts: string[] = [];
   const files = new Map<string, Blob>([
     ['OpenLogsLogger.lua', new NodeBlob(['old logger'])],
     ['OtherFile.txt', new NodeBlob(['leave this file'])],
@@ -28,6 +29,7 @@ function mockInstall(failOn?: string) {
           let next: Blob;
           return {
             async write(blob: Blob) {
+              writeAttempts.push(name);
               if (name === failOn) throw new Error('Disk full');
               next = blob;
             },
@@ -46,7 +48,7 @@ function mockInstall(failOn?: string) {
   vi.stubGlobal('DecompressionStream', NodeDecompressionStream);
   vi.stubGlobal('showDirectoryPicker', picker);
   vi.stubGlobal('fetch', fetch);
-  return { files, getDirectoryHandle, picker, fetch };
+  return { files, getDirectoryHandle, picker, fetch, writeAttempts };
 }
 
 afterEach(() => vi.unstubAllGlobals());
@@ -55,7 +57,7 @@ describe('Easylog installer', () => {
   it('extracts the bundled release and leaves unrelated addon files in place', async () => {
     const { files, getDirectoryHandle, picker, fetch } = mockInstall();
 
-    await expect(installEasylog()).resolves.toBe(true);
+    await expect(installEasylog()).resolves.toEqual({ kind: 'updated', written: 5, unchanged: 0 });
 
     expect(picker).toHaveBeenCalledWith({ id: 'openlogs-easylog-addons', mode: 'readwrite' });
     expect(fetch).toHaveBeenCalledWith(EASYLOG_URL);
@@ -65,6 +67,31 @@ describe('Easylog installer', () => {
     expect(files.get('RecordingShapes.tga')?.size).toBeGreaterThan(100_000);
     expect(await files.get('OpenLogsLogger.lua')?.text()).toContain('LoggingCombat');
     expect(await files.get('OtherFile.txt')?.text()).toBe('leave this file');
+  });
+
+  it('skips every unchanged file and writes only a file with different bytes', async () => {
+    const { files, writeAttempts } = mockInstall();
+    await installEasylog();
+    writeAttempts.length = 0;
+
+    await expect(installEasylog()).resolves.toEqual({ kind: 'updated', written: 0, unchanged: 5 });
+    expect(writeAttempts).toEqual([]);
+
+    const original = new Uint8Array(await files.get('RecordingShapes.tga')!.arrayBuffer());
+    const modified = original.slice();
+    modified[0] ^= 1;
+    files.set('RecordingShapes.tga', new Blob([modified]));
+    await expect(installEasylog()).resolves.toEqual({ kind: 'updated', written: 1, unchanged: 4 });
+    expect(writeAttempts).toEqual(['RecordingShapes.tga']);
+    expect(new Uint8Array(await files.get('RecordingShapes.tga')!.arrayBuffer())).toEqual(original);
+  });
+
+  it('leaves a newer addon version untouched', async () => {
+    const { files, writeAttempts } = mockInstall();
+    files.set('OpenLogsLogger.toc', new Blob(['## Version: 1.1.12\r\n']));
+    await expect(installEasylog()).resolves.toEqual({ kind: 'newer', version: '1.1.12' });
+    expect(writeAttempts).toEqual([]);
+    expect(await files.get('OpenLogsLogger.toc')?.text()).toBe('## Version: 1.1.12\r\n');
   });
 
   it('rejects a non-addon folder before fetching or writing files', async () => {
@@ -80,7 +107,7 @@ describe('Easylog installer', () => {
     const { getDirectoryHandle, picker, fetch } = mockInstall();
     picker.mockRejectedValue(new DOMException('Cancelled', 'AbortError'));
 
-    await expect(installEasylog()).resolves.toBe(false);
+    await expect(installEasylog()).resolves.toBe(null);
     expect(fetch).not.toHaveBeenCalled();
     expect(getDirectoryHandle).not.toHaveBeenCalled();
   });

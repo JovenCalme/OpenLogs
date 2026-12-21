@@ -2,6 +2,26 @@
 
 [Chinese edition releases](https://github.com/JovenCalme/OpenLogs/releases) · [Upstream history](https://github.com/Shaydera/OpenLogs/releases)
 
+## 1.1.24 - 2026-12-21
+
+### 黑科研专版
+
+- **正式服天赋对比**　团队总览和个人页新增 40 个专精、200 套 Archon 参考方案。按日志匹配普通、英雄、史诗团本，或大秘境 +7 至 +24、高层（+25 起）。可查看英雄天赋、加点差异并复制导入代码。低于 +7 或层数未知时不套用其他层数的方案。
+- **天赋自动更新**　打开对比页面时自动从 GitHub 检查更新，成功后缓存 24 小时。可手动刷新，断网保留可用数据。正式服与无限服独立更新，无限服沿用通用主流和备选方案。
+- **Easylog 增量升级**　随程序提供的插件独立打包。首页点击「安装或更新 Easylog…」并选择 `Interface\AddOns`，只写入缺失或有变化的文件，保留较新版本与游戏设置。
+
+### 如何升级
+
+在「设置 → 更新 → 立即检查」中，**1.1.23 用户请选择增量更新包**，其他版本请下载完整安装包。下载后退出 OpenLogs 并运行安装程序。若校验失败，使用完整安装包修复。
+
+Windows x64 安装包及补丁未签名。仅安装插件可下载 `Easylog-1.1.4.zip`。校验值见 `SHA256SUMS.txt`，普通用户无需下载资源清单。
+
+[中文说明](https://github.com/JovenCalme/OpenLogs/blob/v1.1.24/README.md) · [English guide](https://github.com/JovenCalme/OpenLogs/blob/v1.1.24/README.en.md)
+
+### English
+
+Retail now matches Archon builds by specialization, raid difficulty and Mythic+ bracket. Retail and Forever snapshots refresh independently from GitHub. Easylog updates only missing or changed files. Close OpenLogs before applying the patch from 1.1.23. Use the full installer for older versions.
+
 ## 1.1.23 - 2026-12-21
 
 ### 黑科研专版

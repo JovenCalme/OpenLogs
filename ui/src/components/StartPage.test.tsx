@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { api } from '../api/client';
+import * as easylog from '../api/easylog';
 import type { LogSource } from '../api/logSource';
 import type { FightRow, LogView, RecentLog } from '../api/types';
 import { chooseLog } from '../api/logSource';
@@ -173,6 +174,24 @@ describe('start page', () => {
     await userEvent.click(await screen.findByRole('button', { name: /^WoWCombatLog-100726_185823\.txt/ }));
     await screen.findByRole('heading', { name: LOG_ID });
     expect(screen.getByRole('link', { name: 'Download Easylog' })).toHaveAttribute('href', download.getAttribute('href'));
+  });
+
+  it('shows file counts and a no-change notice for the Easylog installer', async () => {
+    const supported = vi.spyOn(easylog, 'canInstallEasylog').mockReturnValue(true);
+    const install = vi.spyOn(easylog, 'installEasylog')
+      .mockResolvedValueOnce({ kind: 'updated', written: 2, unchanged: 3 })
+      .mockResolvedValueOnce({ kind: 'updated', written: 0, unchanged: 5 });
+    try {
+      render(<App />);
+      const button = screen.getByRole('button', { name: 'Install or update Easylog…' });
+      await userEvent.click(button);
+      expect(await screen.findByText('Easylog is ready. Files written 2 · Files unchanged 3')).toBeInTheDocument();
+      await userEvent.click(button);
+      expect(await screen.findByText('Easylog is up to date. No files needed updating.')).toBeInTheDocument();
+    } finally {
+      install.mockRestore();
+      supported.mockRestore();
+    }
   });
 
   it('lists recent logs and opens one', async () => {

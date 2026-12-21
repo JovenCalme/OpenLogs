@@ -1,4 +1,5 @@
 import { t } from '../i18n/i18n';
+import { compareVersions } from '../updateCheck';
 
 export const EASYLOG_ARCHIVE = 'Easylog-1.1.4.zip';
 export const EASYLOG_URL = `${import.meta.env.BASE_URL}addons/${EASYLOG_ARCHIVE}`;
@@ -7,6 +8,8 @@ const addonFolder = 'OpenLogsLogger';
 // Update the manifest last so an interrupted update never advertises the new version early.
 const files = ['Locale.lua', 'RecordingButton.lua', 'OpenLogsLogger.lua', 'RecordingShapes.tga', 'OpenLogsLogger.toc'] as const;
 type FileName = typeof files[number];
+const manifest = 'OpenLogsLogger.toc';
+type InstallResult = { kind: 'updated'; written: number; unchanged: number } | { kind: 'newer'; version: string };
 type PickerWindow = Window & {
   showDirectoryPicker?: (options: { id: string; mode: 'readwrite' }) => Promise<FileSystemDirectoryHandle>;
 };
@@ -62,29 +65,54 @@ async function saveFile(folder: FileSystemDirectoryHandle, name: FileName, conte
   }
 }
 
-async function installFiles(addons: FileSystemDirectoryHandle, entries: Map<FileName, Blob>) {
+async function readFile(folder: FileSystemDirectoryHandle, name: FileName): Promise<Blob | undefined> {
+  try {
+    const file = await folder.getFileHandle(name);
+    return new Blob([await (await file.getFile()).arrayBuffer()]);
+  } catch (error) {
+    if (!(error instanceof DOMException) || error.name !== 'NotFoundError') throw error;
+    return undefined;
+  }
+}
+
+async function sameContents(first: Blob, second: Blob): Promise<boolean> {
+  if (first.size !== second.size) return false;
+  const [a, b] = await Promise.all([first.arrayBuffer(), second.arrayBuffer()]);
+  const right = new Uint8Array(b);
+  return new Uint8Array(a).every((byte, i) => byte === right[i]);
+}
+
+function tocVersion(toc: string): string | undefined {
+  return /^##[ \t]*Version:[ \t]*([^\r\n]+)/mi.exec(toc)?.[1].trim();
+}
+
+async function installFiles(addons: FileSystemDirectoryHandle, entries: Map<FileName, Blob>): Promise<InstallResult> {
+  const bundledVersion = tocVersion(await entries.get(manifest)!.text());
+  if (!bundledVersion || compareVersions(bundledVersion, '') <= 0) throw new Error(t('start.easylogArchiveInvalid'));
   const folder = await addons.getDirectoryHandle(addonFolder, { create: true });
-  const previous = new Map<FileName, Blob>();
+  const oldToc = await readFile(folder, manifest);
+  const installedVersion = oldToc && tocVersion(await oldToc.text());
+  if (installedVersion && compareVersions(installedVersion, bundledVersion) > 0) {
+    return { kind: 'newer', version: installedVersion };
+  }
+
+  const changes: { name: FileName; contents: Blob; original?: Blob }[] = [];
   for (const name of files) {
-    try {
-      const file = await folder.getFileHandle(name);
-      previous.set(name, new Blob([await (await file.getFile()).arrayBuffer()]));
-    } catch (error) {
-      if (!(error instanceof DOMException) || error.name !== 'NotFoundError') throw error;
+    const contents = entries.get(name)!;
+    const original = name === manifest ? oldToc : await readFile(folder, name);
+    if (!original || !await sameContents(contents, original)) {
+      changes.push({ name, contents, original });
     }
   }
 
-  const touched: FileName[] = [];
+  const touched: typeof changes = [];
   try {
-    for (const name of files) {
-      const contents = entries.get(name);
-      if (!contents) throw new Error(t('start.easylogArchiveInvalid'));
-      touched.push(name);
-      await saveFile(folder, name, contents);
+    for (const change of changes) {
+      touched.push(change);
+      await saveFile(folder, change.name, change.contents);
     }
   } catch (error) {
-    const restored = await Promise.allSettled(touched.map(async name => {
-      const original = previous.get(name);
+    const restored = await Promise.allSettled(touched.map(async ({ name, original }) => {
       if (original) await saveFile(folder, name, original);
       else {
         try {
@@ -97,24 +125,25 @@ async function installFiles(addons: FileSystemDirectoryHandle, entries: Map<File
     if (restored.some(result => result.status === 'rejected')) throw new Error(t('start.easylogRestoreFailed'));
     throw error;
   }
+  return { kind: 'updated', written: changes.length, unchanged: files.length - changes.length };
 }
 
 /** Call from the install button, while the browser still has a user gesture. */
-export async function installEasylog(): Promise<boolean> {
+export async function installEasylog(): Promise<InstallResult | null> {
   const picker = (window as PickerWindow).showDirectoryPicker;
-  if (!picker) return false;
+  if (!picker) return null;
   let addons: FileSystemDirectoryHandle;
   try {
     addons = await picker.call(window, { id: 'openlogs-easylog-addons', mode: 'readwrite' });
   } catch (error) {
-    if (error instanceof DOMException && error.name === 'AbortError') return false;
+    if (error instanceof DOMException && error.name === 'AbortError') return null;
     throw error;
   }
   if (addons.name.toLowerCase() !== 'addons') throw new Error(t('start.easylogWrongFolder'));
   const response = await fetch(EASYLOG_URL);
   if (!response.ok) throw new Error(t('start.easylogArchiveInvalid'));
   const entries = await unpackEasylog(await response.arrayBuffer());
-  if (navigator.locks) await navigator.locks.request('openlogs-easylog-install', () => installFiles(addons, entries));
-  else await installFiles(addons, entries);
-  return true;
+  return navigator.locks
+    ? navigator.locks.request('openlogs-easylog-install', () => installFiles(addons, entries))
+    : installFiles(addons, entries);
 }

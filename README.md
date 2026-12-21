@@ -7,10 +7,10 @@
   </picture>
 </h1>
 
-<p align="center"><strong>黑科研专版 1.1.23　·　魔兽世界本地战斗日志分析与 3D 回放</strong></p>
+<p align="center"><strong>黑科研专版 1.1.24　·　魔兽世界本地战斗日志分析与 3D 回放</strong></p>
 <p align="center">
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/OpenLogs-1.1.23-zh-CN-x64-setup.exe"><strong>下载 Windows x64 中文版</strong></a>　·　
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/Easylog-1.1.4.zip">Easylog 1.1.4</a>　·　
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/OpenLogs-1.1.24-zh-CN-x64-setup.exe"><strong>下载 Windows x64 中文版</strong></a>　·　
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/Easylog-1.1.4.zip">Easylog 1.1.4</a>　·　
   <a href="https://github.com/JovenCalme/OpenLogs/releases/latest">最新发行版</a>
 </p>
 
@@ -71,6 +71,10 @@
 
 桌面端打开天赋对比时自动检查 [GitHub 天赋快照](https://github.com/JovenCalme/OpenLogs/blob/archon-data/foreverBuilds.json)，成功后 24 小时内复用缓存。可点「立即更新」。更新失败会保留上次可用的数据，首次离线使用内置快照。快照日期表示数据采集日期。
 
+### 正式服天赋对比
+
+团队总览和个人页按日志中的专精和副本类型选择 Archon 参考。大秘境同时显示实际层数与统计区间，+7 至 +24 使用常规档，+25 起使用高层档，低于 +7 或缺少层数时不推算。团本区分普通、英雄和史诗。桌面端打开对比时自动从 [GitHub 正式服快照](https://github.com/JovenCalme/OpenLogs/blob/archon-data/retailBuilds.json) 更新，成功后缓存 24 小时。可点「立即更新」，断网时保留上次可用数据，首次离线使用内置快照，可查看采集日期、逐点差异、英雄天赋和导入代码。网站上的最新推荐可能已有变化。
+
 ### 装备和天赋，放在一起看
 
 在「总览」选中一名玩家，悬停装备、技能或天赋即可查看中文提示。支持的条目优先查询 Wowhead，连接失败时使用本地 DB2 数据。下图的「冬夜法袍」就来自本地数据，面板还列出了这件装备的附魔。
@@ -79,14 +83,16 @@
 
 ## 开始记录第一场战斗
 
-1. **安装**　下载 [Windows x64 中文版](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/OpenLogs-1.1.23-zh-CN-x64-setup.exe)（410.73 MiB，未签名）。可用 [SHA-256 校验值](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/SHA256SUMS.txt) 核对文件。
+升级 Easylog 时，在首页点击「安装或更新 Easylog…」，选择目标客户端的 `Interface\AddOns` 目录。程序只写入缺失或内容有变化的插件文件，保留较新版本、其他文件和游戏设置。Windows 增量包会按需更新随程序提供的插件压缩包。更新桌面端不会自动写入游戏目录。
+
+1. **安装**　下载 [Windows x64 中文版](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/OpenLogs-1.1.24-zh-CN-x64-setup.exe)（未签名）。可用 [SHA-256 校验值](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/SHA256SUMS.txt) 核对文件。
 2. **记录**　在游戏中开启「高级战斗日志」。开打前输入 `/combatlog`，结束后再输入一次停止。也可按 [Easylog 说明](addons/README.md) 把 `OpenLogsLogger` 文件夹放入对应客户端的 `Interface\AddOns`，输入 `/easylog` 配置自动记录。
 3. **打开**　将 `WoWCombatLog*.txt` 拖入首页。无限服日志在 `World of Warcraft\_forever_\Logs`，正式服和泰坦时光服分别查看 `_retail_`、`_classic_titan_` 下的 `Logs`。
 
 <details>
 <summary><strong>更新旧版、检查新版和重新解析日志</strong></summary>
 
-1.1.22 用户请打开 **设置 → 更新 → 立即检查**，点击「下载安装包」。下载完成后退出 OpenLogs，运行安装包升级至 1.1.23。更早的版本仍查询原作者的仓库，请从本页直接下载安装。
+打开 **设置 → 更新 → 立即检查**。1.1.23 用户可下载增量更新包，1.1.22 用户请选择完整安装包。下载完成后退出 OpenLogs，运行更新包升级到 1.1.24。更早的版本仍查询原作者的仓库，请从本页直接下载安装。
 
 ![更新设置，自动检查关闭时也可以点击立即检查](.github/readme/zh-cn/updates.png)
 

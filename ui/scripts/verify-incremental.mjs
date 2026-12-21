@@ -45,6 +45,7 @@ try {
   try {
     await new Promise((resolve, reject) => { running.once('spawn', resolve); running.once('error', reject); });
     assert.throws(run, error => error.status === 2, 'running client refuses a patch');
+    assert.equal(await readFile(join(old, 'packs/index.json'), 'utf8'), '{}');
   } finally {
     running.kill();
     await new Promise(resolve => running.once('exit', resolve));
@@ -60,7 +61,14 @@ try {
   assert.throws(run, error => error.status === 2);
   assert.equal(await readFile(join(old, 'packs/index.json'), 'utf8'), '{}', 'a failed replacement rolls back earlier pack changes');
   await rmdir(blocked);
-  run();
+  const unrelated = spawn(join(next, 'openlogs.exe'), { windowsHide: true });
+  try {
+    await new Promise((resolve, reject) => { unrelated.once('spawn', resolve); unrelated.once('error', reject); });
+    run();
+  } finally {
+    unrelated.kill();
+    await new Promise(resolve => unrelated.once('exit', resolve));
+  }
   for (const path of ['openlogs.exe', 'packs/manifest.json', 'packs/index.json', 'packs/common.pack', 'packs/new.pack']) {
     assert.deepEqual(await readFile(join(old, path)), await readFile(join(next, path)), path);
   }

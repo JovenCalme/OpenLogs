@@ -18,6 +18,15 @@ function Assert-PlainPath([string]$Path) {
     }
 }
 
+function Assert-ClientClosed([string]$Executable) {
+    # Check this installation even when the installer used a short path alias.
+    try {
+        [IO.File]::Open($Executable, [IO.FileMode]::Open, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None).Dispose()
+    } catch {
+        throw 'Exit OpenLogs and check write access before applying this update.'
+    }
+}
+
 function Assert-PackageFile([string]$Path, $Entry) {
     Assert-PlainPath $Path
     $stream = [IO.File]::OpenRead($Path)
@@ -62,9 +71,7 @@ try {
         [Diagnostics.FileVersionInfo]::GetVersionInfo($newExe).ProductVersion -cne $NewVersion) {
         throw 'The update package has an invalid version.'
     }
-    if (@(Get-Process -Name openlogs -ErrorAction SilentlyContinue).Count -gt 0) {
-        throw 'Exit OpenLogs before applying this update.'
-    }
+    Assert-ClientClosed $exe
 
     $changes = [Collections.Generic.List[object]]::new()
     foreach ($entry in $next.files.PSObject.Properties) {
@@ -95,9 +102,7 @@ try {
         if (Test-Path -LiteralPath $item.Destination) { Assert-PlainPath $item.Destination }
         [IO.File]::Copy($item.Source, $item.Staged)
     }
-    if (@(Get-Process -Name openlogs -ErrorAction SilentlyContinue).Count -gt 0) {
-        throw 'Exit OpenLogs before applying this update.'
-    }
+    Assert-ClientClosed $exe
     foreach ($item in $changes) {
         if ([IO.File]::Exists($item.Destination)) {
             [IO.File]::Move($item.Destination, $item.Backup)

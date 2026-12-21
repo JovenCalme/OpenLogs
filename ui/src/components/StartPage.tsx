@@ -193,7 +193,12 @@ function EasylogDownload() {
     setInstalling(true);
     setNotice('');
     try {
-      if (await installEasylog()) setNotice(t('start.easylogInstalled'));
+      const result = await installEasylog();
+      if (result?.kind === 'newer') setNotice(t('start.easylogNewer', { version: result.version }));
+      if (result?.kind === 'updated') {
+        setNotice(result.written === 0 ? t('start.easylogNoChanges')
+          : t('start.easylogInstalled', { count: result.written, unchanged: result.unchanged }));
+      }
     } catch (error) {
       setNotice(t('start.easylogInstallFailed', { reason: error instanceof Error ? error.message : String(error) }));
     } finally {

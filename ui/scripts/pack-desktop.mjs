@@ -27,7 +27,8 @@ function collect(path) {
     const key = path + '/' + entry.name;
     if (entry.isDirectory()) collect(key);
     else {
-      if (!entry.isFile() || !/^[\w./-]+\.(json|webp|png|jpg|gz)$/.test(key)) throw Error('Unexpected desktop asset: ' + key);
+      const allowed = path === 'addons' ? /^addons\/Easylog-\d+\.\d+\.\d+\.zip$/ : /^[\w./-]+\.(json|webp|png|jpg|gz)$/;
+      if (!entry.isFile() || !allowed.test(key)) throw Error('Unexpected desktop asset: ' + key);
       const name = packName(key) + '.pack';
       if (!groups.has(name)) groups.set(name, []);
       groups.get(name).push(key);
@@ -40,7 +41,7 @@ const roots = readdirSync(dist);
 mkdirSync(core);
 mkdirSync(packs);
 for (const name of roots.sort()) {
-  if (['game-data', 'aura-spells', 'forever-assets', 'hover-data', 'player-icons', 'spell-names-zh-CN'].includes(name) || name.startsWith('replay3d-')) {
+  if (['addons', 'game-data', 'aura-spells', 'forever-assets', 'hover-data', 'player-icons', 'spell-names-zh-CN'].includes(name) || name.startsWith('replay3d-')) {
     collect(name);
   } else {
     cpSync(join(dist, name), join(core, name), { recursive: true });
@@ -48,6 +49,7 @@ for (const name of roots.sort()) {
 }
 
 const index = { schema: 1, files: {} };
+if (groups.get('addons.pack')?.length !== 1) throw Error('Expected one bundled Easylog archive');
 const manifest = { schema: 1, version, files: {} };
 for (const name of [...groups.keys()].sort()) {
   const fd = openSync(join(packs, name), 'wx');
