@@ -4,6 +4,10 @@
 
 ## 1.1.24 - 2026-12-21
 
+**Easylog 修正版**　Windows 桌面版改用原生目录选择和 ZIP 另存为对话框。游戏装在 `Program Files` 或 `Program Files (x86)` 时可选择对应客户端的 `Interface\AddOns`。若 Windows 请求管理员权限，确认后请再次选择同一目录。
+
+已安装首发版 1.1.24 的用户请退出程序，下载本页修正版完整安装包覆盖安装。同版号不会自动提示升级。修正版源代码请使用 [v1.1.24-easylog](https://github.com/JovenCalme/OpenLogs/tree/v1.1.24-easylog)，原始 v1.1.24 标签保留首发版本。
+
 ### 黑科研专版
 
 - **正式服天赋对比**　团队总览和个人页新增 40 个专精、200 套 Archon 参考方案。按日志匹配普通、英雄、史诗团本，或大秘境 +7 至 +24、高层（+25 起）。可查看英雄天赋、加点差异并复制导入代码。低于 +7 或层数未知时不套用其他层数的方案。
@@ -19,6 +23,8 @@ Windows x64 安装包及补丁未签名。仅安装插件可下载 `Easylog-1.1.
 [中文说明](https://github.com/JovenCalme/OpenLogs/blob/v1.1.24/README.md) · [English guide](https://github.com/JovenCalme/OpenLogs/blob/v1.1.24/README.en.md)
 
 ### English
+
+This revised Windows build fixes Easylog directory selection and ZIP saving. If you have the initial 1.1.24, close OpenLogs and run the revised full installer. [Revised source](https://github.com/JovenCalme/OpenLogs/tree/v1.1.24-easylog).
 
 Retail now matches Archon builds by specialization, raid difficulty and Mythic+ bracket. Retail and Forever snapshots refresh independently from GitHub. Easylog updates only missing or changed files. Close OpenLogs before applying the patch from 1.1.23. Use the full installer for older versions.
 

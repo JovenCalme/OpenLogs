@@ -2,15 +2,24 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod asset_packs;
+mod easylog;
+mod easylog_dialogs;
 mod log_folders;
 mod wcl;
 
 fn main() {
+    if std::env::args_os().nth(1).as_deref()
+        == Some(std::ffi::OsStr::new("--easylog-admin-install"))
+    {
+        std::process::exit(easylog::admin_install());
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .manage(wcl::WclState::default())
         .manage(log_folders::FolderState::default())
         .invoke_handler(tauri::generate_handler![
+            easylog::easylog_install,
+            easylog::easylog_save,
             wcl::wcl_configured,
             wcl::wcl_configure,
             wcl::wcl_disconnect,

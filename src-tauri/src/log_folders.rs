@@ -338,6 +338,9 @@ pub async fn log_folder_clear(
 }
 
 #[cfg(windows)]
+pub(crate) use native::choose_native_folder;
+
+#[cfg(windows)]
 mod native {
     use super::*;
     use std::ffi::{OsString, c_void};
@@ -409,17 +412,14 @@ mod native {
         Ok(window.hwnd().map_err(|_| "dialog")?.0 as usize)
     }
 
-    pub fn choose(owner: usize) -> Result<Option<(PathBuf, String)>> {
+    pub fn choose_native_folder(owner: usize, title: &str) -> Result<Option<PathBuf>> {
         // The blocking worker owns a dedicated COM apartment for the native dialog.
         let initialized = unsafe { CoInitializeEx(null_mut(), 2) };
         if initialized < 0 {
             return Err("dialog");
         }
         let mut display_name = [0u16; 260];
-        let title: Vec<_> = "选择魔兽世界的 Logs 文件夹 / Select the World of Warcraft Logs folder"
-            .encode_utf16()
-            .chain([0])
-            .collect();
+        let title: Vec<_> = title.encode_utf16().chain([0]).collect();
         let mut info = BrowseInfo {
             owner: owner as Handle,
             root: null(),
@@ -449,12 +449,22 @@ mod native {
             Some(false) => Err("dialog"),
             Some(true) => {
                 let len = path.iter().position(|&unit| unit == 0).ok_or("dialog")?;
-                let display_path = PathBuf::from(OsString::from_wide(&path[..len]));
-                let display_name = display_path.to_str().ok_or("dialog")?.to_string();
-                let (selected, _) = open_directory(&display_path)?;
-                Ok(Some((final_path(&selected)?, display_name)))
+                Ok(Some(PathBuf::from(OsString::from_wide(&path[..len]))))
             }
         }
+    }
+
+    pub fn choose(owner: usize) -> Result<Option<(PathBuf, String)>> {
+        let Some(display_path) = choose_native_folder(
+            owner,
+            "选择魔兽世界的 Logs 文件夹 / Select the World of Warcraft Logs folder",
+        )?
+        else {
+            return Ok(None);
+        };
+        let display_name = display_path.to_str().ok_or("dialog")?.to_string();
+        let (selected, _) = open_directory(&display_path)?;
+        Ok(Some((final_path(&selected)?, display_name)))
     }
 
     pub fn new_id() -> Result<String> {

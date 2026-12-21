@@ -1,5 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { EASYLOG_URL, installEasylog } from './easylog';
+import { invoke } from '@tauri-apps/api/core';
+import { canInstallEasylog, EASYLOG_URL, installEasylog, saveEasylog } from './easylog';
+
+const desktop = vi.hoisted(() => ({ enabled: false }));
+vi.mock('../build', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../build')>(),
+  get IN_DESKTOP_APP() { return desktop.enabled; },
+}));
+vi.mock('@tauri-apps/api/core', () => ({ invoke: vi.fn() }));
 
 const { Blob: NodeBlob } = await vi.importActual<{ Blob: typeof Blob }>('node:buffer');
 const { readFileSync } = await vi.importActual<{ readFileSync(path: string): Uint8Array }>('node:fs');
@@ -51,7 +59,12 @@ function mockInstall(failOn?: string) {
   return { files, getDirectoryHandle, picker, fetch, writeAttempts };
 }
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  desktop.enabled = false;
+  vi.mocked(invoke).mockReset();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 describe('Easylog installer', () => {
   it('extracts the bundled release and leaves unrelated addon files in place', async () => {
@@ -121,5 +134,29 @@ describe('Easylog installer', () => {
     expect(files.has('RecordingButton.lua')).toBe(false);
     expect(files.has('RecordingShapes.tga')).toBe(false);
     expect(files.has('OpenLogsLogger.toc')).toBe(false);
+  });
+
+  it('uses native install and save on Windows desktop without the browser directory picker', async () => {
+    desktop.enabled = true;
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64)');
+    vi.stubGlobal('showDirectoryPicker', undefined);
+    const result = { kind: 'updated', written: 1, unchanged: 4 };
+    vi.mocked(invoke).mockResolvedValueOnce(result).mockResolvedValueOnce(true);
+
+    expect(canInstallEasylog()).toBe(true);
+    await expect(installEasylog()).resolves.toEqual(result);
+    await expect(saveEasylog()).resolves.toBe(true);
+    expect(invoke).toHaveBeenNthCalledWith(1, 'easylog_install');
+    expect(invoke).toHaveBeenNthCalledWith(2, 'easylog_save');
+  });
+
+  it('localizes access denial and treats a cancelled native operation as cancellation', async () => {
+    desktop.enabled = true;
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64)');
+    vi.mocked(invoke).mockRejectedValueOnce('permission').mockRejectedValueOnce('cancelled').mockResolvedValueOnce(false);
+
+    await expect(installEasylog()).rejects.toThrow('Windows denied write access.');
+    await expect(installEasylog()).resolves.toBeNull();
+    await expect(saveEasylog()).resolves.toBe(false);
   });
 });

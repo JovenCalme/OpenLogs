@@ -64,6 +64,8 @@ Under **总览 → 战前增益检查**, filter by **中途失效**. The same pa
 | Character reviews | Simplified Chinese specializations, gear, enchants, talents and spells with detailed tooltips. Icons load locally first, then from Blizzard and Wowhead if needed |
 | Different clients | Consumable and cooldown rules for Retail, Forever, Titan Time and Mists of Pandaria. Forever dungeon reports group trash, bosses and full runs |
 | Everyday use | Bundled Easylog, a way to rebuild a recent log’s index, manual update checks and an optional automatic check |
+| Talent review | Compare Forever builds and alternatives or match all 40 Retail specializations to raid difficulty and Mythic+ brackets. Each edition updates its own GitHub snapshot. |
+| Smaller downloads | Reuse unchanged game resources with a matching Windows patch. Update only changed Easylog files or save the ZIP separately. |
 
 ### Forever talent comparisons (1.1.23)
 
@@ -73,7 +75,9 @@ In a pull overview, filter the setup table by talent differences or open a playe
 
 The team and player views match the logged specialization to an Archon snapshot. Raid references cover Normal, Heroic and Mythic separately. Mythic+ shows the actual key level and its reference bracket (+7 to +24 or high keys from +25). Missing levels and keys below +7 have no matching bracket. The desktop app refreshes the [Retail snapshot](https://github.com/JovenCalme/OpenLogs/blob/archon-data/retailBuilds.json) on opening the comparison, with a 24-hour cache and a manual refresh button. Offline, it uses the last validated snapshot or the bundled data.
 
-To update Easylog, select **安装或更新 Easylog…** on the home screen and choose the target client's `Interface\AddOns` directory. Only changed or missing files are written. Existing newer versions and unrelated files are preserved. Updating the desktop app refreshes the bundled archive when needed and leaves the game directory untouched.
+To update Easylog, select **安装或更新 Easylog…** on the home screen and choose the target client's `Interface\AddOns` directory. If Windows asks for administrator permission, select the same directory again after approval. Only changed or missing files are written. Existing newer versions and unrelated files are preserved. Choose **保存 ZIP…** to save the standalone archive.
+
+If you installed the first 1.1.24 build, close OpenLogs and run the revised full installer to get the Easylog fixes. The version number is unchanged, so the update checker will not prompt you.
 
 ### Inspect gear and talents side by side
 

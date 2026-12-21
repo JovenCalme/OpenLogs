@@ -2,7 +2,7 @@ import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { useFocusRequest } from '../hooks/useFocusRequest';
 import { type ChosenLog, chooseLog as pickLog } from '../api/logSource';
 import { api, type IndexMode } from '../api/client';
-import { canInstallEasylog, EASYLOG_ARCHIVE, EASYLOG_URL, installEasylog } from '../api/easylog';
+import { canInstallEasylog, canUseNativeEasylog, EASYLOG_ARCHIVE, EASYLOG_URL, installEasylog, saveEasylog } from '../api/easylog';
 import { canChooseLogDirectory, LOG_DIRECTORY_GAMES, scanLogDirectory } from '../api/logDirectories';
 import type { Game, LogView, RecentLog } from '../api/types';
 import { readWclRecent, rememberWcl, saveWclRecent, wclId, type WclRef, type WclReport } from '../api/wcl';
@@ -186,14 +186,16 @@ export function StartPage({ dragOver }: { dragOver: boolean }) {
 
 function EasylogDownload() {
   const supported = canInstallEasylog();
-  const [installing, setInstalling] = useState(false);
+  const native = canUseNativeEasylog();
+  const [action, setAction] = useState<'install' | 'save' | null>(null);
   const [notice, setNotice] = useState('');
 
   async function install() {
-    setInstalling(true);
+    setAction('install');
     setNotice('');
     try {
       const result = await installEasylog();
+      if (result === null) setNotice(t('start.easylogInstallCancelled'));
       if (result?.kind === 'newer') setNotice(t('start.easylogNewer', { version: result.version }));
       if (result?.kind === 'updated') {
         setNotice(result.written === 0 ? t('start.easylogNoChanges')
@@ -202,7 +204,20 @@ function EasylogDownload() {
     } catch (error) {
       setNotice(t('start.easylogInstallFailed', { reason: error instanceof Error ? error.message : String(error) }));
     } finally {
-      setInstalling(false);
+      setAction(null);
+    }
+  }
+
+  async function save() {
+    setAction('save');
+    setNotice('');
+    try {
+      const saved = await saveEasylog();
+      setNotice(t(saved ? 'start.easylogSaved' : 'start.easylogSaveCancelled'));
+    } catch (error) {
+      setNotice(t('start.easylogSaveFailed', { reason: error instanceof Error ? error.message : String(error) }));
+    } finally {
+      setAction(null);
     }
   }
 
@@ -214,12 +229,18 @@ function EasylogDownload() {
         {supported && <p>{t('start.easylogFolder')}</p>}
       </div>
       <div className="easylog-download-actions">
-        {supported && <button type="button" className="btn btn-accent" onClick={() => void install()} disabled={installing}>
-          {t(installing ? 'start.easylogInstalling' : 'start.easylogInstallButton')}
+        {supported && <button type="button" className="btn btn-accent" onClick={() => void install()} disabled={action !== null}>
+          {t(action === 'install' ? 'start.easylogInstalling' : 'start.easylogInstallButton')}
         </button>}
-        <a className="btn" href={EASYLOG_URL} download={EASYLOG_ARCHIVE}>
-          {t(supported ? 'start.easylogDownloadZip' : 'start.easylogDownload')}
-        </a>
+        {native ? (
+          <button type="button" className="btn" onClick={() => void save()} disabled={action !== null}>
+            {t(action === 'save' ? 'start.easylogSaving' : 'start.easylogSaveZip')}
+          </button>
+        ) : (
+          <a className="btn" href={EASYLOG_URL} download={EASYLOG_ARCHIVE}>
+            {t(supported ? 'start.easylogDownloadZip' : 'start.easylogDownload')}
+          </a>
+        )}
       </div>
       {notice && <p className="easylog-download-notice" role="status">{notice}</p>}
     </div>

@@ -194,6 +194,24 @@ describe('start page', () => {
     }
   });
 
+  it('opens the Windows ZIP save dialog and shows cancellation and success', async () => {
+    const native = vi.spyOn(easylog, 'canUseNativeEasylog').mockReturnValue(true);
+    const save = vi.spyOn(easylog, 'saveEasylog').mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+    try {
+      render(<App />);
+      const button = screen.getByRole('button', { name: 'Save ZIP…' });
+      expect(screen.queryByRole('link', { name: 'Download Easylog' })).toBeNull();
+      await userEvent.click(button);
+      expect(await screen.findByText('ZIP save cancelled.')).toBeInTheDocument();
+      await userEvent.click(button);
+      expect(await screen.findByText('Easylog ZIP saved.')).toBeInTheDocument();
+      expect(save).toHaveBeenCalledTimes(2);
+    } finally {
+      save.mockRestore();
+      native.mockRestore();
+    }
+  });
+
   it('lists recent logs and opens one', async () => {
     render(<App />);
     const entry = await screen.findByRole('button', { name: /^WoWCombatLog-100726_185823\.txt/ });

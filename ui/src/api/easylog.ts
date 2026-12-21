@@ -1,4 +1,6 @@
-import { t } from '../i18n/i18n';
+import { invoke } from '@tauri-apps/api/core';
+import { IN_DESKTOP_APP } from '../build';
+import { t, type MessageKey } from '../i18n/i18n';
 import { compareVersions } from '../updateCheck';
 
 export const EASYLOG_ARCHIVE = 'Easylog-1.1.4.zip';
@@ -15,7 +17,41 @@ type PickerWindow = Window & {
 };
 
 export function canInstallEasylog(): boolean {
-  return typeof (window as PickerWindow).showDirectoryPicker === 'function' && typeof DecompressionStream === 'function';
+  return canUseNativeEasylog()
+    || (typeof (window as PickerWindow).showDirectoryPicker === 'function' && typeof DecompressionStream === 'function');
+}
+
+export function canUseNativeEasylog(): boolean {
+  return IN_DESKTOP_APP && /Windows/i.test(navigator.userAgent);
+}
+
+const nativeErrors = {
+  newer: 'start.easylogNativeNewer',
+  dialog: 'start.easylogNativeDialog',
+  busy: 'start.easylogNativeBusy',
+  permission: 'start.easylogNativePermission',
+  wrongFolder: 'start.easylogWrongFolder',
+  archive: 'start.easylogArchiveInvalid',
+  write: 'start.easylogNativeWrite',
+  rollback: 'start.easylogRestoreFailed',
+  unsupported: 'start.easylogNativeUnsupported',
+} satisfies Record<string, MessageKey>;
+
+async function runNative<Result>(command: 'easylog_install' | 'easylog_save', cancelled: Result): Promise<Result> {
+  try {
+    return await invoke<Result>(command);
+  } catch (error) {
+    const code = error instanceof Error ? error.message : error;
+    if (code === 'cancelled') return cancelled;
+    const key = typeof code === 'string' && Object.hasOwn(nativeErrors, code)
+      ? nativeErrors[code as keyof typeof nativeErrors]
+      : 'start.easylogNativeWrite';
+    throw new Error(t(key));
+  }
+}
+
+export function saveEasylog(): Promise<boolean> {
+  return runNative('easylog_save', false);
 }
 
 /** Read the fixed set of files in our bundled ZIP, before changing the selected directory. */
@@ -130,6 +166,7 @@ async function installFiles(addons: FileSystemDirectoryHandle, entries: Map<File
 
 /** Call from the install button, while the browser still has a user gesture. */
 export async function installEasylog(): Promise<InstallResult | null> {
+  if (canUseNativeEasylog()) return runNative<InstallResult | null>('easylog_install', null);
   const picker = (window as PickerWindow).showDirectoryPicker;
   if (!picker) return null;
   let addons: FileSystemDirectoryHandle;
