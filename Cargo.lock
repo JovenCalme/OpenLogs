@@ -2500,7 +2500,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs"
-version = "1.1.24"
+version = "1.1.25"
 dependencies = [
  "base64 0.22.1",
  "serde",
@@ -2513,7 +2513,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-analysis"
-version = "1.1.24"
+version = "1.1.25"
 dependencies = [
  "memmap2",
  "openlogs-gamedata",
@@ -2524,7 +2524,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-cli"
-version = "1.1.24"
+version = "1.1.25"
 dependencies = [
  "clap",
  "openlogs-gamedata",
@@ -2535,7 +2535,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-gamedata"
-version = "1.1.24"
+version = "1.1.25"
 dependencies = [
  "csv",
  "serde",
@@ -2547,7 +2547,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-index"
-version = "1.1.24"
+version = "1.1.25"
 dependencies = [
  "memmap2",
  "openlogs-parser",
@@ -2558,7 +2558,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-parser"
-version = "1.1.24"
+version = "1.1.25"
 dependencies = [
  "memchr",
  "serde",
@@ -2567,7 +2567,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-service"
-version = "1.1.24"
+version = "1.1.25"
 dependencies = [
  "openlogs-analysis",
  "openlogs-gamedata",
@@ -2579,7 +2579,7 @@ dependencies = [
 
 [[package]]
 name = "openlogs-wasm"
-version = "1.1.24"
+version = "1.1.25"
 dependencies = [
  "openlogs-analysis",
  "openlogs-gamedata",

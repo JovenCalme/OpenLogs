@@ -134,8 +134,10 @@ function RecentMenu({ log, x, y, onRemove, onClose }: MenuProps) {
   });
   const [above, setAbove] = useState(false);
   useLayoutEffect(() => {
-    const box = root.current?.getBoundingClientRect();
-    if (box && box.bottom > window.innerHeight) setAbove(true);
+    const menu = root.current;
+    if (!menu) return;
+    const listBottom = menu.closest('.recent-list')?.getBoundingClientRect().bottom ?? window.innerHeight;
+    if (menu.getBoundingClientRect().bottom > Math.min(listBottom, window.innerHeight)) setAbove(true);
   }, []);
   const keepOpenHere = (event: MouseEvent) => {
     event.preventDefault();

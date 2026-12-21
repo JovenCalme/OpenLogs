@@ -7,10 +7,10 @@
   </picture>
 </h1>
 
-<p align="center"><strong>黑科研专版 1.1.24　·　Local WoW combat analysis and 3D replay</strong></p>
+<p align="center"><strong>黑科研专版 1.1.25　·　Local WoW combat analysis and 3D replay</strong></p>
 <p align="center">
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/OpenLogs-1.1.24-zh-CN-x64-setup.exe"><strong>Windows x64 · 中文版下载</strong></a> ·
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/Easylog-1.1.4.zip">Easylog 1.1.4</a> ·
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.25/OpenLogs-1.1.25-zh-CN-x64-setup.exe"><strong>Windows x64 · 中文版下载</strong></a> ·
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.25/Easylog-1.1.4.zip">Easylog 1.1.4</a> ·
   <a href="https://github.com/JovenCalme/OpenLogs/releases/latest">Latest release</a>
 </p>
 
@@ -77,8 +77,6 @@ The team and player views match the logged specialization to an Archon snapshot.
 
 To update Easylog, select **安装或更新 Easylog…** on the home screen and choose the target client's `Interface\AddOns` directory. If Windows asks for administrator permission, select the same directory again after approval. Only changed or missing files are written. Existing newer versions and unrelated files are preserved. Choose **保存 ZIP…** to save the standalone archive.
 
-If you installed the first 1.1.24 build, close OpenLogs and run the revised full installer to get the Easylog fixes. The version number is unchanged, so the update checker will not prompt you.
-
 ### Inspect gear and talents side by side
 
 Select a player under **总览** and hover over an item, ability or talent. Supported entries request a Chinese tooltip from Wowhead and fall back to local DB2 tables if the request fails. The robe below shows the local tooltip with the enchant from this character’s gear.
@@ -87,14 +85,14 @@ Select a player under **总览** and hover over an item, ability or talent. Supp
 
 ## Record your first pull
 
-1. **Install** the [Simplified Chinese Windows x64 build](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/OpenLogs-1.1.24-zh-CN-x64-setup.exe) (unsigned). Check the download against [SHA256SUMS.txt](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/SHA256SUMS.txt).
+1. **Install** the [Simplified Chinese Windows x64 build](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.25/OpenLogs-1.1.25-zh-CN-x64-setup.exe) (unsigned). Check the download against [SHA256SUMS.txt](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.25/SHA256SUMS.txt).
 2. **Record** with Advanced Combat Logging enabled in WoW. Type `/combatlog` to start and again to stop. For automatic recording, extract the `OpenLogsLogger` folder from [Easylog](addons/README.md) into the client’s `Interface\AddOns` folder and configure it with `/easylog`.
 3. **Open** a `WoWCombatLog*.txt` file by dropping it onto the home screen. Forever writes to `World of Warcraft\_forever_\Logs`. Retail and Titan Time use the `Logs` folder under `_retail_` and `_classic_titan_` respectively.
 
 <details>
 <summary><strong>Upgrade an older build, check for updates or rebuild an index</strong></summary>
 
-In **设置 → 更新 → 立即检查**, choose the incremental update on 1.1.23 or the full installer on 1.1.22. Earlier builds check the upstream repository, so use the download link above. A newer version offers a link to its release notes and, when available, a **下载安装包** button for the matching x64 installer. The browser handles the download. Run the installer yourself.
+In **设置 → 更新 → 立即检查**, choose the incremental update for 1.1.23 or either build of 1.1.24. Close OpenLogs and run the downloaded update to install 1.1.25. Use the full installer above for 1.1.22 and earlier or if verification fails.
 
 ![The 1.1.22 manual update check works even with automatic checks disabled](.github/readme/zh-cn/updates.png)
 

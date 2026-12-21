@@ -54,6 +54,16 @@
   justify-content: center;
 }
 .start-page { padding-bottom: 62px; }
+@media (width > 780px) {
+  .start-page {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: calc(100dvh / var(--ui-scale, 1));
+    box-sizing: border-box;
+  }
+  .start-layout { grid-template-rows: minmax(0, 1fr); }
+  .start-layout > .sidebar { align-self: stretch; }
+}
 .start-qq-group {
   position: fixed;
   z-index: 10;
@@ -189,6 +199,7 @@
   }
   .start-layout-empty { grid-template-areas: 'main'; }
   .start-layout > .sidebar { max-width: none; }
+  .recent { max-height: calc(65dvh / var(--ui-scale, 1)); }
 }
 .forever-raid {
   display: flex;
@@ -298,6 +309,8 @@
   font-size: 13px;
 }
 .recent-list {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -306,6 +319,8 @@
   gap: 7px;
 }
 .recent {
+  /* Keep a row reachable when the import controls wrap in short windows. */
+  min-height: 10rem;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -425,6 +440,7 @@
   color: var(--text);
 }
 .recent-menu {
+  box-sizing: border-box;
   left: clamp(0px, var(--menu-x), calc(100% - 180px));
   width: 180px;
 }

@@ -2,6 +2,11 @@
 
 [Chinese edition releases](https://github.com/JovenCalme/OpenLogs/releases) · [Upstream history](https://github.com/Shaydera/OpenLogs/releases)
 
+## 1.1.25 - 2026-12-21
+
+- 首页的「可用日志」列表可独立滚动。日志较多时，列表标题、更新按钮和右侧面板保持原位。
+- 调整列表底部的右键菜单位置，避免菜单被遮挡。
+
 ## 1.1.24 - 2026-12-21
 
 **Easylog 修正版**　Windows 桌面版改用原生目录选择和 ZIP 另存为对话框。游戏装在 `Program Files` 或 `Program Files (x86)` 时可选择对应客户端的 `Interface\AddOns`。若 Windows 请求管理员权限，确认后请再次选择同一目录。

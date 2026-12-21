@@ -7,10 +7,10 @@
   </picture>
 </h1>
 
-<p align="center"><strong>黑科研专版 1.1.24　·　魔兽世界本地战斗日志分析与 3D 回放</strong></p>
+<p align="center"><strong>黑科研专版 1.1.25　·　魔兽世界本地战斗日志分析与 3D 回放</strong></p>
 <p align="center">
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/OpenLogs-1.1.24-zh-CN-x64-setup.exe"><strong>下载 Windows x64 中文版</strong></a>　·　
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/Easylog-1.1.4.zip">Easylog 1.1.4</a>　·　
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.25/OpenLogs-1.1.25-zh-CN-x64-setup.exe"><strong>下载 Windows x64 中文版</strong></a>　·　
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.25/Easylog-1.1.4.zip">Easylog 1.1.4</a>　·　
   <a href="https://github.com/JovenCalme/OpenLogs/releases/latest">最新发行版</a>
 </p>
 
@@ -91,16 +91,14 @@
 
 如需手动安装，点击「保存 ZIP…」，在系统对话框中选择保存位置，解压后把 `OpenLogsLogger` 文件夹放入 `Interface\AddOns`。
 
-1. **安装**　下载 [Windows x64 中文版](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/OpenLogs-1.1.24-zh-CN-x64-setup.exe)（未签名）。可用 [SHA-256 校验值](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.24/SHA256SUMS.txt) 核对文件。
+1. **安装**　下载 [Windows x64 中文版](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.25/OpenLogs-1.1.25-zh-CN-x64-setup.exe)（未签名）。可用 [SHA-256 校验值](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.25/SHA256SUMS.txt) 核对文件。
 2. **记录**　在游戏中开启「高级战斗日志」。开打前输入 `/combatlog`，结束后再输入一次停止。也可按 [Easylog 说明](addons/README.md) 把 `OpenLogsLogger` 文件夹放入对应客户端的 `Interface\AddOns`，输入 `/easylog` 配置自动记录。
 3. **打开**　将 `WoWCombatLog*.txt` 拖入首页。无限服日志在 `World of Warcraft\_forever_\Logs`，正式服和泰坦时光服分别查看 `_retail_`、`_classic_titan_` 下的 `Logs`。
 
 <details>
 <summary><strong>更新旧版、检查新版和重新解析日志</strong></summary>
 
-打开 **设置 → 更新 → 立即检查**。1.1.23 用户可下载增量更新包，1.1.22 用户请选择完整安装包。下载完成后退出 OpenLogs，运行更新包升级到 1.1.24。更早的版本仍查询原作者的仓库，请从本页直接下载安装。
-
-**已安装首发版 1.1.24 的用户**，若遇到 Easylog 目录选择或 ZIP 下载问题，请退出 OpenLogs，下载本页的 1.1.24 修正版完整安装包并覆盖安装。同版号不会触发更新提示，1.1.23 增量包不适用于已安装的 1.1.24。
+打开 **设置 → 更新 → 立即检查**。1.1.23 和 1.1.24（含首发版）用户可下载对应的增量更新包。下载后退出 OpenLogs，运行更新包升级到 1.1.25。1.1.22 及更早版本或校验失败时，请使用上方的完整安装包。
 
 ![更新设置，自动检查关闭时也可以点击立即检查](.github/readme/zh-cn/updates.png)
 
