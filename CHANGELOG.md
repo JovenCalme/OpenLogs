@@ -2,6 +2,25 @@
 
 [Chinese edition releases](https://github.com/JovenCalme/OpenLogs/releases) · [Upstream history](https://github.com/Shaydera/OpenLogs/releases)
 
+## 1.1.23 - 2026-12-21
+
+### 黑科研专版
+
+**1.1.22 用户**可打开 **设置 → 更新 → 立即检查 → 下载安装包**。下载完成后退出 OpenLogs，运行完整安装包。1.1.21 及更早版本请直接下载下方的 Windows 安装包。
+
+- **团队天赋检查**　无限服单场战斗中，打开「总览 → 角色配置」，筛选「有差异」即可查看团员与最接近的 Archon 方案相差多少点。差异也可能来自战术换点。
+- **个人参考天赋**　在玩家实际天赋下方查看主流方案、最多三套备选、使用率和逐点差异。支持 5 人、10 人及 20 人副本，40 人团沿用 20 人参考。
+- **天赋数据独立更新**　桌面端打开相关页面时从 GitHub 检查快照，成功后缓存 24 小时，也可手动更新。断网时沿用本地数据。
+- **减少后续升级下载量**　主程序与游戏数据、图标、地图和模型分开安装。1.1.23 是首个拆包版本，后续有匹配的增量包时只需下载主程序和变化的资源包。请保留安装目录中的 `packs` 文件夹。
+
+Windows x64 完整安装包为 `OpenLogs-1.1.23-zh-CN-x64-setup.exe`（410.73 MiB，未签名），内含 Easylog 1.1.4。只需插件可下载 `Easylog-1.1.4.zip`。校验值见 `SHA256SUMS.txt`。资源清单 `OpenLogs-1.1.23-packs.json` 供后续生成补丁使用，普通用户无需单独下载。
+
+[中文指南](https://github.com/JovenCalme/OpenLogs/blob/v1.1.23/README.md) · [English guide](https://github.com/JovenCalme/OpenLogs/blob/v1.1.23/README.en.md)
+
+### English
+
+On 1.1.22, check for updates in Settings, download the full installer and close OpenLogs before running it. Earlier versions need the direct download. This release adds raid and player talent comparisons with Archon builds, independently refreshed GitHub snapshots and separate resource packs for future incremental updates.
+
 ## 1.1.22 - 2026-12-19
 
 ### 黑科研专版

@@ -7,6 +7,7 @@ export interface AvailableUpdate {
   version: string;
   url: string;
   downloadUrl?: string;
+  incremental?: { url: string; size: number };
 }
 
 export interface Release {
@@ -14,7 +15,7 @@ export interface Release {
   html_url: string;
   draft: boolean;
   prerelease?: boolean;
-  assets?: { state: string; browser_download_url: string }[];
+  assets?: { state: string; browser_download_url: string; name?: string; size?: number }[];
 }
 
 interface Version {
@@ -78,6 +79,10 @@ export function compareVersions(a: string, b: string): number {
 export function pickUpdate(releases: readonly Release[], current: string): AvailableUpdate | null {
   const installed = parseVersion(current);
   if (!installed) return null;
+  const installedVersion = formatVersion(installed);
+  // Older installers and custom builds cannot be assumed to have the split layout.
+  const splitInstall = installed.prerelease === null && current === installedVersion
+    && compareVersions(installedVersion, '1.1.23') >= 0;
   let newest: { version: Version; update: AvailableUpdate } | null = null;
   for (const release of releases) {
     const version = parseVersion(release.tag_name);
@@ -89,6 +94,13 @@ export function pickUpdate(releases: readonly Release[], current: string): Avail
     const installer = `${RELEASES_URL}download/${release.tag_name}/OpenLogs-${update.version}-zh-CN-x64-setup.exe`;
     if (Array.isArray(release.assets) && release.assets.some(asset => asset?.state === 'uploaded' && asset.browser_download_url === installer)) {
       update.downloadUrl = installer;
+    }
+    if (splitInstall && release.tag_name === `v${update.version}` && Array.isArray(release.assets)) {
+      const name = `OpenLogs-${update.version}-from-${installedVersion}-zh-CN-x64-update.exe`;
+      const url = `${RELEASES_URL}download/${release.tag_name}/${name}`;
+      const asset = release.assets.find(entry => entry?.state === 'uploaded' && entry.name === name
+        && entry.browser_download_url === url && typeof entry.size === 'number' && Number.isSafeInteger(entry.size) && entry.size > 0);
+      if (asset?.size) update.incremental = { url, size: asset.size };
     }
     newest = { version, update };
   }

@@ -5,6 +5,8 @@ import type { OverviewAbility, PlayerOverview, Setup } from '../../../api/types'
 import { enchantTable, itemTable, talentLayouts } from '../../../gameData';
 import { type Filters, initialState, useApp } from '../../../store';
 import { playerDetailFixture } from '../../../test/reportFixtures';
+import { layoutFor, picksFor } from '../../../test/foreverTalentFixture';
+import snapshot from '../../overview/foreverBuilds.json';
 import { PlayerOverviewView } from './PlayerOverviewView';
 
 vi.mock('../../../api/client', () => ({ api: {} }));
@@ -68,6 +70,21 @@ beforeEach(() => {
 });
 
 describe('PlayerOverviewView', () => {
+  it('keeps logged talents above a switchable Archon reference on the player page', async () => {
+    const layout = layoutFor(11);
+    const build = snapshot.builds.find(b => b.size === 20 && b.role === 'damage')!;
+    vi.mocked(talentLayouts).mockResolvedValue({ '11': layout });
+    const detail = overview({ ...setup, kind: 'logged', game: 'forever', layoutKey: 11, talents: picksFor(layout, build.plans[1]) });
+    detail.player = { ...detail.player, classId: 11, role: 'damage' };
+    render(<PlayerOverviewView overview={detail} groupSize={40} />);
+    const current = screen.getByRole('region', { name: 'Talents' });
+    const reference = await within(current).findByRole('region', { name: 'Archon popular talents' });
+    expect(within(reference).getByRole('button', { name: /Alternative 1 · 31.0%/ })).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(within(reference).getByRole('button', { name: /Recommended · 50.6%/ }));
+    expect(within(current).getByText('9 / 33 / 9', { selector: '.po-talents-split' })).toBeInTheDocument();
+    expect(within(reference).getByRole('region', { name: 'Archon reference talents' })).toHaveTextContent('8 / 33 / 10');
+  });
+
   it('unsupported game shows the breakdowns and the note', () => {
     render(<PlayerOverviewView overview={overview({ kind: 'unsupported' })} />);
     expect(screen.getByText('Gear, stats and talents are shown for retail and WoW Forever logs.')).toBeInTheDocument();

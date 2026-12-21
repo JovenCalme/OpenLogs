@@ -1,7 +1,7 @@
 import { type CSSProperties, type KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
 import { APP_VERSION, IN_DESKTOP_APP, IS_WEBSITE, PRIVACY_NOTICE_URL, RELEASES_URL, SOURCE_URL, WCL_ENABLED } from '../build';
 import type { GameDataManifest } from '../gameData';
-import { formatLocalDate } from '../i18n/format';
+import { formatBytes, formatLocalDate } from '../i18n/format';
 import { type MessageKey, t } from '../i18n/i18n';
 import { useApp } from '../store';
 import { THEMES, type ThemeName } from '../theme';
@@ -67,6 +67,7 @@ function UpdateSettings() {
   }
   const update = result.state === 'available' ? result.update : undefined;
   const downloadUrl = update?.downloadUrl;
+  const incremental = update?.incremental;
 
   return (
     <>
@@ -83,9 +84,14 @@ function UpdateSettings() {
         <button type="button" className="btn" disabled={result.state === 'checking'} onClick={() => void checkNow()}>
           {t('settings.updateCheckNow')}
         </button>
+        {incremental && (
+          <button type="button" className="btn btn-accent" onClick={() => void openRelease(incremental.url)}>
+            {t('settings.updateDownloadIncremental', { size: formatBytes(incremental.size) })}
+          </button>
+        )}
         {downloadUrl && (
-          <button type="button" className="btn btn-accent" onClick={() => void openRelease(downloadUrl)}>
-            {t('settings.updateDownload')}
+          <button type="button" className={incremental ? 'btn' : 'btn btn-accent'} onClick={() => void openRelease(downloadUrl)}>
+            {t(incremental ? 'settings.updateDownloadFull' : 'settings.updateDownload')}
           </button>
         )}
         {(update || result.state === 'failed') && (
@@ -96,6 +102,7 @@ function UpdateSettings() {
       </div>
       <div className="settings-note" role="status">
         {status}
+        {incremental && <p>{t('settings.updateIncrementalHint')}</p>}
         {openError && <p>{t('settings.updateOpenFailed')}</p>}
       </div>
     </>

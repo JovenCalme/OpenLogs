@@ -7,10 +7,10 @@
   </picture>
 </h1>
 
-<p align="center"><strong>黑科研专版 1.1.22　·　魔兽世界本地战斗日志分析与 3D 回放</strong></p>
+<p align="center"><strong>黑科研专版 1.1.23　·　魔兽世界本地战斗日志分析与 3D 回放</strong></p>
 <p align="center">
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/OpenLogs-1.1.22-zh-CN-x64-setup.exe"><strong>下载 Windows x64 中文版</strong></a>　·　
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/Easylog-1.1.4.zip">Easylog 1.1.4</a>　·　
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/OpenLogs-1.1.23-zh-CN-x64-setup.exe"><strong>下载 Windows x64 中文版</strong></a>　·　
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/Easylog-1.1.4.zip">Easylog 1.1.4</a>　·　
   <a href="https://github.com/JovenCalme/OpenLogs/releases/latest">最新发行版</a>
 </p>
 
@@ -65,6 +65,12 @@
 | 切换客户端 | 按正式服、无限服、泰坦时光服、熊猫人之谜版本匹配消耗品和主要冷却。无限服普通地下城支持首领、小怪和整趟汇总 |
 | 日常使用 | 随附 Easylog 自动记录插件，支持旧日志重新解析、手动检查更新与可选的定时检查 |
 
+### 无限服天赋对比（1.1.23）
+
+在单场战斗的「总览 → 角色配置」筛选「有差异」，展开玩家查看最接近的方案。个人页在实际天赋下方显示参考树。按副本规模选择满级地下城、深穴或海加尔峰，40 人团沿用 20 人方案。使用率来自 Archon 的方案表。相差 1 点表示移动或补上 1 点即可匹配，战术换点请结合实战判断。
+
+桌面端打开天赋对比时自动检查 [GitHub 天赋快照](https://github.com/JovenCalme/OpenLogs/blob/archon-data/foreverBuilds.json)，成功后 24 小时内复用缓存。可点「立即更新」。更新失败会保留上次可用的数据，首次离线使用内置快照。快照日期表示数据采集日期。
+
 ### 装备和天赋，放在一起看
 
 在「总览」选中一名玩家，悬停装备、技能或天赋即可查看中文提示。支持的条目优先查询 Wowhead，连接失败时使用本地 DB2 数据。下图的「冬夜法袍」就来自本地数据，面板还列出了这件装备的附魔。
@@ -73,14 +79,14 @@
 
 ## 开始记录第一场战斗
 
-1. **安装**　下载 [Windows x64 中文版](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/OpenLogs-1.1.22-zh-CN-x64-setup.exe)（428.72 MiB，未签名）。可用 [SHA-256 校验值](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/SHA256SUMS.txt) 核对文件。
+1. **安装**　下载 [Windows x64 中文版](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/OpenLogs-1.1.23-zh-CN-x64-setup.exe)（410.73 MiB，未签名）。可用 [SHA-256 校验值](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/SHA256SUMS.txt) 核对文件。
 2. **记录**　在游戏中开启「高级战斗日志」。开打前输入 `/combatlog`，结束后再输入一次停止。也可按 [Easylog 说明](addons/README.md) 把 `OpenLogsLogger` 文件夹放入对应客户端的 `Interface\AddOns`，输入 `/easylog` 配置自动记录。
 3. **打开**　将 `WoWCombatLog*.txt` 拖入首页。无限服日志在 `World of Warcraft\_forever_\Logs`，正式服和泰坦时光服分别查看 `_retail_`、`_classic_titan_` 下的 `Logs`。
 
 <details>
 <summary><strong>更新旧版、检查新版和重新解析日志</strong></summary>
 
-旧版仍查询原作者的仓库。请先手动安装一次 1.1.22，再打开 **设置 → 更新 → 立即检查**。有新版时可打开发行页，有匹配的 Windows x64 安装包时可点「下载安装包」。浏览器下载后，由你运行安装程序。
+1.1.22 用户请打开 **设置 → 更新 → 立即检查**，点击「下载安装包」。下载完成后退出 OpenLogs，运行安装包升级至 1.1.23。更早的版本仍查询原作者的仓库，请从本页直接下载安装。
 
 ![更新设置，自动检查关闭时也可以点击立即检查](.github/readme/zh-cn/updates.png)
 
@@ -113,10 +119,14 @@ npm run tauri dev
 
 仅调试前端可用 `npm --prefix ui run dev`。运行 `npm --prefix ui test`、`npm --prefix ui run lint` 和 `cargo test --workspace --exclude openlogs --locked` 进行检查。运行 `npm run package:windows` 验证数据并在 `dist` 生成中文安装包。默认构建关闭 WCL 在线报告功能。
 
+从 1.1.23 起，Windows 安装目录中的 `openlogs.exe` 和 `packs` 必须放在一起。1.1.22 用户需先完整安装一次。后续在设置中检查更新，有匹配的增量包时可下载，退出程序后运行。若版本不符或资源校验失败，请用完整安装包修复。
+
+发布时保留同版本的 `OpenLogs-版本号-packs.json`。构建下一版时可运行 `npm run package:windows -- dist/OpenLogs-1.1.23-packs.json` 同时生成完整安装包和相对该版本的增量包。Windows 补丁测试命令为 `node ui/scripts/verify-incremental.mjs`。
+
 </details>
 
 ## 项目与许可
 
-解析和分析引擎在 [crates](crates)，桌面容器在 [src-tauri](src-tauri)，界面在 [ui](ui)。游戏数据来自客户端导出和 [wago.tools](https://wago.tools)。缺失图标、中文提示和版本检查可能发起网络请求，详见[隐私说明](PRIVACY.md)。
+解析和分析引擎在 [crates](crates)，桌面容器在 [src-tauri](src-tauri)，界面在 [ui](ui)。游戏数据来自客户端导出和 [wago.tools](https://wago.tools)。缺失图标、中文提示、天赋快照和版本检查可能发起网络请求，详见[隐私说明](PRIVACY.md)。
 
 Copyright 2026 Shaydera。OpenLogs 按 [AGPL-3.0-or-later](LICENSE) 分发，不提供担保。通过网络向他人提供修改版本时，须按许可提供对应源码。第三方组件保留各自许可。《魔兽世界》及相关游戏数据和图像归暴雪娱乐所有。本项目独立维护，与暴雪娱乐、Warcraft Logs 无隶属关系。

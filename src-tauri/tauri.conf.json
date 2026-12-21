@@ -22,8 +22,8 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https://nether.wowhead.com https://api.github.com; img-src 'self' https://render.worldofwarcraft.com https://wow.zamimg.com data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:",
-      "devCsp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https://nether.wowhead.com https://api.github.com ws://localhost:5173; img-src 'self' https://render.worldofwarcraft.com https://wow.zamimg.com data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:"
+      "csp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https://nether.wowhead.com https://api.github.com https://raw.githubusercontent.com/JovenCalme/OpenLogs/archon-data/foreverBuilds.json; img-src 'self' https://render.worldofwarcraft.com https://wow.zamimg.com data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:",
+      "devCsp": "default-src 'self' ipc: http://ipc.localhost; connect-src 'self' ipc: http://ipc.localhost https://nether.wowhead.com https://api.github.com https://raw.githubusercontent.com/JovenCalme/OpenLogs/archon-data/foreverBuilds.json ws://localhost:5173; img-src 'self' https://render.worldofwarcraft.com https://wow.zamimg.com data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:"
     }
   },
   "bundle": {

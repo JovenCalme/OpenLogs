@@ -2,13 +2,14 @@ import type { PlayerOverview } from '../../../api/types';
 import { t } from '../../../i18n/i18n';
 import { pageScope, useApp } from '../../../store';
 import { classColor } from '../../overview/players';
+import { PlayerTalentReference } from '../../overview/TalentCheck';
 import { PlayerHeader } from '../PlayerHeader';
 import { GearPanel } from './GearPanel';
 import { OverviewBreakdowns } from './OverviewBreakdowns';
 import { StatsStrip } from './StatsStrip';
 import { TalentTrees } from './TalentTrees';
 
-export function PlayerOverviewView({ overview }: { overview: PlayerOverview }) {
+export function PlayerOverviewView({ overview, groupSize }: { overview: PlayerOverview; groupSize?: number }) {
   const filters = useApp((s) => s.filters);
   const tab = useApp((s) => s.tab);
   const scope = pageScope(filters, tab === 'healing' ? 'healing' : 'damage');
@@ -26,7 +27,11 @@ export function PlayerOverviewView({ overview }: { overview: PlayerOverview }) {
           {setup.stats.length > 0 && <StatsStrip snapshot={setup.snapshot} stats={setup.stats} color={color} />}
           <div className="po-setup">
             <GearPanel setup={setup} gear={setup.gear} game={setup.game} />
-            <TalentTrees talents={setup.talents} game={setup.game} layoutKey={setup.layoutKey} color={color} />
+            <TalentTrees talents={setup.talents} game={setup.game} layoutKey={setup.layoutKey} color={color}>
+              {setup.game === 'forever' && (
+                <PlayerTalentReference key={overview.player.actorId} overview={overview} groupSize={groupSize} />
+              )}
+            </TalentTrees>
           </div>
         </>
       )}

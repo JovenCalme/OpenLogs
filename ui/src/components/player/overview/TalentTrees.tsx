@@ -1,4 +1,4 @@
-import { type CSSProperties, useId, useRef, useState } from 'react';
+import { type CSSProperties, type ReactNode, useId, useRef, useState } from 'react';
 import type { Setup, TalentPick } from '../../../api/types';
 import { talentLayouts } from '../../../gameData';
 import { useDismiss } from '../../../hooks/useDismiss';
@@ -27,9 +27,12 @@ interface Props {
   game: Setup['game'];
   layoutKey: number | null;
   color: string;
+  reference?: boolean;
+  children?: ReactNode;
 }
 
-export function TalentTrees({ talents, game, layoutKey, color }: Props) {
+export function TalentTrees({ talents, game, layoutKey, color, reference = false, children }: Props) {
+  const titleId = useId();
   const layouts = useGameTable(talentLayouts, game);
   const grid = GRIDS[game];
   const layout = layoutKey === null ? null : layouts?.[String(layoutKey)];
@@ -37,17 +40,18 @@ export function TalentTrees({ talents, game, layoutKey, color }: Props) {
   const placed = loading ? null : layout ? placeTrees(layout, talents, game, grid.spacing, grid.node) : { trees: [], unknown: talents, points: rankSum(talents) };
   const trees = placed?.trees ?? [];
   return (
-    <section className={`panel po-talents po-talents-${game}`} aria-labelledby="po-talents-title" style={{ '--po-class': color } as CSSProperties}>
+    <section className={`panel po-talents po-talents-${game}`} aria-labelledby={titleId} style={{ '--po-class': color } as CSSProperties}>
       <div className="panel-head panel-head-tight panel-head-baseline po-talents-head">
-        <h2 id="po-talents-title" className="h2">
-          {t('setup.talents')}
+        <h2 id={titleId} className="h2">
+          {t(reference ? 'talentCheck.reference' : 'setup.talents')}
         </h2>
         {game === 'forever' && trees.length > 0 && <span className="num po-talents-split">{trees.map((tree) => formatInteger(tree.points)).join(' / ')}</span>}
-        {placed && <span className="panel-hint">{t('setup.talentPoints', { points: formatInteger(placed.points) })}</span>}
+        {placed && !reference && <span className="panel-hint">{t('setup.talentPoints', { points: formatInteger(placed.points) })}</span>}
         {game === 'retail' && trees.length > 0 && <Legend />}
       </div>
       {trees.length > 0 && <TreeRow key={`${game}-${layoutKey}`} trees={trees} game={game} nodeSize={grid.node} />}
       {placed && placed.unknown.length > 0 && <UnknownTalents picks={placed.unknown} title={layouts === null ? 'setup.noTrees' : 'setup.talentsUnknown'} />}
+      {children}
     </section>
   );
 }

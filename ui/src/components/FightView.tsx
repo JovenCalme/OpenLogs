@@ -82,6 +82,7 @@ export function FightView() {
       </div>
     );
 
+  const groupSize = row.raid?.groupSize ?? row.run?.groupSize ?? (row.runIndex === null ? undefined : log.fights.find(f => f.index === row.runIndex)?.run?.groupSize);
   const pullOverview = tab === 'overview' && !playerShown;
   const onReplay = tab === 'replay';
   const onDiagnosis = tab === 'diagnosis';
@@ -102,7 +103,7 @@ export function FightView() {
       <Timeline overview={overview} run={row.run !== null} />
       <RangeOverview whole={overview} />
       {!row.run && <PreparationOverview key={row.index} overview={overview} />}
-      <SetupPanel logId={log.id} fightIndex={row.index} whole={overview} />
+      <SetupPanel logId={log.id} fightIndex={row.index} whole={overview} groupSize={groupSize} />
     </>
   ) : (
     <>
@@ -118,7 +119,7 @@ export function FightView() {
             }
           />
         ) : (
-          <ReportView />
+          <ReportView groupSize={groupSize} />
         )}
       </ErrorBoundary>
     </>
@@ -221,7 +222,7 @@ function LoadFailure({ message, retry }: { message: string; retry: () => void })
   );
 }
 
-function ReportView() {
+function ReportView({ groupSize }: { groupSize?: number }) {
   const report = useApp((s) => s.report);
   const loading = useApp((s) => s.reportLoading);
   const error = useApp((s) => s.reportError);
@@ -266,7 +267,7 @@ function ReportView() {
     case 'player':
       return <PlayerDetailView detail={report.data} />;
     case 'playerOverview':
-      return <PlayerOverviewView overview={report.data} />;
+      return <PlayerOverviewView overview={report.data} groupSize={groupSize} />;
     case 'ability':
       return <AbilityDetailView detail={report.data} />;
     case 'target':

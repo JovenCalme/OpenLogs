@@ -31,6 +31,7 @@ vi.mock('../build', async (importOriginal) => {
 beforeEach(() => {
   build.IS_WEBSITE = false;
   build.IN_DESKTOP_APP = false;
+  build.APP_VERSION = '0.1.0-beta8';
   build.PRIVACY_NOTICE_URL = undefined;
   vi.mocked(api.recentLogs).mockReset().mockResolvedValue([]);
   vi.mocked(api.addDirectoryLogs).mockReset().mockResolvedValue(undefined);
@@ -226,6 +227,30 @@ describe('Settings dialog', () => {
     await waitFor(() => expect(openUrl).toHaveBeenCalledWith(url));
     await userEvent.click(dialog.getByRole('button', { name: 'Download installer' }));
     await waitFor(() => expect(openUrl).toHaveBeenCalledWith(download));
+  });
+
+  it('prioritizes the incremental update and keeps the full installer available', async () => {
+    build.IN_DESKTOP_APP = true;
+    build.APP_VERSION = '1.1.23';
+    const tag = 'v1.1.24';
+    const name = 'OpenLogs-1.1.24-from-1.1.23-zh-CN-x64-update.exe';
+    const incremental = `${RELEASES_URL}download/${tag}/${name}`;
+    const installer = `${RELEASES_URL}download/${tag}/OpenLogs-1.1.24-zh-CN-x64-setup.exe`;
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json([{
+      tag_name: tag, html_url: `${RELEASES_URL}tag/${tag}`, draft: false, assets: [
+        { name, state: 'uploaded', browser_download_url: incremental, size: 8_388_608 },
+        { state: 'uploaded', browser_download_url: installer },
+      ],
+    }])));
+    const dialog = within(await openDialog());
+    await userEvent.click(dialog.getByRole('button', { name: 'Check now' }));
+    const upgrade = await dialog.findByRole('button', { name: 'Download incremental update (8.0 MB)' });
+    expect(upgrade).toHaveClass('btn-accent');
+    expect(dialog.getByText('Run the downloaded update to install it.')).toBeInTheDocument();
+    await userEvent.click(upgrade);
+    await waitFor(() => expect(openUrl).toHaveBeenCalledWith(incremental));
+    await userEvent.click(dialog.getByRole('button', { name: 'Download full installer' }));
+    await waitFor(() => expect(openUrl).toHaveBeenCalledWith(installer));
   });
 
   it('displays a retry and a GitHub release link when the update request fails', async () => {

@@ -1,6 +1,7 @@
 // Prevents an extra console window on Windows in release builds.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod asset_packs;
 mod log_folders;
 mod wcl;
 
@@ -27,6 +28,7 @@ fn main() {
 
 fn context() -> tauri::Context {
     let mut context = tauri::generate_context!();
+    asset_packs::mount(&mut context);
     let version = context.package_info().version.to_string();
     for window in &mut context.config_mut().app.windows {
         window.title = format!("{} {version}", window.title);

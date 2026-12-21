@@ -7,10 +7,10 @@
   </picture>
 </h1>
 
-<p align="center"><strong>黑科研专版 1.1.22　·　Local WoW combat analysis and 3D replay</strong></p>
+<p align="center"><strong>黑科研专版 1.1.23　·　Local WoW combat analysis and 3D replay</strong></p>
 <p align="center">
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/OpenLogs-1.1.22-zh-CN-x64-setup.exe"><strong>Windows x64 · 中文版下载</strong></a> ·
-  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/Easylog-1.1.4.zip">Easylog 1.1.4</a> ·
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/OpenLogs-1.1.23-zh-CN-x64-setup.exe"><strong>Windows x64 · 中文版下载</strong></a> ·
+  <a href="https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/Easylog-1.1.4.zip">Easylog 1.1.4</a> ·
   <a href="https://github.com/JovenCalme/OpenLogs/releases/latest">Latest release</a>
 </p>
 
@@ -65,6 +65,10 @@ Under **总览 → 战前增益检查**, filter by **中途失效**. The same pa
 | Different clients | Consumable and cooldown rules for Retail, Forever, Titan Time and Mists of Pandaria. Forever dungeon reports group trash, bosses and full runs |
 | Everyday use | Bundled Easylog, a way to rebuild a recent log’s index, manual update checks and an optional automatic check |
 
+### Forever talent comparisons (1.1.23)
+
+In a pull overview, filter the setup table by talent differences or open a player to compare their talents with the recommended Archon build and up to three alternatives. Forty-player raids share Hyjal's 20-player reference. A difference can reflect a deliberate tactical choice. The desktop app checks the [GitHub snapshot](https://github.com/JovenCalme/OpenLogs/blob/archon-data/foreverBuilds.json) when this view opens and reuses verified data for 24 hours. Select **立即更新** to refresh sooner.
+
 ### Inspect gear and talents side by side
 
 Select a player under **总览** and hover over an item, ability or talent. Supported entries request a Chinese tooltip from Wowhead and fall back to local DB2 tables if the request fails. The robe below shows the local tooltip with the enchant from this character’s gear.
@@ -73,14 +77,14 @@ Select a player under **总览** and hover over an item, ability or talent. Supp
 
 ## Record your first pull
 
-1. **Install** the [Simplified Chinese Windows x64 build](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/OpenLogs-1.1.22-zh-CN-x64-setup.exe) (428.72 MiB, unsigned). Check the download against [SHA256SUMS.txt](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.22/SHA256SUMS.txt).
+1. **Install** the [Simplified Chinese Windows x64 build](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/OpenLogs-1.1.23-zh-CN-x64-setup.exe) (410.73 MiB, unsigned). Check the download against [SHA256SUMS.txt](https://github.com/JovenCalme/OpenLogs/releases/download/v1.1.23/SHA256SUMS.txt).
 2. **Record** with Advanced Combat Logging enabled in WoW. Type `/combatlog` to start and again to stop. For automatic recording, extract the `OpenLogsLogger` folder from [Easylog](addons/README.md) into the client’s `Interface\AddOns` folder and configure it with `/easylog`.
 3. **Open** a `WoWCombatLog*.txt` file by dropping it onto the home screen. Forever writes to `World of Warcraft\_forever_\Logs`. Retail and Titan Time use the `Logs` folder under `_retail_` and `_classic_titan_` respectively.
 
 <details>
 <summary><strong>Upgrade an older build, check for updates or rebuild an index</strong></summary>
 
-Earlier Chinese builds check the upstream repository. Install 1.1.22 manually once, then select **设置 → 更新 → 立即检查**. A newer version offers a link to its release notes and, when available, a **下载安装包** button for the matching x64 installer. The browser handles the download. Run the installer yourself.
+On 1.1.22, select **设置 → 更新 → 立即检查**. Earlier builds check the upstream repository, so use the download link above. A newer version offers a link to its release notes and, when available, a **下载安装包** button for the matching x64 installer. The browser handles the download. Run the installer yourself.
 
 ![The 1.1.22 manual update check works even with automatic checks disabled](.github/readme/zh-cn/updates.png)
 
@@ -117,6 +121,10 @@ npm run tauri dev
 | Type check and test | `npm --prefix ui run lint` and `npm --prefix ui test` |
 | Rust tests | `cargo test --workspace --exclude openlogs --locked` |
 | Validate data and generate the Chinese installer in `dist` | `npm run package:windows` |
+
+Windows 1.1.23 introduces a separate `packs` folder beside `openlogs.exe`. Upgrade from 1.1.22 with the full installer once. For subsequent releases, Settings offers a matching patch when available. Close OpenLogs before running the patch. Use the full installer if verification fails.
+
+Keep the released pack manifest. To build a later version with a patch from 1.1.23, run `npm run package:windows -- dist/OpenLogs-1.1.23-packs.json`. Run `node ui/scripts/verify-incremental.mjs` on Windows to test patch installation and rollback.
 
 The optional online Warcraft Logs report UI is disabled in the default build. The engine lives in [crates](crates), the desktop shell in [src-tauri](src-tauri) and the React interface in [ui](ui). Game data comes from client exports and [wago.tools](https://wago.tools). Missing images, tooltips and release checks can use the network. See [Privacy](PRIVACY.md) for details.
 

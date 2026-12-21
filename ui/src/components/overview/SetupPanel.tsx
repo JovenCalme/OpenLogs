@@ -14,6 +14,7 @@ import { PlayerIcon } from '../reports/PlayerName';
 import { GearCell, TalentCell } from './SetupCells';
 import { classColor } from './players';
 import { type SetupGroup, commonSnapshot, setupGroups, talentColumns } from './setupTableModel';
+import { TalentCheck } from './TalentCheck';
 import { useSetupTable } from './useSetupTable';
 
 const SNAPSHOT_PHRASES: Record<SetupSnapshot['kind'], MessageKey> = {
@@ -39,9 +40,10 @@ interface Props {
   logId: string;
   fightIndex: number;
   whole: QuickOverview;
+  groupSize?: number;
 }
 
-export const SetupPanel = memo(function SetupPanel({ logId, fightIndex, whole }: Props) {
+export const SetupPanel = memo(function SetupPanel({ logId, fightIndex, whole, groupSize }: Props) {
   const game = currentDataGame();
   const { rows, failed } = useSetupTable(logId, fightIndex, whole);
   if (game !== 'retail' && game !== 'forever') return null;
@@ -63,13 +65,13 @@ export const SetupPanel = memo(function SetupPanel({ logId, fightIndex, whole }:
       ) : !rows ? (
         <p className="muted pad">{t('report.loading')}</p>
       ) : (
-        <Groups players={whole.players} rows={rows} common={common} game={game} />
+        <Groups key={`${logId}:${fightIndex}`} groupSize={groupSize} players={whole.players} rows={rows} common={common} game={game} />
       )}
     </section>
   );
 });
 
-function Groups({ players, rows, common, game }: { players: PlayerRef[]; rows: Map<number, SetupRow>; common: SetupSnapshot['kind'] | null; game: Setup['game'] }) {
+function Groups({ players, rows, common, game, groupSize }: { groupSize?: number; players: PlayerRef[]; rows: Map<number, SetupRow>; common: SetupSnapshot['kind'] | null; game: Setup['game'] }) {
   const tables: Tables = {
     layouts: useGameTable(talentLayouts, game),
     items: useGameTable(itemTable, game),
@@ -77,6 +79,9 @@ function Groups({ players, rows, common, game }: { players: PlayerRef[]; rows: M
   };
   return (
     <div className="setup-groups">
+      {game === 'forever' && tables.layouts !== undefined && (
+        <TalentCheck players={players} rows={rows} layouts={tables.layouts} groupSize={groupSize} />
+      )}
       {setupGroups(players, game, classNames([...rows.values()])).map((group) => (
         <GroupTable key={group.title} group={group} game={game} rows={rows} common={common} tables={tables} />
       ))}

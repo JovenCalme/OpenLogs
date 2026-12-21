@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import capability from '../../src-tauri/capabilities/default.json';
 import tauriConfig from '../../src-tauri/tauri.conf.json';
+import { ARCHON_URL } from './components/overview/useArchonBuilds';
 import { RELEASES_API_URL, RELEASES_URL } from './build';
 import { compareVersions, fetchUpdate, isUpdateShown, pickUpdate, type Release } from './updateCheck';
 
@@ -24,6 +25,52 @@ describe('compareVersions', () => {
 });
 
 describe('pickUpdate', () => {
+  it('offers an uploaded increment from the exact installed split version alongside the full installer', () => {
+    const tag = 'v1.1.24';
+    const name = 'OpenLogs-1.1.24-from-1.1.23-zh-CN-x64-update.exe';
+    const url = `${RELEASES_URL}download/${tag}/${name}`;
+    const downloadUrl = `${RELEASES_URL}download/${tag}/OpenLogs-1.1.24-zh-CN-x64-setup.exe`;
+    const assets = [
+      { name, state: 'uploaded', browser_download_url: url, size: 8_388_608 },
+      { state: 'uploaded', browser_download_url: downloadUrl },
+    ];
+    expect(pickUpdate([release(tag, { assets })], '1.1.23')).toMatchObject({
+      incremental: { url, size: 8_388_608 }, downloadUrl,
+    });
+    expect(pickUpdate([release(tag, { assets })], '1.1.23+unofficial')).not.toHaveProperty('incremental');
+    expect(pickUpdate([release(tag, { assets })], '1.1.22')).not.toHaveProperty('incremental');
+  });
+
+  it('rejects update assets with a wrong source, target, name, status or size', () => {
+    const tag = 'v1.1.25';
+    const name = 'OpenLogs-1.1.25-from-1.1.23-zh-CN-x64-update.exe';
+    const url = `${RELEASES_URL}download/${tag}/${name}`;
+    const asset = { name, state: 'uploaded', browser_download_url: url, size: 1024 };
+    const bad = [
+      { ...asset, browser_download_url: url.replace('JovenCalme', 'another') },
+      { ...asset, browser_download_url: url.replace('/v1.1.25/', '/v1.1.24/') },
+      { ...asset, browser_download_url: url.replace('from-1.1.23', 'from-1.1.24') },
+      { ...asset, name: name + '.sha256' },
+      { ...asset, state: 'starter' },
+      { ...asset, size: 0 },
+      { ...asset, size: 1.5 },
+      { ...asset, size: undefined },
+    ];
+    expect(pickUpdate([release(tag, { assets: bad })], '1.1.23')).not.toHaveProperty('incremental');
+    const legacyName = name.replace('from-1.1.23', 'from-1.1.22');
+    expect(pickUpdate([release(tag, { assets: [{ ...asset, name: legacyName, browser_download_url: url.replace(name, legacyName) }] })], '1.1.22'))
+      .not.toHaveProperty('incremental');
+  });
+
+  it('offers the 1.1.23 installer to 1.1.22 only after stable publication', () => {
+    const tag = 'v1.1.23';
+    const downloadUrl = RELEASES_URL + 'download/v1.1.23/OpenLogs-1.1.23-zh-CN-x64-setup.exe';
+    const next = release(tag, { assets: [{ state: 'uploaded', browser_download_url: downloadUrl }] });
+    expect(pickUpdate([{ ...next, draft: true }], '1.1.22')).toBeNull();
+    expect(pickUpdate([{ ...next, prerelease: true }], '1.1.22')).toBeNull();
+    expect(pickUpdate([next], '1.1.22')).toEqual({ version: '1.1.23', url: RELEASES_URL + 'tag/' + tag, downloadUrl });
+  });
+
   it('offers only the Chinese fork and respects GitHub prerelease flags even on numbered tags', () => {
     expect(RELEASES_API_URL).toBe('https://api.github.com/repos/JovenCalme/OpenLogs/releases?per_page=100');
     expect(pickUpdate([
@@ -120,6 +167,8 @@ describe('desktop app permissions', () => {
   it('let the app reach the releases of SOURCE_URL, so a fork has to update them along with it', () => {
     const opener = capability.permissions.find((permission) => typeof permission === 'object' && permission.identifier === 'opener:allow-open-url');
     expect(opener).toMatchObject({ allow: expect.arrayContaining([{ url: `${RELEASES_URL}*` }]) });
+    expect(tauriConfig.app.security.csp).toContain(ARCHON_URL);
+    expect(tauriConfig.app.security.devCsp).toContain(ARCHON_URL);
     const apiOrigin = new URL(RELEASES_API_URL).origin;
     expect(tauriConfig.app.security.csp).toContain(apiOrigin);
     expect(tauriConfig.app.security.devCsp).toContain(apiOrigin);

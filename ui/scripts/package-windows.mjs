@@ -56,7 +56,7 @@ const { target_directory: targetDir } = JSON.parse(
   execFileSync('cargo', ['metadata', '--format-version', '1', '--no-deps', '--locked'], { encoding: 'utf8' }),
 );
 
-execFileSync(process.execPath, [process.env.npm_execpath, 'run', 'tauri', '--', 'build', '--bundles', 'nsis'], {
+execFileSync(process.execPath, [process.env.npm_execpath, 'run', 'tauri', '--', 'build', '--config', 'src-tauri/tauri.packs.json', '--bundles', 'nsis'], {
   stdio: 'inherit',
 });
 
@@ -65,3 +65,12 @@ const destination = join('dist', `OpenLogs-${version}-zh-CN-x64-setup.exe`);
 mkdirSync('dist', { recursive: true });
 copyFileSync(installer, destination);
 console.log(destination);
+
+const packs = join(targetDir, 'release', 'packs');
+copyFileSync(join(packs, 'manifest.json'), join('dist', `OpenLogs-${version}-packs.json`));
+const previous = process.argv[2];
+if (previous) {
+  execFileSync(process.execPath, ['ui/scripts/build-incremental.mjs', previous, packs, join(targetDir, 'release', 'openlogs.exe'), 'dist'], {
+    stdio: 'inherit',
+  });
+}

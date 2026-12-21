@@ -196,7 +196,7 @@ jobs:
           name: openlogs-game-data
           path: ui/public/game-data
       - name: Build Windows desktop installer (Tauri v2, NSIS)
-        run: npm run tauri -- build --bundles nsis
+        run: npm run tauri -- build --config src-tauri/tauri.packs.json --bundles nsis
       - name: Collect exactly one NSIS installer
         shell: pwsh
         env:
@@ -214,7 +214,32 @@ jobs:
             throw "Expected exactly one Windows NSIS installer, found $($found.Count): $($found.FullName -join ', ')"
           }
           New-Item -ItemType Directory -Force release-assets | Out-Null
-          Copy-Item $found[0].FullName (Join-Path 'release-assets' "OpenLogs-${env:RELEASE_TAG}-windows-x64-setup.exe")
+          $version = $env:RELEASE_TAG.TrimStart('v')
+          Copy-Item $found[0].FullName "release-assets/OpenLogs-$version-zh-CN-x64-setup.exe"
+          Copy-Item target/release/packs/manifest.json "release-assets/OpenLogs-$version-packs.json"
+      - name: Verify Windows update and build a patch when a baseline exists
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.validate.outputs.tag }}
+        run: |
+          node ui/scripts/verify-incremental.mjs
+          if ($LASTEXITCODE) { throw 'Incremental update tests failed' }
+          $version = $env:RELEASE_TAG.TrimStart('v')
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { exit 0 }
+          $latest = gh api "repos/$env:GITHUB_REPOSITORY/releases/latest" | ConvertFrom-Json
+          if (!$latest -or $latest.tag_name -notmatch '^v?(\d+\.\d+\.\d+)$') {
+            Write-Warning 'No stable baseline found. Publishing full installer only.'
+            exit 0
+          }
+          $old = $Matches[1]
+          $file = "OpenLogs-$old-packs.json"
+          if ([version]$old -lt [version]'1.1.23' -or [version]$old -ge [version]$version -or $file -notin $latest.assets.name) { exit 0 }
+          gh release download $latest.tag_name --repo $env:GITHUB_REPOSITORY -p $file -D $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { throw 'Cannot download previous manifest' }
+          $baseline = Get-Content -Raw "$env:RUNNER_TEMP/$file" | ConvertFrom-Json
+          if ($baseline.version -ne $old) { throw 'Baseline version does not match release tag' }
+          node ui/scripts/build-incremental.mjs "$env:RUNNER_TEMP/$file" target/release/packs target/release/openlogs.exe release-assets
       - uses: actions/upload-artifact@v4
         with:
           name: openlogs-release-windows
@@ -246,7 +271,8 @@ jobs:
           set -euo pipefail
           test -s release-assets/openlogs-web.tar.gz
           test -s release-assets/openlogs-web.tar.gz.sha256
-          test -s "release-assets/OpenLogs-${RELEASE_TAG}-windows-x64-setup.exe"
+          test -s "release-assets/OpenLogs-${RELEASE_TAG#v}-zh-CN-x64-setup.exe"
+          test -s "release-assets/OpenLogs-${RELEASE_TAG#v}-packs.json"
           (cd release-assets && sha256sum -c openlogs-web.tar.gz.sha256)
       - name: Create draft, attach assets, then publish atomically
         shell: bash

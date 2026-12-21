@@ -1,0 +1,9 @@
+{
+  "build": {
+    "beforeBuildCommand": "npm --prefix ui run build && node ui/scripts/pack-desktop.mjs",
+    "frontendDist": "../ui/dist/core"
+  },
+  "bundle": {
+    "resources": { "../ui/dist/packs/": "packs/" }
+  }
+}

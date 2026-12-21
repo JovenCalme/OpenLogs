@@ -850,3 +850,108 @@
   line-height: 12px;
   color: var(--text);
 }
+
+.talent-check {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.talent-check-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.talent-check-head label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.talent-check-head select {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  padding: 5px;
+}
+.talent-check-note {
+  margin: 0;
+}
+.talent-check-scroll {
+  overflow-x: auto;
+}
+.talent-check-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.talent-check-table th,
+.talent-check-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: start;
+}
+.talent-check-table thead {
+  background: var(--panel-raised);
+  color: var(--muted);
+}
+.talent-check-player {
+  white-space: normal;
+}
+.talent-check-player span {
+  color: var(--muted);
+}
+.talent-check-status {
+  font-weight: 600;
+  margin-inline-end: 4px;
+}
+.talent-check-different,
+.talent-check-remove {
+  color: var(--wipe-text);
+}
+.talent-check-match,
+.talent-check-add {
+  color: var(--kill-text);
+}
+.talent-check-table .talent-check-details {
+  padding: 12px;
+  background: var(--panel-raised);
+}
+.talent-check-plan-details {
+  max-width: 1050px;
+  display: grid;
+  gap: 10px;
+}
+.talent-check-plan-details .pill {
+  border-radius: 6px;
+  padding: 5px 10px;
+  text-align: start;
+}
+.talent-check-plan-details .pill > span {
+  display: block;
+  font-size: 12px;
+}
+.talent-check-plan-details h4 {
+  margin: 0 0 4px;
+}
+.talent-check-changes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+}
+.player-talent-reference {
+  border-top: 1px solid var(--line-soft);
+  padding: 14px 16px 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.player-talent-reference .talent-check-plan-details {
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr);
+}
+.player-talent-reference .po-talents {
+  border: none;
+  box-shadow: none;
+}
