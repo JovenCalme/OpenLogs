@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { api } from '../../api/client';
-import type { Breakdown, PlayerAmount, PlayerRef, ReportFilter, Scope, TargetDetail } from '../../api/types';
+import type { Breakdown, Phase, PlayerAmount, PlayerRef, ReportFilter, Scope, TargetDetail } from '../../api/types';
 import { formatAmount, formatEventTimeMs, formatEventTimeTenths, formatFixed, formatInteger, formatPercent, formatSeconds } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
 import { useApp } from '../../store';
+import { phaseLabel } from '../overview/timelineGeometry';
 import { PlayerName } from '../reports/PlayerName';
 
 export interface TargetFocusSummary {
@@ -17,6 +18,7 @@ export interface TargetFocusSummary {
 type Props = {
   logId: string;
   fightIndex: number;
+  phases?: Phase[];
   bossName?: string;
   players?: readonly PlayerRef[];
   onFocus?: (summary: TargetFocusSummary | null) => void;
@@ -45,24 +47,50 @@ export function TargetPriorityPanel(props: Props) {
   return <TargetPriority key={JSON.stringify([props.logId, props.fightIndex])} {...props} />;
 }
 
-function TargetPriority({ logId, fightIndex, bossName, players, onFocus }: Props) {
+function TargetPriority({ phases = [], ...props }: Props) {
+  const [index, setIndex] = useState(-1);
+  const phase = phases[index];
+  const filter = phase ? { ...FILTER, startMs: phase.startMs, endMs: phase.endMs } : FILTER;
+  return <TargetRange key={JSON.stringify([filter.startMs, filter.endMs])} {...props} filter={filter}>
+    {phases.length > 1 && <div className="diagnosis-performance-nav diagnosis-ranking-controls">
+      <label><span>{t('compare.phase')}</span>
+        <select value={index} onChange={event => setIndex(Number(event.target.value))}>
+          <option value={-1}>{t('timeline.fullFight')}</option>
+          {phases.map((entry, i) => <option key={entry.startMs} value={i}>
+            {phaseLabel(entry)} · {formatEventTimeTenths(entry.startMs)} – {formatEventTimeTenths(entry.endMs)}
+          </option>)}
+        </select>
+      </label>
+    </div>}
+  </TargetRange>;
+}
+
+function TargetRange({ logId, fightIndex, bossName, players, onFocus, filter, children }: Props & { filter: ReportFilter; children: ReactNode }) {
   const [target, setTarget] = useState<string | null>(null);
   const [actor, setActor] = useState<number | 'all' | null>(null);
   const [retry, setRetry] = useState(0);
   const [showAll, setShowAll] = useState(false);
   const openTarget = useApp(s => s.openTarget);
-  const groups = useTargetRequest(`${retry}`, () => api.breakdownReport(logId, fightIndex, FILTER, SCOPE, 'damageDone', 'target'));
+  const groups = useTargetRequest(`${retry}`, () => api.breakdownReport(logId, fightIndex, filter, SCOPE, 'damageDone', 'target'));
   const targets = groups?.data?.rows.flatMap(row => row.key.kind === 'unit' && row.key.unit.kind === 'unit' && row.amount > 0
     ? [{ name: row.key.unit.name, amount: row.amount }] : []) ?? [];
-  const name = target ?? targets.find(row => row.name !== bossName)?.name ?? targets[0]?.name ?? null;
-  const detail = useTargetRequest(name === null ? null : JSON.stringify([retry, name]), () => api.targetDetail(logId, fightIndex, name!, FILTER, SCOPE));
+  const requested = target ?? targets.find(row => row.name !== bossName)?.name ?? targets[0]?.name ?? null;
+  const detail = useTargetRequest(requested === null ? null : JSON.stringify([retry, requested, target]), async () => {
+    const first = await api.targetDetail(logId, fightIndex, requested!, filter, SCOPE);
+    // Encounter titles can differ from the unit name, and councils have several bosses.
+    if (target !== null || !first || (!first.isBoss && !first.sharesBossHp)) return first;
+    const add = first.enemies.find(enemy => !enemy.isBoss && !enemy.sharesBossHp
+      && targets.some(row => row.name === enemy.name));
+    return add ? api.targetDetail(logId, fightIndex, add.name, filter, SCOPE) : first;
+  });
   const selected = detail?.data;
+  const name = selected?.name ?? requested;
   const unit = actor === null && selected && selected.units.length > 1 && !selected.isBoss && !selected.sharesBossHp
     ? selected.units[0]
     : selected?.units.find(unit => unit.actor === actor);
   const single = selected?.units.length === 1 ? selected.units[0] : unit;
   const instance = useTargetRequest(unit ? JSON.stringify([retry, unit.actor]) : null, () => api.breakdownReport(
-    logId, fightIndex, FILTER, { ...SCOPE, target: [{ kind: 'instance', actorId: unit!.actor }] }, 'damageDone', 'source',
+    logId, fightIndex, filter, { ...SCOPE, target: [{ kind: 'instance', actorId: unit!.actor }] }, 'damageDone', 'source',
   ));
 
   const ready = selected && (!unit || instance?.data);
@@ -95,6 +123,7 @@ function TargetPriority({ logId, fightIndex, bossName, players, onFocus }: Props
       </div>
       {selected && <button className="btn" type="button" onClick={() => void openTarget(selected.name)}>{t(unit ? 'diagnosis.targetOpenGroup' : 'diagnosis.targetOpen')}</button>}
     </div>
+    {children}
     {name !== null && <div className="diagnosis-performance-nav diagnosis-ranking-controls">
       <label><span>{t('ability.target')}</span>
         <select value={name} onChange={event => selectTarget(event.target.value)}>

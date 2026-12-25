@@ -1,10 +1,10 @@
 use openlogs_analysis::{
     ActorKind, Actors, Attribution, Damage, DamageVia, EventKind, FailReason, NO_SPELL,
-    ReportFilter, ScopeMetric, Side, UnitHp, cells, damage_done, damage_taken, load_fight,
-    load_fight_slice, load_fight_slice_with,
+    ReportFilter, ScopeMetric, Side, UnitHp, cells, damage_done, damage_taken, enemy_groups,
+    load_fight, load_fight_slice, load_fight_slice_with,
 };
 use openlogs_gamedata::Curated;
-use openlogs_index::{Outcome, index_bytes};
+use openlogs_index::{GameFlavor, Outcome, index_bytes};
 use openlogs_parser::Unit;
 
 const FIXTURE: &str = include_str!("../../openlogs-index/tests/fixtures/mini_raid.txt");
@@ -106,6 +106,80 @@ fn pets_are_credited_through_their_summon_or_the_advanced_owner() {
         .id("Vehicle-0-3892-3004-1387-257758-00004679D4")
         .unwrap();
     assert_eq!(fight.actors.credited_player(boss), None);
+}
+
+const ADDS_WITH_PLAYER_OWNER: [(u32, u32, &str); 3] = [
+    (257210, 0xa48, "Crushing Brambles"),
+    (256819, 0x10a48, "Shattered Soul"),
+    (256746, 0xa48, "Silken Tomb"),
+];
+
+fn adds_with_player_owner_log(build: &str, project_id: u32) -> String {
+    let mut log = format!(
+        "12/25/2026 21:00:00.0000  COMBAT_LOG_VERSION,22,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,{build},PROJECT_ID,{project_id}\n"
+    );
+    log.push_str(concat!(
+        "12/25/2026 21:01:00.0000  ENCOUNTER_START,3348,\"Nythus the Dreambound\",242,20,2981\n",
+        "12/25/2026 21:01:01.0000  SPELL_DAMAGE,Player-1-00000001,\"Adventurer\",0x512,0x0,Creature-0-1-2981-1-250078-0000000001,\"Nythus the Dreambound\",0x10a48,0x0,1280349,\"Consecration\",0x2,Creature-0-1-2981-1-250078-0000000001,0000000000000000,1499860,1500000,319,0,3566,0,0,0,1,0,0,0,-5028.94,5052.12,0,2.6913,60,140,140,-1,2,0,0,0,nil,nil,nil,AOE\n",
+    ));
+    for (npc_id, flags, name) in ADDS_WITH_PLAYER_OWNER {
+        let add = format!("Creature-0-1-2981-1-{npc_id}-0000000001");
+        log.push_str(&format!(
+            "12/25/2026 21:01:30.0000  SPELL_DAMAGE,Player-1-00000001,\"Adventurer\",0x512,0x0,{add},\"{name}\",{flags:#x},0x0,1280349,\"Consecration\",0x2,{add},Player-1-00000002,12819,12833,319,0,3566,0,0,0,1,0,0,0,-5028.94,5052.12,0,2.6913,60,14,13,-1,2,0,0,0,nil,nil,nil,AOE\n"
+        ));
+    }
+    log.push_str(
+        "12/25/2026 21:02:00.0000  ENCOUNTER_END,3348,\"Nythus the Dreambound\",242,20,1,60000\n",
+    );
+    log
+}
+
+#[test]
+fn forever_hostile_adds_with_player_owner_fields_remain_damage_targets() {
+    let log = adds_with_player_owner_log("1.60.1", 18);
+    let index = index_bytes(log.as_bytes());
+    let mut summary = index.fights[0].clone();
+    assert_eq!(summary.flavor, Some(GameFlavor::Forever));
+    let fight = load_fight(log.as_bytes(), &summary);
+    summary.flavor = None;
+    assert_eq!(load_fight(log.as_bytes(), &summary), fight);
+    assert_eq!(fight.broken_lines, 0);
+    let filter = ReportFilter {
+        start_ms: 25_000,
+        end_ms: 35_000,
+        ..ReportFilter::whole(Attribution::Augmented)
+    };
+    let targets = enemy_groups(&fight, &filter);
+    assert_eq!(targets.len(), ADDS_WITH_PLAYER_OWNER.len());
+    for (npc_id, _, name) in ADDS_WITH_PLAYER_OWNER {
+        let actor = fight
+            .actors
+            .iter()
+            .find(|a| a.npc_id() == Some(npc_id))
+            .unwrap();
+        assert_eq!(actor.kind, ActorKind::Npc);
+        assert_eq!(fight.actors.credited_player(actor.id), None);
+        let target = targets.iter().find(|target| target.name == name).unwrap();
+        assert_eq!((target.units, target.damage_taken), (1, 14));
+        assert!(!target.is_boss);
+    }
+}
+
+#[test]
+fn other_clients_still_use_the_advanced_owner_field_for_npcs() {
+    let log = adds_with_player_owner_log("12.1.0", 1);
+    let index = index_bytes(log.as_bytes());
+    let fight = load_fight(log.as_bytes(), &index.fights[0]);
+    assert_eq!(fight.flavor, Some(GameFlavor::Retail));
+    let owner = fight.actors.id("Player-1-00000002").unwrap();
+    for (npc_id, _, _) in ADDS_WITH_PLAYER_OWNER {
+        let actor = fight
+            .actors
+            .iter()
+            .find(|a| a.npc_id() == Some(npc_id))
+            .unwrap();
+        assert_eq!(fight.actors.credited_player(actor.id), Some(owner));
+    }
 }
 
 const TURNCOAT_LOG: &str = concat!(

@@ -265,7 +265,7 @@ export function RaidDiagnosis({ overview, fight, rows }: Props) {
       {fight && log && !dungeonRun && !cut && <RaidPerformancePanel key={`${log.id}:${fight.index}`} logId={log.id} fightIndex={fight.index}
         overview={overview} waveStart={wave?.startMs ?? null} onReview={setReview} />}
       {fight && log && !dungeonRun && !cut && status !== 'aborted' && <>
-        <TargetPriorityPanel logId={log.id} fightIndex={fight.index} bossName={fight.name} players={overview.players} onFocus={setFocus} />
+        <TargetPriorityPanel logId={log.id} fightIndex={fight.index} bossName={fight.name} phases={overview.timeline.phases} players={overview.players} onFocus={setFocus} />
         <RaidOpeningPanel overview={overview} />
         <RaidBurstsPanel key={`${log.id}:${fight.index}`} logId={log.id} fightIndex={fight.index} />
         <MemberEvidencePanel key={`${log.id}:${fight.index}`} logId={log.id} fightIndex={fight.index} overview={overview} />

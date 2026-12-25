@@ -183,11 +183,14 @@ pub fn enemy_groups(fight: &Fight, filter: &ReportFilter) -> Vec<EnemyGroup> {
     out
 }
 
-fn waves(units: &[UnitLife]) -> Vec<Wave> {
+fn waves(units: &[UnitLife], spawns: &HashMap<ActorId, i32>) -> Vec<Wave> {
+    let wave_time = |u: &UnitLife| spawns.get(&u.actor).copied().unwrap_or(u.first_hit);
     let mut out = Vec::new();
     let mut start = 0;
     for i in 1..=units.len() {
-        if i < units.len() && units[i].first_hit - units[i - 1].first_hit < WAVE_GAP_MS {
+        if i < units.len()
+            && wave_time(&units[i]).abs_diff(wave_time(&units[i - 1])) < WAVE_GAP_MS as u32
+        {
             continue;
         }
         let wave = &units[start..i];
@@ -244,6 +247,18 @@ pub fn target_detail(
     let whole = hits_by_unit(fight, |t| t >= 0, filter.overkill, &Scope::default());
 
     let mut deaths = HashMap::new();
+    let mut spawns = HashMap::new();
+    // Brambles cast their bind together. A late first hit can otherwise split the wave.
+    if fight.flavor == Some(openlogs_index::GameFlavor::Forever) && fight.encounter_id == 3348 {
+        for e in &fight.events {
+            if e.spell == 1334278
+                && matches!(e.kind, EventKind::CastSuccess)
+                && targets.contains(&e.source)
+            {
+                spawns.entry(e.source).or_insert(e.t);
+            }
+        }
+    }
     let mut focused_hits: HashMap<ActorId, HashMap<ActorId, i32>> = HashMap::new();
     for event in fight.events.iter().filter(|e| targets.contains(&e.target)) {
         match event.kind {
@@ -342,7 +357,7 @@ pub fn target_detail(
         max_hp,
         is_boss,
         shares_boss_hp: bosses.shares_hp(name, max_hp),
-        waves: waves(&units),
+        waves: waves(&units, &spawns),
         units,
         by_player,
     })

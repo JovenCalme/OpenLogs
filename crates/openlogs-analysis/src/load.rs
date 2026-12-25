@@ -6,7 +6,7 @@ use std::path::Path;
 use openlogs_index::{
     FightSummary, GameFlavor, LogIndex, MapBounds, MarkerState, Outcome, RosterEntry,
 };
-use openlogs_parser::unit_flags::REACTION_FRIENDLY;
+use openlogs_parser::unit_flags::{AFFILIATION_GROUP, CONTROL_NPC, REACTION_FRIENDLY};
 use openlogs_parser::{
     CombatEvent, CombatKind, EncounterEnd, EncounterStart, Event as LogEvent, HealVia, Lines,
     LogLine, Spell, Timestamp, parse, parse_line_with_version,
@@ -25,8 +25,7 @@ use crate::turned::logger_turned_spans;
 
 /// Loads one fight, including its prelude, from the complete log bytes.
 pub fn load_fight(data: &[u8], summary: &FightSummary) -> Fight {
-    let mut fight = load_fight_slice(data, 0, summary);
-    if fight.flavor.is_none() && summary.log_version.is_some() {
+    if summary.flavor.is_none() && summary.log_version.is_some() {
         // Indexes saved before the summary carried its game can still be read natively.
         for raw in Lines::new(data) {
             let Ok(text) = raw.text() else { continue };
@@ -41,12 +40,16 @@ pub fn load_fight(data: &[u8], summary: &FightSummary) -> Fight {
                 ..
             }) = parse(text)
             {
-                fight.flavor = GameFlavor::from_log_header(project_id, build);
+                if let Some(flavor) = GameFlavor::from_log_header(project_id, build) {
+                    let mut summary = summary.clone();
+                    summary.flavor = Some(flavor);
+                    return load_fight_slice(data, 0, &summary);
+                }
                 break;
             }
         }
     }
-    fight
+    load_fight_slice(data, 0, summary)
 }
 
 /// Loads one fight from a part of the log that starts at byte `base_offset` and covers the
@@ -687,8 +690,17 @@ impl FightBuilder {
             let unit = actors.intern_guid(info.info_guid);
             actors.note_advanced(unit, info.level, info.max_hp);
             if let Some(owner) = info.owner_guid {
-                let owner = actors.intern_guid(owner);
-                actors.set_owner(unit, owner);
+                let flags = actors.get(unit).flags;
+                let npc_outside_group = flags & CONTROL_NPC != 0 && flags & AFFILIATION_GROUP == 0;
+                // Forever can put a player's GUID in the owner field of an NPC-controlled add
+                // associated with that player (e.g. Crushing Brambles).
+                if self.fight.flavor != Some(GameFlavor::Forever)
+                    || !npc_outside_group
+                    || !owner.starts_with("Player-")
+                {
+                    let owner = actors.intern_guid(owner);
+                    actors.set_owner(unit, owner);
+                }
             }
             UnitHp {
                 actor: unit,

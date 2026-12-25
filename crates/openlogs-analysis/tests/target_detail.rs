@@ -269,3 +269,53 @@ fn reattributed_support_moves_from_the_buffed_player_to_the_evoker() {
         [(s.warrior, 1_150), (s.mage, 300), (evoker, 100)]
     );
 }
+
+#[test]
+fn delayed_first_hits_do_not_split_a_single_forever_bramble_wave() {
+    let mut b = FightBuilder::new(60_000);
+    b.fight.encounter_id = 3348;
+    b.fight.flavor = Some(openlogs_index::GameFlavor::Forever);
+    let mage = b.player("Player-1", "Mage", 62);
+    for (i, spawn, hit) in [(1, 1000, 1200), (2, 1001, 7900), (3, 31000, 31200)] {
+        let unit = b.unit(
+            &format!("Creature-0-1-1-1-257210-0{i}"),
+            "Brambles",
+            HOSTILE_FLAGS,
+        );
+        b.push(spawn, unit, mage, 1334278, EventKind::CastSuccess);
+        b.hit(hit, mage, unit, 1, 100, (100, 200));
+    }
+    let d = target_detail(&b.build(), "Brambles", &whole(AUG), &Scope::default()).unwrap();
+    assert_eq!(
+        d.waves
+            .iter()
+            .map(|w| (w.start_ms, w.units))
+            .collect::<Vec<_>>(),
+        [(1200, 2), (31200, 1)]
+    );
+}
+
+#[test]
+fn council_members_remain_bosses_even_with_low_damage() {
+    let mut b = FightBuilder::new(60_000);
+    b.fight.encounter_id = 3347;
+    b.fight.flavor = Some(openlogs_index::GameFlavor::Forever);
+    let mage = b.player("Player-1", "Mage", 62);
+    for (id, amount) in [
+        (250082, 10),
+        (250083, 100),
+        (250084, 1000),
+        (250085, 20),
+        (275929, 300),
+    ] {
+        let unit = b.unit(
+            &format!("Creature-0-1-1-1-{id}-01"),
+            &id.to_string(),
+            HOSTILE_FLAGS,
+        );
+        b.hit(1000, mage, unit, 1, amount, (100, 2000));
+    }
+    let groups = enemy_groups(&b.build(), &whole(AUG));
+    assert_eq!(groups.len(), 5);
+    assert!(groups.iter().all(|g| g.is_boss == (g.name != "275929")));
+}

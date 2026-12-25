@@ -136,6 +136,15 @@ pub fn boss_units(fight: &Fight) -> Vec<ActorId> {
     let mut bosses: Vec<ActorId> = taken
         .iter()
         .filter(|&(actor, &damage)| {
+            // Damage share is unreliable for split assignments on the council
+            // and for the two high-health huntresses in Alaro's encounter.
+            if fight.flavor == Some(openlogs_index::GameFlavor::Forever) {
+                match (fight.encounter_id, fight.actors.get(*actor).npc_id()) {
+                    (3347, Some(npc)) => return matches!(npc, 250082..=250085),
+                    (3342, Some(254160 | 254161)) => return false,
+                    _ => {}
+                }
+            }
             let max = max_hp.get(actor).copied().unwrap_or(0);
             max > 0 && damage.saturating_mul(5) >= top_damage && max.saturating_mul(4) >= top_max
         })

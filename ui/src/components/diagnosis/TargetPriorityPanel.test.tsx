@@ -75,3 +75,22 @@ describe('TargetPriorityPanel', () => {
     expect(await screen.findByRole('combobox', { name: 'Target' })).toHaveValue("Ula'tek");
   });
 });
+
+it('selects adds despite a different encounter title and scopes every request to the selected phase', async () => {
+  const user = userEvent.setup();
+  targetDetail.mockImplementation((_log: string, _fight: number, name: string) => Promise.resolve({
+    ...targetDetailFixture, name, isBoss: name === "Ula'tek",
+  }));
+  render(<TargetPriorityPanel logId="test" fightIndex={7} bossName="The Haunted Ula'tek" phases={[
+    { kind: 'boss', number: 1, name: 'P1', startMs: 0, endMs: 43000 },
+    { kind: 'boss', number: 2, name: 'P2', startMs: 43000, endMs: 73000 },
+  ]} />);
+  await screen.findByRole('combobox', { name: 'Enemy instance' });
+  expect(screen.getByRole('combobox', { name: 'Target' })).toHaveValue('Blightscale Rawling');
+  await user.selectOptions(screen.getByRole('combobox', { name: 'Phase' }), '1');
+  await screen.findByRole('combobox', { name: 'Enemy instance' });
+  const range = expect.objectContaining({ startMs: 43000, endMs: 73000 });
+  expect(breakdownReport).toHaveBeenCalledWith('test', 7, range, expect.anything(), 'damageDone', 'target');
+  expect(targetDetail).toHaveBeenLastCalledWith('test', 7, 'Blightscale Rawling', range, expect.anything());
+  expect(breakdownReport).toHaveBeenCalledWith('test', 7, range, expect.anything(), 'damageDone', 'source');
+});
