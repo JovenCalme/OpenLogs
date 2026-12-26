@@ -24,7 +24,7 @@ jobs:
       tag: ${{ steps.version.outputs.tag }}
       wasm: ${{ steps.wasm.outputs.version }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -53,10 +53,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
@@ -72,12 +72,12 @@ jobs:
     env:
       VERSION: ${{ inputs.version }}
     steps:
-      # Keep checked-in data byte-identical when computing incremental patches.
+      # Use Git's canonical bytes for new assets.
       - run: git config --global core.autocrlf false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
@@ -91,8 +91,6 @@ jobs:
           fallback: none
       - run: npm ci
       - run: npm --prefix ui ci
-      - name: Build desktop, WASM and NSIS installer
-        run: npm run package:windows
       - name: Download the four most recent compatible releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -119,6 +117,16 @@ jobs:
             }
           }
           "BASES=$(($bases.tag_name -replace '^v','') -join ',')" >> $env:GITHUB_ENV
+      - name: Avoid repacking unchanged assets due to Windows line endings
+        run: |
+          $latest = $env:BASES.Split(',')[0]
+          $dir = Join-Path $env:RUNNER_TEMP 'baselines'
+          $old = Join-Path $dir 'latest'
+          & "$env:ProgramFiles/7-Zip/7z.exe" x -y "-o$old" "$dir/OpenLogs-$latest-zh-CN-x64-setup.exe" 'packs/*'
+          if ($LASTEXITCODE) { throw 'Could not extract reference assets' }
+          python .github/scripts/preserve-pack-lines.py "$old/packs"
+      - name: Build desktop, WASM and NSIS installer
+        run: npm run package:windows
       - name: Verify installer and exercise every upgrade
         run: |
           ./.github/scripts/verify-windows-release.ps1 -Version $env:VERSION -Bases $env:BASES -BaseDir (Join-Path $env:RUNNER_TEMP 'baselines')
@@ -129,7 +137,7 @@ jobs:
             "$((Get-FileHash $_.FullName).Hash.ToLowerInvariant())  $($_.Name)"
           } | Set-Content "$env:RUNNER_TEMP/SHA256SUMS.txt" -Encoding ascii
           Copy-Item "$env:RUNNER_TEMP/SHA256SUMS.txt" dist
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-release
           path: dist/
@@ -144,11 +152,11 @@ jobs:
       contents: write
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           sparse-checkout: .github/scripts
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: windows-release
           path: dist
