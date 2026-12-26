@@ -1,4 +1,4 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use openlogs_analysis::{
     Actors, Fight, LANDED_MATCH_MS, assign_talent_specs, infer_classes, load_fight_slice,
@@ -15,7 +15,9 @@ use openlogs_service::raid_overview_dto::RaidOverviewAcc;
 use openlogs_service::report_dto::{
     AttributionDto, DamageReportDto, DamageTakenReportDto, FilterDto, HealingReportDto, PullCuts,
 };
-use openlogs_service::scope_dto::{BreakdownDto, DimensionDto, ScopeDto, ScopeMetricDto};
+use openlogs_service::scope_dto::{
+    BreakdownDto, DimensionDto, RowKeyDto, ScopeDto, ScopeMetricDto, UnitRefDto,
+};
 use openlogs_service::views_dto::{PageDto, ViewOptionsDto, WindowDto};
 use openlogs_service::{
     FilterOptionsDto, Merge, SetAurasDto, SetDeathsDto, SetInterruptsDto, SetOverviewAcc,
@@ -632,6 +634,10 @@ enum SetCommand {
         group: DimensionDto,
         #[serde(skip)]
         set: Option<BreakdownDto>,
+        #[serde(default)]
+        include_player_amounts_by_pull: bool,
+        #[serde(skip)]
+        player_amounts_by_pull: BTreeMap<u32, BTreeMap<u32, i64>>,
     },
     FilterOptions {
         filter: FilterDto,
@@ -707,17 +713,28 @@ impl SetCommand {
                 metric,
                 group,
                 set,
-            } => fold(
-                set,
-                openlogs_service::breakdown_report(
+                include_player_amounts_by_pull,
+                player_amounts_by_pull,
+            } => {
+                let part = openlogs_service::breakdown_report(
                     fight,
                     curated,
                     cuts.resolve(*filter),
                     scope.clone(),
                     *metric,
                     *group,
-                ),
-            ),
+                );
+                if *include_player_amounts_by_pull {
+                    let amounts = part.rows.iter().filter_map(|row| match row.row.key {
+                        RowKeyDto::Unit {
+                            unit: UnitRefDto::Player { actor_id },
+                        } => Some((actor_id, row.row.amount)),
+                        _ => None,
+                    });
+                    player_amounts_by_pull.insert(fight_index, amounts.collect());
+                }
+                fold(set, part);
+            }
             Self::FilterOptions {
                 filter,
                 scope,
@@ -804,7 +821,19 @@ impl SetCommand {
             Self::DamageDoneReport { set, .. } => set_value(finished(set)),
             Self::HealingReport { set, .. } => set_value(finished(set)),
             Self::DamageTakenReport { set, .. } => set_value(finished(set)),
-            Self::BreakdownReport { set, .. } => set_value(finished(set)),
+            Self::BreakdownReport {
+                set,
+                include_player_amounts_by_pull,
+                player_amounts_by_pull,
+                ..
+            } => {
+                let mut value = set_value(finished(set))?;
+                if include_player_amounts_by_pull {
+                    value["playerAmountsByPull"] = serde_json::to_value(player_amounts_by_pull)
+                        .map_err(|err| err.to_string())?;
+                }
+                Ok(value)
+            }
             Self::FilterOptions { set, .. } => set_value(finished(set)),
             Self::DeathsReport { set, .. } => set_value(finished(set)),
             Self::CastsReport { set, .. } => set_value(finished(set)),

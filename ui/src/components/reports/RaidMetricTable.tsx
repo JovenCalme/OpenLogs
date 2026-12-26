@@ -2,7 +2,7 @@ import type { Breakdown, GroupedRow } from '../../api/types';
 import { t } from '../../i18n/i18n';
 import type { MetricTab } from '../../store';
 import { PerformanceBenchmark } from '../diagnosis/RaidPerformancePanel';
-import type { RaidPerformanceRow } from '../diagnosis/performance';
+import type { PeerRow } from '../diagnosis/performance';
 import { BreakdownRows, NOTHING_LOGGED } from './BreakdownPanel';
 import { metricColumns } from './metricColumns';
 
@@ -15,7 +15,7 @@ const headings = {
 interface Props {
   tab: MetricTab;
   breakdown: Breakdown;
-  performance?: ReadonlyMap<number, RaidPerformanceRow>;
+  performance?: ReadonlyMap<number, PeerRow>;
   ranks?: ReadonlyMap<GroupedRow, number>;
 }
 
@@ -31,7 +31,12 @@ export function RaidMetricTable({ tab, breakdown, performance, ranks }: Props) {
     extraColumns.push({
       label: t('diagnosis.peerMedian'),
       width: 156,
-      render: (row) => <span className="rrow-end"><PerformanceBenchmark row={diagnosis(row)} /></span>,
+      render: (row) => {
+        const member = diagnosis(row);
+        const missing = row.key.kind === 'unit' && row.key.unit.kind === 'player' ? 'diagnosis.noPeers' : 'diagnosis.nonPlayer';
+        return <span className="rrow-end">{member?.benchmark
+          ? <PerformanceBenchmark row={member} /> : <span className="muted">{t(missing)}</span>}</span>;
+      },
     });
   }
 

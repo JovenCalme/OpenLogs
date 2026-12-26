@@ -244,8 +244,11 @@ function PerformanceRow({ row, rank, metric, end, raidTotal, maximumRate, split 
   </tr>;
 }
 
-export function PerformanceBenchmark({ row }: { row?: RaidPerformanceRow }) {
+export function PerformanceBenchmark({ row }: { row?: Pick<RaidPerformanceRow, 'benchmark' | 'needsReview'> }) {
   const benchmark = row?.benchmark;
+  const label = benchmark?.kind === 'team' ? 'diagnosis.teamReference'
+    : benchmark?.kind === 'spec' ? (benchmark.referenceOnly ? 'diagnosis.specReference' : 'diagnosis.specPeers')
+    : benchmark?.referenceOnly ? 'diagnosis.roleReference' : 'diagnosis.rolePeers';
   return benchmark ? <>
       <span className="num">{formatAmount(benchmark.perSecond)}</span>{' '}
       <span className={row?.needsReview ? 'diagnosis-gap diagnosis-review-label num' : 'diagnosis-gap num'}
@@ -253,6 +256,6 @@ export function PerformanceBenchmark({ row }: { row?: RaidPerformanceRow }) {
         style={{ '--diagnosis-gap-intensity': `${Math.min(100, Math.abs(benchmark.differencePct) * 2)}%` } as CSSProperties}>
         {benchmark.differencePct > 0 ? '+' : ''}{formatPercent(benchmark.differencePct)}
       </span>
-      <span className="diagnosis-row-secondary">{t(benchmark.kind === 'spec' ? 'diagnosis.specPeers' : 'diagnosis.rolePeers', { count: benchmark.peers })}</span>
+      <span className="diagnosis-row-secondary" title={benchmark.referenceOnly ? t('diagnosis.referenceHint') : undefined}>{t(label, { count: benchmark.peers })}</span>
     </> : <span className="muted">—</span>;
 }

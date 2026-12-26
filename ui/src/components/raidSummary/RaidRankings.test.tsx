@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { api } from '../../api/client';
 import type { SetDeaths } from '../../api/types';
-import { breakdownFixture, damageReportFixture, deathsReportFixture, healingReportFixture, interruptsReportFixture } from '../../test/reportFixtures';
-import { killPerformance } from './raidReports';
+import { breakdownFixture, damageReportFixture, deathsReportFixture, interruptsReportFixture } from '../../test/reportFixtures';
+import { raidPeers } from './raidPeers';
 import { raidSections } from '../../pulls/raidSections';
 import { compareLogFixture } from '../../test/compareFixture';
 
@@ -33,8 +33,9 @@ describe('RaidRankings', () => {
   it('keeps tabs outside the roster, remembers order and requests only selected kills', async () => {
     vi.mocked(api.pullSet).mockImplementation(async (_, fights) => {
       const pulls = fights.map(fightIndex => ({ ...part, fightIndex, durationMs: damage.durationMs / fights.length }));
-      return [{ ...breakdownFixture, total: fights.length * 100 }, breakdownFixture, breakdownFixture,
-        { ...deaths, pulls }, { ...interruptsReportFixture, pulls }, damage, healingReportFixture];
+      const playerAmountsByPull = Object.fromEntries(fights.map(index => [index, { 3: 100, 5: 50, 6: 100 }]));
+      const table = { ...breakdownFixture, roster, durationMs: damage.durationMs, total: fights.length * 100, playerAmountsByPull };
+      return [table, table, breakdownFixture, { ...deaths, pulls }, { ...interruptsReportFixture, pulls }, damage];
     });
     const user = userEvent.setup();
     render(<RaidRankings roster={section.roster} bosses={section.bosses} log={compareLogFixture} />);
@@ -66,11 +67,14 @@ describe('RaidRankings', () => {
     expect(await screen.findByText('300')).toBeVisible();
   });
 
-  it('ends death downtime at each kill and excludes absent time from benchmark eligibility', () => {
+  it('ends death downtime at each kill and evaluates survival within attended kills', () => {
     const death = { ...deathsReportFixture.deaths[0], player: 5, t: 45000, resurrectedAt: null, deadUntil: null };
-    const result = killPerformance({ ...deaths, pulls: [{ ...part, deaths: [death] }, deaths.pulls[1]] }, damage, healingReportFixture);
-    expect(result.damage.find(row => row.player.actorId === 5)).toMatchObject({ aliveMs: 95000, needsReview: true });
-    const swap = killPerformance({ ...deaths, pulls: [part, { ...part, lifetime: lifetime.filter(l => l.player !== 5) }] }, damage, healingReportFixture);
-    expect(swap.damage.find(row => row.player.actorId === 5)).toMatchObject({ aliveMs: 50000, needsReview: false });
+    const table = { ...breakdownFixture, roster, durationMs: 100000,
+      playerAmountsByPull: { 2: { 3: 100, 5: 50, 6: 100 }, 3: { 3: 100, 5: 50, 6: 100 } } };
+    const result = raidPeers({ ...deaths, pulls: [{ ...part, deaths: [death] }, deaths.pulls[1]] }, table, 'damage', true);
+    expect(result.get(5)).toMatchObject({ aliveMs: 95000, needsReview: true });
+    const swap = raidPeers({ ...deaths, pulls: [part, { ...deaths.pulls[1], lifetime: lifetime.filter(l => l.player !== 5) }] },
+      { ...table, playerAmountsByPull: { 2: { 3: 100, 5: 50, 6: 100 }, 3: { 3: 100, 6: 100 } } }, 'damage', true);
+    expect(swap.get(5)).toMatchObject({ aliveMs: 50000, needsReview: true, benchmark: { perSecond: 1 } });
   });
 });

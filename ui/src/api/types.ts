@@ -334,7 +334,7 @@ export type SetCommand =
   | { command: 'casts_report'; args: { filter: ReportFilter; scope: Scope; group: Dimension; hideProcs: boolean } }
   | { command: 'auras_report'; args: { filter: ReportFilter; scope: Scope; kind: AuraKind; group: Dimension } }
   | { command: 'interrupts_report'; args: { filter: ReportFilter; scope: Scope; group: Dimension } }
-  | { command: 'breakdown_report'; args: { filter: ReportFilter; scope: Scope; metric: ScopeMetric; group: Dimension } }
+  | { command: 'breakdown_report'; args: { filter: ReportFilter; scope: Scope; metric: ScopeMetric; group: Dimension; includePlayerAmountsByPull?: boolean } }
   | { command: 'filter_options'; args: { filter: ReportFilter; scope: Scope; metric: ScopeMetric; dimension: Dimension } };
 export interface SetPull {
   fightIndex: number;
@@ -502,6 +502,8 @@ export interface GroupedRow extends BreakdownRow {
   splits: { dimension: Dimension; rows: BreakdownRow[] }[];
 }
 export interface Breakdown {
+  /** Selected pull index → player actor ID → contribution, when requested for raid comparisons. */
+  playerAmountsByPull?: Record<number, Record<number, number>>;
   group: Dimension;
   side: Dimension[];
   total: number;

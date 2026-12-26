@@ -16,7 +16,6 @@ type Healing = Pick<HealingReport, 'durationMs' | 'roster' | 'players'>;
 interface RaidPerformanceInput {
   players: readonly PlayerRef[];
   deaths: readonly PerformanceDeath[];
-  absentMs?: ReadonlyMap<number, number>;
   /** Reports and deaths must all describe this pull. Report filters must start at 0. */
   durationMs: number;
   damage: Damage | null;
@@ -31,7 +30,8 @@ interface Contribution {
 }
 
 export interface RaidPerformanceBenchmark {
-  kind: 'spec' | 'role';
+  kind: 'spec' | 'role' | 'team';
+  referenceOnly?: boolean;
   peers: number;
   perSecond: number;
   /** Percent difference from the median, negative for a lower rate. */
@@ -73,7 +73,7 @@ export interface RaidPerformance {
   };
 }
 
-function survival(deaths: readonly PerformanceDeath[], durationMs: number) {
+export function survival(deaths: readonly PerformanceDeath[], durationMs: number) {
   const ordered = deaths.filter(({ t }) => t >= 0 && t < durationMs).sort((a, b) => a.t - b.t);
   let downtime = 0;
   let previousEnd = 0;
@@ -91,11 +91,32 @@ function median(rates: number[]) {
   return (sorted[Math.floor((sorted.length - 1) / 2)] + sorted[Math.floor(sorted.length / 2)]) / 2;
 }
 
-function compare(
-  rows: RaidPerformanceRow[],
+export type PeerRow = Pick<RaidPerformanceRow, 'player' | 'perSecond' | 'aliveMs' | 'benchmark' | 'eligibleForReview' | 'needsReview'>;
+
+function benchmark(row: PeerRow, peers: PeerRow[], referenceOnly: boolean): RaidPerformanceBenchmark | null {
+  if (row.perSecond === null || !peers.length) return null;
+  const sameRole = peers.filter(peer => row.player.role && peer.player.role === row.player.role);
+  const sameSpec = sameRole.filter(peer => row.player.specId && peer.player.specId === row.player.specId);
+  const kind = sameSpec.length >= performanceRules.minimumPeers ? 'spec' : sameRole.length ? 'role' : 'team';
+  const sample = kind === 'spec' ? sameSpec : kind === 'role' ? sameRole : peers;
+  if (!referenceOnly && sample.length < performanceRules.minimumPeers) return null;
+  const rate = median(sample.map(peer => peer.perSecond ?? 0));
+  if (rate <= 0) return null;
+  return { kind, peers: sample.length, perSecond: rate, differencePct: (row.perSecond - rate) / rate * 100, referenceOnly };
+}
+
+export function addPeerReferences(rows: PeerRow[]) {
+  const contributors = rows.filter(row => row.perSecond !== null && row.perSecond > 0);
+  for (const row of rows) {
+    if (!row.benchmark) row.benchmark = benchmark(row, contributors.filter(peer => peer !== row), true);
+  }
+}
+
+export function comparePerformance(
+  rows: PeerRow[],
   role: Role,
   durationMs: number,
-  coverage: RaidPerformanceCoverage,
+  coverage: Pick<RaidPerformanceCoverage, 'recordedRolePlayers' | 'rolePlayers'>,
 ) {
   if (durationMs < performanceRules.minimumWindowMs) return;
   const minimumAliveMs = durationMs * performanceRules.minimumAliveRatio;
@@ -104,16 +125,10 @@ function compare(
   const sufficientCoverage = coverage.recordedRolePlayers >= coverage.rolePlayers * performanceRules.minimumRoleCoverage;
   for (const row of recorded) {
     const peers = recorded.filter(peer => peer !== row && Math.abs(peer.aliveMs - row.aliveMs) <= maximumAliveDifference);
-    const sameSpec = peers.filter(peer => !!row.player.specId && peer.player.specId === row.player.specId);
-    const exactSpec = sameSpec.length >= performanceRules.minimumPeers;
-    const sample = exactSpec ? sameSpec : peers;
-    if (sample.length < performanceRules.minimumPeers) continue;
-    const rate = median(sample.map(peer => peer.perSecond ?? 0));
-    if (rate <= 0 || row.perSecond === null) continue;
-    const differencePct = (row.perSecond - rate) / rate * 100;
-    row.benchmark = { kind: exactSpec ? 'spec' : 'role', peers: sample.length, perSecond: rate, differencePct };
+    row.benchmark = benchmark(row, peers, false);
+    if (!row.benchmark) continue;
     row.eligibleForReview = sufficientCoverage;
-    row.needsReview = row.eligibleForReview && differencePct <= -performanceRules.reviewGapPct;
+    row.needsReview = row.eligibleForReview && row.benchmark.differencePct <= -performanceRules.reviewGapPct;
   }
 }
 
@@ -124,7 +139,6 @@ function contributions<T extends Damage | Healing>(
   role: Role,
   report: T | null,
   metric: (row: T['players'][number]) => Contribution,
-  absentMs?: ReadonlyMap<number, number>,
   comparePlayers = true,
 ) {
   const rolePlayers = roster.filter(player => player.role === role).length;
@@ -148,18 +162,24 @@ function contributions<T extends Damage | Healing>(
       absorbs: value?.absorbs ?? null,
       overhealPct: value?.overhealPct ?? null,
       deathCount: life.deathCount,
-      aliveMs: Math.max(0, life.aliveMs - (absentMs?.get(player.actorId) ?? 0)),
+      aliveMs: life.aliveMs,
       benchmark: null,
       eligibleForReview: false,
       needsReview: false,
     });
   }
-  if (comparePlayers) compare(rows, role, durationMs, coverage);
+  if (comparePlayers) comparePerformance(rows, role, durationMs, coverage);
   rows.sort((a, b) => (b.amount ?? -1) - (a.amount ?? -1) || a.player.actorId - b.player.actorId);
   return { rows, coverage };
 }
 
-export function analyzeRaidPerformance({ players, deaths, absentMs, durationMs, damage, healing }: RaidPerformanceInput): RaidPerformance {
+export function vehicleContribution(damage: Damage | null, durationMs: number) {
+  const raidVehicleDamage = damage?.durationMs === durationMs ? damage.raidVehicleDamage ?? 0 : 0;
+  const playerDamage = damage?.players.reduce((sum, row) => sum + row.total, 0) ?? 0;
+  return { raidVehicleDamage, vehicleDominant: raidVehicleDamage > playerDamage };
+}
+
+export function analyzeRaidPerformance({ players, deaths, durationMs, damage, healing }: RaidPerformanceInput): RaidPerformance {
   const seenPlayers = new Map<number, PlayerRef>();
   for (const player of players) seenPlayers.set(player.actorId, player);
   for (const report of [damage, healing]) {
@@ -176,15 +196,13 @@ export function analyzeRaidPerformance({ players, deaths, absentMs, durationMs, 
     deathsByPlayer.set(death.player, playerDeaths);
   }
 
-  const raidVehicleDamage = damage?.durationMs === durationMs ? damage.raidVehicleDamage ?? 0 : 0;
-  const playerDamage = damage?.players.reduce((sum, row) => sum + row.total, 0) ?? 0;
-  const vehicleDominant = raidVehicleDamage > playerDamage;
+  const { raidVehicleDamage, vehicleDominant } = vehicleContribution(damage, durationMs);
   const damageResult = contributions(roster, durationMs, deathsByPlayer, 'damage', damage, row => ({
     amount: row.total,
     healing: null,
     absorbs: null,
     overhealPct: null,
-  }), absentMs, !vehicleDominant);
+  }), !vehicleDominant);
   const healingResult = contributions(roster, durationMs, deathsByPlayer, 'healer', healing, row => {
     const attempted = row.healing + row.overheal;
     return {
@@ -193,7 +211,7 @@ export function analyzeRaidPerformance({ players, deaths, absentMs, durationMs, 
       absorbs: row.absorbs,
       overhealPct: attempted > 0 ? row.overheal / attempted * 100 : null,
     };
-  }, absentMs);
+  });
   return {
     durationMs,
     raidVehicleDamage,
@@ -208,7 +226,7 @@ export function analyzeRaidPerformance({ players, deaths, absentMs, durationMs, 
   };
 }
 
-export function reviewFirst(a?: RaidPerformanceRow, b?: RaidPerformanceRow) {
+export function reviewFirst(a?: PeerRow, b?: PeerRow) {
   return Number(!!b?.needsReview) - Number(!!a?.needsReview)
     || (a?.needsReview ? (a.benchmark?.differencePct ?? 0) - (b?.benchmark?.differencePct ?? 0) : 0);
 }

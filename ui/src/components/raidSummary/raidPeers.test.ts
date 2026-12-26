@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { api } from '../../api/client';
 import type { Role } from '../../api/types';
-import { breakdownFixture, damageReportFixture, deathsReportFixture, healingReportFixture, interruptsReportFixture } from '../../test/reportFixtures';
+import { breakdownFixture, damageReportFixture, deathsReportFixture, interruptsReportFixture } from '../../test/reportFixtures';
 import { raidReports } from './raidReports';
 
 vi.mock('../../api/client', () => ({ api: { pullSet: vi.fn() } }));
@@ -22,9 +22,8 @@ async function rankings(roles: (Role | null)[], amounts: Amounts, dead?: number)
     rows: totals.map((amount, i) => ({ ...breakdownFixture.rows[0], amount, perSecond: amount * 1000 / durationMs,
       key: { kind: 'unit', unit: { kind: 'player', actorId: i + 1 } } })) };
   const damage = { ...damageReportFixture, durationMs, roster, players: totals.map((total, i) => ({ player: i + 1, total })) };
-  const healing = { ...healingReportFixture, durationMs, roster, players: totals.map((healing, i) => ({ player: i + 1, healing, absorbs: 0, overheal: 0 })) };
   vi.mocked(api.pullSet).mockResolvedValueOnce([table, table, table, { ...deathsReportFixture, roster, pulls },
-    { ...interruptsReportFixture, pulls }, damage, healing]);
+    { ...interruptsReportFixture, pulls }, damage]);
   return (await raidReports('log', fights, false, () => false)).performance;
 }
 
@@ -53,6 +52,13 @@ describe('boss ranking peer medians', () => {
     expect(ranks.damage.get(4)).toMatchObject({ benchmark: { peers: 1, perSecond: 18 }, needsReview: false });
     expect(ranks.healing.get(1)).toMatchObject({ benchmark: { perSecond: 25 }, needsReview: false });
     expect(ranks.healing.get(6)).toMatchObject({ benchmark: { kind: 'team', peers: 5 }, needsReview: false });
+  });
+
+  it('does not divide by zero when all recorded healing is overheal', async () => {
+    const ranks = await rankings(['healer', 'healer', 'healer'], { 7: { 1: 0, 2: 0, 3: 0 } });
+    for (const member of ranks.healing.values()) {
+      expect(member).toMatchObject({ benchmark: null, needsReview: false });
+    }
   });
 
   it('does not invent a comparison when the only other player joined a separate kill', async () => {
