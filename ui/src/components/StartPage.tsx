@@ -7,10 +7,9 @@ import { canChooseLogDirectory, LOG_DIRECTORY_GAMES, scanLogDirectory } from '..
 import type { Game, LogView, RecentLog } from '../api/types';
 import { readWclRecent, rememberWcl, saveWclRecent, wclId, type WclRef, type WclReport } from '../api/wcl';
 import { WCL_ENABLED } from '../build';
-import { FOREVER_RAID_ROSTERS } from '../foreverRaidRoster';
 import { formatBytes, formatDateTime, formatList } from '../i18n/format';
-import { locale, t } from '../i18n/i18n';
-import { type BossGroup, type ForeverRaidGroup, combatPulls, groupForeverRaids, groupPulls, groupRuns } from '../pulls/groupPulls';
+import { t } from '../i18n/i18n';
+import { type BossGroup, combatPulls, groupForeverRaids, groupPulls, groupRuns } from '../pulls/groupPulls';
 import { logStartMs } from '../pulls/logStart';
 import { useApp } from '../store';
 import { AppWordmark } from './AppLogo';
@@ -19,8 +18,9 @@ import { QQGroupLink } from './chrome/QQGroupLink';
 import { ThemeSwitch } from './chrome/ThemeSwitch';
 import { DropZone } from './DropZone';
 import { gameName, LogGameBadge } from './LogGameBadge';
-import { CombatPullList, PullList, RunCards } from './PullList';
+import { CombatFold, PullList, RunCards } from './PullList';
 import { RecentLogs } from './RecentLogs';
+import { RaidRankings } from './raidSummary/RaidRankings';
 import { LogSummary } from './raidSummary/LogSummary';
 import { WclPanel } from './wcl/WclPanel';
 import { copy } from './wcl/wclText';
@@ -352,24 +352,14 @@ function LogPulls({ log, game }: { log: LogView; game: Game | null }) {
             <span>{t('raid.progress', { size: raid.groupSize, killed, total: raid.encounterCount })}</span>
             {extraKilled > 0 && <span>{t('raid.extraKills', { count: extraKilled })}</span>}
           </div>
-          <RaidRoster raid={raid} bosses={bosses} />
+          <RaidRankings key={log.id} raid={raid} bosses={bosses} log={log} />
           <PullList groups={bosses} onOpen={open} onOpenSet={(set) => void openSet(set)} onDiagnose={diagnose} />
-          {raidCombat.length > 0 && (
-            <>
-              <h3 className="cap section-label">{t('combat.title')}</h3>
-              <CombatPullList pulls={raidCombat} onOpen={open} />
-            </>
-          )}
+          {raidCombat.length > 0 && <CombatFold key={'combat-' + log.id} pulls={raidCombat} onOpen={open} title={t('combat.trash')} />}
         </section>
       ))}
       {labelled && otherBosses.length > 0 && <h2 className="cap section-label">{t('pulls.raidBosses')}</h2>}
       {otherBosses.length > 0 && <PullList groups={otherBosses} onOpen={open} onOpenSet={(set) => void openSet(set)} onDiagnose={diagnose} />}
-      {otherCombat.length > 0 && (
-        <>
-          <h2 className="cap section-label">{t('combat.title')}</h2>
-          <CombatPullList pulls={otherCombat} onOpen={open} />
-        </>
-      )}
+      {otherCombat.length > 0 && <CombatFold key={'combat-' + log.id} pulls={otherCombat} onOpen={open} />}
       {runs.length === 0 && groups.length === 0 && combat.length === 0 && (
         hideAborted && log.fights.length > 0 ? (
           <EmptyState title={t('pulls.hiddenTitle')}>
@@ -380,28 +370,6 @@ function LogPulls({ log, game }: { log: LogView; game: Game | null }) {
         )
       )}
     </>
-  );
-}
-
-function RaidRoster({ raid, bosses }: Pick<ForeverRaidGroup, 'raid' | 'bosses'>) {
-  return (
-    <details className="panel raid-roster">
-      <summary>{t('raid.roster')}</summary>
-      <ul>
-        {FOREVER_RAID_ROSTERS[raid.kind].map(({ id, zh, en, extra }) => {
-          const pulls = bosses.filter(({ encounterId }) => encounterId === id);
-          const killed = pulls.some(({ killPull }) => killPull !== null);
-          return (
-            <li key={id}>
-              <span>{locale === 'zh-CN' ? zh : en}{extra && <small>{t('raid.extraBoss')}</small>}</span>
-              <span className={killed ? 'raid-roster-kill' : 'muted'}>
-                {t(killed ? 'status.kill' : pulls.length ? 'raid.attempted' : 'raid.unrecorded')}
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-    </details>
   );
 }
 

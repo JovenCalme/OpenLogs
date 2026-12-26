@@ -152,6 +152,10 @@ export function PullList({ groups, onOpen, onOpenSet, onDiagnose, shown }: Props
               <span className={group.killPull !== null ? 'chip kill' : 'chip wipe'}>{bestLabel(group)}</span>
               {onDiagnose && (
                 <button type="button" className="btn boss-diagnose" aria-label={t('diagnosis.openFromList', { boss: group.name })} onClick={() => onDiagnose(group)}>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="10" cy="10" r="8" />
+                    <path d="m16 16 6 6M5 10h2.5l2-4 2 8 2-4H15" />
+                  </svg>
                   {t('tabs.diagnosis')}
                 </button>
               )}
@@ -193,9 +197,9 @@ function combatPullLabel(pull: CombatPullView): string {
 }
 
 /** The fights outside boss encounters and runs, in log order, in one panel. */
-export function CombatPullList({ pulls, onOpen, shown }: { pulls: CombatPullView[]; onOpen: (fightIndex: number) => void; shown?: OpenView | null }) {
+export function CombatPullList({ pulls, onOpen, shown, title = t('combat.title') }: { title?: string; pulls: CombatPullView[]; onOpen: (fightIndex: number) => void; shown?: OpenView | null }) {
   return (
-    <section className="panel boss combat-pulls" aria-label={t('combat.title')}>
+    <section className="panel boss combat-pulls" aria-label={title}>
       <div className="pull pull-columns" aria-hidden="true">
         <span className="cap">{t('combat.column.enemies')}</span>
         <span className="cap">{t('combat.column.zone')}</span>
@@ -455,18 +459,18 @@ export function PullSections({ fights, hideAborted, onOpen, onOpenSet, shown = n
   );
 }
 
-function CombatFold({ pulls, onOpen, shown }: { pulls: CombatPullView[]; onOpen: (fightIndex: number) => void; shown: OpenView | null }) {
+export function CombatFold({ pulls, onOpen, shown = null, title = t('combat.title') }: { title?: string; pulls: CombatPullView[]; onOpen: (fightIndex: number) => void; shown?: OpenView | null }) {
   const { open, listId, toggle } = usePullFold(pulls, shown);
   return (
     <>
-      <button type="button" className="combat-fold" {...toggle}>
+      <button type="button" className="combat-fold" aria-label={title + ' · ' + formatInteger(pulls.length)} {...toggle}>
         <Chevron open={open} />
-        <span>{t('combat.title')}</span>
+        <span>{title}</span>
         <span className="num text-muted">{formatInteger(pulls.length)}</span>
       </button>
       {open && (
         <div id={listId}>
-          <CombatPullList pulls={pulls} onOpen={onOpen} shown={shown} />
+          <CombatPullList pulls={pulls} onOpen={onOpen} shown={shown} title={title} />
         </div>
       )}
     </>

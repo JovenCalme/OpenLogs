@@ -1,18 +1,17 @@
 import { useEffect, useMemo, useRef } from 'react';
 import type { DeathRecap, DeathsReport } from '../../api/types';
-import { formatEventTime, formatOrdinal } from '../../i18n/format';
+import { formatOrdinal } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
 import type { PullView } from '../../pulls/groupPulls';
 import { pullCutDeath, replaySplitShown, useApp } from '../../store';
-import { GameIcon, MonogramTile } from '../GameIcon';
 import { NoMatch } from '../filters/NoMatch';
 import { ReportHead } from '../filters/ReportHead';
-import { classColor, playerIndex } from '../overview/players';
-import { hitIcon, hitName, reportSpellName, rosterIndex } from '../reports/reportData';
+import { playerIndex } from '../overview/players';
+import { reportSpellName, rosterIndex } from '../reports/reportData';
 import { deathJumpMs } from '../replay/playback';
 import { PullHead } from '../set/PullHead';
 import { DeathRecapView } from './DeathRecapView';
-import { hitSource } from './recapModel';
+import { DeathRowContent } from './DeathRowContent';
 
 /** The deaths of one pull; a single pull's list has one group with `fight` and `pull` `null`. */
 export interface DeathGroup {
@@ -90,14 +89,8 @@ export function DeathList({ report, groups }: { report: DeathsReport; groups: De
   }
   const spellName = (id: number) => reportSpellName(report.spells, id);
   const replayFrom = (ms: number) => deathJumpMs(ms, range?.startMs);
-  // A selected killing-blow source or ability is the same for every death: the line leaves it out.
-  const blowText = (kb: NonNullable<DeathRecap['killingBlow']>) =>
-    [scope.ability.length === 0 && hitName(kb, spellName), scope.source.length === 0 && hitSource(kb)].filter(Boolean).join(' · ');
   const item = (entry: ListedDeath) => {
     const { group, death } = entry;
-    const name = death.playerName;
-    const kb = death.killingBlow;
-    const blow = kb ? hitName(kb, spellName) : '';
     const on = keyOf(entry) === selectedKey;
     return (
       <button
@@ -110,17 +103,15 @@ export function DeathList({ report, groups }: { report: DeathsReport; groups: De
           if (split) setReplayTime(replayFrom(death.t));
         }}
       >
-        <span className="num dlink-time">{formatEventTime(death.t)}</span>
-        {kb ? <GameIcon name={blow} icon={hitIcon(kb)} size={22} /> : <MonogramTile name={name} size={22} />}
-        <span className="dlink-text">
-          {!onePlayer && (
-            <span className="dlink-name" style={{ color: classColor(roster.get(death.player)?.classToken ?? null) }} title={name}>
-              {name}
-            </span>
-          )}
-          <span className="dlink-blow">{kb ? blowText(kb) : t('deaths.noLethalHit')}</span>
-          {split && on && <span className="dlink-replay">{t('replay.at', { time: formatEventTime(replayFrom(death.t)) })}</span>}
-        </span>
+        <DeathRowContent
+          death={death}
+          player={roster.get(death.player)}
+          spellName={spellName}
+          hidePlayer={Boolean(onePlayer)}
+          hideAbility={scope.ability.length > 0}
+          hideSource={scope.source.length > 0}
+          replayAtMs={split && on ? replayFrom(death.t) : undefined}
+        />
       </button>
     );
   };

@@ -7,7 +7,7 @@ import { localizeSpecName } from '../../i18n/specNames';
 import { useApp } from '../../store';
 import { gameClassColor, roleTitle } from '../overview/players';
 import { PlayerName } from '../reports/PlayerName';
-import { analyzeRaidPerformance, performanceRules, type RaidPerformance, type RaidPerformanceRow } from './performance';
+import { analyzeRaidPerformance, performanceRules, reviewFirst, type RaidPerformance, type RaidPerformanceRow } from './performance';
 
 const VISIBLE_ROWS = 8;
 const ALL_FRIENDLY: Scope = { perspective: 'friendly', source: [], target: [], ability: [] };
@@ -106,8 +106,7 @@ export function RaidPerformancePanel({ logId, fightIndex, overview, waveStart, o
   const primaryRole = metric === 'damage' ? 'damage' : 'healer';
   const leaderboard = primaryOnly ? rows.filter(row => row.player.role === primaryRole) : rows;
   const ranked = leaderboard.map((row, i) => ({ row, rank: row.amount === null ? null : i + 1 }));
-  const sorted = order === 'review' ? [...ranked].sort(({ row: a }, { row: b }) => +b.needsReview - +a.needsReview
-    || (a.needsReview ? (a.benchmark?.differencePct ?? 0) - (b.benchmark?.differencePct ?? 0) : 0)) : ranked;
+  const sorted = order === 'review' ? [...ranked].sort(({ row: a }, { row: b }) => reviewFirst(a, b)) : ranked;
   const visible = showAll ? sorted : sorted.slice(0, VISIBLE_ROWS);
   const maximumRate = leaderboard[0]?.perSecond ?? 0;
   const raidTotal = rows.reduce((total, row) => total + (row.amount ?? 0), 0);
@@ -209,7 +208,7 @@ function PerformanceRow({ row, rank, metric, end, raidTotal, maximumRate, split 
   maximumRate: number;
   split?: Split | null;
 }) {
-  const { player, benchmark } = row;
+  const { player } = row;
   const amount = (v: number | null) => v === null ? '—' : formatAmount(v);
   return <tr className={row.needsReview ? 'diagnosis-review-row' : undefined}>
     <th scope="row">
@@ -241,14 +240,19 @@ function PerformanceRow({ row, rank, metric, end, raidTotal, maximumRate, split 
       {row.deathCount > 0 && <span className="diagnosis-row-secondary">{t('diagnosis.deathFrequency', { count: row.deathCount })}</span>}
     </td>
     {metric === 'healing' && <td className="num">{row.overhealPct === null ? '—' : formatPercent(row.overhealPct)}</td>}
-    <td>{benchmark ? <>
-      <span className="num">{amount(benchmark.perSecond)}</span>{' '}
-      <span className={row.needsReview ? 'diagnosis-gap diagnosis-review-label num' : 'diagnosis-gap num'}
+    <td><PerformanceBenchmark row={row} /></td>
+  </tr>;
+}
+
+export function PerformanceBenchmark({ row }: { row?: RaidPerformanceRow }) {
+  const benchmark = row?.benchmark;
+  return benchmark ? <>
+      <span className="num">{formatAmount(benchmark.perSecond)}</span>{' '}
+      <span className={row?.needsReview ? 'diagnosis-gap diagnosis-review-label num' : 'diagnosis-gap num'}
         data-direction={benchmark.differencePct < 0 ? 'below' : 'above'}
         style={{ '--diagnosis-gap-intensity': `${Math.min(100, Math.abs(benchmark.differencePct) * 2)}%` } as CSSProperties}>
         {benchmark.differencePct > 0 ? '+' : ''}{formatPercent(benchmark.differencePct)}
       </span>
       <span className="diagnosis-row-secondary">{t(benchmark.kind === 'spec' ? 'diagnosis.specPeers' : 'diagnosis.rolePeers', { count: benchmark.peers })}</span>
-    </> : <span className="muted">—</span>}</td>
-  </tr>;
+    </> : <span className="muted">—</span>;
 }

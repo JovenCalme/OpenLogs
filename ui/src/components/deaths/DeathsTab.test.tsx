@@ -1,11 +1,12 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { DeathRecap, DeathsReport, ReportUnit, UnitRef } from '../../api/types';
+import type { DeathRecap, DeathsReport, ReportUnit, SetDeaths, UnitRef } from '../../api/types';
 import { initialState, useApp } from '../../store';
 import { overviewFixture } from '../../test/overviewFixture';
 import { recapFixture } from '../../test/reportFixtures';
 import { DeathsTab } from './DeathsTab';
+import { RaidDeathTable } from './RaidDeathTable';
 
 vi.mock('../../api/client', () => ({ api: {} }));
 
@@ -89,4 +90,28 @@ describe('DeathsTab', () => {
     cleanup();
     expect(render_({ kind: 'instance', actorId: 9 })).not.toContain('Unit');
   });
+});
+
+it('shows deaths by player and the individual death rows in their own boss fights', () => {
+  const raid: SetDeaths = {
+    ...report,
+    deaths: [],
+    byPlayer: [{ player: faelan.player, pulls: 2, deaths: 2 }],
+    byKillingBlow: [],
+    noLethal: 1,
+    pulls: [
+      { fightIndex: 0, durationMs: 450_000, deaths: [faelan], kills: [], lifetime: [] },
+      { fightIndex: 5, durationMs: 180_000, deaths: [{ ...faelan, t: 65_000, killingBlow: null }], kills: [], lifetime: [] },
+    ],
+  };
+  render(<RaidDeathTable report={raid} pullNames={new Map([[0, "Ula'tek"], [5, 'Nythus']])} />);
+  const [row] = within(screen.getByRole('table')).getAllByRole('rowheader');
+  expect(row).toHaveTextContent('Faelan');
+  expect(within(row.closest('tr')!).getAllByRole('cell').map((cell) => cell.textContent)).toEqual(['', '2', '2']);
+  expect(screen.getByRole('heading', { name: 'All deaths · 2' })).toBeInTheDocument();
+  expect(screen.getByRole('group', { name: "Ula'tek" })).toHaveTextContent("3:59FaelanVirulent Spit · Ula'tek");
+  const nythus = within(screen.getByRole('group', { name: 'Nythus' }));
+  expect(nythus.getByText('1:05')).toBeInTheDocument();
+  expect(nythus.getByText('Faelan')).toBeInTheDocument();
+  expect(nythus.getByText('Lethal hit not in the log')).toBeInTheDocument();
 });

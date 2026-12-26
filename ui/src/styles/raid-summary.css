@@ -15,7 +15,15 @@
 .log-fights-head > h2 { flex: 1 1 180px; }
 .log-summary-head h2 { margin: 0; font-size: clamp(19px, 2vw, 26px); }
 .log-summary-head p { margin: 4px 0 0; }
-.log-summary-head > a { text-decoration: none; }
+.log-summary-head > .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+}
 .log-summary-kpis,
 .log-summary-columns {
   display: grid;
@@ -97,3 +105,35 @@
   .log-summary-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .log-summary-head > div { flex-basis: 100%; }
 }
+
+.raid-selection,
+.raid-roster li label,
+.raid-rankings > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.raid-selection {
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 13px;
+}
+.raid-selection span { margin-right: auto; }
+.raid-roster li label:has(input:enabled) { cursor: pointer; }
+.raid-roster li input { margin: 0; accent-color: var(--accent); }
+.raid-rankings { min-width: 0; }
+.raid-rankings > header {
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.raid-rankings h3 { margin: 0; font-size: 16px; }
+.raid-ranking-tabs { display: flex; flex-wrap: wrap; align-items: center; padding-inline: 6px 14px; border-block: 1px solid var(--line); }
+.raid-ranking-tabs .diagnosis-ranking-controls { margin: 4px 0; }
+.raid-ranking-results { max-height: 480px; overflow: auto; }
+.raid-ranking-results > .panel { border: none; }
+.raid-ranking-results .diagnosis-row-secondary { font-size: 11px; }
+.raid-ranking-results .rrow.diagnosis-review-row { background: var(--diagnosis-row-bg); }
+.raid-ranking-total { padding: 8px 14px; font-size: 13px; color: var(--muted); }
+.raid-ranking-total .num { color: var(--text); font-weight: 650; }

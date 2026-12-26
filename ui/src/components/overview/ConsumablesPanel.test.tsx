@@ -9,6 +9,23 @@ vi.mock('../../api/client', () => ({ api: {} }));
 beforeEach(() => useApp.setState(initialState()));
 
 describe('ConsumablesPanel', () => {
+  it('keeps a Dark Rune and a mana potion in one cell with distinct use times', () => {
+    render(<ConsumablesPanel overview={{
+      ...overviewFixture,
+      spells: { ...overviewFixture.spells, 27869: { name: 'Dark Rune' }, 17531: { name: 'Restore Mana' } },
+      consumables: [
+        { player: 2, t: 40_000, spellId: 17531, kind: 'mana_potion' },
+        { player: 2, t: 65_000, spellId: 27869, kind: 'mana_potion' },
+      ],
+    }} />);
+    const table = within(screen.getAllByRole('table')[0]);
+    expect(table.getByRole('columnheader', { name: 'Mana potion' })).toBeInTheDocument();
+    const cells = within(table.getByRole('row', { name: /^Pyrrin/ })).getAllByRole('cell');
+    expect(cells).toHaveLength(4);
+    expect(within(cells[3]).getByTitle('Restore Mana')).toHaveTextContent('0:40');
+    expect(within(cells[3]).getByTitle('Dark Rune')).toHaveTextContent('1:05');
+  });
+
   it('splits the roster into two tables and flags a missing combat potion only over the whole pull', () => {
     render(<ConsumablesPanel overview={overviewFixture} />);
     const tables = screen.getAllByRole('table');

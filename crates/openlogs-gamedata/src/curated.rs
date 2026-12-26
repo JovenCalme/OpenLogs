@@ -108,6 +108,9 @@ pub struct Consumable {
     /// Overrides the list default for a potion whose item effect uses a different category.
     #[serde(default)]
     pub shares_potion_cooldown: Option<bool>,
+    /// Some non-stone items, such as Dark Rune, use the healthstone category.
+    #[serde(default)]
+    pub shares_healthstone_cooldown: bool,
     #[serde(default)]
     pub cooldown_s: Option<u32>,
 }

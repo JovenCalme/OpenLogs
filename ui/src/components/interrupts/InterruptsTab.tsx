@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type ReactNode, useId } from 'react';
 import { type InterruptsReport, type KickRow, type PlayerRef, type ReportUnit, type SetInterrupts, type SetKicksPull, isSetReport } from '../../api/types';
 import { spellIcon } from '../../icons';
 import { formatEventTime, formatInteger } from '../../i18n/format';
@@ -9,7 +9,7 @@ import { kickUnitLabel, rowValue, valueLabel } from '../filters/labels';
 import { NoMatch } from '../filters/NoMatch';
 import { ReportHead } from '../filters/ReportHead';
 import { classColor } from '../overview/players';
-import { PlayerIcon } from '../reports/PlayerName';
+import { PlayerIcon, PlayerRoleIcon } from '../reports/PlayerName';
 import { reportSpellName, rosterIndex } from '../reports/reportData';
 import { PullHead } from '../set/PullHead';
 import { useSetPullViews } from '../set/useSetPullViews';
@@ -138,7 +138,7 @@ export function InterruptsTab({ report }: { report: InterruptsReport | SetInterr
   return (
     <div className="kicks-page">
       <div className="kicks-layout">
-        <KickTable kind="interrupts" report={report} totals={totals} roster={roster} />
+        <KickTable kind="interrupts" report={report} totals={totals} roster={roster} friendly={scope.perspective === 'friendly'} />
         <div className="kicks-logs">
           {totals.missed > 0 && (
             <section className="panel panel-clip" aria-labelledby="kicks-missed-title">
@@ -159,7 +159,7 @@ export function InterruptsTab({ report }: { report: InterruptsReport | SetInterr
         </div>
       </div>
       <div className="kicks-layout">
-        <KickTable kind="dispels" report={report} totals={totals} roster={roster} />
+        <KickTable kind="dispels" report={report} totals={totals} roster={roster} friendly={scope.perspective === 'friendly'} />
         <div className="kicks-logs">
           <KickLog id="kicks-dispels-title" title={t('kicks.dispels')} count={totals.dispels} empty={t(pulls ? 'kicks.noDispelsInSet' : 'kicks.noDispels')}>
             {log(t('kicks.dispels'), dispelColumns, report.dispels, (part) => part.dispels)}
@@ -170,9 +170,19 @@ export function InterruptsTab({ report }: { report: InterruptsReport | SetInterr
   );
 }
 
-function KickTable(props: { kind: KickKind; report: InterruptsReport | SetInterrupts; totals: KickTotals; roster: Map<number, PlayerRef> }) {
-  const { kind, report, totals, roster } = props;
-  const friendly = useApp((s) => s.scope.perspective === 'friendly');
+export function RaidKickTable({ kind, report }: { kind: KickKind; report: SetInterrupts }) {
+  return <KickTable kind={kind} report={report} totals={kickTotals(report)} roster={rosterIndex(report.roster)} friendly standalone />;
+}
+
+function KickTable(props: {
+  kind: KickKind;
+  report: InterruptsReport | SetInterrupts;
+  totals: KickTotals;
+  roster: Map<number, PlayerRef>;
+  friendly: boolean;
+  standalone?: boolean;
+}) {
+  const { kind, report, totals, roster, friendly, standalone } = props;
   const spec = KINDS[kind];
   const { group } = report;
   const rows = report[spec.rows];
@@ -181,27 +191,31 @@ function KickTable(props: { kind: KickKind; report: InterruptsReport | SetInterr
   const max = Math.max(1, ...rows.map((row) => row.count));
   const title = group === 'source' && !friendly ? t(spec.enemyTitle) : t(spec.titles[group]);
   const nobody = t(isSetReport(report) ? spec.nobodyInSet : spec.nobody);
-  const id = `kicks-${kind}-table-title`;
+  const id = useId();
+  const summary = (
+    <span className="kicks-summary">
+      <span className="num value-text">{formatInteger(count)}</span> {t(spec.word, { count })}
+    </span>
+  );
   return (
     <section className="panel panel-clip kicks-players" aria-labelledby={id}>
-      <ReportHead
-        tab="interrupts"
-        id={id}
-        title={title}
-        group={group}
-        summary={
-          <span className="kicks-summary">
-            <span className="num value-text">{formatInteger(count)}</span> {t(spec.word, { count })}
-          </span>
-        }
-      />
-      {nothingMatches ? (
+      {standalone ? (
+        <div className="panel-head report-head">
+          <div className="report-head-title">
+            <h2 className="h2" id={id}>{title}</h2>
+            {summary}
+          </div>
+        </div>
+      ) : (
+        <ReportHead tab="interrupts" id={id} title={title} group={group} summary={summary} />
+      )}
+      {!standalone && nothingMatches ? (
         <NoMatch nothing={nobody} />
       ) : rows.length === 0 ? (
         <p className="muted pad">{nobody}</p>
       ) : (
         <ReportScroll label={title}>
-          <div className="kick-prows" role="table" aria-label={title}>
+          <div className={standalone ? 'kick-prows scroll-box' : 'kick-prows'} role="table" aria-label={title}>
             <div role="row" className="kick-prow kick-prow-head">
               <span role="columnheader">
                 <span className="sr-only">{t('recap.iconColumn')}</span>
@@ -209,7 +223,7 @@ function KickTable(props: { kind: KickKind; report: InterruptsReport | SetInterr
               <span role="columnheader" className="cap kick-cap">
                 {t(FIRST_COLUMN[group])}
               </span>
-              <span role="columnheader" className="cap kick-cap">
+              <span role="columnheader" className="cap kick-cap kick-role">
                 {group === 'ability' ? '' : t('casts.role')}
               </span>
               <span role="columnheader" className="cap kick-cap">
@@ -238,13 +252,14 @@ function KickRowView({ row, roster, max }: { row: KickRow; roster: Map<number, P
   ) : (
     <MonogramTile name={label} size={22} />
   );
+  const role = player?.role;
   return (
     <div role="row" className="kick-prow">
       <span role="cell">{icon}</span>
       <span role="cell" className="kick-name" style={colour ? { color: colour } : undefined} title={label}>
         {label}
       </span>
-      <span role="cell">{player?.role ? <span className="role-pill">{t(`role.short.${player.role}`)}</span> : null}</span>
+      <span role="cell" className="kick-role">{role && <PlayerRoleIcon role={role} />}</span>
       <span role="cell" className="kick-bar">
         <span className="bar bar-lg" aria-hidden="true">
           <span style={{ width: `${(row.count / max) * 100}%`, background: colour }} className={colour ? undefined : 'bar-fill-normal'} />

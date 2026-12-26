@@ -898,6 +898,15 @@
 .kick-cap {
   font-size: 11px;
 }
+.kick-role {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kick-role .player-role-icon {
+  width: 18px;
+  height: 18px;
+}
 .kick-name {
   min-width: 0;
   font-size: 14px;

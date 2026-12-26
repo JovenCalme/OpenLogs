@@ -64,3 +64,11 @@ describe('iconSrc', () => {
     expect(iconSrc(spellIcon(44425), { ...tables, game: 'pandaria' })).toBeNull();
   });
 });
+
+it('uses local Forever potion bottles and the Dark Rune item icon instead of generic spell art', () => {
+  const tables = { game: 'forever', spells: null, portraits: null, mapArt: null } as const;
+  for (const [id, name] of [[17534, 'inv_potion_54'], [17531, 'inv_potion_76'], [27869, 'spell_shadow_sealofkings']] as const) {
+    expect(iconSrc(spellIcon(id), tables)).toBe('/game-data/forever/spell-icons/' + name + '.png');
+    expect(iconSrc(spellIcon(id), { ...tables, game: 'retail' })).toBeNull();
+  }
+});

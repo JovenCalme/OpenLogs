@@ -3,12 +3,12 @@ import { IN_DESKTOP_APP } from '../build';
 import { t, type MessageKey } from '../i18n/i18n';
 import { compareVersions } from '../updateCheck';
 
-export const EASYLOG_ARCHIVE = 'Easylog-1.1.4.zip';
+export const EASYLOG_ARCHIVE = 'Easylog-1.1.5.zip';
 export const EASYLOG_URL = `${import.meta.env.BASE_URL}addons/${EASYLOG_ARCHIVE}`;
 
 const addonFolder = 'OpenLogsLogger';
 // Update the manifest last so an interrupted update never advertises the new version early.
-const files = ['Locale.lua', 'RecordingButton.lua', 'OpenLogsLogger.lua', 'RecordingShapes.tga', 'OpenLogsLogger.toc'] as const;
+const files = ['Locale.lua', 'RecordingButton.lua', 'OpenLogsLogger.lua', 'RecordingShapes.tga', 'Icon.tga', 'OpenLogsLogger.toc'] as const;
 type FileName = typeof files[number];
 const manifest = 'OpenLogsLogger.toc';
 type InstallResult = { kind: 'updated'; written: number; unchanged: number } | { kind: 'newer'; version: string };

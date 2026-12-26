@@ -674,6 +674,17 @@
       "item_name_zh": "活力行动药水"
     },
     {
+      "spell_id": 27869,
+      "name": "Dark Rune",
+      "name_zh": "黑暗符文",
+      "kind": "mana_potion",
+      "item_ids": [20520],
+      "item_icon": "spell_shadow_sealofkings",
+      "shares_potion_cooldown": false,
+      "shares_healthstone_cooldown": true,
+      "cooldown_s": 120
+    },
+    {
       "spell_id": 1231578,
       "name": "Major Discolored Healing Potion",
       "name_zh": "特效褪色的治疗药水",

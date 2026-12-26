@@ -16,6 +16,7 @@ type Healing = Pick<HealingReport, 'durationMs' | 'roster' | 'players'>;
 interface RaidPerformanceInput {
   players: readonly PlayerRef[];
   deaths: readonly PerformanceDeath[];
+  absentMs?: ReadonlyMap<number, number>;
   /** Reports and deaths must all describe this pull. Report filters must start at 0. */
   durationMs: number;
   damage: Damage | null;
@@ -122,6 +123,7 @@ function contributions<T extends Damage | Healing>(
   role: Role,
   report: T | null,
   metric: (row: T['players'][number]) => Contribution,
+  absentMs?: ReadonlyMap<number, number>,
   comparePlayers = true,
 ) {
   const rolePlayers = roster.filter(player => player.role === role).length;
@@ -136,6 +138,7 @@ function contributions<T extends Damage | Healing>(
     const value = recorded.get(player.actorId);
     if (!value && player.role !== role) continue;
     if (value && player.role === role) coverage.recordedRolePlayers += 1;
+    const life = survival(deaths.get(player.actorId) ?? [], durationMs);
     rows.push({
       player,
       amount: value?.amount ?? null,
@@ -143,7 +146,8 @@ function contributions<T extends Damage | Healing>(
       healing: value?.healing ?? null,
       absorbs: value?.absorbs ?? null,
       overhealPct: value?.overhealPct ?? null,
-      ...survival(deaths.get(player.actorId) ?? [], durationMs),
+      deathCount: life.deathCount,
+      aliveMs: Math.max(0, life.aliveMs - (absentMs?.get(player.actorId) ?? 0)),
       benchmark: null,
       eligibleForReview: false,
       needsReview: false,
@@ -154,7 +158,7 @@ function contributions<T extends Damage | Healing>(
   return { rows, coverage };
 }
 
-export function analyzeRaidPerformance({ players, deaths, durationMs, damage, healing }: RaidPerformanceInput): RaidPerformance {
+export function analyzeRaidPerformance({ players, deaths, absentMs, durationMs, damage, healing }: RaidPerformanceInput): RaidPerformance {
   const seenPlayers = new Map<number, PlayerRef>();
   for (const player of players) seenPlayers.set(player.actorId, player);
   for (const report of [damage, healing]) {
@@ -178,7 +182,7 @@ export function analyzeRaidPerformance({ players, deaths, durationMs, damage, he
     healing: null,
     absorbs: null,
     overhealPct: null,
-  }), raidVehicleDamage <= playerDamage);
+  }), absentMs, raidVehicleDamage <= playerDamage);
   const healingResult = contributions(roster, durationMs, deathsByPlayer, 'healer', healing, row => {
     const attempted = row.healing + row.overheal;
     return {
@@ -187,7 +191,7 @@ export function analyzeRaidPerformance({ players, deaths, durationMs, damage, he
       absorbs: row.absorbs,
       overhealPct: attempted > 0 ? row.overheal / attempted * 100 : null,
     };
-  });
+  }, absentMs);
   return {
     durationMs,
     raidVehicleDamage,
@@ -199,4 +203,9 @@ export function analyzeRaidPerformance({ players, deaths, durationMs, damage, he
       unclassifiedPlayers: roster.filter(player => player.role === null).length,
     },
   };
+}
+
+export function reviewFirst(a?: RaidPerformanceRow, b?: RaidPerformanceRow) {
+  return Number(!!b?.needsReview) - Number(!!a?.needsReview)
+    || (a?.needsReview ? (a.benchmark?.differencePct ?? 0) - (b?.benchmark?.differencePct ?? 0) : 0);
 }

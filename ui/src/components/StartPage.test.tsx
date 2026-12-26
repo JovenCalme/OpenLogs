@@ -168,8 +168,8 @@ describe('start page', () => {
   it('offers the bundled Easylog download before and after opening a log', async () => {
     render(<App />);
     const download = screen.getByRole('link', { name: 'Download Easylog' });
-    expect(download).toHaveAttribute('download', 'Easylog-1.1.4.zip');
-    expect(download.getAttribute('href')).toMatch(/\/addons\/Easylog-1\.1\.4\.zip$/);
+    expect(download).toHaveAttribute('download', 'Easylog-1.1.5.zip');
+    expect(download.getAttribute('href')).toMatch(/\/addons\/Easylog-1\.1\.5\.zip$/);
 
     await userEvent.click(await screen.findByRole('button', { name: /^WoWCombatLog-100726_185823\.txt/ }));
     await screen.findByRole('heading', { name: LOG_ID });
@@ -180,7 +180,7 @@ describe('start page', () => {
     const supported = vi.spyOn(easylog, 'canInstallEasylog').mockReturnValue(true);
     const install = vi.spyOn(easylog, 'installEasylog')
       .mockResolvedValueOnce({ kind: 'updated', written: 2, unchanged: 3 })
-      .mockResolvedValueOnce({ kind: 'updated', written: 0, unchanged: 5 });
+      .mockResolvedValueOnce({ kind: 'updated', written: 0, unchanged: 6 });
     try {
       render(<App />);
       const button = screen.getByRole('button', { name: 'Install or update Easylog…' });
@@ -381,6 +381,7 @@ describe('start page', () => {
     expect(roster[0]).toHaveTextContent('ChillhowlNo visible pulls');
     expect(roster.at(-1)).toHaveTextContent('UmbrinothAdditional boss');
     expect(within(barrowSection).getAllByRole('region', { name: 'Well of Sorrow' })).toHaveLength(2);
+    await userEvent.click(within(barrowSection).getByRole('button', { name: /Trash pulls/ }));
     expect(within(barrowSection).getByRole('button', { name: /Open combat pull Furbolg/ })).toBeInTheDocument();
     const hyjalSection = screen.getByRole('region', { name: 'Hyjal Summit' });
     expect(hyjalSection).toHaveTextContent('20 players · 0/13 bosses killed in this log');
@@ -421,6 +422,20 @@ describe('combat pulls', () => {
   const trash = (index: number, name: string, more: number, outcome: FightRow['outcome'], durationMs: number) =>
     row(index, name, 0, outcome, durationMs, { bossHpPercent: null, playerCount: 19, combat: { enemyCount: more + 1 } });
 
+  it('labels raid trash separately and keeps it folded until requested', async () => {
+    const raid = { kind: 'hyjalSummit', groupSize: 20, encounterCount: 13 } as const;
+    vi.mocked(api.openLog).mockResolvedValue({ ...LOG, fights: [{ ...trash(1, 'Ancient', 0, 'kill', 36200), raid }] });
+    render(<App />);
+    await userEvent.click(await screen.findByRole('button', { name: /^WoWCombatLog/ }));
+    const toggle = await screen.findByRole('button', { name: /Trash pulls · 1/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('region', { name: 'Trash pulls' })).toBeNull();
+    await userEvent.click(toggle);
+    expect(screen.getByRole('region', { name: 'Trash pulls' })).toHaveTextContent('Ancient');
+    await userEvent.click(toggle);
+    expect(screen.queryByRole('region', { name: 'Trash pulls' })).toBeNull();
+  });
+
   it('combat section lists pulls in order and hides short non-kills when toggled', async () => {
     vi.mocked(api.openLog).mockResolvedValue({
       ...LOG,
@@ -434,6 +449,9 @@ describe('combat pulls', () => {
     });
     render(<App />);
     await userEvent.click(await screen.findByRole('button', { name: /^WoWCombatLog/ }));
+    const toggle = await screen.findByRole('button', { name: /^Combat pulls/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(toggle);
     const section = await screen.findByRole('region', { name: 'Combat pulls' });
     expect(screen.getByRole('heading', { name: 'Raid bosses' })).toBeInTheDocument();
     const labels = () => within(section).getAllByRole('button').map((button) => button.getAttribute('aria-label'));
@@ -453,6 +471,9 @@ describe('combat pulls', () => {
     vi.mocked(api.openLog).mockResolvedValue({ ...LOG, fights: [trash(1, 'Vile Fin Minor Oracle', 0, 'kill', 11_800)] });
     render(<App />);
     await userEvent.click(await screen.findByRole('button', { name: /^WoWCombatLog/ }));
+    const toggle = await screen.findByRole('button', { name: /^Combat pulls/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.click(toggle);
     const section = await screen.findByRole('region', { name: 'Combat pulls' });
     expect(within(section).getByRole('button', { name: /^Open combat pull Vile Fin Minor Oracle/ })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'No pulls' })).not.toBeInTheDocument();

@@ -7,7 +7,7 @@ use tauri::WebviewWindow;
 
 type Result<T> = std::result::Result<T, &'static str>;
 static BUSY: Mutex<()> = Mutex::new(());
-const ZIP: &str = "Easylog-1.1.4.zip";
+const ZIP: &str = "Easylog-1.1.5.zip";
 const TOC: &str = "OpenLogsLogger.toc";
 
 // The elevated process never reads executable Lua from a user-writable pack or IPC.
@@ -19,11 +19,12 @@ macro_rules! addon {
         )
     };
 }
-const FILES: [(&str, &[u8]); 5] = [
+const FILES: [(&str, &[u8]); 6] = [
     addon!("Locale.lua"),
     addon!("RecordingButton.lua"),
     addon!("OpenLogsLogger.lua"),
     addon!("RecordingShapes.tga"),
+    addon!("Icon.tga"),
     addon!("OpenLogsLogger.toc"),
 ];
 
@@ -191,7 +192,7 @@ pub async fn easylog_install(window: WebviewWindow) -> Result<Option<Outcome>> {
         };
         match install(&dir) {
             Err("permission") => match dialogs::elevate(owner)? {
-                n @ 0..=5 => Ok(Some(updated(n as usize))),
+                n if (n as usize) <= FILES.len() => Ok(Some(updated(n as usize))),
                 10 => Ok(None),
                 11 => Err("wrongFolder"),
                 12 => Err("permission"),
@@ -246,7 +247,7 @@ mod tests {
             let dir = game.join("Interface").join("AddOns");
             fs::create_dir_all(&dir).unwrap();
             assert_eq!(install(&game), Err("wrongFolder"));
-            assert_eq!(install(&dir), Ok(updated(5)));
+            assert_eq!(install(&dir), Ok(updated(FILES.len())));
             assert_eq!(install(&dir), Ok(updated(0)));
             let folder = dir.join("OpenLogsLogger");
             fs::write(folder.join("Locale.lua"), "old").unwrap();
@@ -261,7 +262,7 @@ mod tests {
                 })
             );
             let zip = game.join(ZIP);
-            let bytes = include_bytes!("../../ui/public/addons/Easylog-1.1.4.zip");
+            let bytes = include_bytes!("../../ui/public/addons/Easylog-1.1.5.zip");
             fs::write(&zip, "old").unwrap();
             replace(&zip, bytes).unwrap();
             assert_eq!(fs::read(zip).unwrap(), bytes);

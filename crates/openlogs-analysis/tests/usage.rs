@@ -378,3 +378,50 @@ fn pandaria_tracks_monk_cooldowns_and_time_warp_with_unknown_spec() {
         ]
     );
 }
+
+#[test]
+fn forever_dark_rune_counts_once_as_mana_but_shares_the_stone_cooldown() {
+    let curated = Curated::bundled();
+    let mut b = FightBuilder::new(180_000);
+    b.fight.flavor = Some(GameFlavor::Forever);
+    let mage = b.player("Player-1", "Raider", 62);
+    let other = b.player("Player-2", "Other", 62);
+    cast(&mut b, 1_000, other, 11732, "特效治疗石");
+    b.push(
+        9_999,
+        mage,
+        mage,
+        27869,
+        EventKind::Energize(openlogs_analysis::Energize {
+            power_type: 0,
+            amount: 1000.0,
+            over_energize: 0.0,
+        }),
+    );
+    cast(&mut b, 10_000, mage, 27869, "黑暗符文");
+    b.hit(10_001, mage, mage, 27869, 956, (3523, 5555));
+    die(&mut b, 25_000, mage);
+    let mut fight = b.build();
+    let uses = consumable_uses(&fight, &curated);
+    assert_eq!(uses.len(), 2);
+    assert_eq!(
+        (uses[1].kind, uses[1].spell, uses[1].t),
+        (ConsumableKind::ManaPotion, 27869, 10_000)
+    );
+    let context = &contexts(&fight, &curated)[0];
+    assert!(context.contains(&DeathContext {
+        item: ContextItem::Healthstone,
+        state: ContextState::OnCooldown { used_at: 10_000 },
+        spell: None,
+    }));
+    assert!(!context.iter().any(|c| matches!(
+        c.item,
+        ContextItem::HealthPotion | ContextItem::CombatPotion
+    ) && matches!(c.state, ContextState::OnCooldown { .. })));
+    fight.flavor = Some(GameFlavor::Retail);
+    assert!(
+        !consumable_uses(&fight, &curated)
+            .iter()
+            .any(|u| u.spell == 27869)
+    );
+}

@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, type Ref, useState } from 'react';
-import type { Breakdown, BreakdownRow, Dimension, GroupedRow } from '../../api/types';
+import type { Breakdown, BreakdownRow, Dimension, GroupedRow, PlayerRef } from '../../api/types';
 import { formatScaled, formatShare } from '../../i18n/format';
 import { type MessageKey, t } from '../../i18n/i18n';
 import { localizeSpecName } from '../../i18n/specNames';
@@ -17,13 +17,11 @@ import { PlayerIcon } from './PlayerName';
 import { RankedHead, SideActions } from './ReportParts';
 import { barWidth, rosterIndex } from './reportData';
 
-interface Props {
+interface RowsProps {
   tab: MetricTab;
   breakdown: Breakdown;
   title: string;
   unit: string;
-  hint?: string;
-  sideExtras?: (row: GroupedRow) => ReactNode;
   /** Numeric columns between the per-second column and Share. */
   extraColumns?: ExtraColumn[];
   /** The bar's fill; `undefined` keeps the plain fill (class-coloured for players). */
@@ -37,6 +35,11 @@ interface Props {
   onPreview?: (row: GroupedRow) => PreviewHandler | undefined;
   /** The id of the open popup that describes `row`. */
   describedBy?: (row: GroupedRow) => string | undefined;
+}
+
+interface Props extends RowsProps {
+  hint?: string;
+  sideExtras?: (row: GroupedRow) => ReactNode;
   /** Shown between the head and the rows (the target colour legend). */
   legend?: ReactNode;
   /** The element bar popups are placed in, and the open popup. */
@@ -69,15 +72,13 @@ function extraGrid(columns: ExtraColumn[]): CSSProperties | undefined {
     '--extra-count': widths.length,
   } as CSSProperties;
 }
-const NOTHING_LOGGED: Record<MetricTab, MessageKey> = { damage: 'report.noDamage', healing: 'report.noHealing', taken: 'report.noDamageTaken' };
+export const NOTHING_LOGGED: Record<MetricTab, MessageKey> = { damage: 'report.noDamage', healing: 'report.noHealing', taken: 'report.noDamageTaken' };
 
 const keyOf = (row: BreakdownRow) => JSON.stringify(row.key);
 const playerIdOf = (row: BreakdownRow) => (row.key.kind === 'unit' && row.key.unit.kind === 'player' ? row.key.unit.actorId : null);
 
 export function BreakdownPanel(props: Props) {
-  const { tab, breakdown, title, unit, hint, sideExtras, extraColumns = [], fill, total, onPreview, describedBy, legend, panelRef, popup } = props;
-  const columns = extraColumns.filter((column) => !column.hasValue || breakdown.rows.some(column.hasValue));
-  const grid = extraGrid(columns);
+  const { tab, breakdown, title, unit, hint, sideExtras, legend, panelRef, popup } = props;
   const scope = useApp((s) => s.scope);
   const showOnly = useApp((s) => s.showOnly);
   const focusPlayer = useApp((s) => s.focusPlayer);
@@ -86,7 +87,6 @@ export function BreakdownPanel(props: Props) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [splitDimension, setSplitDimension] = useState<Dimension | null>(null);
   const roster = rosterIndex(breakdown.roster);
-  const top = Math.max(0, ...breakdown.rows.map((r) => r.amount));
   const selected = breakdown.rows.find((r) => keyOf(r) === selectedKey) ?? breakdown.rows[0];
   const splits = selected?.splits.filter((s) => breakdown.side.includes(s.dimension)) ?? [];
   const split = splits.find((s) => s.dimension === splitDimension) ?? splits[0];
@@ -99,53 +99,12 @@ export function BreakdownPanel(props: Props) {
   const narrowTo = (row: BreakdownRow) => void showOnly(breakdown.group, row);
   const nameAction = (row: BreakdownRow) => {
     const player = playerPageOf(row);
-    if (player !== null) return () => void focusPlayer(player);
-    return narrowable(row) ? () => narrowTo(row) : undefined;
+    if (player !== null) return { run: () => void focusPlayer(player), opensPlayer: true };
+    return narrowable(row) ? { run: () => narrowTo(row), opensPlayer: false } : undefined;
   };
 
-  const playerOf = (row: BreakdownRow) => {
-    const unitRef = row.key.kind === 'unit' ? row.key.unit : null;
-    return unitRef?.kind === 'player' ? roster.get(unitRef.actorId) : undefined;
-  };
-
-  const icon = (row: BreakdownRow, size?: number) => {
-    const player = playerOf(row);
-    if (player) return <PlayerIcon player={player} size={size} />;
-    if (row.key.kind === 'ability') return <GameIcon name={rowLabel(row)} icon={spellIcon(row.spellId)} size={size} />;
-    return <MonogramTile name={rowLabel(row)} size={size} />;
-  };
-
-  const damageClassFill = (row: BreakdownRow) => {
-    const token = playerOf(row)?.classToken;
-    return tab === 'damage' && row.amount > 0 && token ? gameClassColor(token, 'var(--faint)') : undefined;
-  };
-
-  const plainFill = (row: BreakdownRow, barPct: number) => {
-    const player = playerOf(row);
-    const fillColor = tab === 'damage' ? damageClassFill(row) : player && classColor(player.classToken);
-    return (
-      <span
-        style={{ width: barWidth(barPct), background: fillColor }}
-        className={fillColor ? (tab === 'damage' ? 'bar-fill-class' : undefined) : 'bar-fill-normal'}
-        title={absorbNote(row, tab)}
-      >
-        <AbsorbMarks amount={row.amount} absorbed={row.absorbed} healAbsorbed={row.healAbsorbed} />
-      </span>
-    );
-  };
+  const { playerOf, icon, name, damageClassFill } = rowVisuals(tab, roster);
   const selectedSpec = localizeSpecName(selected ? playerOf(selected)?.specName : null);
-
-  const name = (row: BreakdownRow) => {
-    const player = playerOf(row);
-    const pet = rowPet(row.key);
-    return (
-      <span className="player-name" style={player ? { color: classColor(player.classToken) } : undefined}>
-        <span className="name-label">{rowLabel(row)}</span>
-        {pet && <span className="ab-pet">{pet}</span>}
-        {row.key.kind === 'ability' && row.key.rowKind === 'support' && <span className="rtag rtag-support">{t('report.supportTag')}</span>}
-      </span>
-    );
-  };
 
   return (
     <div className="report-layout">
@@ -164,81 +123,7 @@ export function BreakdownPanel(props: Props) {
         {breakdown.rows.length === 0 ? (
           <NoMatch nothing={t(NOTHING_LOGGED[tab])} />
         ) : (
-          <div className="scroll-x">
-            <div className="report-rows breakdown-rows" data-metric={tab} style={grid} role="group" aria-label={t('breakdown.rowsOf', { title })}>
-              <RankedHead
-                columns={[
-                  { label: t('report.rank') },
-                  { label: captionOf(tab, breakdown.group) },
-                  { label: title },
-                  { label: unit, end: true },
-                  ...columns.map((column) => ({ label: column.label, end: true })),
-                  { label: t('report.share'), end: true },
-                ]}
-              />
-              {breakdown.rows.map((row, index) => {
-                const barPct = top > 0 ? (row.amount / top) * 100 : 0;
-                const amount = formatScaled(row.amount);
-                const preview = onPreview?.(row);
-                const onName = nameAction(row);
-                const opensPlayer = playerPageOf(row) !== null;
-                return (
-                  <button
-                    key={keyOf(row)}
-                    type="button"
-                    className={row === selected ? 'rrow rrow-sel' : 'rrow'}
-                    aria-pressed={row === selected}
-                    aria-describedby={describedBy?.(row)}
-                    onClick={() => {
-                      setSelectedKey(keyOf(row));
-                      preview?.(null, null);
-                    }}
-                    onFocus={preview && ((event) => preview(event.currentTarget.querySelector<HTMLElement>('.player-name') ?? event.currentTarget, event.currentTarget))}
-                    onBlur={preview && (() => preview(null, null))}
-                    onKeyDown={preview && ((event) => event.key === 'Escape' && preview(null, null))}
-                  >
-                    <span className="num rrow-rank">{index + 1}</span>
-                    {/* A mouse shortcut for the side panel's buttons: a control inside the row button would be nested interactive content. */}
-                    <span
-                      className={onName ? (opensPlayer ? 'rrow-name rrow-name-link opens-player' : 'rrow-name rrow-name-link') : 'rrow-name'} data-spell-id={row.key.kind === 'ability' && !preview ? row.spellId : undefined} data-spell-name={rowLabel(row)}
-                      onClick={
-                        onName
-                          ? (event) => {
-                              event.stopPropagation();
-                              onName();
-                            }
-                          : undefined
-                      }
-                      onMouseEnter={preview && ((event) => preview(event.currentTarget, event.currentTarget.closest<HTMLElement>('.rrow')))}
-                      onMouseLeave={preview && (() => preview(null, null))}
-                    >
-                      {icon(row)}
-                      {name(row)}
-                    </span>
-                    <span className="rrow-bar">
-                      <span className="bar bar-lg" aria-hidden="true">
-                        {fill?.(row, barPct) ?? plainFill(row, barPct)}
-                      </span>
-                      <span className="rrow-total num">{total?.(row, amount) ?? amount}</span>
-                    </span>
-                    <span className="rrow-metrics">
-                      <span className="rrow-metric" data-label={unit}>
-                        <span className="num rrow-end">{formatScaled(row.perSecond)}</span>
-                      </span>
-                      {columns.map((column) => (
-                        <span className="rrow-metric" data-label={column.label} key={column.label}>
-                          {column.render(row)}
-                        </span>
-                      ))}
-                      <span className="rrow-metric" data-label={t('report.share')}>
-                        <span className="num rrow-share">{formatShare(row.share * 100)}</span>
-                      </span>
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+          <BreakdownRows {...props} roster={roster} interaction={{ selected, nameAction, choose: setSelectedKey }} />
         )}
         {popup}
       </section>
@@ -284,6 +169,159 @@ export function BreakdownPanel(props: Props) {
           {sideExtras?.(selected)}
         </aside>
       )}
+    </div>
+  );
+}
+
+function rowVisuals(tab: MetricTab, roster: Map<number, PlayerRef>) {
+  const playerOf = (row: BreakdownRow) => {
+    const unitRef = row.key.kind === 'unit' ? row.key.unit : null;
+    return unitRef?.kind === 'player' ? roster.get(unitRef.actorId) : undefined;
+  };
+
+  const icon = (row: BreakdownRow, size?: number) => {
+    const player = playerOf(row);
+    if (player) return <PlayerIcon player={player} size={size} />;
+    if (row.key.kind === 'ability') return <GameIcon name={rowLabel(row)} icon={spellIcon(row.spellId)} size={size} />;
+    return <MonogramTile name={rowLabel(row)} size={size} />;
+  };
+
+  const damageClassFill = (row: BreakdownRow) => {
+    const token = playerOf(row)?.classToken;
+    return tab === 'damage' && row.amount > 0 && token ? gameClassColor(token, 'var(--faint)') : undefined;
+  };
+
+  const plainFill = (row: BreakdownRow, barPct: number) => {
+    const player = playerOf(row);
+    const fillColor = tab === 'damage' ? damageClassFill(row) : player && classColor(player.classToken);
+    return (
+      <span
+        style={{ width: barWidth(barPct), background: fillColor }}
+        className={fillColor ? (tab === 'damage' ? 'bar-fill-class' : undefined) : 'bar-fill-normal'}
+        title={absorbNote(row, tab)}
+      >
+        <AbsorbMarks amount={row.amount} absorbed={row.absorbed} healAbsorbed={row.healAbsorbed} />
+      </span>
+    );
+  };
+  const name = (row: BreakdownRow) => {
+    const player = playerOf(row);
+    const pet = rowPet(row.key);
+    return (
+      <span className="player-name" style={player ? { color: classColor(player.classToken) } : undefined}>
+        <span className="name-label">{rowLabel(row)}</span>
+        {pet && <span className="ab-pet">{pet}</span>}
+        {row.key.kind === 'ability' && row.key.rowKind === 'support' && <span className="rtag rtag-support">{t('report.supportTag')}</span>}
+      </span>
+    );
+  };
+
+  return { playerOf, icon, name, plainFill, damageClassFill };
+}
+
+interface RowInteraction {
+  selected: GroupedRow | undefined;
+  choose: (key: string) => void;
+  nameAction: (row: GroupedRow) => { run: () => void; opensPlayer: boolean } | undefined;
+}
+
+/** Shared ranked rows for the fight report and the raid overview. */
+export function BreakdownRows({
+  tab, breakdown, title, unit, extraColumns = [], fill, total, onPreview, describedBy,
+  interaction, roster = rosterIndex(breakdown.roster), rowClassName, ranks,
+}: RowsProps & {
+  interaction?: RowInteraction;
+  roster?: Map<number, PlayerRef>;
+  rowClassName?: (row: GroupedRow) => string | undefined;
+  ranks?: ReadonlyMap<GroupedRow, number>;
+}) {
+  const columns = extraColumns.filter((column) => !column.hasValue || breakdown.rows.some(column.hasValue));
+  const grid = extraGrid(columns);
+  const top = Math.max(0, ...breakdown.rows.map((r) => r.amount));
+  const { icon, name, plainFill } = rowVisuals(tab, roster);
+  return (
+    <div className="scroll-x">
+      <div className="report-rows breakdown-rows" data-metric={tab} style={grid} role="group" aria-label={t('breakdown.rowsOf', { title })}>
+        <RankedHead
+          columns={[
+            { label: t('report.rank') },
+            { label: captionOf(tab, breakdown.group) },
+            { label: title },
+            { label: unit, end: true },
+            ...columns.map((column) => ({ label: column.label, end: true })),
+            { label: t('report.share'), end: true },
+          ]}
+        />
+        {breakdown.rows.map((row, index) => {
+          const barPct = top > 0 ? (row.amount / top) * 100 : 0;
+          const amount = formatScaled(row.amount);
+          const preview = onPreview?.(row);
+          const onName = interaction?.nameAction(row);
+          const cells = (
+            <>
+              <span className="num rrow-rank">{ranks?.get(row) ?? index + 1}</span>
+              {/* A mouse shortcut for the side panel's buttons: a control inside the row button would be nested interactive content. */}
+              <span
+                className={onName ? (onName.opensPlayer ? 'rrow-name rrow-name-link opens-player' : 'rrow-name rrow-name-link') : 'rrow-name'} data-spell-id={row.key.kind === 'ability' && !preview ? row.spellId : undefined} data-spell-name={rowLabel(row)}
+                onClick={
+                  onName
+                    ? (event) => {
+                        event.stopPropagation();
+                        onName.run();
+                      }
+                    : undefined
+                }
+                onMouseEnter={preview && ((event) => preview(event.currentTarget, event.currentTarget.closest<HTMLElement>('.rrow')))}
+                onMouseLeave={preview && (() => preview(null, null))}
+              >
+                {icon(row)}
+                {name(row)}
+              </span>
+              <span className="rrow-bar">
+                <span className="bar bar-lg" aria-hidden="true">
+                  {fill?.(row, barPct) ?? plainFill(row, barPct)}
+                </span>
+                <span className="rrow-total num">{total?.(row, amount) ?? amount}</span>
+              </span>
+              <span className="rrow-metrics">
+                <span className="rrow-metric" data-label={unit}>
+                  <span className="num rrow-end">{formatScaled(row.perSecond)}</span>
+                </span>
+                {columns.map((column) => (
+                  <span className="rrow-metric" data-label={column.label} key={column.label}>
+                    {column.render(row)}
+                  </span>
+                ))}
+                <span className="rrow-metric" data-label={t('report.share')}>
+                  <span className="num rrow-share">{formatShare(row.share * 100)}</span>
+                </span>
+              </span>
+            </>
+          );
+          if (!interaction) {
+            const extra = rowClassName?.(row);
+            return <div key={keyOf(row)} className={extra ? 'rrow rrow-static ' + extra : 'rrow rrow-static'}>{cells}</div>;
+          }
+          return (
+            <button
+              key={keyOf(row)}
+              type="button"
+              className={row === interaction.selected ? 'rrow rrow-sel' : 'rrow'}
+              aria-pressed={row === interaction.selected}
+              aria-describedby={describedBy?.(row)}
+              onClick={() => {
+                interaction.choose(keyOf(row));
+                preview?.(null, null);
+              }}
+              onFocus={preview && ((event) => preview(event.currentTarget.querySelector<HTMLElement>('.player-name') ?? event.currentTarget, event.currentTarget))}
+              onBlur={preview && (() => preview(null, null))}
+              onKeyDown={preview && ((event) => event.key === 'Escape' && preview(null, null))}
+            >
+              {cells}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

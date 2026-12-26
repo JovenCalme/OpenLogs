@@ -4,7 +4,7 @@ import { t } from '../../i18n/i18n';
 import { useApp } from '../../store';
 import { useAugExtras } from './augExtras';
 import { BreakdownPanel } from './BreakdownPanel';
-import { castsColumn, hitColumns } from './hitColumns';
+import { metricColumns } from './metricColumns';
 
 const damageSplit = (p: PlayerDamage) => p;
 
@@ -24,7 +24,7 @@ export function DamageDoneTab({ report, breakdown }: { report: DamageReport; bre
       breakdown={breakdown}
       title={t('tabs.damageDone')}
       unit={t('report.dps')}
-      extraColumns={[...(singleSource ? hitColumns(true) : [castsColumn()]), ...aug.deltaColumns]}
+      extraColumns={[...metricColumns('damage', singleSource), ...aug.deltaColumns]}
       {...aug.panel}
       hint={vehicleDamage > 0 ? t('report.raidVehicleDamage', { amount: formatAmount(vehicleDamage) }) : undefined}
     />

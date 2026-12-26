@@ -16,7 +16,7 @@ const { DecompressionStream: NodeDecompressionStream } = await vi.importActual<{
 }>('node:stream/web');
 
 function archive() {
-  return Uint8Array.from(readFileSync('public/addons/Easylog-1.1.4.zip')).buffer;
+  return Uint8Array.from(readFileSync('public/addons/Easylog-1.1.5.zip')).buffer;
 }
 
 function mockInstall(failOn?: string) {
@@ -70,12 +70,14 @@ describe('Easylog installer', () => {
   it('extracts the bundled release and leaves unrelated addon files in place', async () => {
     const { files, getDirectoryHandle, picker, fetch } = mockInstall();
 
-    await expect(installEasylog()).resolves.toEqual({ kind: 'updated', written: 5, unchanged: 0 });
+    await expect(installEasylog()).resolves.toEqual({ kind: 'updated', written: 6, unchanged: 0 });
 
     expect(picker).toHaveBeenCalledWith({ id: 'openlogs-easylog-addons', mode: 'readwrite' });
     expect(fetch).toHaveBeenCalledWith(EASYLOG_URL);
     expect(getDirectoryHandle).toHaveBeenCalledWith('OpenLogsLogger', { create: true });
-    expect(await files.get('OpenLogsLogger.toc')?.text()).toContain('## Version: 1.1.4');
+    expect(await files.get('OpenLogsLogger.toc')?.text()).toContain('## Version: 1.1.5');
+    expect(await files.get('OpenLogsLogger.toc')?.text()).toContain('## IconTexture: Interface\\AddOns\\OpenLogsLogger\\Icon.tga');
+    expect(files.get('Icon.tga')?.size).toBe(18 + 128 * 128 * 4);
     expect(await files.get('Locale.lua')?.text()).toContain('GetLocale');
     expect(files.get('RecordingShapes.tga')?.size).toBeGreaterThan(100_000);
     expect(await files.get('OpenLogsLogger.lua')?.text()).toContain('LoggingCombat');
@@ -87,14 +89,14 @@ describe('Easylog installer', () => {
     await installEasylog();
     writeAttempts.length = 0;
 
-    await expect(installEasylog()).resolves.toEqual({ kind: 'updated', written: 0, unchanged: 5 });
+    await expect(installEasylog()).resolves.toEqual({ kind: 'updated', written: 0, unchanged: 6 });
     expect(writeAttempts).toEqual([]);
 
     const original = new Uint8Array(await files.get('RecordingShapes.tga')!.arrayBuffer());
     const modified = original.slice();
     modified[0] ^= 1;
     files.set('RecordingShapes.tga', new Blob([modified]));
-    await expect(installEasylog()).resolves.toEqual({ kind: 'updated', written: 1, unchanged: 4 });
+    await expect(installEasylog()).resolves.toEqual({ kind: 'updated', written: 1, unchanged: 5 });
     expect(writeAttempts).toEqual(['RecordingShapes.tga']);
     expect(new Uint8Array(await files.get('RecordingShapes.tga')!.arrayBuffer())).toEqual(original);
   });
@@ -140,7 +142,7 @@ describe('Easylog installer', () => {
     desktop.enabled = true;
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64)');
     vi.stubGlobal('showDirectoryPicker', undefined);
-    const result = { kind: 'updated', written: 1, unchanged: 4 };
+    const result = { kind: 'updated', written: 1, unchanged: 5 };
     vi.mocked(invoke).mockResolvedValueOnce(result).mockResolvedValueOnce(true);
 
     expect(canInstallEasylog()).toBe(true);

@@ -304,13 +304,29 @@ pub fn death_context(
         let stones_in_raid = consumables
             .iter()
             .any(|u| u.t <= death.t && u.kind == ConsumableKind::Healthstone);
-        let last_stone = mine(Some(ConsumableKind::Healthstone)).max_by_key(|u| u.t);
         if has_warlock || stones_in_raid {
-            let cooldown = last_stone.map_or(0, |used| consumable_cooldown(list, used));
+            let last = mine(None)
+                .filter(|u| {
+                    u.kind == ConsumableKind::Healthstone
+                        || list
+                            .entry(u.spell)
+                            .is_some_and(|c| c.shares_healthstone_cooldown)
+                })
+                .max_by_key(|u| u.t);
+            let (stone_state, spell) = match last {
+                Some(u) if u.kind == ConsumableKind::Healthstone => (
+                    state(Some(u.t), death.t, consumable_cooldown(list, u)),
+                    Some(u.spell),
+                ),
+                Some(u) if death.t - u.t < consumable_cooldown(list, u) => {
+                    (ContextState::OnCooldown { used_at: u.t }, None)
+                }
+                _ => (ContextState::Available, None),
+            };
             context.push(DeathContext {
                 item: ContextItem::Healthstone,
-                state: state(last_stone.map(|u| u.t), death.t, cooldown),
-                spell: last_stone.map(|u| u.spell),
+                state: stone_state,
+                spell,
             });
         }
 

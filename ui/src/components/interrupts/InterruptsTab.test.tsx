@@ -4,7 +4,7 @@ import type { FightRow, PullSet, SetInterrupts } from '../../api/types';
 import { initialState, useApp } from '../../store';
 import { compareLogFixture } from '../../test/compareFixture';
 import { interruptsReportFixture } from '../../test/reportFixtures';
-import { InterruptsTab } from './InterruptsTab';
+import { InterruptsTab, RaidKickTable } from './InterruptsTab';
 
 vi.mock('../../api/client', () => ({ api: {} }));
 
@@ -18,8 +18,12 @@ const rows = (name: string) => within(screen.getByRole('table', { name })).getAl
 describe('InterruptsTab', () => {
   it('lists interrupters and dispellers in their own tables, and the interrupts and dispels in time order', () => {
     render(<InterruptsTab report={interruptsReportFixture} />);
+    const interrupters = within(screen.getByRole('table', { name: 'Interrupts by player' }));
+    const dispellers = within(screen.getByRole('table', { name: 'Dispels by player' }));
+    expect(interrupters.getAllByRole('img', { name: 'DPS' })).toHaveLength(2);
+    expect(dispellers.getByRole('img', { name: 'Healers' })).toHaveTextContent('Healers');
     expect(rows('Interrupts by player')).toEqual(['FaelanDPS1', 'WendelDPS1']);
-    expect(rows('Dispels by player')).toEqual(['PyrrinHeal1']);
+    expect(rows('Dispels by player')).toEqual(['PyrrinHealers1']);
     const kicks = within(screen.getByRole('table', { name: 'Interrupts' })).getAllByRole('row').slice(1);
     expect(kicks.map((r) => r.textContent)).toEqual(["0:12FaelanCounterspellUla'tekVenom Bolt", "0:30WendelPummelUla'tekVenom Bolt"]);
     expect(within(screen.getByRole('table', { name: 'Dispels' })).getAllByRole('row')[1]).toHaveTextContent('0:20PyrrinPurifyWendelToxic Spores');
@@ -31,7 +35,7 @@ describe('InterruptsTab', () => {
     const interrupters = within(screen.getByRole('region', { name: 'Interrupts by player' }));
     expect(interrupters.getByText('Nobody interrupted in this range.')).toBeInTheDocument();
     expect(interrupters.queryByRole('button', { name: 'Clear filters' })).toBeNull();
-    expect(rows('Dispels by player')).toEqual(['PyrrinHeal1']);
+    expect(rows('Dispels by player')).toEqual(['PyrrinHealers1']);
   });
 
   it('leaves narrowed dimensions out of the logs', () => {
@@ -66,4 +70,35 @@ describe('InterruptsTab', () => {
     expect(entries(1)).toEqual(["0:12FaelanCounterspellUla'tekVenom Bolt"]);
     expect(entries(3)).toEqual(["0:30WendelPummelUla'tekVenom Bolt"]);
   });
+});
+
+it('reuses the columns and counts the set events in each standalone ranking', () => {
+  useApp.setState({ filters: { ...initialState().filters, perspective: 'enemy' } });
+  const report: SetInterrupts = {
+    ...interruptsReportFixture,
+    roster: interruptsReportFixture.roster.map((player) => player.name === 'Wendel' ? { ...player, role: 'tank' } : player),
+    interrupts: [],
+    dispels: [],
+    missed: [],
+    pulls: [{
+      fightIndex: 1,
+      durationMs: 100_000,
+      interrupts: interruptsReportFixture.interrupts,
+      dispels: interruptsReportFixture.dispels,
+      missed: [],
+    }],
+  };
+  const { rerender } = render(<RaidKickTable kind="interrupts" report={report} />);
+  expect(head('Interrupts by player')).toEqual(['Icon', 'Source', 'Role', 'Interrupts']);
+  expect(rows('Interrupts by player')).toEqual(['FaelanDPS1', 'WendelTanks1']);
+  expect(screen.getByRole('img', { name: 'DPS' })).toHaveTextContent('DPS');
+  expect(screen.getByRole('img', { name: 'Tanks' })).toHaveTextContent('Tanks');
+  expect(screen.getByRole('region', { name: 'Interrupts by player' })).toHaveTextContent('2 interrupts');
+  expect(screen.queryByRole('button')).toBeNull();
+
+  rerender(<RaidKickTable kind="dispels" report={report} />);
+  expect(rows('Dispels by player')).toEqual(['PyrrinHealers1']);
+  expect(screen.getByRole('img', { name: 'Healers' })).toHaveTextContent('Healers');
+  expect(screen.getByRole('region', { name: 'Dispels by player' })).toHaveTextContent('1 dispel');
+  expect(screen.queryByRole('table', { name: 'Interrupts by player' })).toBeNull();
 });

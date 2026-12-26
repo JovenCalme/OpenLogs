@@ -646,7 +646,32 @@
   margin: 0;
   font: 600 22px var(--font-label);
 }
-.boss-diagnose { min-height: 36px; }
+.btn.boss-diagnose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding-inline: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--line));
+  background: color-mix(in srgb, var(--accent) 13%, var(--panel));
+}
+.boss-diagnose svg { color: var(--accent); }
+.btn.boss-diagnose:is(:hover, :focus-visible) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.boss-diagnose:is(:hover, :focus-visible) svg { color: inherit; }
+.combat-fold { width: 100%; }
+.combat-fold .num {
+  margin-inline-start: auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+.forever-raid > .combat-fold + div { margin-block-start: -8px; }
 .pull-start {
   font-size: 13px;
 }

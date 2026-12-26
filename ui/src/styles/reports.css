@@ -73,6 +73,12 @@
 .rrow:hover {
   background: var(--hover);
 }
+.rrow.rrow-static {
+  cursor: default;
+}
+.rrow.rrow-static:hover {
+  background: var(--diagnosis-row-bg, var(--hover));
+}
 .rrow.rrow-sel {
   background: var(--tile);
   box-shadow: inset 3px 0 0 var(--accent);
@@ -132,7 +138,7 @@
   .breakdown-rows .rrow-head {
     display: none;
   }
-  .breakdown-rows > button.rrow {
+  .breakdown-rows > .rrow:not(.rrow-head) {
     grid-template-columns: 24px minmax(0, 1fr);
     gap: 8px;
     padding: 10px 14px;

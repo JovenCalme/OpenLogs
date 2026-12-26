@@ -168,6 +168,14 @@ html {
   bottom: 0;
   border-radius: 4px;
 }
+/* Outline the full track and the actual value separately, including white priest bars. */
+:root[data-mode='light'] :is(.bar, .diagnosis-rate-track) {
+  --class-priest: var(--wow-class-priest);
+  box-shadow: inset 0 0 0 1px rgb(15 23 42 / 10%);
+}
+:root[data-mode='light'] :is(.bar > span, .diagnosis-rate-fill) {
+  box-shadow: inset 0 0 0 1px rgb(15 23 42 / 32%), 0 0 2px rgb(15 23 42 / 12%);
+}
 .fill-kill {
   background: var(--kill);
 }
