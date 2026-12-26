@@ -700,6 +700,79 @@ fn a_set_pass_sums_damage_over_its_pulls() {
 }
 
 #[test]
+fn a_set_breakdown_can_keep_player_amounts_by_pull() {
+    let log = FIXTURE.replacen("8526,8526,8526,0,nil", "8526,8526,0,0,nil", 1);
+    let (mut engine, _) = open(&log);
+    for metric in ["damageDone", "healing"] {
+        let mut args = json!({"filter": whole_pull(), "metric": metric, "group": "source"});
+        let plain = feed_set(
+            &mut engine,
+            &log,
+            &[1, 2, 3],
+            json!([{ "command": "breakdown_report", "args": args }]),
+        )
+        .remove(0);
+        assert!(plain.get("playerAmountsByPull").is_none());
+        args["includePlayerAmountsByPull"] = json!(true);
+        let mut enhanced = feed_set(
+            &mut engine,
+            &log,
+            &[1, 2, 3],
+            json!([{ "command": "breakdown_report", "args": args }]),
+        )
+        .remove(0);
+        let by_pull = enhanced
+            .as_object_mut()
+            .unwrap()
+            .remove("playerAmountsByPull")
+            .unwrap();
+        assert_eq!(enhanced, plain);
+
+        let player_amounts = |part: &Value| {
+            part["rows"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter_map(|row| {
+                    let unit = &row["key"]["unit"];
+                    (unit["kind"] == "player")
+                        .then(|| (unit["actorId"].to_string(), row["amount"].clone()))
+                })
+                .collect::<serde_json::Map<String, Value>>()
+        };
+        assert_eq!(by_pull["2"], json!({}));
+        for fight in [1, 3] {
+            load(&mut engine, &log, fight);
+            args["fightIndex"] = json!(fight);
+            let single = call(&engine, "breakdown_report", args.clone());
+            assert!(single.get("playerAmountsByPull").is_none());
+            // The actor IDs may differ between a standalone report and a set.
+            let expected_by_actor = player_amounts(&single);
+            let expected = expected_by_actor
+                .into_iter()
+                .map(|(id, amount)| {
+                    let person = single["roster"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .find(|player| player["actorId"].to_string() == id)
+                        .unwrap();
+                    let set_person = plain["roster"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .find(|player| player["name"] == person["name"])
+                        .unwrap();
+                    (set_person["actorId"].to_string(), amount)
+                })
+                .collect::<serde_json::Map<String, Value>>();
+            assert_eq!(by_pull[fight.to_string()], Value::Object(expected));
+        }
+        assert!(!by_pull["1"].as_object().unwrap().is_empty());
+    }
+}
+
+#[test]
 fn a_set_pass_lists_deaths_per_pull() {
     let (mut engine, _) = open(FIXTURE);
     let commands = json!([{ "command": "deaths_report", "args": { "filter": whole_pull() } }]);
