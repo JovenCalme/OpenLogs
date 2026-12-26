@@ -1,9 +1,8 @@
 import { useEffect, useId, useState } from 'react';
 import type { GroupedRow, LogView } from '../../api/types';
-import { FOREVER_RAID_ROSTERS } from '../../foreverRaidRoster';
-import { formatInteger } from '../../i18n/format';
-import { locale, t } from '../../i18n/i18n';
-import type { ForeverRaidGroup } from '../../pulls/groupPulls';
+import { formatAmount, formatInteger } from '../../i18n/format';
+import { t } from '../../i18n/i18n';
+import type { RaidSection } from '../../pulls/raidSections';
 import { useApp } from '../../store';
 import { RaidDeathTable } from '../deaths/RaidDeathTable';
 import { reviewFirst } from '../diagnosis/performance';
@@ -16,7 +15,7 @@ const tabs = [
   ['deaths', 'tabs.deaths'], ['interrupts', 'kicks.interrupts'], ['dispels', 'kicks.dispels'],
 ] as const;
 type Metric = typeof tabs[number][0];
-type Props = Pick<ForeverRaidGroup, 'raid' | 'bosses'> & { log: LogView };
+type Props = Pick<RaidSection, 'roster' | 'bosses'> & { log: LogView };
 
 function Ranking({ data, metric, order, bosses }: { data: RaidReports; metric: Metric; order: string; bosses: Props['bosses'] }) {
   const direction = order === 'asc' ? 1 : -1;
@@ -40,7 +39,7 @@ function Ranking({ data, metric, order, bosses }: { data: RaidReports; metric: M
   return <RaidMetricTable tab={metric} breakdown={{ ...breakdown, rows }} performance={performance} ranks={ranks} />;
 }
 
-export function RaidRankings({ raid, bosses, log }: Props) {
+export function RaidRankings({ roster, bosses, log }: Props) {
   const [excluded, setExcluded] = useState<Set<number>>(new Set());
   const [metric, setMetric] = useState<Metric>('damage');
   const [orders, setOrders] = useState<Partial<Record<Metric, string>>>({});
@@ -96,8 +95,7 @@ export function RaidRankings({ raid, bosses, log }: Props) {
         <button type="button" className="btn" disabled={!selected} onClick={() => setExcluded(killed)}>{t('raid.rankings.clear')}</button>
       </div>}
       <ul>
-        {FOREVER_RAID_ROSTERS[raid.kind].map(({ id, zh, en, extra }) => {
-          const name = locale === 'zh-CN' ? zh : en;
+        {roster.map(({ id, name, extra }) => {
           const kill = killed.has(id);
           return <li key={id}>
             <label>
@@ -148,7 +146,13 @@ export function RaidRankings({ raid, bosses, log }: Props) {
       <div role="tabpanel" id={id} aria-labelledby={id + metric} className="raid-ranking-results" key={metric + order + key}>
         {data ? <>
           {metric !== 'deaths' && metric !== 'interrupts' && metric !== 'dispels' &&
-            <div className="raid-ranking-total">{t('raid.rankings.total')} <span className="num">{formatInteger(data[metric].total)}</span></div>}
+            <div className="raid-ranking-total">
+              {t('raid.rankings.total')} <span className="num">{formatInteger(data[metric].total)}</span>
+              {metric === 'damage' && data.raidVehicleDamage > 0 && <>
+                {' · '}{t('report.raidVehicleDamage', { amount: formatAmount(data.raidVehicleDamage) })}
+                {data.vehicleDominant && <> · {t('raid.rankings.vehicleDominant')}</>}
+              </>}
+            </div>}
           <Ranking data={data} metric={metric} order={order} bosses={bosses} />
         </> : <div role="status" className="muted pad">{t(message)}{' '}
           {data === null && <button type="button" className="btn" onClick={() => setRetry(retry + 1)}>{t('view.retry')}</button>}

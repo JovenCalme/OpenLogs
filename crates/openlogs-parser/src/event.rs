@@ -117,6 +117,8 @@ pub struct CombatantInfo<'a> {
     pub guid: &'a str,
     pub faction: u32,
     pub spec_id: u32,
+    /// Points spent in each of the three Classic talent trees, in logged order.
+    pub talent_points: Option<[u8; 3]>,
     /// As logged, `[(node,entry,rank),…]`; empty when the line has none.
     pub talents: &'a str,
     /// `None` when any stat field is missing or not a number.

@@ -201,7 +201,7 @@
   .start-layout > .sidebar { max-width: none; }
   .recent { max-height: calc(65dvh / var(--ui-scale, 1)); }
 }
-.forever-raid {
+.raid-section {
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -671,7 +671,7 @@
   font-size: 13px;
   font-weight: 600;
 }
-.forever-raid > .combat-fold + div { margin-block-start: -8px; }
+.raid-section > .combat-fold + div { margin-block-start: -8px; }
 .pull-start {
   font-size: 13px;
 }

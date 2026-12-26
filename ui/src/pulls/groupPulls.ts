@@ -1,5 +1,4 @@
 import type { BossProgress, CombatInfo, FightRow, ForeverRaidInfo, KeyInfo, KeyTimer, PullSet, PullSetKind, RunInfo } from '../api/types';
-import { FOREVER_RAID_ROSTERS } from '../foreverRaidRoster';
 import { formatDuration, formatInteger, formatKeystoneLevel, formatPercent, formatSeconds } from '../i18n/format';
 import { type MessageKey, t } from '../i18n/i18n';
 
@@ -265,41 +264,6 @@ function pullSets(boss: Pick<FightRow, 'encounterId' | 'difficulty'>, pulls: Pul
 /** Combat pulls outside runs in log order; `groupRuns` lists those inside a run. */
 export function combatPulls(fights: FightRow[], hideAborted: boolean): CombatPullView[] {
   return fights.filter(isCombatPull).filter((fight) => fight.runIndex === null && !(hideAborted && isAborted(fight))).map(toCombatView);
-}
-
-export interface ForeverRaidGroup {
-  raid: ForeverRaidInfo;
-  bosses: BossGroup[];
-  combat: CombatPullView[];
-  killed: number;
-  extraKilled: number;
-}
-
-export function groupForeverRaids(bosses: BossGroup[], combat: CombatPullView[]): ForeverRaidGroup[] {
-  const raids = new Map<ForeverRaidInfo['kind'], ForeverRaidGroup>();
-  function section(raid: ForeverRaidInfo): ForeverRaidGroup {
-    let group = raids.get(raid.kind);
-    if (!group) {
-      group = { raid, bosses: [], combat: [], killed: 0, extraKilled: 0 };
-      raids.set(raid.kind, group);
-    }
-    return group;
-  }
-  for (const boss of bosses) {
-    if (boss.raid) section(boss.raid).bosses.push(boss);
-  }
-  for (const pull of combat) {
-    if (pull.raid) section(pull.raid).combat.push(pull);
-  }
-  for (const group of raids.values()) {
-    const killed = new Set(group.bosses.filter((boss) => boss.killPull !== null).map((boss) => boss.encounterId));
-    for (const boss of FOREVER_RAID_ROSTERS[group.raid.kind]) {
-      if (!killed.has(boss.id)) continue;
-      if (boss.extra) group.extraKilled++;
-      else group.killed++;
-    }
-  }
-  return [...raids.values()];
 }
 
 /** Runs in log order, each with its boss pulls numbered within the run and the combat pulls between them. */

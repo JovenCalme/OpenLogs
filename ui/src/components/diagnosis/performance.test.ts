@@ -33,6 +33,16 @@ function healing(...rows: [healing: number, absorbs: number, overheal: number][]
 }
 
 describe('raid performance', () => {
+  it('compares Classic players without a spec ID by role, including peers with a known spec', () => {
+    const rows = analyzeRaidPerformance({
+      players: [player(1, 0), player(2, 0), player(3, 0), player(4, 64)],
+      deaths: [], durationMs, damage: damage(4_000, 9_000, 11_000, 10_000), healing: null,
+    }).damage;
+    expect(rows.find(row => row.player.actorId === 1)).toMatchObject({
+      benchmark: { kind: 'role', peers: 3, perSecond: 100 }, needsReview: true,
+    });
+  });
+
   it('prefers same-spec DPS and flags a large role gap when same-spec peers are scarce', () => {
     const rows = analyzeRaidPerformance({
       players: [player(1), player(2), player(3), player(4, 64)],
@@ -70,6 +80,7 @@ describe('raid performance', () => {
       damage: { ...damage(1_000, 10_000, 10_000), raidVehicleDamage: 100_000 }, healing: null,
     });
     expect(result.raidVehicleDamage).toBe(100_000);
+    expect(result.vehicleDominant).toBe(true);
     expect(result.damage.find(row => row.player.actorId === 1)).toMatchObject({
       amount: 1_000, benchmark: null, eligibleForReview: false, needsReview: false,
     });

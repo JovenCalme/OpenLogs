@@ -22,7 +22,11 @@ export async function raidReports(logId: string, fights: number[], includeOverki
   if (deaths.pulls.length !== fights.length || kicks.pulls.length !== fights.length) throw new Error('Incomplete pull set');
   const performance = killPerformance(deaths, output, heals);
   const index = (rows: typeof performance.damage) => new Map(rows.map(row => [row.player.actorId, row]));
-  return { damage, healing, taken, deaths, kicks, performance: { damage: index(performance.damage), healing: index(performance.healing) } };
+  return {
+    damage, healing, taken, deaths, kicks,
+    raidVehicleDamage: performance.raidVehicleDamage, vehicleDominant: performance.vehicleDominant,
+    performance: { damage: index(performance.damage), healing: index(performance.healing) },
+  };
 }
 
 export function killPerformance(report: SetDeaths, damage: DamageReport, healing: HealingReport) {

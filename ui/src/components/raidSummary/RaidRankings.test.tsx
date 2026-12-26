@@ -5,20 +5,20 @@ import { api } from '../../api/client';
 import type { SetDeaths } from '../../api/types';
 import { breakdownFixture, damageReportFixture, deathsReportFixture, healingReportFixture, interruptsReportFixture } from '../../test/reportFixtures';
 import { killPerformance } from './raidReports';
-import { groupPulls } from '../../pulls/groupPulls';
+import { raidSections } from '../../pulls/raidSections';
 import { compareLogFixture } from '../../test/compareFixture';
 
 import { RaidRankings } from './RaidRankings';
 
 const raid = { kind: 'hyjalSummit', groupSize: 20, encounterCount: 13 } as const;
 const [wipe, , kill] = compareLogFixture.fights;
-const bosses = groupPulls([
+const { raids: [section] } = raidSections({ ...compareLogFixture, fights: [
   { ...wipe, index: 1, encounterId: 3348, raid },
   { ...kill, index: 2, encounterId: 3348, raid },
   { ...kill, index: 3, encounterId: 3348, difficulty: 9, raid },
   { ...kill, index: 4, encounterId: 3346, raid },
   { ...wipe, index: 5, encounterId: 3349, raid },
-], false);
+] }, false);
 
 vi.mock('../../api/client', () => ({ api: { pullSet: vi.fn() } }));
 
@@ -37,7 +37,7 @@ describe('RaidRankings', () => {
         { ...deaths, pulls }, { ...interruptsReportFixture, pulls }, damage, healingReportFixture];
     });
     const user = userEvent.setup();
-    render(<RaidRankings raid={raid} bosses={bosses} log={compareLogFixture} />);
+    render(<RaidRankings roster={section.roster} bosses={section.bosses} log={compareLogFixture} />);
     const panel = screen.getByRole('tabpanel');
     expect(panel.closest('details')).toBeNull();
     expect(screen.getAllByRole('tab')).toHaveLength(6);

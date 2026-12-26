@@ -24,6 +24,7 @@ interface ClassicRaidEncounter {
 
 interface ClassicRaidData {
   build: string;
+  maps?: Record<number, { name: string; encounterIds: number[] }>;
   encounters: Record<number, ClassicRaidEncounter>;
   spells: Record<number, ClassicRaidSpell>;
 }

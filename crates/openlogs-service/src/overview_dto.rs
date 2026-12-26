@@ -641,7 +641,9 @@ pub fn player_ref(fight: &Fight, id: ActorId) -> PlayerRef {
         spec_icon: spec.map(|s| s.icon.to_string()),
         class_id: class.map(|c| c.id),
         class_token: class.map(|c| c.token.clone()),
-        role: spec.map(|s| s.role),
+        role: spec
+            .map(|s| s.role)
+            .or_else(|| openlogs_analysis::classic_talent_role(fight, id)),
     }
 }
 

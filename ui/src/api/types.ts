@@ -68,6 +68,10 @@ export interface ForeverRaidInfo {
 export interface FightRow {
   index: number;
   encounterId: number;
+  /** Map ID of the instance, or 0 when unknown. */
+  instanceId?: number;
+  /** Group size from the log, or 0 when unknown. */
+  groupSize?: number;
   name: string;
   difficulty: number;
   /** `null` for unknown difficulty IDs, which the UI shows raw. */

@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
@@ -351,6 +351,50 @@ describe('start page', () => {
     expect(useApp.getState()).toMatchObject({ tab: 'diagnosis', view: { kind: 'set', set: { kind: 'all', fights: [1, 2] } } });
   });
 
+  it('shows independent kill rankings and roster selection for each Retail raid in one log', async () => {
+    const palace = { instanceId: 2657, zone: 'Nerub-ar Palace', groupSize: 20 };
+    const undermine = { instanceId: 2769, zone: 'Liberation of Undermine', groupSize: 20 };
+    vi.mocked(api.openLog).mockResolvedValue({
+      ...LOG,
+      fights: [
+        row(1, 'Ulgrax the Devourer', 2902, 'kill', 120_000, palace),
+        row(2, 'The Bloodbound Horror', 2917, 'wipe', 96_000, palace),
+        row(3, 'The Bloodbound Horror', 2917, 'kill', 105_000, palace),
+        row(4, 'Sikran', 2898, 'wipe', 77_000, palace),
+        row(5, 'Vexie and the Geargrinders', 3009, 'kill', 145_000, undermine),
+        row(6, 'Palace Sentinel', 0, 'kill', 28_000, { ...palace, combat: { enemyCount: 1 } }),
+      ],
+    });
+
+    render(<App />);
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('button', { name: /^WoWCombatLog/ }));
+    const first = within(await screen.findByRole('region', { name: 'Nerub-ar Palace' }));
+    const second = within(screen.getByRole('region', { name: 'Liberation of Undermine' }));
+    for (const raid of [first, second]) {
+      const ranking = raid.getByRole('region', { name: 'Boss kill rankings' });
+      expect(ranking.closest('details')).toBeNull();
+      expect(within(ranking).getAllByRole('tab')).toHaveLength(6);
+      await user.click(raid.getByText('Boss roster', { exact: true }));
+    }
+
+    const rankings = () => vi.mocked(api.pullSet).mock.calls
+      .filter(([, , commands]) => commands.some(({ command }) => command === 'breakdown_report'))
+      .map(([, fights]) => fights);
+    await waitFor(() => expect(rankings()).toEqual(expect.arrayContaining([[1, 3], [5]])));
+    expect(first.getByRole('checkbox', { name: 'Sikran' })).toBeDisabled();
+    expect(first.getByRole('checkbox', { name: 'The Bloodbound Horror' })).toBeChecked();
+    await user.click(first.getByRole('checkbox', { name: 'Ulgrax the Devourer' }));
+    await waitFor(() => expect(rankings()).toContainEqual([3]));
+    expect(new Set(rankings().map(fights => fights.join(',')))).toEqual(new Set(['1,3', '5', '3']));
+    expect(second.getByRole('checkbox', { name: 'Vexie and the Geargrinders' })).toBeChecked();
+    const trashToggle = first.getByRole('button', { name: /Trash pulls · 1/ });
+    expect(trashToggle).toHaveAttribute('aria-expanded', 'false');
+    expect(first.queryByRole('region', { name: 'Trash pulls' })).toBeNull();
+    await user.click(trashToggle);
+    expect(first.getByRole('region', { name: 'Trash pulls' })).toHaveTextContent('Palace Sentinel');
+  });
+
   it('groups Forever boss and combat pulls by raid and counts each defeated boss once', async () => {
     const barrow = { kind: 'barrowDeeps', groupSize: 10, encounterCount: 8 } as const;
     const hyjal = { kind: 'hyjalSummit', groupSize: 20, encounterCount: 13 } as const;
@@ -437,23 +481,24 @@ describe('combat pulls', () => {
   });
 
   it('combat section lists pulls in order and hides short non-kills when toggled', async () => {
+    const raid = { instanceId: 3004, groupSize: 20 };
     vi.mocked(api.openLog).mockResolvedValue({
       ...LOG,
       fights: [
-        LOG.fights[0],
-        trash(4, 'Venomfang Juggernaut', 1, 'kill', 36_200),
-        trash(5, "Nek'zali the Soulcoiler", 0, 'ended', 400),
-        trash(6, 'Venomfang Juggernaut', 26, 'ended', 74_100),
-        trash(7, 'Vigilant Protector', 0, 'kill', 4_000),
+        { ...LOG.fights[0], ...raid },
+        { ...trash(4, 'Venomfang Juggernaut', 1, 'kill', 36_200), ...raid },
+        { ...trash(5, "Nek'zali the Soulcoiler", 0, 'ended', 400), ...raid },
+        { ...trash(6, 'Venomfang Juggernaut', 26, 'ended', 74_100), ...raid },
+        { ...trash(7, 'Vigilant Protector', 0, 'kill', 4_000), ...raid },
       ],
     });
     render(<App />);
     await userEvent.click(await screen.findByRole('button', { name: /^WoWCombatLog/ }));
-    const toggle = await screen.findByRole('button', { name: /^Combat pulls/ });
+    const sectionScope = within(await screen.findByRole('region', { name: 'The Venomous Abyss' }));
+    const toggle = await sectionScope.findByRole('button', { name: /^Trash pulls/ });
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
     await userEvent.click(toggle);
-    const section = await screen.findByRole('region', { name: 'Combat pulls' });
-    expect(screen.getByRole('heading', { name: 'Raid bosses' })).toBeInTheDocument();
+    const section = await sectionScope.findByRole('region', { name: 'Trash pulls' });
     const labels = () => within(section).getAllByRole('button').map((button) => button.getAttribute('aria-label'));
     expect(labels()).toEqual([
       'Open combat pull Venomfang Juggernaut and 1 more enemy, Kill after 0:36, started 19:40',

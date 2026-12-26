@@ -63,6 +63,7 @@ export interface RaidPerformanceCoverage {
 export interface RaidPerformance {
   durationMs: number;
   raidVehicleDamage: number;
+  vehicleDominant: boolean;
   damage: RaidPerformanceRow[];
   healing: RaidPerformanceRow[];
   coverage: {
@@ -103,7 +104,7 @@ function compare(
   const sufficientCoverage = coverage.recordedRolePlayers >= coverage.rolePlayers * performanceRules.minimumRoleCoverage;
   for (const row of recorded) {
     const peers = recorded.filter(peer => peer !== row && Math.abs(peer.aliveMs - row.aliveMs) <= maximumAliveDifference);
-    const sameSpec = peers.filter(peer => row.player.specId !== null && peer.player.specId === row.player.specId);
+    const sameSpec = peers.filter(peer => !!row.player.specId && peer.player.specId === row.player.specId);
     const exactSpec = sameSpec.length >= performanceRules.minimumPeers;
     const sample = exactSpec ? sameSpec : peers;
     if (sample.length < performanceRules.minimumPeers) continue;
@@ -177,12 +178,13 @@ export function analyzeRaidPerformance({ players, deaths, absentMs, durationMs, 
 
   const raidVehicleDamage = damage?.durationMs === durationMs ? damage.raidVehicleDamage ?? 0 : 0;
   const playerDamage = damage?.players.reduce((sum, row) => sum + row.total, 0) ?? 0;
+  const vehicleDominant = raidVehicleDamage > playerDamage;
   const damageResult = contributions(roster, durationMs, deathsByPlayer, 'damage', damage, row => ({
     amount: row.total,
     healing: null,
     absorbs: null,
     overhealPct: null,
-  }), absentMs, raidVehicleDamage <= playerDamage);
+  }), absentMs, !vehicleDominant);
   const healingResult = contributions(roster, durationMs, deathsByPlayer, 'healer', healing, row => {
     const attempted = row.healing + row.overheal;
     return {
@@ -195,6 +197,7 @@ export function analyzeRaidPerformance({ players, deaths, absentMs, durationMs, 
   return {
     durationMs,
     raidVehicleDamage,
+    vehicleDominant,
     damage: damageResult.rows,
     healing: healingResult.rows,
     coverage: {

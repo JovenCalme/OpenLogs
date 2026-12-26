@@ -131,15 +131,17 @@ fn parse_event<'a>(f: &Fields<'_, 'a>, legacy: bool) -> Result<Event<'a>, ParseE
             } else {
                 COMBATANT_GEAR_FIELD
             };
+            let specialization = f.str(25)?;
             Event::CombatantInfo(CombatantInfo {
                 guid: f.str(1)?,
                 faction: f.num(2)?,
                 // Some Classic builds log a talent tuple where Retail logs a spec ID.
-                spec_id: if f.str(25)?.starts_with('(') {
+                spec_id: if specialization.starts_with('(') {
                     0
                 } else {
                     f.num(25)?
                 },
+                talent_points: talent_points(specialization),
                 talents: f.str(26).unwrap_or(""),
                 stats: combatant_stats(f),
                 gear: f.str(gear_field).unwrap_or(""),
@@ -151,6 +153,19 @@ fn parse_event<'a>(f: &Fields<'_, 'a>, legacy: bool) -> Result<Event<'a>, ParseE
             None => Event::Unhandled { name },
         },
     })
+}
+
+fn talent_points(specialization: &str) -> Option<[u8; 3]> {
+    let mut trees = specialization
+        .strip_prefix('(')?
+        .strip_suffix(')')?
+        .split(',');
+    let points = [
+        trees.next()?.trim().parse().ok()?,
+        trees.next()?.trim().parse().ok()?,
+        trees.next()?.trim().parse().ok()?,
+    ];
+    trees.next().is_none().then_some(points)
 }
 
 fn combatant_stats(f: &Fields) -> Option<CombatantStats> {

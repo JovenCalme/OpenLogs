@@ -152,6 +152,10 @@ pub struct ForeverRaidDto {
 pub struct FightRow {
     pub index: u32,
     pub encounter_id: u32,
+    /// Map ID of the instance, or 0 when unknown.
+    pub instance_id: u32,
+    /// Group size from the log, or 0 when unknown.
+    pub group_size: u32,
     pub name: String,
     pub difficulty: u32,
     pub difficulty_label: Option<String>,
@@ -212,6 +216,8 @@ pub fn fight_row(
     FightRow {
         index: fight.index,
         encounter_id: fight.encounter_id,
+        instance_id: fight.instance_id,
+        group_size: fight.group_size,
         name: fight.name.clone(),
         difficulty: fight.difficulty,
         difficulty_label: difficulty_label_for(index.flavor, fight.difficulty).map(str::to_string),
@@ -248,6 +254,40 @@ pub fn fight_row(
             group_size: kind.group_size(),
             encounter_count: kind.encounter_count(),
         }),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use openlogs_index::index_bytes;
+    use serde_json::json;
+
+    #[test]
+    fn fight_rows_serialize_logged_instance_and_group_size() {
+        let log = "12/10/2026 18:29:37.5558  COMBAT_LOG_VERSION,9,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,3.80.2,PROJECT_ID,11\n\
+                   12/10/2026 18:43:07.2298  ZONE_CHANGE,603,\"奥杜尔\",244\n\
+                   12/10/2026 18:45:43.5278  ENCOUNTER_START,744,\"烈焰巨兽\",244,25,603,11\n\
+                   12/10/2026 18:47:06.0848  ENCOUNTER_END,744,\"烈焰巨兽\",244,25,1\n";
+        let index = index_bytes(log.as_bytes());
+        let view = log_view("raid", "raid.txt", log.len() as u64, false, &index, None);
+        let row = serde_json::to_value(&view.fights[0]).unwrap();
+        assert_eq!(row["instanceId"], json!(603));
+        assert_eq!(row["groupSize"], json!(25));
+        assert_eq!(row["playerCount"], json!(0));
+        assert!(row["run"].is_null());
+        assert!(row.get("raid").is_none());
+    }
+
+    #[test]
+    fn fight_rows_serialize_zero_when_instance_and_group_size_are_unknown() {
+        let log = "12/10/2026 18:29:37.5558  COMBAT_LOG_VERSION,9,ADVANCED_LOG_ENABLED,1,BUILD_VERSION,3.80.2,PROJECT_ID,11\n\
+                   12/10/2026 18:45:43.5278  ENCOUNTER_START,744,\"烈焰巨兽\",244,0\n";
+        let index = index_bytes(log.as_bytes());
+        let view = log_view("raid", "raid.txt", log.len() as u64, false, &index, None);
+        let row = serde_json::to_value(&view.fights[0]).unwrap();
+        assert_eq!(row["instanceId"], json!(0));
+        assert_eq!(row["groupSize"], json!(0));
     }
 }
 

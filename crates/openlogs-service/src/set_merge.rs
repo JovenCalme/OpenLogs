@@ -459,10 +459,15 @@ fn merge_rows<T>(
     }
 }
 
-/// Keeps the later pull's entry unless only an earlier one knows the spec, or without a known
-/// spec the class.
+/// Prefer a known spec, then a known role and class. Break ties with the later pull.
 fn merge_roster(roster: &mut Vec<PlayerRef>, next: Vec<PlayerRef>) {
-    let knowledge = |player: &PlayerRef| (player.spec_name.is_some(), player.class_id.is_some());
+    let knowledge = |player: &PlayerRef| {
+        (
+            player.spec_name.is_some(),
+            player.role.is_some(),
+            player.class_id.is_some(),
+        )
+    };
     for player in next {
         match roster
             .iter_mut()
@@ -1489,5 +1494,8 @@ mod tests {
         let mut roster = vec![ravel(Some(4))];
         merge_roster(&mut roster, vec![ravel(None)]);
         assert_eq!(roster, [ravel(Some(4))]);
+        roster[0].role = Some(openlogs_gamedata::Role::Damage);
+        merge_roster(&mut roster, vec![ravel(Some(4))]);
+        assert_eq!(roster[0].role, Some(openlogs_gamedata::Role::Damage));
     }
 }

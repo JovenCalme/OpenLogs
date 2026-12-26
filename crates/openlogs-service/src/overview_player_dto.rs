@@ -502,6 +502,7 @@ mod tests {
             logged_at: Timestamp::parse(logged_at).unwrap(),
             stats: Some(stats()),
             gear,
+            talent_points: None,
             talents: vec![TalentPick {
                 node: 90_912,
                 entry: 112_853,

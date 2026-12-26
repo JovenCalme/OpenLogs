@@ -10,6 +10,8 @@ pub struct Setup {
     pub stats: Option<CombatantStats>,
     pub gear: Vec<GearItem>,
     pub talents: Vec<TalentPick>,
+    /// Points spent in each of the three Classic talent trees, in logged order.
+    pub talent_points: Option<[u8; 3]>,
     /// Raw preparation evidence from an independently confirmed opening snapshot.
     pub preparation: Option<OpeningPreparation>,
 }
@@ -89,7 +91,29 @@ impl Setup {
                 })
                 .collect(),
             talents: info.talent_picks().collect(),
+            talent_points: info.talent_points,
             preparation: None,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn setup_keeps_classic_talent_tree_points() {
+        let line = openlogs_parser::parse_line_with_version(
+            "12/10/2026 18:49:10.1148  COMBATANT_INFO,Player-1-A,0,112,95,1242,1163,1189,0,0,0,28,28,28,949,949,949,0,0,0,0,0,0,8931,1603212609,(11,0,60),(),[]",
+            &mut Vec::new(),
+            Some(9),
+        )
+        .unwrap();
+        let openlogs_parser::Event::CombatantInfo(info) = line.event else {
+            panic!("expected a combatant snapshot");
+        };
+        let setup = Setup::of(&info, 0, line.timestamp);
+        assert_eq!(setup.talent_points, Some([11, 0, 60]));
+        assert!(setup.talents.is_empty());
     }
 }

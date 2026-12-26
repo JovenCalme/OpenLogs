@@ -128,4 +128,27 @@ fn preserves_titan_encounter_result_and_combatant_without_inventing_a_specializa
         (info.guid, info.faction, info.spec_id),
         ("Player-1-A", 0, 0)
     );
+    assert_eq!(info.talent_points, Some([11, 0, 60]));
+}
+
+#[test]
+fn only_reads_exactly_three_nonnegative_talent_point_totals() {
+    for specialization in [
+        "()",
+        "(1,2)",
+        "(1,2,3,4)",
+        "(,2,3)",
+        "(1,-2,3)",
+        "(1,256,3)",
+        "577",
+    ] {
+        let line = format!(
+            "12/10/2026 18:49:10.1148  COMBATANT_INFO,Player-1-A,0,112,95,1242,1163,1189,0,0,0,28,28,28,949,949,949,0,0,0,0,0,0,8931,1603212609,{specialization},(),[]"
+        );
+        let Event::CombatantInfo(info) = event(&line) else {
+            panic!("expected a combatant snapshot");
+        };
+        assert_eq!(info.talent_points, None, "{specialization}");
+        assert_eq!(info.spec_id, specialization.parse().unwrap_or(0));
+    }
 }

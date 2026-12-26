@@ -109,7 +109,7 @@ pub use resources::{
 pub use run_result::{BossProgress, RunResult, run_result};
 pub use scope::{AbilityRef, Scope, Side, UnitRef, side_of, unit_of};
 pub use setup::{GearItem, OpeningAura, OpeningPreparation, Setup};
-pub use talent_specs::assign_talent_specs;
+pub use talent_specs::{assign_talent_specs, classic_talent_role};
 pub use targets::{
     EnemyGroup, TargetDetail, UnitLife, WAVE_GAP_MS, Wave, enemy_groups, target_detail,
 };

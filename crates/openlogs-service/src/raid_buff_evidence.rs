@@ -633,6 +633,7 @@ mod tests {
                 stats: None,
                 gear: Vec::new(),
                 talents: Vec::new(),
+                talent_points: None,
                 preparation: Some(OpeningPreparation {
                     prior_flask: None,
                     prior_timed_buffs: Vec::new(),

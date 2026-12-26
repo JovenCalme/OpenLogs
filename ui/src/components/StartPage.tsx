@@ -9,7 +9,8 @@ import { readWclRecent, rememberWcl, saveWclRecent, wclId, type WclRef, type Wcl
 import { WCL_ENABLED } from '../build';
 import { formatBytes, formatDateTime, formatList } from '../i18n/format';
 import { t } from '../i18n/i18n';
-import { type BossGroup, combatPulls, groupForeverRaids, groupPulls, groupRuns } from '../pulls/groupPulls';
+import { type BossGroup, groupRuns } from '../pulls/groupPulls';
+import { raidSections } from '../pulls/raidSections';
 import { logStartMs } from '../pulls/logStart';
 import { useApp } from '../store';
 import { AppWordmark } from './AppLogo';
@@ -291,12 +292,8 @@ function LogPulls({ log, game }: { log: LogView; game: Game | null }) {
   const setHideAborted = useApp((s) => s.setHideAborted);
   const openFight = useApp((s) => s.openFight);
   const openSet = useApp((s) => s.openSet);
-  const groups = useMemo(() => groupPulls(log.fights, hideAborted), [log.fights, hideAborted]);
   const runs = useMemo(() => groupRuns(log.fights, hideAborted), [log.fights, hideAborted]);
-  const combat = useMemo(() => combatPulls(log.fights, hideAborted), [log.fights, hideAborted]);
-  const raids = useMemo(() => groupForeverRaids(groups, combat), [groups, combat]);
-  const otherBosses = groups.filter((group) => !group.raid);
-  const otherCombat = combat.filter((pull) => !pull.raid);
+  const { raids, otherBosses, otherCombat } = useMemo(() => raidSections(log, hideAborted), [log, hideAborted]);
   const start = logStartMs(log.fileName, log.startUnixMs);
   const labelled = [runs, raids, otherBosses, otherCombat].filter((section) => section.length > 0).length > 1;
   const open = (index: number) => void openFight(index);
@@ -345,14 +342,16 @@ function LogPulls({ log, game }: { log: LogView; game: Game | null }) {
       </div>
       {labelled && runs.length > 0 && <h2 className="cap section-label">{t('runs.title')}</h2>}
       {runs.length > 0 && <RunCards runs={runs} onOpen={open} onDiagnose={log.dataGame === 'forever' ? (index) => void openFight(index, 'diagnosis') : undefined} />}
-      {raids.map(({ raid, bosses, combat: raidCombat, killed, extraKilled }) => (
-        <section key={raid.kind} className="forever-raid" aria-label={t(`raid.${raid.kind}`)}>
+      {raids.map(({ key, name, groupSize, roster, bosses, combat: raidCombat, killed, total, extraKilled, recordedOnly }) => (
+        <section key={key} className="raid-section" aria-label={name}>
           <div className="raid-heading">
-            <h2>{t(`raid.${raid.kind}`)}</h2>
-            <span>{t('raid.progress', { size: raid.groupSize, killed, total: raid.encounterCount })}</span>
+            <h2>{name}</h2>
+            {recordedOnly && groupSize && <span>{t('raid.size', { size: groupSize })}</span>}
+            <span>{recordedOnly ? t('raid.recordedProgress', { killed, total }) : groupSize
+              ? t('raid.progress', { size: groupSize, killed, total }) : t('raid.kills', { killed, total })}</span>
             {extraKilled > 0 && <span>{t('raid.extraKills', { count: extraKilled })}</span>}
           </div>
-          <RaidRankings key={log.id} raid={raid} bosses={bosses} log={log} />
+          <RaidRankings key={log.id} roster={roster} bosses={bosses} log={log} />
           <PullList groups={bosses} onOpen={open} onOpenSet={(set) => void openSet(set)} onDiagnose={diagnose} />
           {raidCombat.length > 0 && <CombatFold key={'combat-' + log.id} pulls={raidCombat} onOpen={open} title={t('combat.trash')} />}
         </section>
@@ -360,7 +359,7 @@ function LogPulls({ log, game }: { log: LogView; game: Game | null }) {
       {labelled && otherBosses.length > 0 && <h2 className="cap section-label">{t('pulls.raidBosses')}</h2>}
       {otherBosses.length > 0 && <PullList groups={otherBosses} onOpen={open} onOpenSet={(set) => void openSet(set)} onDiagnose={diagnose} />}
       {otherCombat.length > 0 && <CombatFold key={'combat-' + log.id} pulls={otherCombat} onOpen={open} />}
-      {runs.length === 0 && groups.length === 0 && combat.length === 0 && (
+      {runs.length === 0 && raids.length === 0 && otherBosses.length === 0 && otherCombat.length === 0 && (
         hideAborted && log.fights.length > 0 ? (
           <EmptyState title={t('pulls.hiddenTitle')}>
             <button type="button" className="btn" onClick={() => setHideAborted(false)}>{t('pulls.showHidden')}</button>
