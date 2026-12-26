@@ -15,11 +15,16 @@ import { consumableName, contextSpellId } from '../overview/consumableModel';
 import { usedAtLabel } from '../overview/players';
 import { hitName } from '../reports/reportData';
 
-/** HP curve and event window before a death (matches the backend). */
-const RECAP_WINDOW_MS = 8_000;
+export const recapDefaults = { hp: 8, events: 3 };
+/** Matches RECAP_DETAIL_MAX_MS in openlogs-analysis. */
+export const recapSeconds = Array.from({ length: 15 }, (_, i) => i + 1);
+
+function recapStart(recap: DeathRecap, seconds: number) {
+  return Math.max(recap.lifeStartMs ?? 0, recap.t - seconds * 1000);
+}
+
 /** The plot runs this far past the death, so the drop and the death marker sit inside it. */
 const RECAP_TAIL_MS = 400;
-const RECAP_EVENTS_MS = 3_000;
 /** A hit of this share of max HP is a big hit. */
 const BIG_HIT_SHARE = 0.1;
 /** Big hits without a known max HP. */
@@ -47,17 +52,25 @@ export interface RecapTick {
 export interface RecapPlot {
   startMs: number;
   endMs: number;
+  firstPct: number | null;
+  lastPct: number | null;
   line: string;
   area: string;
   damage: RecapTick[];
   heals: RecapTick[];
 }
 
-export function recapPlot(recap: DeathRecap): RecapPlot {
-  const startMs = Math.max(0, recap.t - RECAP_WINDOW_MS);
+export function recapPlot(recap: DeathRecap, seconds = recapDefaults.hp): RecapPlot {
+  const startMs = recapStart(recap, seconds);
   const endMs = recap.t + RECAP_TAIL_MS;
   const x = (time: number) => round1(((time - startMs) / (endMs - startMs)) * WIDTH);
-  const points = recap.hp.filter((p) => p.t >= startMs && p.t <= endMs).map((p) => [x(p.t), hpY(p.pct)] as const);
+  const samples = recap.hp.filter((p) => p.t >= startMs && p.t <= recap.t);
+  // Carry the last known HP to the new left edge when zooming in.
+  if (samples[0]?.t !== startMs) {
+    const previous = recap.hp.findLast(p => p.t < startMs && p.t >= (recap.lifeStartMs ?? 0));
+    if (previous) samples.unshift({ t: startMs, pct: previous.pct });
+  }
+  const points = samples.map((p) => [x(p.t), hpY(p.pct)] as const);
   // The line starts at the left edge: the first snapshot holds back to the window start.
   if (points.length > 1 && points[0][0] > 0) points.unshift([0, points[0][1]]);
   let line = '';
@@ -78,6 +91,8 @@ export function recapPlot(recap: DeathRecap): RecapPlot {
   return {
     startMs,
     endMs,
+    firstPct: samples[0]?.pct ?? null,
+    lastPct: samples.at(-1)?.pct ?? null,
     line,
     area,
     damage: inWindow.filter((e) => e.kind === 'damage' && hpDamage(e) > 0).map((e) => tick(e.t, hpDamage(e))),
@@ -197,15 +212,16 @@ export interface RecapRow {
 }
 
 /**
- * Damage (as HP damage) and heals of the last 3 s, newest first. Times count back from the killing blow,
+ * Damage (as HP damage) and heals in the selected window, newest first. Times count back from the killing blow,
  * not from UNIT_DIED ~10 ms later; fully overhealed heals are left out as in the HP chart.
  */
-export function recapRows(recap: DeathRecap, spellName: (id: number) => string): RecapRow[] {
+export function recapRows(recap: DeathRecap, spellName: (id: number) => string, seconds = recapDefaults.events): RecapRow[] {
+  const startMs = recapStart(recap, seconds);
   const kb = recap.killingBlow;
   const big = recap.maxHp && recap.maxHp > 0 ? recap.maxHp * BIG_HIT_SHARE : BIG_HIT_FALLBACK;
   const shown = recap.events
     .map((event, index) => ({ event, index }))
-    .filter(({ event: e }) => e.t >= recap.t - RECAP_EVENTS_MS && e.t <= recap.t)
+    .filter(({ event: e }) => e.t >= startMs && e.t <= recap.t)
     .filter(({ event: e }) => (e.kind === 'heal' && e.amount > 0) || (e.kind === 'damage' && hpDamage(e) > 0))
     .reverse();
   const anchor = kb?.t ?? recap.t;

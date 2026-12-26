@@ -2,6 +2,11 @@
 
 [Chinese edition releases](https://github.com/JovenCalme/OpenLogs/releases) · [Upstream history](https://github.com/Shaydera/OpenLogs/releases)
 
+## 1.1.27 - 2026-12-26
+
+- 在「死亡」详情页，可以分别选择死亡前 1–15 秒的生命值曲线和伤害、治疗事件。默认显示最近 8 秒的生命值和 3 秒的事件，应用会记住上次选择。
+- 战复后再次死亡时，回顾从本次复活开始，避免混入上一次死亡前的记录。顶部汇总和团灭诊断仍按死亡前 5 秒统计。
+
 ## 1.1.26 - 2026-12-25
 
 - 修复无限服碾压荆棘、破碎之魂和丝质坟墓被误归为宠物，导致小怪伤害与转火记录缺失的问题。

@@ -12,6 +12,7 @@ import { classColor } from '../overview/players';
 import { hitIcon, hitName, reportSpellName, rosterIndex } from '../reports/reportData';
 import { deathJumpMs } from '../replay/playback';
 import { hitSource, recapCallout, recapPlot } from './recapModel';
+import { RecapWindow, useRecapWindow } from './RecapWindow';
 
 /** `pull` names a set's pull; the player cannot be focused there. */
 export function RecapPanel({ recap, report, pull = null }: { recap: DeathRecap; report: DeathsReport; pull?: PullView | null }) {
@@ -29,9 +30,8 @@ export function RecapPanel({ recap, report, pull = null }: { recap: DeathRecap; 
   const kb = recap.killingBlow;
   const rezzer = recap.resurrectedBy?.source != null ? roster.get(recap.resurrectedBy.source) : undefined;
   const callout = recapCallout(recap, spellName);
-  const plot = recapPlot(recap);
-  const first = recap.hp[0];
-  const last = recap.hp[recap.hp.length - 1];
+  const hpWindow = useRecapWindow('hp');
+  const plot = recapPlot(recap, hpWindow.seconds);
   const facts = [localizeSpecName(recap.specName), pull && t('recap.pull', { n: pull.n, status: t(`status.${pull.status}`) }), t('recap.number', { n: recap.number })].filter(Boolean).join(' · ');
   const resurrected =
     recap.resurrectedAt === null
@@ -107,7 +107,10 @@ export function RecapPanel({ recap, report, pull = null }: { recap: DeathRecap; 
         </div>
       )}
       <div className="recap-chart-head">
-        <span className="cap">{t('recap.hpTitle')}</span>
+        <div className="recap-window-group">
+          <span className="cap">{t('recap.hpTitle')}</span>
+          <RecapWindow {...hpWindow} />
+        </div>
         <ul className="chart-legend" aria-label={t('recap.legend')}>
           <li className="chart-key">
             <span className="lg-swatch lg-swatch-dmg" aria-hidden="true" />
@@ -123,8 +126,8 @@ export function RecapPanel({ recap, report, pull = null }: { recap: DeathRecap; 
         className="recap-chart"
         role="img"
         aria-label={
-          first && last
-            ? t('recap.chartLabel', { name, from: formatPercent(first.pct), to: formatPercent(last.pct) })
+          plot.firstPct !== null && plot.lastPct !== null
+            ? t('recap.chartLabel', { name, seconds: hpWindow.seconds, from: formatPercent(plot.firstPct), to: formatPercent(plot.lastPct) })
             : t('recap.noHp')
         }
         style={{ color: colour }}

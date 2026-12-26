@@ -36,9 +36,12 @@ def effective_tauri_version(cargo_version):
 
 
 def main():
-    if os.getenv('GITHUB_REF_TYPE') != 'tag':
-        fail('Workflow must be run for a git tag, not a branch')
-    tag = os.getenv('GITHUB_REF_NAME', '')
+    if os.getenv('GITHUB_REF_TYPE') == 'tag':
+        tag = os.getenv('GITHUB_REF_NAME', '')
+    elif os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch' and os.getenv('GITHUB_REF') == 'refs/heads/development' and os.getenv('WINDOWS_RELEASE_VERSION'):
+        tag = 'v' + os.environ['WINDOWS_RELEASE_VERSION']
+    else:
+        fail('Expected a git tag or an explicit Windows release from development')
     match = SEMVER.fullmatch(tag)
     if not match:
         fail(f'Invalid version tag: {tag!r}; expected vMAJOR.MINOR.PATCH[-PRERELEASE][+BUILD]')

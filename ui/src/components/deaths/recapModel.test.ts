@@ -21,6 +21,23 @@ const event = (over: Partial<RecapEvent>): RecapEvent => ({
 });
 
 describe('recapPlot', () => {
+  it('uses the most recent HP at the left edge and filters ticks and rows to the selected range', () => {
+    const plot = recapPlot(faelan, 2);
+    expect(plot.startMs).toBe(237_100);
+    expect(plot.line).toMatch(/^M 0 69.2 L /);
+    expect(plot.damage).toHaveLength(3);
+    expect(plot.heals).toHaveLength(1);
+    expect(recapRows(faelan, name, 2)).toHaveLength(4);
+  });
+
+  it('clips both views at resurrection and includes events exactly at the boundary', () => {
+    const recap = { ...faelan, lifeStartMs: 238_090 };
+    const plot = recapPlot(recap, 15);
+    expect(plot.startMs).toBe(238_090);
+    expect(plot.damage).toHaveLength(2);
+    expect(recapRows(recap, name, 15).map(row => row.event.t)).toEqual([239_100, 238_270, 238_090]);
+  });
+
   it('draws the HP line and area from 8 s before to 0.4 s after the death', () => {
     const plot = recapPlot(faelan);
     expect([plot.startMs, plot.endMs]).toEqual([231_100, 239_500]);

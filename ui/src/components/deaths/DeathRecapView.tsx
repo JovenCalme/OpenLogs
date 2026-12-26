@@ -5,14 +5,16 @@ import type { PullView } from '../../pulls/groupPulls';
 import { GameIcon, MonogramTile } from '../GameIcon';
 import { hitIcon, reportSpellName } from '../reports/reportData';
 import { RecapPanel } from './RecapPanel';
+import { RecapWindow, useRecapWindow } from './RecapWindow';
 import { contextRows, recapRows, type ContextRow } from './recapModel';
 import { ReportScroll } from '../reports/ReportScroll';
 
 export function DeathRecapView({ recap, report, pull = null }: { recap: DeathRecap; report: DeathsReport; pull?: PullView | null }) {
   const spellName = (id: number) => reportSpellName(report.spells, id);
-  const rows = recapRows(recap, spellName);
+  const eventWindow = useRecapWindow('events');
+  const rows = recapRows(recap, spellName, eventWindow.seconds);
   const { defensives, consumables } = contextRows(recap, spellName);
-  const events = t('recap.events');
+  const events = t('recap.events', { seconds: eventWindow.seconds });
 
   return (
     <>
@@ -20,13 +22,14 @@ export function DeathRecapView({ recap, report, pull = null }: { recap: DeathRec
       <div className="recap-lower">
         <section className="panel panel-clip recap-events" aria-labelledby="recap-events-title">
           <div className="panel-head panel-head-events">
-            <h3 id="recap-events-title" className="h2">
-              {events}
-            </h3>
+            <div className="recap-window-group">
+              <h3 id="recap-events-title" className="h2" aria-label={events}>{t('recap.eventsTitle')}</h3>
+              <RecapWindow {...eventWindow} />
+            </div>
             <span className="panel-hint">{t('recap.eventsOn', { name: recap.playerName })}</span>
           </div>
           {rows.length === 0 ? (
-            <p className="muted pad">{t('recap.noEvents')}</p>
+            <p className="muted pad">{t('recap.noEvents', { seconds: eventWindow.seconds })}</p>
           ) : (
             <ReportScroll label={events}>
               <div className="rev-rows" role="table" aria-label={events}>

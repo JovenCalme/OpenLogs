@@ -2,7 +2,7 @@ mod support;
 
 use openlogs_analysis::{
     Absorbed, Attribution, AuraAction, AuraType, DamageVia, EventKind, MissType, Missed, NO_SPELL,
-    NOBODY, Overkill, RecapKind, ReportFilter, death_recaps,
+    NOBODY, Overkill, RecapKind, ReportFilter, death_recaps, recent_death_events,
 };
 use openlogs_gamedata::Curated;
 use support::{FightBuilder, HOSTILE_FLAGS, damage, heal};
@@ -46,7 +46,8 @@ fn scene() -> Scene {
 #[test]
 fn recap_lists_damage_heals_and_absorbs() {
     let mut s = scene();
-    s.b.hit(29_000, s.boss, s.mage, 1, 400_000, (500_000, 1_000_000));
+    s.b.hit(22_999, s.boss, s.mage, 1, 100_000, (800_000, 1_000_000));
+    s.b.hit(23_000, s.boss, s.mage, 1, 400_000, (500_000, 1_000_000));
     s.b.hit(33_000, s.boss, s.mage, 1, 300_000, (700_000, 1_000_000));
     s.b.push(
         34_000,
@@ -102,6 +103,7 @@ fn recap_lists_damage_heals_and_absorbs() {
     assert_eq!(
         events,
         [
+            (23_000, RecapKind::Damage, 400_000, 0, 0),
             (33_000, RecapKind::Damage, 300_000, 0, 0),
             (34_000, RecapKind::Heal, 150_000, 0, 50_000),
             (35_000, RecapKind::Absorb, 100_000, 0, 0),
@@ -110,11 +112,34 @@ fn recap_lists_damage_heals_and_absorbs() {
         ]
     );
     assert_eq!(
-        (recap.events[2].source, recap.events[2].spell),
+        (recap.events[3].source, recap.events[3].spell),
         (s.priest, 17)
     );
-    assert_eq!(recap.events[0].hp_pct, Some(70.0));
-    assert_eq!(recap.hp, vec![(33_000, 70.0)]);
+    assert_eq!(recap.events[1].hp_pct, Some(70.0));
+    assert_eq!(recap.hp, vec![(23_000, 50.0), (33_000, 70.0)]);
+    assert_eq!(
+        recent_death_events(&fight, &recap.death, 10),
+        recap.events[1..]
+    );
+}
+
+#[test]
+fn recap_starts_at_resurrection_when_the_player_dies_again_within_the_window() {
+    let mut s = scene();
+    s.b.hit(29_000, s.boss, s.mage, 1, 300_000, (700_000, 1_000_000));
+    s.b.push(30_000, NOBODY, s.mage, 0, died());
+    s.b.push(31_000, s.priest, s.mage, 20484, EventKind::Resurrect);
+    s.b.hit(32_000, s.boss, s.mage, 1, 500_000, (300_000, 1_000_000));
+    s.b.push(34_000, NOBODY, s.mage, 0, died());
+
+    let recaps = death_recaps(&s.b.build(), &Curated::bundled(), &whole());
+    let recap = &recaps[1];
+    assert_eq!(recap.death.life_start_ms, 31_000);
+    assert_eq!(
+        recap.events.iter().map(|event| event.t).collect::<Vec<_>>(),
+        [32_000]
+    );
+    assert_eq!(recap.hp, [(32_000, 30.0)]);
 }
 
 #[test]

@@ -457,10 +457,27 @@
 }
 .recap-chart-head {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   justify-content: space-between;
   padding: 0 18px 6px;
   font-size: 12px;
   color: var(--muted);
+}
+.recap-window-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.recap-window {
+  font: 500 13px var(--font-text);
+  color: var(--text);
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
 }
 .lg-swatch.lg-swatch-dmg {
   width: 10px;
@@ -556,16 +573,16 @@
   min-width: 0;
 }
 .panel-head.panel-head-events {
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   padding: 14px 16px 10px;
 }
 .rev-rows {
-  min-width: 620px;
+  min-width: 630px;
 }
 .rev-row {
   display: grid;
-  grid-template-columns: 64px 22px minmax(150px, 1.3fr) minmax(120px, 1fr) 110px 56px;
+  grid-template-columns: 80px 22px minmax(150px, 1.3fr) minmax(120px, 1fr) 110px 56px;
   gap: 12px;
   align-items: center;
   min-height: 34px;

@@ -89,6 +89,8 @@ pub struct DeathRecapDto {
     /// The killing blow's spell hitting in a row before the death.
     pub lethal_burst: Option<LethalBurstDto>,
     pub max_hp: Option<u64>,
+    /// Start of the player's current life, including a resurrection during the fight.
+    pub life_start_ms: i32,
     /// The last full-HP sample of this life, else the life's start.
     pub window_start_ms: i32,
     pub window_from_full_hp: bool,
@@ -248,6 +250,7 @@ fn recap_dtos(
                 resurrected_by,
                 lethal_burst,
                 max_hp: recap.max_hp,
+                life_start_ms: recap.death.life_start_ms,
                 window_start_ms: recap
                     .death
                     .last_full_hp_ms
@@ -345,7 +348,7 @@ mod tests {
             death: Death {
                 player: faelan,
                 t: 239_107,
-                life_start_ms: 0,
+                life_start_ms: 230_000,
                 last_full_hp_ms: Some(236_000),
                 killing_blow: Some(Hit {
                     t: 239_097,
@@ -412,6 +415,7 @@ mod tests {
         let json = serde_json::to_value(&dto).unwrap();
         let death = &json["deaths"][0];
         assert_eq!(death["killingBlow"]["periodic"], false);
+        assert_eq!(death["lifeStartMs"], 230_000);
         assert_eq!(death["windowStartMs"], 236_000);
         assert_eq!(death["windowFromFullHp"], true);
         assert_eq!(death["events"][0]["periodic"], true);

@@ -1,0 +1,181 @@
+name: Windows 中文版发布
+run-name: OpenLogs ${{ inputs.version }} · Windows x64
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '待发布的版本号，须与 development 中的源码一致，例如 1.1.27'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openlogs-release
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/development'
+    runs-on: ubuntu-24.04
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      wasm: ${{ steps.wasm.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
+            ui/scripts
+            src-tauri
+      - id: version
+        name: Check version, release notes and current release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WINDOWS_RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [[ "$WINDOWS_RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          python3 .github/scripts/validate-release.py
+          python3 .github/scripts/release-notes.py "v$WINDOWS_RELEASE_VERSION" > notes.md
+          test -s notes.md
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          test "$(printf '%s\n' "$latest" "v$WINDOWS_RELEASE_VERSION" | sort -Vu | tail -1)" = "v$WINDOWS_RELEASE_VERSION"
+          test "$latest" != "v$WINDOWS_RELEASE_VERSION"
+      - id: wasm
+        run: python3 .github/scripts/wasm-bindgen-version.py
+
+  tests:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm --prefix ui ci
+      - run: npm --prefix ui test
+      - run: cargo test --locked --workspace --exclude openlogs
+
+  windows:
+    needs: validate
+    runs-on: windows-2025
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      # Keep checked-in data byte-identical when computing incremental patches.
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            ui/package-lock.json
+      - run: rustup target add wasm32-unknown-unknown
+      - uses: taiki-e/install-action@1e29709c0ec63babbe8f266397a465f29a825f91
+        with:
+          tool: wasm-bindgen@${{ needs.validate.outputs.wasm }}
+          fallback: none
+      - run: npm ci
+      - run: npm --prefix ui ci
+      - name: Build desktop, WASM and NSIS installer
+        run: npm run package:windows
+      - name: Download the four most recent compatible releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'baselines'
+          New-Item -ItemType Directory -Path $dir | Out-Null
+          $releases = gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=50" | ConvertFrom-Json
+          if ($LASTEXITCODE) { throw 'Cannot list releases' }
+          $bases = @($releases | Where-Object {
+            !$_.draft -and !$_.prerelease -and $_.tag_name -cmatch '^v\d+\.\d+\.\d+$' -and
+            [version]$_.tag_name.Substring(1) -ge [version]'1.1.23' -and
+            [version]$_.tag_name.Substring(1) -lt [version]$env:VERSION
+          } | Sort-Object { [version]$_.tag_name.Substring(1) } -Descending | Select-Object -First 4)
+          if (!$bases.Count) { throw 'No compatible base for incremental updates' }
+          foreach ($release in $bases) {
+            $v = $release.tag_name.Substring(1)
+            foreach ($name in @("OpenLogs-$v-packs.json", "OpenLogs-$v-zh-CN-x64-setup.exe")) {
+              $asset = $release.assets | Where-Object name -CEQ $name
+              if (!$asset.digest) { throw "Missing asset or digest for $name" }
+              gh release download $release.tag_name --repo $env:GITHUB_REPOSITORY -p $name -D $dir
+              if ($LASTEXITCODE -or "sha256:$((Get-FileHash (Join-Path $dir $name)).Hash)" -ne $asset.digest) {
+                throw "Could not verify $name"
+              }
+            }
+          }
+          "BASES=$(($bases.tag_name -replace '^v','') -join ',')" >> $env:GITHUB_ENV
+      - name: Verify installer and exercise every upgrade
+        run: |
+          ./.github/scripts/verify-windows-release.ps1 -Version $env:VERSION -Bases $env:BASES -BaseDir (Join-Path $env:RUNNER_TEMP 'baselines')
+          $addon = @(Get-ChildItem ui/public/addons/Easylog-*.zip)
+          if ($addon.Count -ne 1) { throw 'Expected one bundled addon' }
+          Copy-Item -LiteralPath $addon[0].FullName -Destination dist
+          Get-ChildItem dist -File | Sort-Object Name | ForEach-Object {
+            "$((Get-FileHash $_.FullName).Hash.ToLowerInvariant())  $($_.Name)"
+          } | Set-Content "$env:RUNNER_TEMP/SHA256SUMS.txt" -Encoding ascii
+          Copy-Item "$env:RUNNER_TEMP/SHA256SUMS.txt" dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: dist/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: [validate, tests, windows]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-release
+          path: dist
+      - name: Publish verified assets from this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.validate.outputs.tag }}
+        run: |
+          set -euo pipefail
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          version=${TAG#v}
+          test -s "dist/OpenLogs-$version-zh-CN-x64-setup.exe"
+          test -s "dist/OpenLogs-$version-packs.json"
+          test -s dist/Easylog-*.zip
+          python3 .github/scripts/release-notes.py "$TAG" > notes.md
+          echo >> notes.md
+          echo '### 如何升级' >> notes.md
+          echo >> notes.md
+          echo '在「设置 → 更新 → 立即检查」中下载对应版本的增量包，退出 OpenLogs 后运行。旧版本或增量校验失败时请使用完整安装包。Windows x64 安装包与增量包未签名，校验值见 SHA256SUMS.txt。' >> notes.md
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/development" --jq .sha)" = "$GITHUB_SHA"
+          test -z "$(git ls-remote --tags origin "refs/tags/$TAG")"
+          gh release create "$TAG" --target "$GITHUB_SHA" --draft --title "OpenLogs $version 黑科研专版" --notes-file notes.md
+          gh release upload "$TAG" dist/*
+          gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[] | select(.tag_name == \"$TAG\" and .draft) | .assets[] | [.name,.digest,.state] | @tsv" | sort > actual
+          for file in dist/*; do
+            printf '%s\tsha256:%s\tuploaded\n' "$(basename "$file")" "$(sha256sum "$file" | cut -d' ' -f1)"
+          done | sort > expected
+          diff -u expected actual
+          gh release edit "$TAG" --draft=false --latest
+          gh release view "$TAG" --json url --jq .url >> "$GITHUB_STEP_SUMMARY"

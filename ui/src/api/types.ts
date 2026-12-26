@@ -921,10 +921,12 @@ export interface DeathRecap extends DeathEntry {
   /** The killing blow's spell hitting in a row before the death. */
   lethalBurst: PlayerDeath['lethalBurst'];
   maxHp: number | null;
+  /** Current life after a resurrection. Older reports omit this. */
+  lifeStartMs?: number;
   /** The last full-HP sample of the life, else the life's start. */
   windowStartMs: number;
   windowFromFullHp: boolean;
-  /** The last 8 s, oldest first. */
+  /** Up to 15 s of the current life, oldest first. */
   events: RecapEvent[];
   hp: { t: number; pct: number }[];
   buffs: { spellId: number; sourceName: string | null }[];

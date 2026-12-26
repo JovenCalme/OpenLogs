@@ -14,8 +14,10 @@ use crate::usage::{
     defensive_uses, shared_potion_block,
 };
 
-/// HP curve and event window before a death.
+/// Lookback for recent death events and the Events view.
 pub const RECAP_WINDOW_MS: i32 = 8_000;
+/// Longest lookback offered by the death detail's HP curve and event list.
+const RECAP_DETAIL_MAX_MS: i32 = 15_000;
 /// Without a lethal hit in the log, buffs up this long before the death count as active.
 const BUFF_LOOKBACK_MS: i32 = 100;
 
@@ -99,7 +101,8 @@ pub(crate) fn death_recaps_where(
             let player = death.player;
             let mut events = Vec::new();
             let mut hp = Vec::new();
-            for event in &fight.events[recap_window(fight, death.t)] {
+            let start = (death.t - RECAP_DETAIL_MAX_MS).max(death.life_start_ms);
+            for event in &fight.events[event_range(fight, start, death.t)] {
                 if let Some(pct) = player_hp(event, player) {
                     hp.push((event.t, pct));
                 }
@@ -174,7 +177,10 @@ pub(crate) fn recap_start(t: i32) -> i32 {
 
 /// The events of the recap window of a death at `t`.
 pub(crate) fn recap_window(fight: &Fight, t: i32) -> std::ops::Range<usize> {
-    let start = recap_start(t);
+    event_range(fight, recap_start(t), t)
+}
+
+fn event_range(fight: &Fight, start: i32, t: i32) -> std::ops::Range<usize> {
     let first = fight.events.partition_point(|e| e.t < start);
     let end = fight.events.partition_point(|e| e.t <= t);
     first..end.max(first)
