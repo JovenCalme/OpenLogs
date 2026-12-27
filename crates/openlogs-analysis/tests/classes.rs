@@ -69,6 +69,40 @@ fn a_spec_of_zero_still_takes_the_class_from_casts() {
 }
 
 #[test]
+fn pandaria_missing_spec_uses_unambiguous_own_casts_only() {
+    use openlogs_gamedata::Role;
+    use openlogs_index::GameFlavor;
+
+    let identify = |flavor, recorded, spells: &[u32]| {
+        let mut b = FightBuilder::new(30_000);
+        let player = b.unit("Player-1", "Sun", PLAYER_FLAGS);
+        b.fight.actors.set_spec(player, recorded);
+        for &spell in spells {
+            cast(&mut b, 1_000, player, spell);
+        }
+        let mut fight = b.build();
+        fight.flavor = Some(flavor);
+        let classes = SpellClasses::from_csv(
+            b"ID,SpellID,SpellClassSet\n1,20473,10\n2,31935,10\n3,85256,10\n4,20271,10\n",
+            b"ID,EffectAura,SpellID\n",
+        )
+        .unwrap();
+        infer_classes(&mut fight, &classes);
+        let actor = fight.actors.get(player);
+        assert_eq!(actor.spec_id, Some(recorded));
+        actor.shown_spec().map(|s| s.role)
+    };
+    use GameFlavor::Pandaria;
+    assert_eq!(identify(Pandaria, 0, &[20473, 20271]), Some(Role::Healer));
+    assert_eq!(identify(Pandaria, 0, &[31935]), Some(Role::Tank));
+    assert_eq!(identify(Pandaria, 0, &[85256]), Some(Role::Damage));
+    assert_eq!(identify(Pandaria, 0, &[31935, 20473]), None);
+    assert_eq!(identify(Pandaria, 0, &[20271]), None);
+    assert_eq!(identify(Pandaria, 65, &[31935]), Some(Role::Healer));
+    assert_eq!(identify(GameFlavor::Titan, 0, &[20473]), None);
+}
+
+#[test]
 fn classic_roles_use_tree_points_and_opening_forms_only_in_matching_clients() {
     use openlogs_analysis::{OpeningPreparation, Setup, classic_talent_role};
     use openlogs_gamedata::Role::{Damage, Healer, Tank};

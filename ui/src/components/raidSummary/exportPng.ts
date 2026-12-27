@@ -1,7 +1,11 @@
+import { heartPath, rolePaths } from '../reports/rolePaths';
+import type { MemberReview } from './memberReviews';
+
 export type ReportTone = 'damage' | 'healing' | 'danger' | 'tank' | 'progress' | 'neutral';
 
 export interface RaidSummaryPngRow {
   title: string;
+  members?: readonly MemberReview[];
   lines?: readonly string[];
   highlight?: string;
   timeline?: { durationMs: number; firstDeathMs?: number; wave?: readonly [number, number]; label: string };
@@ -147,11 +151,38 @@ function reportLayout(ctx: CanvasRenderingContext2D, report: RaidSummaryPng, dra
   if (report.subtitle) y = write(report.subtitle, MARGIN, y, CONTENT, 20, PALETTE.secondary);
   y += 24;
 
+  function glyph(path: string, x: number, y: number, color: string) {
+    if (!painting) return;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(1.35, 1.35);
+    ctx.fillStyle = color;
+    ctx.fill(new Path2D(path));
+    ctx.restore();
+  }
+
   function writeRow(row: RaidSummaryPngRow, x: number, top: number, width: number, tone: ReportTone) {
     const color = TONES[tone];
     let end = row.title ? write(row.title, x + 18, top, width - 36, 24, PALETTE.primary, true) + 4 : top;
     if (row.highlight) end = write(row.highlight, x + 18, end, width - 36, 25, color.ink, true) + 5;
     for (const line of row.lines ?? []) end = write(line, x + 18, end, width - 36, 19, PALETTE.secondary) + 3;
+    for (const member of row.members ?? []) {
+      const ink = TONES[member.role === 'healer' ? 'healing' : 'tank'].ink;
+      const right = x + width - 18;
+      const track = width - 840;
+      glyph(rolePaths[member.role], x + 18, end, ink);
+      bar(x + 452, end + 7, track, 9, PALETTE.frame);
+      bar(x + 452, end + 7, track * member.fraction, 9, ink);
+      bar(x + 452 + track, end + 4, 2, 15, PALETTE.secondary);
+      glyph(heartPath, right - 95, end, TONES.danger.ink);
+      end = Math.max(
+        write(member.player.name, x + 50, end, 240, 18, PALETTE.primary, true),
+        write(member.rate, x + 302, end, 145, 18, ink),
+        write(member.gap, right - 352, end, 98, 18, TONES.danger.ink, true),
+        write(member.median, right - 246, end, 145, 18, PALETTE.secondary),
+        write(member.alive, right - 66, end, 66, 18, PALETTE.primary),
+      ) + 9;
+    }
     if (row.timeline && row.timeline.durationMs > 0) {
       const { firstDeathMs, wave, durationMs, label } = row.timeline;
       const length = width - 36;

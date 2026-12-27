@@ -40,6 +40,8 @@ pub struct Actor {
     pub owner: Option<ActorId>,
     /// From `COMBATANT_INFO`, players only.
     pub spec_id: Option<u32>,
+    /// Display fallback only. Keep the combatant snapshot unchanged.
+    inferred_spec_id: Option<u32>,
     /// From the player's own casts, for players without a known spec; see [`Actor::class`].
     pub class_id: Option<u32>,
     /// Largest item level the advanced block reported; players only.
@@ -96,8 +98,12 @@ impl Actor {
         spec_class(self.spec_id)
     }
 
+    pub fn display_spec_id(&self) -> Option<u32> {
+        self.inferred_spec_id.or(self.spec_id)
+    }
+
     pub fn shown_spec(&self) -> Option<ShownSpec<'_>> {
-        match self.spec_id.and_then(openlogs_gamedata::spec) {
+        match self.display_spec_id().and_then(openlogs_gamedata::spec) {
             Some(spec) => Some(ShownSpec {
                 name: &spec.name,
                 icon: &spec.icon,
@@ -159,6 +165,7 @@ impl Actors {
                 fought_group: false,
                 owner: None,
                 spec_id: None,
+                inferred_spec_id: None,
                 class_id: None,
                 item_level: None,
                 max_hp: None,
@@ -179,6 +186,7 @@ impl Actors {
             actor.fought_group = false;
             actor.owner = None;
             actor.spec_id = None;
+            actor.inferred_spec_id = None;
             actor.class_id = None;
             actor.item_level = None;
             actor.max_hp = None;
@@ -231,6 +239,7 @@ impl Actors {
             fought_group: false,
             owner: None,
             spec_id: None,
+            inferred_spec_id: None,
             class_id: None,
             item_level: None,
             max_hp: None,
@@ -284,11 +293,16 @@ impl Actors {
     pub fn set_spec(&mut self, unit: ActorId, spec_id: u32) {
         if unit != NOBODY {
             self.list[unit as usize].spec_id = Some(spec_id);
+            self.list[unit as usize].inferred_spec_id = None;
         }
     }
 
     pub(crate) fn set_class(&mut self, unit: ActorId, class_id: Option<u32>) {
         self.list[unit as usize].class_id = class_id;
+    }
+
+    pub(crate) fn set_inferred_spec(&mut self, unit: ActorId, spec_id: u32) {
+        self.list[unit as usize].inferred_spec_id = Some(spec_id);
     }
 
     pub(crate) fn set_talent_spec(&mut self, unit: ActorId, spec: Option<TalentSpec>) {

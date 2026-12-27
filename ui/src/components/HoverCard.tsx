@@ -2,7 +2,7 @@ import { useLocalItem } from './overview/localItem';
 import { useItemTooltip, type ItemContext } from './overview/itemTooltip';
 import type { DataGame, GearItem } from '../api/types';
 import type { EnchantInfo, ItemInfo } from '../gameData';
-import { t } from '../i18n/i18n';
+import { localizeChinese, t } from '../i18n/i18n';
 import { formatInteger } from '../i18n/format';
 import { namedIcon } from '../icons';
 import { GameIcon } from './GameIcon';
@@ -64,9 +64,9 @@ export function ItemCard(props: ItemProps) {
           <span>
             {line.gem !== undefined && gemName(line.gem) && <>{t('setup.gemLabel')} · {gemName(line.gem)}　</>}
             {line.enchant && !line.text.startsWith('附魔') && <>{t('setup.enchantLabel')} · </>}
-            {line.text}
+            {localizeChinese(line.text)}
           </span>
-          {line.right && <span>{line.right}</span>}
+          {line.right && <span>{localizeChinese(line.right)}</span>}
         </div>
       ))}
       {enchantLines(item, enchants).map(({ id, name, tier }, i) => (
@@ -79,7 +79,7 @@ export function ItemCard(props: ItemProps) {
       {local.rows.some(row => row.text.includes('…')) && <div className="item-line muted">{t('auras.spellAmountContext')}</div>}
       <div className="item-line item-source">
         <span>ID {item.itemId}</span>
-        <span>{lines ? 'Wowhead' : pending ? '正在查询装备详情…' : local.rows.length ? '本地 DB2' : ''}</span>
+        <span>{lines ? 'Wowhead' : pending ? t('setup.loadingItem') : local.rows.length ? t('setup.localData') : ''}</span>
       </div>
     </div>
   );

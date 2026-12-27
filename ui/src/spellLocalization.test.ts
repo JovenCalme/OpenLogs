@@ -1,18 +1,18 @@
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import type { AbilityRow, FilterOption } from './api/types';
 import { setCurrentLog } from './currentGame';
 import { optionLabel, optionValue } from './components/filters/labels';
 import { pickerSections } from './components/filters/pickerModel';
 import { abilityBreakdown } from './components/reports/breakdown';
+import { locale, setLocale } from './i18n/i18n';
 import { loadLocalizedSpellNames, localizedSpellLabel } from './spellLocalization';
 
-vi.mock('./i18n/i18n', async importOriginal => ({
-  ...await importOriginal<typeof import('./i18n/i18n')>(),
-  locale: 'zh-CN',
-}));
+const originalLocale = locale;
+beforeEach(() => setLocale('zh-CN'));
 
 afterEach(() => {
   setCurrentLog(null);
+  setLocale(originalLocale);
   vi.restoreAllMocks();
 });
 
@@ -56,4 +56,27 @@ it('searches the displayed Chinese and logged English without changing the abili
   expect(parts).toHaveLength(2);
   expect(parts.map(part => part.amount)).toEqual([100, 100]);
   expect(parts.map(part => part.name)).toEqual(['火球术', '火球术']);
+});
+
+it('shows a known English spell name without modifying the original log name', () => {
+  const name = '灵魂束缚';
+  setCurrentLog({ dataGame: 'forever', game: { kind: 'forever' } });
+  expect(localizedSpellLabel(1270498, name)).toBe(name);
+  setLocale('zh-TW');
+  expect(localizedSpellLabel(1270498, name)).toBe('靈魂束縛');
+  setLocale('en-US');
+  expect(localizedSpellLabel(1270498, name)).toBe('Soul Tether');
+  expect(localizedSpellLabel(1270498, 'Recorded Variant')).toBe('Recorded Variant');
+  expect(localizedSpellLabel(5555555, '未知技能')).toBe('未知技能');
+});
+
+it('keeps English spell names separate from Chinese while switching the active log', async () => {
+  const request = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ game: 'retail', spells: { 133: 'Fireball' } }));
+  setLocale('en-US');
+  await loadLocalizedSpellNames('retail');
+  expect(request).toHaveBeenCalledWith(expect.stringContaining('aura-spells/retail-en-US/names.json'));
+  expect(localizedSpellLabel(133, '火球术', 'retail')).toBe('Fireball');
+  expect(localizedSpellLabel(133, 'Logged variant', 'retail')).toBe('Logged variant');
+  setLocale('zh-TW');
+  expect(localizedSpellLabel(133, '火球术', 'retail')).toBe('火球術');
 });

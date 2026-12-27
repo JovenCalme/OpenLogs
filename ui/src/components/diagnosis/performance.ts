@@ -29,13 +29,18 @@ interface Contribution {
   overhealPct: number | null;
 }
 
-export interface RaidPerformanceBenchmark {
+interface PeerComparison {
   kind: 'spec' | 'role' | 'team';
-  referenceOnly?: boolean;
   peers: number;
   perSecond: number;
   /** Percent difference from the median, negative for a lower rate. */
   differencePct: number;
+}
+
+export interface RaidPerformanceBenchmark extends PeerComparison {
+  referenceOnly?: boolean;
+  /** A contribution comparison includes time spent dead in the selected window. */
+  contribution?: { alivePct: number; other: PeerComparison | null };
 }
 
 export interface RaidPerformanceRow {
@@ -99,10 +104,32 @@ function benchmark(row: PeerRow, peers: PeerRow[], referenceOnly: boolean): Raid
   const sameSpec = sameRole.filter(peer => row.player.specId && peer.player.specId === row.player.specId);
   const kind = sameSpec.length >= performanceRules.minimumPeers ? 'spec' : sameRole.length ? 'role' : 'team';
   const sample = kind === 'spec' ? sameSpec : kind === 'role' ? sameRole : peers;
-  if (!referenceOnly && sample.length < performanceRules.minimumPeers) return null;
+  return compareSample(row, sample, kind, referenceOnly);
+}
+
+function compareSample(row: PeerRow, sample: PeerRow[], kind: RaidPerformanceBenchmark['kind'], referenceOnly = false): RaidPerformanceBenchmark | null {
+  if (row.perSecond === null || sample.length < (referenceOnly ? 1 : performanceRules.minimumPeers)) return null;
   const rate = median(sample.map(peer => peer.perSecond ?? 0));
   if (rate <= 0) return null;
   return { kind, peers: sample.length, perSecond: rate, differencePct: (row.perSecond - rate) / rate * 100, referenceOnly };
+}
+
+function reviewContribution(contributors: PeerRow[], durationMs: number) {
+  for (const row of contributors) {
+    // Keep any existing diagnosis and its survival-matched comparison intact.
+    if (row.needsReview) continue;
+    const peers = contributors.filter(peer => peer !== row);
+    const role = compareSample(row, peers, 'role');
+    const spec = row.player.specId
+      ? compareSample(row, peers.filter(peer => peer.player.specId === row.player.specId), 'spec') : null;
+    const primary = spec && (!role || spec.differencePct <= role.differencePct) ? spec : role;
+    if (!primary || primary.differencePct > -performanceRules.reviewGapPct) continue;
+    row.benchmark = { ...primary, contribution: {
+      alivePct: 100 * row.aliveMs / durationMs, other: primary === spec ? role : spec,
+    } };
+    row.eligibleForReview = true;
+    row.needsReview = true;
+  }
 }
 
 export function addPeerReferences(rows: PeerRow[]) {
@@ -121,7 +148,8 @@ export function comparePerformance(
   if (durationMs < performanceRules.minimumWindowMs) return;
   const minimumAliveMs = durationMs * performanceRules.minimumAliveRatio;
   const maximumAliveDifference = durationMs * performanceRules.maximumAliveRatioDifference;
-  const recorded = rows.filter(row => row.player.role === role && row.aliveMs >= minimumAliveMs && row.perSecond !== null);
+  const contributors = rows.filter(row => row.player.role === role && row.perSecond !== null);
+  const recorded = contributors.filter(row => row.aliveMs >= minimumAliveMs);
   const sufficientCoverage = coverage.recordedRolePlayers >= coverage.rolePlayers * performanceRules.minimumRoleCoverage;
   for (const row of recorded) {
     const peers = recorded.filter(peer => peer !== row && Math.abs(peer.aliveMs - row.aliveMs) <= maximumAliveDifference);
@@ -130,6 +158,7 @@ export function comparePerformance(
     row.eligibleForReview = sufficientCoverage;
     row.needsReview = row.eligibleForReview && row.benchmark.differencePct <= -performanceRules.reviewGapPct;
   }
+  if (sufficientCoverage) reviewContribution(contributors, durationMs);
 }
 
 function contributions<T extends Damage | Healing>(

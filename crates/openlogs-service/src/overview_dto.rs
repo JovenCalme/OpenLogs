@@ -636,7 +636,7 @@ pub fn player_ref(fight: &Fight, id: ActorId) -> PlayerRef {
     PlayerRef {
         actor_id: id,
         name: name_of(fight, id).unwrap_or_default(),
-        spec_id: actor.spec_id,
+        spec_id: actor.display_spec_id(),
         spec_name: crate::player_dto::spec_name(fight, id),
         spec_icon: spec.map(|s| s.icon.to_string()),
         class_id: class.map(|c| c.id),

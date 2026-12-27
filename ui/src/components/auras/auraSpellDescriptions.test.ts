@@ -75,4 +75,17 @@ describe('spell cast range', () => {
       auraDescription: undefined,
     });
   });
+
+  it('uses the bundled Chinese spell shard for Traditional Chinese with localized text', async () => {
+    vi.resetModules();
+    const { loadSpellDetails: readDetails } = await import('./auraSpellDescriptions');
+    const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(async url => Response.json(String(url).includes('retail-zh-CN/22.json')
+      ? { 182422: ['训练装备', '不会损失耐久度。'] }
+      : {}));
+    expect(await readDetails('retail', 'zh-TW', 182422)).toMatchObject({
+      name: '訓練裝備',
+      description: '不會損失耐久度。',
+    });
+    expect(fetch.mock.calls.some(([url]) => String(url).includes('zh-TW'))).toBe(false);
+  });
 });

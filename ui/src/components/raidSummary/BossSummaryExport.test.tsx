@@ -24,13 +24,28 @@ it.each([1, 2])('exports only the selected boss and %i selected pulls', async co
     pulls: selected.map(row => ({ fightIndex: row.index, durationMs: 100_000, playerCount: 20,
       damageDone: 100_000, healingDone: 20_000, deathCount: 0, deaths: [], firstDeath: null })),
   };
-  vi.mocked(api.pullSet).mockClear().mockResolvedValue([report]);
+  const roster = Array.from({ length: 6 }, (_, i) => ({
+    ...overviewFixture.players[0], actorId: i + 1, name: 'Member ' + (i + 1), role: i < 3 ? 'damage' : 'healer',
+  }));
+  const pulls = report.pulls.map(pull => ({
+    ...pull, lifetime: roster.map(p => ({ player: p.actorId })),
+    deaths: [1, 4].map(player => ({ player, t: 40_000, resurrectedAt: null })),
+  }));
+  const durationMs = count * 100_000;
+  const table = { roster, durationMs, playerAmountsByPull: Object.fromEntries(selected.map(row =>
+    [row.index, { 1: 100, 2: 500, 3: 500, 4: 200, 5: 500, 6: 500 }])) };
+  vi.mocked(api.pullSet).mockClear().mockResolvedValue([report, table, table, { roster, pulls }, { durationMs, players: [] }]);
   vi.mocked(exportRaidSummaryPng).mockImplementationOnce(async (source) => {
     expect(api.pullSet).not.toHaveBeenCalled();
     expect(source.fileName).toContain('-My Boss-');
     if (!('prepare' in source)) throw Error('Expected lazy export');
     const png = await source.prepare();
     expect(png.title).toBe('My Boss');
+    const reviews = png.sections.find(section => section.title === 'Review')?.rows;
+    expect(reviews?.[0].members).toMatchObject([
+      { player: { name: 'Member 1' }, role: 'damage', gap: '-80%', alive: '40%', fraction: 0.2 },
+      { player: { name: 'Member 4' }, role: 'healer', gap: '-60%', alive: '40%', fraction: 0.4 },
+    ]);
     expect(png.sections.some(section => section.rows.some(row => row.title === 'Other Boss'))).toBe(false);
     expect(png.sections.some(section => section.title === 'Attempts compared')).toBe(count === 2);
     expect(png.sections.some(section => section.title.startsWith('Raid members'))).toBe(false);
@@ -43,5 +58,5 @@ it.each([1, 2])('exports only the selected boss and %i selected pulls', async co
   await userEvent.click(screen.getByRole('button', { name: 'Export raid summary PNG' }));
   expect(await screen.findByText('Raid summary PNG is ready.')).toBeInTheDocument();
   expect(api.pullSet).toHaveBeenCalledTimes(1);
-  expect(api.pullSet).toHaveBeenCalledWith(log.id, selected.map(row => row.index), [{ command: 'raid_overview', args: {} }]);
+  expect(api.pullSet).toHaveBeenCalledWith(log.id, selected.map(row => row.index), expect.arrayContaining([{ command: 'raid_overview', args: {} }]), expect.anything());
 });

@@ -4,7 +4,7 @@ import { addPeerReferences, comparePerformance, type PeerRow, survival } from '.
 /** Compare everyone who was present for all of the subject's fights, using only those fights. */
 export function raidPeers(report: SetDeaths, table: Breakdown, role: Role, allowReview: boolean) {
   const amounts = table.playerAmountsByPull;
-  const result = new Map<number, PeerRow>();
+  const result = new Map<number, PeerRow & { attendedMs: number }>();
   if (!amounts || report.pulls.some(pull => !amounts[pull.fightIndex])) throw new Error('Incomplete per-pull amounts');
   if (!table.durationMs) return result;
 
@@ -52,7 +52,7 @@ export function raidPeers(report: SetDeaths, table: Breakdown, role: Role, allow
     });
     addPeerReferences(rows);
     for (const row of rows) {
-      if (subjects.has(row.player.actorId)) result.set(row.player.actorId, row);
+      if (subjects.has(row.player.actorId)) result.set(row.player.actorId, { ...row, attendedMs: durationMs });
     }
   }
   return result;

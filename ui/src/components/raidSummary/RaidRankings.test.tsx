@@ -77,4 +77,14 @@ describe('RaidRankings', () => {
       { ...table, playerAmountsByPull: { 2: { 3: 100, 5: 50, 6: 100 }, 3: { 3: 100, 6: 100 } } }, 'damage', true);
     expect(swap.get(5)).toMatchObject({ aliveMs: 50000, needsReview: true, benchmark: { perSecond: 1 } });
   });
+
+  it('does not flag full-kill damage when vehicle damage dominates or role coverage is insufficient', () => {
+    const table = { ...breakdownFixture, roster, durationMs: 100000,
+      playerAmountsByPull: { 2: { 3: 100, 5: 25, 6: 100 }, 3: { 3: 100, 5: 25, 6: 100 } } };
+    expect(raidPeers(deaths, table, 'damage', false).get(5)?.needsReview).toBe(false);
+    const fourth = { ...roster[0], actorId: 7 };
+    const pulls = deaths.pulls.map(p => ({ ...p, lifetime: [...p.lifetime, { player: 7, firstDeathMs: null }] }));
+    const sparse = raidPeers({ ...deaths, pulls, roster: [...roster, fourth] }, table, 'damage', true);
+    expect(sparse.get(5)).toMatchObject({ needsReview: false, eligibleForReview: false });
+  });
 });

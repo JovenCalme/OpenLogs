@@ -89,15 +89,15 @@ it('reuses the columns and counts the set events in each standalone ranking', ()
     }],
   };
   const { rerender } = render(<RaidKickTable kind="interrupts" report={report} />);
-  expect(head('Interrupts by player')).toEqual(['Icon', 'Source', 'Role', 'Interrupts']);
-  expect(rows('Interrupts by player')).toEqual(['FaelanDPS1', 'WendelTanks1']);
+  expect(head('Interrupts by player')).toEqual(['Role', 'Icon', 'Source', 'Interrupts']);
+  expect(rows('Interrupts by player')).toEqual(['DPSFaelan1', 'TanksWendel1']);
   expect(screen.getByRole('img', { name: 'DPS' })).toHaveTextContent('DPS');
   expect(screen.getByRole('img', { name: 'Tanks' })).toHaveTextContent('Tanks');
   expect(screen.getByRole('region', { name: 'Interrupts by player' })).toHaveTextContent('2 interrupts');
   expect(screen.queryByRole('button')).toBeNull();
 
   rerender(<RaidKickTable kind="dispels" report={report} />);
-  expect(rows('Dispels by player')).toEqual(['PyrrinHealers1']);
+  expect(rows('Dispels by player')).toEqual(['HealersPyrrin1']);
   expect(screen.getByRole('img', { name: 'Healers' })).toHaveTextContent('Healers');
   expect(screen.getByRole('region', { name: 'Dispels by player' })).toHaveTextContent('1 dispel');
   expect(screen.queryByRole('table', { name: 'Interrupts by player' })).toBeNull();

@@ -7,7 +7,7 @@ import { foreverDungeonSpells } from '../../foreverDungeonSpells';
 import { dustwallowMap, foreverRaidSpells, onyxiaMap } from '../../foreverRaidAssets';
 import { foreverRaidCastRange, foreverRaidSpellArea, raidReportSpells } from '../../foreverRaidClientSpells';
 import { spellIcon } from '../../icons';
-import { locale, t } from '../../i18n/i18n';
+import { locale, localizeChinese, t } from '../../i18n/i18n';
 import { chineseSpellText, localizedSpellLabel } from '../../spellLocalization';
 import { GameIcon } from '../GameIcon';
 import { AuraSpellCard } from '../auras/AuraSpellCard';
@@ -80,7 +80,7 @@ export function RaidAssetsPanel({ game, raid, run, encounters, overview, onOpenS
     if (forever) {
       for (const { spellId, boss } of raidReportSpells[encounterId] ?? []) {
         verified.add(spellId);
-        if (boss) addSource(spellId, encounterId, boss.npcId, locale === 'zh-CN' ? boss.zh : boss.en, 'boss');
+        if (boss) addSource(spellId, encounterId, boss.npcId, locale !== 'en-US' ? localizeChinese(boss.zh) : boss.en, 'boss');
       }
     }
     for (const source of reference?.encounters[encounterId]?.sources ?? []) {
@@ -108,7 +108,7 @@ export function RaidAssetsPanel({ game, raid, run, encounters, overview, onOpenS
     url,
     width,
     height,
-    label: locale === 'zh-CN' ? zh : en,
+    label: locale !== 'en-US' ? localizeChinese(zh) : en,
     note: t('raidAssets.mapReference'),
   })) : [];
 
@@ -129,7 +129,7 @@ export function RaidAssetsPanel({ game, raid, run, encounters, overview, onOpenS
           {ids.length > 0 ? (
             <ul className="raid-spells">
               {ids.map((id) => <RaidSpellRow key={id} spellId={id}
-                loggedName={overview.spells[String(id)]?.name ?? reference?.spells[id] ?? (locale === 'zh-CN' ? classic?.spells[id]?.name : undefined)}
+                loggedName={overview.spells[String(id)]?.name ?? reference?.spells[id] ?? (locale !== 'en-US' ? classic?.spells[id]?.name : undefined)}
                 game={game} observed={observed.has(id)} verified={verified.has(id)} sources={[...(sources.get(id)?.values() ?? [])]} />)}
             </ul>
           ) : <p className="muted">{t('raidAssets.noIndexedSpells')}</p>}
@@ -146,9 +146,9 @@ function RaidSpellRow({ spellId, loggedName, observed, verified, game, sources }
   const forever = game === 'forever';
   const info = forever ? foreverSpellInfo(spellId) : undefined;
   const classicSpell = classicRaidData(game)?.spells[spellId];
-  const name = localizedSpellLabel(spellId, (locale === 'zh-CN' ? chineseSpellText(info?.name) : info?.nameEn) ?? loggedName ?? info?.name,
+  const name = localizedSpellLabel(spellId, (locale !== 'en-US' ? chineseSpellText(info?.name) : info?.nameEn) ?? loggedName ?? info?.name,
     forever || game === 'retail' || isClassicRaidGame(game) ? game : null);
-  const description = locale === 'zh-CN' ? chineseSpellText(info?.zh ?? classicSpellText(game, spellId)) : info?.en;
+  const description = locale !== 'en-US' ? chineseSpellText(info?.zh ?? classicSpellText(game, spellId)) : info?.en;
   const castRange = spellCastRangeLabel(forever ? foreverRaidCastRange(spellId) : classicSpellRange(classicSpell));
   const area = forever ? spellAreaLabel(foreverRaidSpellArea(spellId)) : undefined;
   const sourcesLabel = sources.length > 0 ? t('raidAssets.spellSources', {
@@ -160,7 +160,7 @@ function RaidSpellRow({ spellId, loggedName, observed, verified, game, sources }
       <GameIcon icon={spellIcon(spellId)} name={name} />
       <span>
         <button type="button" className="raid-spell-name" {...handlers}>{name}</button><span className="raid-spell-id num">#{spellId}</span>
-        {description && <span className="raid-spell-description">{description}</span>}
+        {description && <span className="raid-spell-description">{localizeChinese(description)}</span>}
         {castRange && <span className="raid-spell-description">{castRange}</span>}
         {area && <span className="raid-spell-description">{area}</span>}
         {sourcesLabel && <span className="raid-spell-description">{sourcesLabel}</span>}

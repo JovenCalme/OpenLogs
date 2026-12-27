@@ -16,10 +16,11 @@ it('uses each single-fight metric’s columns while keeping the amount ranks in 
 
   const { rerender } = render(<RaidMetricTable tab="damage" breakdown={breakdown} ranks={ranks} />);
   const damage = within(screen.getByRole('group', { name: 'Damage Done rows' }));
-  expect(damage.getAllByText('DPS', { exact: true })).toHaveLength(1);
+  expect(damage.getAllByRole('img', { name: 'DPS' })).toHaveLength(2);
   expect(damage.getByText('Casts')).toBeInTheDocument();
   const first = damage.getByText('Speronis').closest('.rrow');
   expect(first?.firstElementChild).toHaveTextContent('2');
+  expect(first?.querySelector('.rrow-name')?.firstElementChild).toHaveClass('player-role-icon');
   expect(damage.queryByRole('button')).toBeNull();
 
   rerender(<RaidMetricTable tab="healing" breakdown={breakdown} />);

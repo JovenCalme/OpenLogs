@@ -2,13 +2,15 @@ import type { DataGame } from './api/types';
 import reviewedSpellText from './spellLocalizationSupplement.json';
 import { currentSpellNameGame } from './currentGame';
 import { classicRaidData, isClassicRaidGame, loadClassicRaidData } from './classicRaidData';
-import { locale, t } from './i18n/i18n';
+import { foreverSpellInfo } from './foreverAssets';
+import { locale, localizeChinese, t } from './i18n/i18n';
 
 type SpellNames = Readonly<Record<number, string>>;
 type ReviewedSpell = { name?: string; description?: string; auraDescription?: string; preferDescription?: boolean };
 const supplements: Partial<Record<DataGame, Readonly<Record<number, ReviewedSpell>>>> = reviewedSpellText;
 const tables = new Map<DataGame, SpellNames>();
-const requests = new Map<DataGame, Promise<void>>();
+const englishTables = new Map<DataGame, SpellNames>();
+const requests = new Map<string, Promise<void>>();
 const HAN = /\p{Script=Han}/u;
 
 // Observed entries for which the installed Chinese client still supplies English text.
@@ -43,23 +45,31 @@ export function chineseSpellText(text: string | undefined): string | undefined {
 /** The application loads the active client's names before showing reports. */
 export function loadLocalizedSpellNames(game: DataGame | null, language = locale): Promise<void> {
   if (isClassicRaidGame(game)) return loadClassicRaidData(game);
-  if (!game || language !== 'zh-CN' || tables.has(game)) return Promise.resolve();
-  const pending = requests.get(game);
+  const target = language === 'en-US' ? englishTables : tables;
+  if (!game || target.has(game)) return Promise.resolve();
+  const path = language === 'en-US' ? 'aura-spells/' + game + '-en-US/names.json' : 'spell-names-zh-CN/' + game + '.json';
+  const pending = requests.get(path);
   if (pending) return pending;
-  const request = fetch(`${import.meta.env.BASE_URL}spell-names-zh-CN/${game}.json`)
+  const request = fetch(import.meta.env.BASE_URL + path)
     .then(async response => {
       if (!response.ok || !response.headers.get('content-type')?.includes('json')) return;
       const data = await response.json() as { game?: DataGame; spells?: SpellNames } | null;
-      if (data?.game === game && data.spells && typeof data.spells === 'object') tables.set(game, data.spells);
-    }).catch(() => undefined).finally(() => { requests.delete(game); });
-  requests.set(game, request);
+      if (data?.game === game && data.spells && typeof data.spells === 'object') target.set(game, data.spells);
+    }).catch(() => undefined).finally(() => { requests.delete(path); });
+  requests.set(path, request);
   return request;
 }
 
 /** Render names by ID while preserving the names used as log and filter keys. */
 export function localizedSpellLabel(spellId: number, logged?: string | null, game = currentSpellNameGame()): string {
   if (spellId === 0) return t('overview.melee');
-  const translation = locale === 'zh-CN' && game
-    ? chineseSpellText(logged ?? undefined) ?? classicRaidData(game)?.spells[spellId]?.name ?? tables.get(game)?.[spellId] ?? manualChineseSpell(game, spellId)?.name : undefined;
-  return translation || logged || t('overview.unknownSpell', { id: spellId });
+  if (locale === 'en-US') {
+    if (logged && !HAN.test(logged)) return logged;
+    const english = game && (englishTables.get(game)?.[spellId] || (game === 'forever' ? foreverSpellInfo(spellId)?.nameEn : undefined));
+    return english || logged || t('overview.unknownSpell', { id: spellId });
+  }
+  const chinese = chineseSpellText(logged ?? undefined) ?? (game
+    ? classicRaidData(game)?.spells[spellId]?.name ?? tables.get(game)?.[spellId] ?? manualChineseSpell(game, spellId)?.name
+    : undefined);
+  return chinese ? localizeChinese(chinese) : logged || t('overview.unknownSpell', { id: spellId });
 }

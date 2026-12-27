@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { LiveNotice } from './components/chrome/LiveNotice';
 import { UpdateNotice } from './components/chrome/UpdateNotice';
 import { FightView } from './components/FightView';
@@ -8,12 +8,13 @@ import { useAutoScale } from './hooks/useAutoScale';
 import { useLogDrop } from './hooks/useLogDrop';
 import { useUpdateCheck } from './hooks/useUpdateCheck';
 import { useZoomGestures } from './hooks/useZoomGestures';
-import { t } from './i18n/i18n';
+import { locale, subscribeLocale, t } from './i18n/i18n';
 import { useApp } from './store';
 import { applyTheme, followSystemScheme } from './theme';
 import { applyUiScale, effectiveScale } from './uiScale';
 
 export function App() {
+  const language = useSyncExternalStore(subscribeLocale, () => locale);
   const refreshRecent = useApp((s) => s.refreshRecent);
   const loadLogDirectories = useApp((s) => s.loadLogDirectories);
   const openLog = useApp((s) => s.openLog);
@@ -57,7 +58,7 @@ export function App() {
           </button>
         </div>
       )}
-      {view.kind === 'start' ? <StartPage dragOver={dragOver} /> : <FightView />}
+      {view.kind === 'start' ? <StartPage dragOver={dragOver} /> : <FightView key={language} />}
       <LiveNotice />
       <UpdateNotice />
       {settingsOpen && <SettingsDialog />}

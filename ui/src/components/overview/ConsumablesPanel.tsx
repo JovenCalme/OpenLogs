@@ -55,7 +55,7 @@ export function ConsumablesPanel({ overview }: { overview: QuickOverview }) {
             {players.map((player) => (
               <div key={player.actorId} className="crow" role="row">
                 <span className="crow-name" role="rowheader">
-                  <PlayerName player={player} size={18} />
+                  <PlayerName player={player} size={18} showRole="before" />
                 </span>
                 {columns.map((column) => (
                   <Cell

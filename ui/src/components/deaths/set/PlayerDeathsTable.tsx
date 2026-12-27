@@ -8,7 +8,7 @@ import { PlayerName } from '../../reports/PlayerName';
 import { barWidth, rosterIndex } from '../../reports/reportData';
 
 /** Every player of the set with the pulls they were in and their deaths, most deaths first. */
-export function PlayerDeathsTable({ report }: { report: SetDeaths }) {
+export function PlayerDeathsTable({ report, showRoles }: { report: SetDeaths; showRoles?: boolean }) {
   const titleId = useId();
   const roster = useMemo(() => rosterIndex(report.roster), [report.roster]);
   const rows = report.byPlayer;
@@ -52,7 +52,7 @@ export function PlayerDeathsTable({ report }: { report: SetDeaths }) {
                 <tr key={row.player}>
                   <th scope="row">
                     <span className="sd-name">
-                      <PlayerName player={player} />
+                      <PlayerName player={player} showRole={showRoles && 'before'} />
                       {player?.specName && <span className="sd-sub">{localizeSpecName(player.specName)}</span>}
                     </span>
                   </th>

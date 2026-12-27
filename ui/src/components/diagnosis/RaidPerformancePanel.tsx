@@ -6,6 +6,7 @@ import { t } from '../../i18n/i18n';
 import { localizeSpecName } from '../../i18n/specNames';
 import { useApp } from '../../store';
 import { gameClassColor, roleTitle } from '../overview/players';
+import { heartPath } from '../reports/rolePaths';
 import { PlayerName } from '../reports/PlayerName';
 import { analyzeRaidPerformance, performanceRules, reviewFirst, type RaidPerformance, type RaidPerformanceRow } from './performance';
 
@@ -244,8 +245,15 @@ function PerformanceRow({ row, rank, metric, end, raidTotal, maximumRate, split 
   </tr>;
 }
 
-export function PerformanceBenchmark({ row }: { row?: Pick<RaidPerformanceRow, 'benchmark' | 'needsReview'> }) {
+export function PerformanceBenchmark({ row, showAlive }: { showAlive?: boolean; row?: Pick<RaidPerformanceRow, 'benchmark' | 'needsReview'> }) {
   const benchmark = row?.benchmark;
+  const contribution = benchmark?.contribution;
+  const other = contribution?.other;
+  const hint = contribution ? [
+    t('diagnosis.contributionReview', { gap: performanceRules.reviewGapPct }),
+    other && [t(other.kind === 'role' ? 'diagnosis.rolePeers' : 'diagnosis.specPeers', { count: other.peers }),
+      formatAmount(other.perSecond), formatPercent(other.differencePct)].join(' · '),
+  ].filter(Boolean).join('\n') : undefined;
   const label = benchmark?.kind === 'team' ? 'diagnosis.teamReference'
     : benchmark?.kind === 'spec' ? (benchmark.referenceOnly ? 'diagnosis.specReference' : 'diagnosis.specPeers')
     : benchmark?.referenceOnly ? 'diagnosis.roleReference' : 'diagnosis.rolePeers';
@@ -256,6 +264,12 @@ export function PerformanceBenchmark({ row }: { row?: Pick<RaidPerformanceRow, '
         style={{ '--diagnosis-gap-intensity': `${Math.min(100, Math.abs(benchmark.differencePct) * 2)}%` } as CSSProperties}>
         {benchmark.differencePct > 0 ? '+' : ''}{formatPercent(benchmark.differencePct)}
       </span>
-      <span className="diagnosis-row-secondary" title={benchmark.referenceOnly ? t('diagnosis.referenceHint') : undefined}>{t(label, { count: benchmark.peers })}</span>
+      <span className="diagnosis-row-secondary" title={benchmark.referenceOnly ? t('diagnosis.referenceHint') : hint}>
+        {t(label, { count: benchmark.peers })}
+        {showAlive && contribution && <span className="review-alive" aria-label={t('raid.rankings.alive', { value: formatPercent(Math.round(contribution.alivePct)) })}>
+          <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d={heartPath} /></svg>
+          {formatPercent(Math.round(contribution.alivePct))}
+        </span>}
+      </span>
     </> : <span className="muted">—</span>;
 }

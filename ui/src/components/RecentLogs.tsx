@@ -7,6 +7,7 @@ import { cssZoom } from '../cssZoom';
 import { useDismiss } from '../hooks/useDismiss';
 import { formatBytes, formatDateTime } from '../i18n/format';
 import { t } from '../i18n/i18n';
+import { zoneLabel } from '../pulls/raidSections';
 import { logStartMs } from '../pulls/logStart';
 import { LogGameBadge } from './LogGameBadge';
 import { copy } from './wcl/wclText';
@@ -68,7 +69,7 @@ export function RecentLogs({ recent, selectedId, opening, onOpen, onRemove }: Pr
                         ? <span className="recent-log-source" title={sites[log.online.site]}>WCL</span>
                         : <span className="recent-log-source">{copy('Local', '本地')}</span>)}
                       {log.game && <LogGameBadge game={log.game} />}
-                      {log.zone && <span className="recent-zone" title={log.zone}>{log.zone}</span>}
+                      {log.zone && <span className="recent-zone" title={log.zone}>{zoneLabel(log.zone)}</span>}
                       {current && <span className="recent-current">{t('start.currentLog')}</span>}
                     </span>}
                     {start !== null && <span className="recent-date">{formatDateTime(start)}</span>}

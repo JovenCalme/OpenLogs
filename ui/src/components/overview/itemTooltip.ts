@@ -89,7 +89,7 @@ const useRemoteItemTooltip = createTooltipHook((data, item: GearItem) => {
 });
 
 export function useItemTooltip(game: DataGame, item: GearItem, setup?: ItemContext) {
-  const url = IN_DESKTOP_APP && locale === 'zh-CN' ? tooltipUrl(game, item) : null;
+  const url = IN_DESKTOP_APP && locale !== 'en-US' ? tooltipUrl(game, item) : null;
   const text = useRemoteItemTooltip(url, item);
   return { lines: text ? itemLines(text, item, setup) : null, pending: text === undefined };
 }
@@ -102,7 +102,7 @@ const useConsumableLines = createTooltipHook((data, _id: number) => {
 
 export function useConsumableTooltip(game: DataGame, id?: number) {
   // Classic clients use their own local catalogues.
-  const url = (game === 'retail' || game === 'forever') && IN_DESKTOP_APP && locale === 'zh-CN' && id && id > 0 && Number.isSafeInteger(id)
+  const url = (game === 'retail' || game === 'forever') && IN_DESKTOP_APP && locale !== 'en-US' && id && id > 0 && Number.isSafeInteger(id)
     ? 'https://nether.wowhead.com/tooltip/item/' + id + '?dataEnv=' + (game === 'forever' ? '16' : '1') + '&locale=4'
     : null;
   return useConsumableLines(url, id ?? 0);

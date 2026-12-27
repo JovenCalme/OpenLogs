@@ -1,5 +1,7 @@
+import { locale, localizeChinese } from '../../i18n/i18n';
+
 export const copy = (english: string, chinese: string) =>
-  document.documentElement.lang.toLowerCase().startsWith('zh') ? chinese : english;
+  locale === 'en-US' ? english : localizeChinese(chinese);
 
 export function errorText(reason: unknown): string {
   switch (reason) {

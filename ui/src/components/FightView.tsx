@@ -1,3 +1,4 @@
+import { encounterLabel } from '../pulls/raidSections';
 import { type RefObject, useMemo, useRef } from 'react';
 import type { LogView, PullSet, QuickOverview } from '../api/types';
 import { useFocusRequest } from '../hooks/useFocusRequest';
@@ -69,7 +70,11 @@ export function FightView() {
   const setReplayRangeOpen = useApp((s) => s.setReplayRangeOpen);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const crumbRef = useRef<HTMLSpanElement>(null);
-  const row = view.kind === 'fight' ? log?.fights.find((f) => f.index === view.fightIndex) : undefined;
+  const row = useMemo(() => {
+    if (!log || view.kind !== 'fight') return undefined;
+    const fight = log.fights.find(f => f.index === view.fightIndex);
+    return fight && { ...fight, name: encounterLabel(log, fight) };
+  }, [log, view]);
   const retailReference = useMemo(() =>
     row && log?.dataGame === 'retail' ? retailScope(row, log.fights) : undefined, [row, log]);
   // The pull title; on detail pages (compact header) the current breadcrumb.

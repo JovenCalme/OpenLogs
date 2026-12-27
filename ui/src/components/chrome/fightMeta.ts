@@ -1,3 +1,4 @@
+import { encounterLabel, zoneLabel } from '../../pulls/raidSections';
 import type { FightRow, LogView, PullSet, RunInfo } from '../../api/types';
 import { formatClock, formatDateTime, formatDuration, formatPercent } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
@@ -31,7 +32,7 @@ export function fightMeta(row: FightRow): MetaItem[] {
         duration,
         fact('players', t('fight.players', { count: row.playerCount })),
         fact('date', formatDateTime(row.startUnixMs)),
-        fact('zone', row.zone),
+        fact('zone', row.zone && zoneLabel(row.zone)),
         row.bossHpPercent !== null && row.outcome !== 'kill' ? fact('health', t('fight.bossHp', { percent: formatPercent(row.bossHpPercent) })) : null,
       ];
   return items.filter((item): item is MetaItem => item !== null);
@@ -68,7 +69,7 @@ export function setIdentity(log: LogView, set: PullSet): SetIdentity {
   const kills = rows.filter((row) => row.outcome === 'kill').length;
   const wipes = rows.filter((row) => pullStatus(row) === 'wipe').length;
   return {
-    name: rows[0].name,
+    name: encounterLabel(log, rows[0]),
     difficulty: difficultyName(rows[0]),
     wipes,
     kills,

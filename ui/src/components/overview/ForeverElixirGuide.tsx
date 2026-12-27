@@ -1,5 +1,5 @@
 import type { PlayerRef } from '../../api/types';
-import { locale, t } from '../../i18n/i18n';
+import { locale, localizeChinese, t } from '../../i18n/i18n';
 import { catalogues, type PreparationRow } from './preparationModel';
 
 // RaidPrep 1.60.1.17 groups supplies by loadout. Use Forever aura IDs for
@@ -56,7 +56,7 @@ export function ForeverElixirGuide({ row }: { row: PreparationRow }) {
   const seen = new Set(row.effects.elixir.filter(effect => effect.opening).map(effect => effect.spellId));
   const label = (id: number) => {
     const def = catalogues.forever.auras[id];
-    const name = locale === 'en-US' ? def.nameEn ?? def.name : def.name;
+    const name = locale === 'en-US' ? def.nameEn ?? def.name : localizeChinese(def.name);
     return seen.has(id) ? '✓ ' + name : name;
   };
   return <details className="prep-guide muted">

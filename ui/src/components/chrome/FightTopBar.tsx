@@ -8,6 +8,7 @@ import { type CrumbAction, fightCrumbs, setCrumbs } from './crumbs';
 import { EditionCredit } from './EditionCredit';
 import { PullMenu } from './PullMenu';
 import { RangeChip } from './RangeChip';
+import { LanguagePicker } from './LanguagePicker';
 import { ThemeSwitch } from './ThemeSwitch';
 
 type TopBarProps = ({ row: FightRow } | { set: PullSet }) & { currentRef?: RefObject<HTMLElement | null> };
@@ -104,6 +105,7 @@ export function FightTopBar(props: TopBarProps) {
       <div className="appbar-end">
         {row && !comparing && details.length > 0 && range !== null && <RangeChip range={range} onClear={clearRange} />}
         {row && !comparing && <CompareMenu row={row} />}
+        <LanguagePicker />
         <ThemeSwitch />
       </div>
     </header>

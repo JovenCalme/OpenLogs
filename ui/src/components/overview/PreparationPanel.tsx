@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import type { QuickOverview } from '../../api/types';
 import { spellNameGameOf } from '../../currentGame';
 import { formatEventTime, formatPercent } from '../../i18n/format';
-import { locale, t } from '../../i18n/i18n';
+import { locale, localizeChinese, t } from '../../i18n/i18n';
 import { spellIcon } from '../../icons';
 import { focusedPlayer, useApp } from '../../store';
 import { AuraSpellCard } from '../auras/AuraSpellCard';
@@ -28,7 +28,7 @@ export function usePreparation(overview: QuickOverview) {
 function description(effect: Effect) {
   if (locale === 'en-US' && effect.nameEn) return effect.nameEn;
   const stat = effect.kind === 'food' && effect.description?.match(/提高(?:了你的)?([^。，]+)(?:，持续[^。]+)?。$/)?.[1];
-  return stat ? effect.name + ' · ' + stat : effect.name;
+  return localizeChinese(stat ? effect.name + ' · ' + stat : effect.name);
 }
 
 function EffectTip({ effect, game }: { effect: Effect; game: Game }) {
@@ -38,8 +38,8 @@ function EffectTip({ effect, game }: { effect: Effect; game: Game }) {
     : 'prep.opening';
   return <>
     <strong>{description(effect)}</strong>
-    {lines?.map((line, i) => <div key={i} className={'item-line ' + (line.tone ?? '')}>{line.text} {line.right}</div>)}
-    {!lines && effect.description && <p className="hud-aura-tip-description">{effect.description}</p>}
+    {lines?.map((line, i) => <div key={i} className={'item-line ' + (line.tone ?? '')}>{localizeChinese(line.text)} {line.right && localizeChinese(line.right)}</div>)}
+    {!lines && effect.description && <p className="hud-aura-tip-description">{localizeChinese(effect.description)}</p>}
     {lines === null && !effect.description && effect.spellId && <AuraSpellCard spellId={effect.spellId} name={description(effect)} game={game} buff />}
     <div className="hud-aura-tip-kind">
       {effect.itemId && <div>{t('prep.item', { id: effect.itemId })}</div>}

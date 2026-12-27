@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useState } from 'react';
 import type { GroupedRow, LogView } from '../../api/types';
 import { formatAmount, formatInteger } from '../../i18n/format';
 import { t } from '../../i18n/i18n';
@@ -8,6 +8,8 @@ import { RaidDeathTable } from '../deaths/RaidDeathTable';
 import { reviewFirst } from '../diagnosis/performance';
 import { RaidKickTable } from '../interrupts/InterruptsTab';
 import { RaidMetricTable } from '../reports/RaidMetricTable';
+import type { RaidSummaryPngRow } from './exportPng';
+import { memberReviews } from './memberReviews';
 import { raidReports, type RaidReports } from './raidReports';
 
 const tabs = [
@@ -15,7 +17,11 @@ const tabs = [
   ['deaths', 'tabs.deaths'], ['interrupts', 'kicks.interrupts'], ['dispels', 'kicks.dispels'],
 ] as const;
 type Metric = typeof tabs[number][0];
-type Props = Pick<RaidSection, 'roster' | 'bosses'> & { log: LogView };
+type Props = Pick<RaidSection, 'roster' | 'bosses'> & {
+  log: LogView;
+  name?: string;
+  onReviews?: (rows: RaidSummaryPngRow[] | undefined) => void;
+};
 
 function Ranking({ data, metric, order, bosses }: { data: RaidReports; metric: Metric; order: string; bosses: Props['bosses'] }) {
   const direction = order === 'asc' ? 1 : -1;
@@ -39,7 +45,7 @@ function Ranking({ data, metric, order, bosses }: { data: RaidReports; metric: M
   return <RaidMetricTable tab={metric} breakdown={{ ...breakdown, rows }} performance={performance} ranks={ranks} />;
 }
 
-export function RaidRankings({ roster, bosses, log }: Props) {
+export function RaidRankings({ roster, bosses, log, name, onReviews }: Props) {
   const [excluded, setExcluded] = useState<Set<number>>(new Set());
   const [metric, setMetric] = useState<Metric>('damage');
   const [orders, setOrders] = useState<Partial<Record<Metric, string>>>({});
@@ -62,6 +68,15 @@ export function RaidRankings({ roster, bosses, log }: Props) {
   const fights = [...indices].sort((a, b) => a - b).join(',');
   const key = [fights, includeOverkill, retry].join(':');
   const data = result?.log === log && result.key === key ? result.data : undefined;
+  useLayoutEffect(() => {
+    if (!onReviews || !name) return;
+    const scope = t('raidSummary.selectedKills', { name, count: indices.size });
+    if (!fights) onReviews([]);
+    else if (data === undefined) onReviews(undefined);
+    else if (!data) onReviews([{ title: scope, lines: [t('raid.rankings.incomplete')] }]);
+    else onReviews(memberReviews(data.performance, scope));
+  }, [data, fights, indices.size, name, onReviews]);
+
   useEffect(() => {
     if (!fights || opening) return;
     let stale = false;

@@ -107,7 +107,7 @@ export function EffectList({ hud, selected, onSelect, defaultCollapsed = false }
           <EffectRow
             key={keys.get(effect)}
             state={state}
-            name={localizedSpellLabel(effect.spellId, (locale === 'zh-CN' ? skill?.name : skill?.nameEn)
+            name={localizedSpellLabel(effect.spellId, (locale !== 'en-US' ? skill?.name : skill?.nameEn)
               ?? hud.data.spells[effect.spellId]?.name ?? effect.name)}
             caster={casterLabel(hud, effect.caster)}
             left={effect.endMs - time}

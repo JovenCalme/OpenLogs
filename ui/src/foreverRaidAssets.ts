@@ -27,7 +27,10 @@ const SPELLS: Readonly<Record<number, SpellEntry>> = {
 };
 
 export function foreverRaidSpell(spellId: number): SpellEntry | undefined {
-  return SPELLS[spellId] ?? foreverRaidSupplementSpell(spellId) ?? foreverRaidClientSpell(spellId);
+  const curated = SPELLS[spellId] ?? foreverRaidSupplementSpell(spellId);
+  const client = foreverRaidClientSpell(spellId);
+  if (!curated) return client;
+  return !curated.nameEn && client?.nameEn ? { ...curated, nameEn: client.nameEn } : curated;
 }
 
 export function foreverRaidSpells(raid: RaidKind, encounterIds: readonly number[] = []): number[] {

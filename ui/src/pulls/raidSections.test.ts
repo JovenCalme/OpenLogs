@@ -1,8 +1,9 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { FightRow, LogView } from '../api/types';
 import { loadClassicRaidData } from '../classicRaidData';
+import { locale, setLocale } from '../i18n/i18n';
 import { compareLogFixture } from '../test/compareFixture';
-import { raidSections } from './raidSections';
+import { encounterLabel, raidSections } from './raidSections';
 
 const [wipe, aborted, kill] = compareLogFixture.fights;
 const trash = { ...kill, index: 10, name: 'Guard', encounterId: 0, combat: { enemyCount: 1 } };
@@ -92,5 +93,29 @@ describe('raid sections', () => {
     ]), false);
     expect(raids[0].roster.map(row => row.id)).toEqual([744, 1136, 9999]);
     expect(raids[0].killed).toBe(1);
+  });
+
+  it('localizes known raid encounters while retaining their recorded text and IDs in the log', () => {
+    const original = locale;
+    const raid = { kind: 'hyjalSummit', groupSize: 20, encounterCount: 13 } as const;
+    const row = { ...kill, encounterId: 3346, name: '鬼影缠身的卡斯里斯', raid };
+    const unknown = { ...row, encounterId: 99001, name: '其他首领', index: 11 };
+    const view = log('forever', [row, unknown]);
+    try {
+      setLocale('en-US');
+      const [section] = raidSections(view, false).raids;
+      expect(section.name).toBe('Hyjal Summit');
+      expect(section.bosses.map(({ encounterId, name }) => [encounterId, name])).toEqual([
+        [3346, 'Kathris the Haunted'], [99001, '其他首领'],
+      ]);
+      setLocale('zh-TW');
+      expect(encounterLabel(view, row)).toBe('鬼影纏身的卡斯里斯');
+      expect(encounterLabel(view, { ...row, name: 'Kathris the Haunted' })).toBe('鬼影纏身的卡斯里斯');
+      setLocale('zh-CN');
+      expect(encounterLabel(view, row)).toBe('鬼影缠身的卡斯里斯');
+      expect(view.fights[0].name).toBe('鬼影缠身的卡斯里斯');
+    } finally {
+      setLocale(original);
+    }
   });
 });

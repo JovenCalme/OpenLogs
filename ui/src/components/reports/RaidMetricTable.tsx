@@ -35,14 +35,15 @@ export function RaidMetricTable({ tab, breakdown, performance, ranks }: Props) {
         const member = diagnosis(row);
         const missing = row.key.kind === 'unit' && row.key.unit.kind === 'player' ? 'diagnosis.noPeers' : 'diagnosis.nonPlayer';
         return <span className="rrow-end">{member?.benchmark
-          ? <PerformanceBenchmark row={member} /> : <span className="muted">{t(missing)}</span>}</span>;
+          ? <PerformanceBenchmark row={member} showAlive /> : <span className="muted">{t(missing)}</span>}</span>;
       },
     });
   }
 
   return <div className="report-main">
     {breakdown.rows.length ? <BreakdownRows
-      tab={tab}
+      showRoles
+    tab={tab}
       breakdown={breakdown}
       title={t(title)}
       unit={t(unit)}

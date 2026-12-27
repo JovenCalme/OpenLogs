@@ -1,14 +1,17 @@
+import { localizedBossRows, zoneLabel } from '../../pulls/raidSections';
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../../api/client';
 import type { FightRow, LogView, RaidLogOverview, RaidLogPull } from '../../api/types';
-import { EDITION_AUTHOR, EDITION_LABEL } from '../../edition';
+import { APP_VERSION } from '../../build';
+import { EDITION_AUTHOR } from '../../edition';
 import { formatAmount, formatDateTime, formatDuration, formatEventTimeTenths, formatPercent, formatSecondsExact } from '../../i18n/format';
-import { t } from '../../i18n/i18n';
+import { locale, t } from '../../i18n/i18n';
 import { difficultyName, pullStatus } from '../../pulls/groupPulls';
 import { useApp } from '../../store';
 import { diagnoseWipe, summarizeWipes, type WipeInput } from '../diagnosis/wipe';
 import { ROLE_ORDER, roleTitle } from '../overview/players';
-import { PlayerName } from '../reports/PlayerName';
+import { heartPath } from '../reports/rolePaths';
+import { PlayerName, PlayerRoleIcon } from '../reports/PlayerName';
 import { hitName, reportSpellName } from '../reports/reportData';
 import { exportRaidSummaryPng, RaidSummaryPngSizeError, type RaidSummaryPng, type RaidSummaryPngRow } from './exportPng';
 
@@ -167,11 +170,11 @@ const pullMeta = (row: FightRow, pull: RaidLogPull) => [
 ].filter(Boolean).join(' · ');
 const memberMeta = (deaths: number) => t('diagnosis.deathFrequency', { count: deaths });
 
-export function raidSummarySnapshot(log: LogView, report: RaidLogOverview, selected?: readonly FightRow[]): RaidSummaryPng {
-  const rows = selected ?? bossRows(log);
-  const content = overviewContent([...rows], report);
-  const boss = selected?.[0];
-  const title = boss?.name ?? log.zone ?? t('raidSummary.exportTitle');
+export function raidSummarySnapshot(log: LogView, report: RaidLogOverview, selected?: readonly FightRow[], reviews: readonly RaidSummaryPngRow[] = []): RaidSummaryPng {
+  const rows = localizedBossRows(log, selected ?? bossRows(log));
+  const content = overviewContent(rows, report);
+  const boss = selected?.length ? rows[0] : undefined;
+  const title = boss?.name ?? (log.zone ? zoneLabel(log.zone) : t('raidSummary.exportTitle'));
   const stem = log.fileName.replace(/\.[^.]+$/, '');
   const review = content.key.flatMap(({ next }) => next ? [next] : []);
   const pullRates = (pull: RaidLogPull) => t('raidSummary.wipeData', {
@@ -184,7 +187,7 @@ export function raidSummarySnapshot(log: LogView, report: RaidLogOverview, selec
     title,
     subtitle: `${scope} · ${log.fileName}`,
     fileName: boss ? bossSummaryFileName(log, rows) : `${stem}-raid-summary.png`,
-    edition: EDITION_LABEL, conclusionTitle: t('raidSummary.conclusion'), conclusion: content.conclusion, kpis: content.kpis,
+    edition: t('app.edition') + ' ' + APP_VERSION, conclusionTitle: t('raidSummary.conclusion'), conclusion: content.conclusion, kpis: content.kpis,
     conclusionTone: content.hasFinding ? 'danger' : 'progress',
     rankings: content.rankings,
     rankingNote: t('raidSummary.rankingScope'),
@@ -201,6 +204,7 @@ export function raidSummarySnapshot(log: LogView, report: RaidLogOverview, selec
           title: `${t(`status.${pullStatus(row)}`)} · ${formatDateTime(row.startUnixMs)}`,
           lines: [pullRates(pull), `${formatDuration(pull.durationMs)} · ${t('diagnosis.deathFrequency', { count: pull.deathCount })}${row.bossHpPercent === null ? '' : ` · ${t('diagnosis.bossHp')} ${formatPercent(row.bossHpPercent)}`}`],
         })) }] : []),
+      ...(reviews.length ? [{ title: t('raidSummary.reviewTitle'), tone: 'danger' as const, rows: reviews }] : []),
       ...(review.length ? [{ title: t('raidSummary.nextReview'), tone: 'progress' as const, rows: review }] : []),
     ], footer: `${t('raidSummary.dataNote')}\n${EDITION_AUTHOR} · OpenLogs`,
   };
@@ -211,7 +215,34 @@ export function bossSummaryFileName(log: LogView, rows: readonly FightRow[]): st
   return `${log.fileName.replace(/\.[^.]+$/, '')}-${boss?.name ?? 'boss'}-${rows.length === 1 ? boss?.index : 'attempts'}-summary.png`;
 }
 
-export function LogSummary({ log }: { log: LogView }) {
+export function MemberReviewList({ reviews, pending }: { reviews: readonly RaidSummaryPngRow[]; pending: boolean }) {
+  if (pending) return <p className="muted">{t('diagnosis.loadingPerformance')}</p>;
+  return reviews.map(({ title, lines, members }, i) => <details key={i} className="log-summary-reviews">
+    <summary>{t('raidSummary.reviewTitle')} · {title}
+      {members && (['damage', 'healer'] as const).map(role => <span className="review-count" key={role}>
+        <PlayerRoleIcon role={role} />{members.filter(m => m.role === role).length}
+      </span>)}
+    </summary>
+    <div>
+      {lines?.map((line, j) => <p key={j}>{line}</p>)}
+      {members?.map(m => <div className={`review-member ${m.role}`} key={`${m.role}:${m.player.actorId}`}>
+        <PlayerRoleIcon role={m.role} />
+        <PlayerName player={m.player} size={17} />
+        <span className="num">{m.rate}</span>
+        <span className="review-track" title={m.median}><span style={{ width: `${100 * m.fraction}%` }} /></span>
+        <strong className="num" title={m.median}>{m.gap}</strong>
+        <span className="review-alive num" title={t('setDeaths.lifetime')}>
+          <svg viewBox="0 0 16 16" width="12" height="12" role="img" aria-label={t('setDeaths.lifetime')}><path d={heartPath} /></svg>
+          {m.alive}
+        </span>
+      </div>)}
+    </div>
+  </details>);
+}
+
+export function LogSummary({ log, reviews, pending }: {
+  log: LogView; reviews: readonly RaidSummaryPngRow[]; pending: boolean;
+}) {
   const [result, setResult] = useState<{ log: LogView; report: RaidLogOverview | null } | null>(null);
   const [progress, setProgress] = useState(0);
   const [retry, setRetry] = useState(0);
@@ -221,7 +252,7 @@ export function LogSummary({ log }: { log: LogView }) {
   const openFight = useApp(state => state.openFight);
   const rows = useMemo(() => bossRows(log), [log.fights]);
   const report = result?.log === log ? result.report : cache.get(log);
-  const content = useMemo(() => report ? overviewContent(rows, report) : null, [rows, report]);
+  const content = useMemo(() => report ? overviewContent(localizedBossRows(log, rows), report) : null, [log, rows, report, locale]);
 
   useEffect(() => {
     if (rows.length === 0 || opening || cache.has(log)) return;
@@ -247,7 +278,7 @@ export function LogSummary({ log }: { log: LogView }) {
     setExporting(true);
     setNotice('');
     try {
-      if (await exportRaidSummaryPng(raidSummarySnapshot(log, report))) setNotice(t('raidSummary.exportDone'));
+      if (await exportRaidSummaryPng(raidSummarySnapshot(log, report, undefined, reviews))) setNotice(t('raidSummary.exportDone'));
     } catch (error) {
       setNotice(t(error instanceof RaidSummaryPngSizeError ? 'raidSummary.exportTooLarge' : 'raidSummary.exportFailed'));
     } finally {
@@ -264,7 +295,7 @@ export function LogSummary({ log }: { log: LogView }) {
         </svg>
         {t('raidSummary.fights')}
       </a>
-      <button type="button" className="btn btn-accent" disabled={!content || exporting} onClick={() => void save()}>
+      <button type="button" className="btn btn-accent" disabled={!content || pending || exporting} onClick={() => void save()}>
         {t(exporting ? 'raidSummary.exporting' : 'raidSummary.export')}
       </button>
     </header>
@@ -277,6 +308,7 @@ export function LogSummary({ log }: { log: LogView }) {
           <div className="log-summary-findings">
             <h3>{t('raidSummary.conclusion')}</h3>
             {content.conclusion.map(line => <p key={line}>{line}</p>)}
+            <MemberReviewList reviews={reviews} pending={pending} />
             {content.key.length > 0 && <>
               <h3>{t('raidSummary.keyPulls')}</h3>
               <ol className="log-summary-evidence">{content.key.map(({ row, pull, primary, evidence, first }) => <li key={row.index}>

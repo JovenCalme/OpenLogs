@@ -6,7 +6,7 @@ import { classicRaidData, classicSpellText, isClassicRaidGame, loadClassicRaidDa
 import { foreverSpellInfo } from '../../foreverAssets';
 import { foreverRaidCastRange, foreverRaidSpellArea } from '../../foreverRaidClientSpells';
 import { formatYards } from '../../i18n/format';
-import { locale, t } from '../../i18n/i18n';
+import { locale, localizeChinese, t, type Locale } from '../../i18n/i18n';
 import { chineseSpellText, manualChineseSpell } from '../../spellLocalization';
 import { useApp } from '../../store';
 
@@ -69,27 +69,28 @@ function rangeIndex(link: number | number[] | undefined, difficulty: number | un
   return link[0];
 }
 
-export async function loadSpellDetails(game: DataGame, language: string, spellId: number, difficulty?: number): Promise<SpellDetails> {
+export async function loadSpellDetails(game: DataGame, language: Locale, spellId: number, difficulty?: number): Promise<SpellDetails> {
   if (!Number.isSafeInteger(spellId) || spellId <= 0) return {};
+  const chinese = language !== 'en-US';
+  const localize = (value: string | undefined) => value && localizeChinese(value, language);
   if (isClassicRaidGame(game)) {
     await loadClassicRaidData(game);
     const spell = classicRaidData(game)?.spells[spellId];
     return {
-      name: language === 'zh-CN' ? spell?.name : undefined,
-      description: language === 'zh-CN' ? classicSpellText(game, spellId) : undefined,
-      auraDescription: language === 'zh-CN' ? classicSpellText(game, spellId, true) : undefined,
+      name: chinese ? localize(spell?.name) : undefined,
+      description: chinese ? localize(classicSpellText(game, spellId)) : undefined,
+      auraDescription: chinese ? localize(classicSpellText(game, spellId, true)) : undefined,
       castRange: classicSpellRange(spell, difficulty),
     };
   }
   const shard = spellId % SHARD_COUNT;
   const [texts, links, ranges] = await Promise.all([
-    readSource<TextShard>(`${game}-${language}/${shard}`),
+    readSource<TextShard>(`${game}-${chinese ? 'zh-CN' : language}/${shard}`),
     readSource<RangeLinks>(`${game}-ranges/${shard}`),
     readSource<RangeTable>(`${game}-ranges`),
   ]);
   const raw = texts?.[spellId];
   const castRange = ranges?.[rangeIndex(links?.[spellId], difficulty)];
-  const chinese = language === 'zh-CN';
   const manual = chinese ? manualChineseSpell(game, spellId) : undefined;
   const text = (value: string | undefined, reviewed?: string) => {
     if (!chinese) return value || undefined;
@@ -98,9 +99,9 @@ export async function loadSpellDetails(game: DataGame, language: string, spellId
   };
   const [name, description, auraDescription] = typeof raw === 'string' ? ['', raw] : raw ?? [];
   return {
-    name: text(name, manual?.name),
-    description: manual?.preferDescription && manual.description ? manual.description : text(description, manual?.description),
-    auraDescription: text(auraDescription, manual?.auraDescription),
+    name: localize(text(name, manual?.name)),
+    description: localize(manual?.preferDescription && manual.description ? manual.description : text(description, manual?.description)),
+    auraDescription: localize(text(auraDescription, manual?.auraDescription)),
     castRange,
   };
 }
@@ -121,27 +122,29 @@ export function useSpellDetails(spellId: number, gameOverride?: Game['kind'], mo
   });
   const online = useWowheadSpell(game, spellId, mode !== 'local');
   const lookup = online === null && spellId > 0 && (game === 'forever' || game === 'retail' || isClassicRaidGame(game)) ? game : null;
-  const key = `${lookup}:${spellId}:${difficulty ?? ''}`;
+  const language = locale;
+  const key = `${lookup}:${language}:${spellId}:${difficulty ?? ''}`;
   const [loaded, setLoaded] = useState<{ key: string; details: SpellDetails } | null>(null);
   useEffect(() => {
     if (!lookup) return;
     let active = true;
-    void loadSpellDetails(lookup, locale, spellId, difficulty).then((details) => {
+    void loadSpellDetails(lookup, language, spellId, difficulty).then((details) => {
       if (active) setLoaded({ key, details });
     });
     return () => { active = false; };
-  }, [key, lookup, spellId, difficulty]);
+  }, [key, lookup, language, spellId, difficulty]);
   const extra = useHoverSpells(lookup);
   const info = lookup === 'forever' ? foreverSpellInfo(spellId) : undefined;
   const details = loaded?.key === key ? loaded.details : undefined;
+  const resolveText = (value: string | undefined) => value && localizeChinese(value);
   return {
     ...details,
-    name: online?.name ?? details?.name,
-    description: online?.description ?? details?.description?.replace(/…\.\d+/g, '…') ?? extra?.spells[spellId],
-    auraDescription: online?.auraDescription ?? details?.auraDescription,
+    name: resolveText(online?.name) ?? details?.name,
+    description: resolveText(online?.description) ?? details?.description?.replace(/…\.\d+/g, '…') ?? resolveText(extra?.spells[spellId]),
+    auraDescription: resolveText(online?.auraDescription) ?? details?.auraDescription,
     castRange: details?.castRange ?? (lookup === 'forever' ? foreverRaidCastRange(spellId) : undefined),
     area: lookup === 'forever' ? foreverRaidSpellArea(spellId) : undefined,
-    curated: locale === 'zh-CN' ? chineseSpellText(info?.zh) : info?.en,
+    curated: language === 'en-US' ? info?.en : resolveText(chineseSpellText(info?.zh)),
     online,
     pending: online === undefined || (lookup !== null && loaded?.key !== key),
   };

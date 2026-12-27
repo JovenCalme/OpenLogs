@@ -1,4 +1,4 @@
-import { locale } from './i18n';
+import { locale, localizeChinese } from './i18n';
 
 // The log service formats these labels as a specialization followed by a class.
 const zhCNSpecNames: Readonly<Record<string, string>> = {
@@ -47,5 +47,9 @@ const zhCNSpecNames: Readonly<Record<string, string>> = {
 };
 
 export function localizeSpecName(name: string | null | undefined): string | null | undefined {
-  return name && locale === 'zh-CN' && Object.hasOwn(zhCNSpecNames, name) ? zhCNSpecNames[name] : name;
+  if (!name || locale === 'en-US' || !Object.hasOwn(zhCNSpecNames, name)) return name;
+  const chinese = zhCNSpecNames[name];
+  if (locale === 'zh-CN') return chinese;
+  return localizeChinese(chinese).replace('潛行者', '盜賊').replace('薩滿祭司', '薩滿')
+    .replace('惡魔獵手', '惡魔獵人').replace('喚魔師', '喚能師').replace('奧術法師', '秘法法師');
 }

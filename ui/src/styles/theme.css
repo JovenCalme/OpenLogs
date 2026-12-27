@@ -64,3 +64,6 @@
   cursor: pointer;
 }
 .theme-picker select:focus-visible { outline: none; }
+.language-picker { color: var(--muted); }
+.appbar-end .language-picker { padding-inline-start: 7px; gap: 4px; }
+.appbar-end .language-picker select { min-height: 32px; padding-inline-end: 4px; }

@@ -448,14 +448,14 @@
   min-width: 0;
   overflow-x: auto;
   display: grid;
-  grid-template-columns: 150px repeat(3, minmax(max-content, 1fr));
+  grid-template-columns: minmax(150px, 172px) repeat(3, minmax(max-content, 1fr));
   column-gap: 10px;
   align-content: start;
   padding: 0 12px;
 }
 /* With the mana-potion column: a narrower name column and gap give it room. */
 .cons-col.cons-wide {
-  grid-template-columns: 130px repeat(4, minmax(max-content, 1fr));
+  grid-template-columns: minmax(130px, 152px) repeat(4, minmax(max-content, 1fr));
   column-gap: 8px;
 }
 /* The margin cancels the padding: cells keep the 12px inset, the line spans the half. */

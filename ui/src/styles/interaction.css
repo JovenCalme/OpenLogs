@@ -6,6 +6,10 @@
   --font-label: 'Barlow Semi Condensed', 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
   --font-text: 'IBM Plex Sans', 'Microsoft YaHei UI', 'PingFang SC', sans-serif;
 }
+:lang(zh-TW) {
+  --font-label: 'Barlow Semi Condensed', 'Microsoft JhengHei UI', 'PingFang TC', sans-serif;
+  --font-text: 'IBM Plex Sans', 'Microsoft JhengHei UI', 'PingFang TC', sans-serif;
+}
 :where(.btn, .tab, .theme-switch button, .pull, .logbtn, .dd, .set-button, .diagnosis-row) {
   transition: background-color var(--feedback-duration) var(--feedback-ease),
     border-color var(--feedback-duration) var(--feedback-ease),

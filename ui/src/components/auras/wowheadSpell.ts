@@ -91,7 +91,7 @@ const useRemoteSpellTooltip = createTooltipHook(parseSpellTooltip);
 
 export function useWowheadSpell(game: Game['kind'], spellId: number, enabled: boolean) {
   const dataEnv = game === 'retail' ? '1' : game === 'forever' ? '16' : null;
-  const url = enabled && IN_DESKTOP_APP && locale === 'zh-CN' && dataEnv && Number.isSafeInteger(spellId) && spellId > 0
+  const url = enabled && IN_DESKTOP_APP && locale !== 'en-US' && dataEnv && Number.isSafeInteger(spellId) && spellId > 0
     ? `https://nether.wowhead.com/tooltip/spell/${spellId}?dataEnv=${dataEnv}&locale=4`
     : null;
   return useRemoteSpellTooltip(url, spellId);

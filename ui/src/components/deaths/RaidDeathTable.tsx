@@ -14,7 +14,7 @@ export function RaidDeathTable({ report, pullNames }: { report: SetDeaths; pullN
 
   return (
     <div className="set-deaths-pair">
-      <PlayerDeathsTable report={report} />
+      <PlayerDeathsTable report={report} showRoles />
       <section className="panel panel-clip" aria-labelledby={id}>
         <div className="panel-head panel-head-list">
           <h2 className="h2" id={id}>{t('recap.all', { count })}</h2>

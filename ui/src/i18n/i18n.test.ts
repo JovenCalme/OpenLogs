@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { en } from './en';
 import { type Catalog, type MessageKey, t } from './i18n';
+import { zhTW } from './zh-TW';
 import { zhCN } from './zh-CN';
 
 describe('t', () => {
@@ -19,14 +20,39 @@ describe('t', () => {
     expect(t('overview.unknownSpell', { id: 1300001 })).toBe('Spell 1300001');
   });
 
-  it('retains the placeholders of every Simplified Chinese message', () => {
+  it('retains the placeholders of every Chinese message', () => {
     const placeholders = (message: string) => message.match(/\{\w+\}/g)?.sort() ?? [];
     const entries = (entry: Catalog[MessageKey]) =>
       typeof entry === 'string' ? placeholders(entry) : Object.fromEntries(Object.entries(entry).map(([form, message]) => [form, placeholders(message)]));
 
-    expect(Object.keys(zhCN)).toEqual(Object.keys(en));
-    const keys = Object.keys(en) as MessageKey[];
-    for (const key of keys) expect(entries(zhCN[key]), key).toEqual(entries(en[key]));
+    for (const catalog of [zhCN, zhTW]) {
+      expect(Object.keys(catalog)).toEqual(Object.keys(en));
+      const keys = Object.keys(en) as MessageKey[];
+      for (const key of keys) expect(entries(catalog[key]), key).toEqual(entries(en[key]));
+    }
+  });
+
+  it('uses a saved language on startup and refreshes number formatting and plurals on change', async () => {
+    const previous = document.documentElement.lang;
+    localStorage.setItem('openlogs.language', 'zh-TW');
+    vi.resetModules();
+    try {
+      const i18n = await import('./i18n');
+      const { formatScaled } = await import('./format');
+      expect(i18n.locale).toBe('zh-TW');
+      expect(i18n.t('game.forever')).toBe('無限服');
+      expect(formatScaled(2_260_000)).toBe('226萬');
+      i18n.setLocale('zh-CN');
+      expect(formatScaled(2_260_000)).toBe('226万');
+      i18n.setLocale('en-US');
+      expect(formatScaled(2_260_000)).toBe('2.26M');
+      expect(i18n.t('pulls.count', { count: 1 })).toBe('1 pull');
+      expect(i18n.t('pulls.count', { count: 2 })).toBe('2 pulls');
+    } finally {
+      localStorage.removeItem('openlogs.language');
+      document.documentElement.lang = previous;
+      vi.resetModules();
+    }
   });
 
   it('uses Chinese messages and formats when the document language is zh-CN', async () => {

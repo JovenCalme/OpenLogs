@@ -1,14 +1,14 @@
 import type { ConsumableKind, ContextEntry, QuickOverview } from '../../api/types';
 import { currentSpellNameGame } from '../../currentGame';
 import { chineseSpellText } from '../../spellLocalization';
-import { locale, t, type MessageKey } from '../../i18n/i18n';
+import { locale, localizeChinese, t, type MessageKey } from '../../i18n/i18n';
 import { spellName } from './players';
 
 import forever from '../../../../crates/openlogs-gamedata/data/forever-consumables.json';
 import retail from '../../../../crates/openlogs-gamedata/data/consumables.json';
 
-function names(data: { consumables: { spell_id: number; name_zh: string; item_name_zh?: string }[] }) {
-  return new Map(data.consumables.map(row => [row.spell_id, row.item_name_zh ?? row.name_zh]));
+function names(data: { consumables: { spell_id: number; name: string; name_zh: string; item_name_zh?: string }[] }) {
+  return new Map(data.consumables.map(row => [row.spell_id, row]));
 }
 const itemNames = { forever: names(forever), retail: names(retail) };
 
@@ -30,12 +30,16 @@ const COLUMNS: ConsumableColumn[] = [
 /** A use spell may have a generic name (e.g. Restore Mana) or identify several items. */
 export function consumableName(kind: ConsumableKind, spellId: number, name: string): string {
   if (spellId > 0) {
-    if (locale !== 'zh-CN') return name;
     const game = currentSpellNameGame();
-    const label = game === 'forever' || game === 'retail' ? itemNames[game].get(spellId) : undefined;
+    const item = game === 'forever' || game === 'retail' ? itemNames[game].get(spellId) : undefined;
+    if (locale === 'en-US') {
+      if (item?.name === 'Restore Mana' && kind === 'mana_potion') return t('consumables.manaPotion');
+      return item && chineseSpellText(name) ? item.name : name;
+    }
+    const label = item?.item_name_zh ?? item?.name_zh;
     if (label === '恢复法力' && kind === 'mana_potion') return t('consumables.manaPotion');
-    if (label) return label;
-    if (chineseSpellText(name) && name !== t('overview.unknownSpell', { id: spellId })) return name;
+    if (label) return localizeChinese(label);
+    if (chineseSpellText(name) && name !== t('overview.unknownSpell', { id: spellId })) return localizeChinese(name);
   }
   return t(COLUMNS.find(column => column.kind === kind)!.label);
 }
@@ -47,7 +51,7 @@ export function contextSpellId(entry: ContextEntry): number | null {
   if (!entry.spellId) return null;
   if (entry.state === 'used' || entry.state === 'on_cooldown') return entry.spellId;
   // Older Forever reports supplied retail representatives for unused items.
-  return currentSpellNameGame() === 'forever' || locale === 'zh-CN' ? null : entry.spellId;
+  return currentSpellNameGame() === 'forever' || locale !== 'en-US' ? null : entry.spellId;
 }
 
 export function consumableColumns(overview: QuickOverview): ConsumableColumn[] {

@@ -192,6 +192,9 @@ function KickTable(props: {
   const title = group === 'source' && !friendly ? t(spec.enemyTitle) : t(spec.titles[group]);
   const nobody = t(isSetReport(report) ? spec.nobodyInSet : spec.nobody);
   const id = useId();
+  const roleHead = <span role="columnheader" className="cap kick-cap kick-role">
+    {group === 'ability' ? '' : t('casts.role')}
+  </span>;
   const summary = (
     <span className="kicks-summary">
       <span className="num value-text">{formatInteger(count)}</span> {t(spec.word, { count })}
@@ -217,21 +220,20 @@ function KickTable(props: {
         <ReportScroll label={title}>
           <div className={standalone ? 'kick-prows scroll-box' : 'kick-prows'} role="table" aria-label={title}>
             <div role="row" className="kick-prow kick-prow-head">
+              {standalone && roleHead}
               <span role="columnheader">
                 <span className="sr-only">{t('recap.iconColumn')}</span>
               </span>
               <span role="columnheader" className="cap kick-cap">
                 {t(FIRST_COLUMN[group])}
               </span>
-              <span role="columnheader" className="cap kick-cap kick-role">
-                {group === 'ability' ? '' : t('casts.role')}
-              </span>
+              {!standalone && roleHead}
               <span role="columnheader" className="cap kick-cap">
                 {t(spec.head)}
               </span>
             </div>
             {rows.map((row) => (
-              <KickRowView key={JSON.stringify(row.key)} row={row} roster={roster} max={max} />
+              <KickRowView key={JSON.stringify(row.key)} row={row} roster={roster} max={max} roleFirst={standalone} />
             ))}
           </div>
         </ReportScroll>
@@ -240,7 +242,7 @@ function KickTable(props: {
   );
 }
 
-function KickRowView({ row, roster, max }: { row: KickRow; roster: Map<number, PlayerRef>; max: number }) {
+function KickRowView({ row, roster, max, roleFirst }: { roleFirst?: boolean; row: KickRow; roster: Map<number, PlayerRef>; max: number }) {
   const unit = row.key.kind === 'unit' ? row.key.unit : null;
   const player = unit?.kind === 'player' ? roster.get(unit.actorId) : undefined;
   const colour = player ? classColor(player.classToken) : undefined;
@@ -252,14 +254,15 @@ function KickRowView({ row, roster, max }: { row: KickRow; roster: Map<number, P
   ) : (
     <MonogramTile name={label} size={22} />
   );
-  const role = player?.role;
+  const role = <span role="cell" className="kick-role">{player?.role && <PlayerRoleIcon role={player.role} />}</span>;
   return (
     <div role="row" className="kick-prow">
+      {roleFirst && role}
       <span role="cell">{icon}</span>
       <span role="cell" className="kick-name" style={colour ? { color: colour } : undefined} title={label}>
         {label}
       </span>
-      <span role="cell" className="kick-role">{role && <PlayerRoleIcon role={role} />}</span>
+      {!roleFirst && role}
       <span role="cell" className="kick-bar">
         <span className="bar bar-lg" aria-hidden="true">
           <span style={{ width: `${(row.count / max) * 100}%`, background: colour }} className={colour ? undefined : 'bar-fill-normal'} />

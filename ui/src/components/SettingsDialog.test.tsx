@@ -52,6 +52,22 @@ async function openDialog() {
 }
 
 describe('Settings dialog', () => {
+  it('switches all three languages without closing settings and remembers the selection', async () => {
+    const dialog = await openDialog();
+    const picker = within(dialog).getByRole('combobox', { name: 'Language' });
+    try {
+      for (const [lang, close] of [['zh-TW', '關閉'], ['zh-CN', '关闭'], ['en-US', 'Close']]) {
+        await userEvent.selectOptions(picker, lang);
+        expect(await within(dialog).findByRole('button', { name: close })).toBeVisible();
+        expect(document.documentElement.lang).toBe(lang);
+        expect(localStorage.getItem('openlogs.language')).toBe(lang);
+        expect(document.querySelector('.topbar-actions select')).toHaveValue(lang);
+      }
+    } finally {
+      localStorage.removeItem('openlogs.language');
+    }
+  });
+
   it('uses the native Windows folder picker and lists its logs even when WebView directory access is blocked', async () => {
     const name = 'WoWCombatLog-121426_211408.txt';
     const folder = 'C:\\Program Files\\魔兽世界\\_forever_\\Logs';

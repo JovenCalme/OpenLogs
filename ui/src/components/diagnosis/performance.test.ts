@@ -86,7 +86,7 @@ describe('raid performance', () => {
     });
   });
 
-  it('merges overlapping downtime and excludes non-comparable survival or later deaths', () => {
+  it('merges overlapping downtime and reviews low contributions even with non-comparable survival', () => {
     const rows = analyzeRaidPerformance({
       players: [player(1), player(2), player(3), player(4)], durationMs,
       damage: damage(3_000, 9_000, 11_000, 10_000), healing: null,
@@ -97,9 +97,22 @@ describe('raid performance', () => {
         { player: 3, t: durationMs, resurrectedAt: null },
       ],
     }).damage;
-    expect(rows.find(row => row.player.actorId === 1)).toMatchObject({ aliveMs: 86_000, deathCount: 2, benchmark: null });
+    expect(rows.find(row => row.player.actorId === 1)).toMatchObject({
+      aliveMs: 86_000, deathCount: 2, needsReview: true, benchmark: { contribution: { alivePct: 86 } },
+    });
     expect(rows.find(row => row.player.actorId === 2)).toMatchObject({ aliveMs: 40_000, deathCount: 1, benchmark: null });
     expect(rows.find(row => row.player.actorId === 3)).toMatchObject({ aliveMs: durationMs, deathCount: 0 });
+  });
+
+  it('reviews low effective healing against the role even when the same spec is typical', () => {
+    const result = analyzeRaidPerformance({
+      players: [65, 65, 65, 257, 257, 257].map((spec, i) => player(i + 1, spec, 'healer')),
+      durationMs, deaths: [{ player: 1, t: 30_000, resurrectedAt: null }], damage: null,
+      healing: healing([300, 200, 4000], [500, 0, 0], [500, 0, 0], [1000, 0, 0], [1000, 0, 0], [1000, 0, 0]),
+    });
+    expect(result.healing.find(row => row.player.actorId === 1)).toMatchObject({
+      needsReview: true, benchmark: { kind: 'role', differencePct: -50, contribution: { alivePct: 30 } },
+    });
   });
 
   it('preserves missing rows, suppresses claims in poorly covered reports, and includes roster metadata from valid reports', () => {

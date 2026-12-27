@@ -49,6 +49,28 @@
 .log-summary-columns { grid-template-columns: minmax(0, 1.45fr) minmax(250px, 1fr); gap: 16px; }
 .log-summary-columns h3 { margin: 0 0 7px; font-size: 16px; }
 .log-summary-columns p { margin: 0 0 9px; line-height: 1.48; }
+.log-summary-reviews { margin-block: 12px; }
+.log-summary-reviews summary { cursor: pointer; font-weight: 600; }
+.log-summary-reviews > div { margin-top: 8px; padding: 10px; background: var(--tile); border-radius: 6px; }
+.review-count, .review-alive { display: inline-flex; align-items: center; gap: 5px; }
+.review-count { margin-inline-start: 12px; vertical-align: middle; }
+.review-member {
+  display: grid; grid-template-columns: 16px minmax(80px, 1.5fr) auto minmax(44px, 1fr) 70px 56px;
+  align-items: center; gap: 8px; min-height: 30px; font-size: 13px;
+}
+.review-member .player-name { min-width: 0; }
+.review-member strong { text-align: right; color: var(--death); }
+.review-track { background: var(--line); border-inline-end: 2px solid var(--muted); height: 8px; border-radius: 2px; }
+.review-track span { display: block; height: 100%; background: var(--role-dps); border-radius: 2px; }
+.review-member.healer .review-track span { background: var(--role-healer); }
+.review-alive { justify-self: end; }
+.diagnosis-row-secondary .review-alive { margin-inline-start: 7px; gap: 3px; vertical-align: middle; }
+.review-alive svg { fill: var(--death); }
+@media (max-width: 700px) {
+  .review-member { grid-template-columns: 16px 1fr auto auto; }
+  .review-member .review-track { grid-column: 2 / 4; }
+  .review-member .review-alive { grid-column: 4; }
+}
 .log-summary-findings > p:first-of-type { color: var(--text); font-weight: 600; }
 .log-summary-findings > ol,
 .log-summary-roster ul { padding: 0; margin: 0; list-style: none; }
@@ -133,6 +155,10 @@
 .raid-ranking-tabs .diagnosis-ranking-controls { margin: 4px 0; }
 .raid-ranking-results { max-height: 480px; overflow: auto; }
 .raid-ranking-results > .panel { border: none; }
+.raid-ranking-results .rrow-name { align-items: center; gap: 6px; }
+.raid-ranking-results .rrow-name .name-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.raid-ranking-results .rrow-name .player-role-icon { width: 16px; height: 16px; }
+.raid-ranking-results .kick-prow { grid-template-columns: 30px 28px minmax(120px, 1fr) minmax(120px, 1.4fr); }
 .raid-ranking-results .diagnosis-row-secondary { font-size: 11px; }
 .raid-ranking-results .rrow.diagnosis-review-row { background: var(--diagnosis-row-bg); }
 .raid-ranking-total { padding: 8px 14px; font-size: 13px; color: var(--muted); }

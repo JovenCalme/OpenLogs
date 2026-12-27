@@ -8,20 +8,22 @@ import type { Game, LogView, RecentLog } from '../api/types';
 import { readWclRecent, rememberWcl, saveWclRecent, wclId, type WclRef, type WclReport } from '../api/wcl';
 import { WCL_ENABLED } from '../build';
 import { formatBytes, formatDateTime, formatList } from '../i18n/format';
-import { t } from '../i18n/i18n';
+import { locale, t } from '../i18n/i18n';
 import { type BossGroup, groupRuns } from '../pulls/groupPulls';
-import { raidSections } from '../pulls/raidSections';
+import { raidSections, zoneLabel } from '../pulls/raidSections';
 import { logStartMs } from '../pulls/logStart';
 import { useApp } from '../store';
 import { AppWordmark } from './AppLogo';
 import { EditionCredit } from './chrome/EditionCredit';
 import { QQGroupLink } from './chrome/QQGroupLink';
+import { LanguagePicker } from './chrome/LanguagePicker';
 import { ThemeSwitch } from './chrome/ThemeSwitch';
 import { DropZone } from './DropZone';
 import { gameName, LogGameBadge } from './LogGameBadge';
 import { CombatFold, PullList, RunCards } from './PullList';
 import { RecentLogs } from './RecentLogs';
 import { RaidRankings } from './raidSummary/RaidRankings';
+import type { RaidSummaryPngRow } from './raidSummary/exportPng';
 import { LogSummary } from './raidSummary/LogSummary';
 import { WclPanel } from './wcl/WclPanel';
 import { copy } from './wcl/wclText';
@@ -133,6 +135,7 @@ export function StartPage({ dragOver }: { dragOver: boolean }) {
           <EditionCredit />
         </div>
         <div className="topbar-actions">
+          <LanguagePicker />
           <ThemeSwitch />
           <button type="button" className="btn" onClick={() => void openSettings()}>
             {t('settings.open')}
@@ -154,7 +157,7 @@ export function StartPage({ dragOver }: { dragOver: boolean }) {
           {WCL_ENABLED && online ? (
             <WclPanel key={online.key} initial={online.initial} onSettings={() => void openSettings()} onOpened={openedOnline} />
           ) : log ? (
-            <LogPulls log={log} game={log.game ?? recent.find((entry) => entry.id === log.id)?.game ?? null} />
+            <LogPulls key={log.id} log={log} game={log.game ?? recent.find((entry) => entry.id === log.id)?.game ?? null} />
           ) : (
             <section className="panel import-welcome" aria-labelledby="import-title">
               <h1 id="import-title">{t('start.emptyTitle')}</h1>
@@ -293,8 +296,13 @@ function LogPulls({ log, game }: { log: LogView; game: Game | null }) {
   const openFight = useApp((s) => s.openFight);
   const openSet = useApp((s) => s.openSet);
   const runs = useMemo(() => groupRuns(log.fights, hideAborted), [log.fights, hideAborted]);
-  const { raids, otherBosses, otherCombat } = useMemo(() => raidSections(log, hideAborted), [log, hideAborted]);
+  const { raids, otherBosses, otherCombat } = useMemo(() => raidSections(log, hideAborted), [log, hideAborted, locale]);
   const start = logStartMs(log.fileName, log.startUnixMs);
+  const [reviews, setReviews] = useState<Record<string, RaidSummaryPngRow[] | undefined>>({});
+  const reviewHandlers = useMemo(() => new Map(raids.map(({ key }) => [key,
+    (rows: RaidSummaryPngRow[] | undefined) => setReviews(prev => ({ ...prev, [key]: rows })),
+  ])), [raids]);
+  const pending = raids.some(raid => raid.killed > 0 && reviews[raid.key] === undefined);
   const labelled = [runs, raids, otherBosses, otherCombat].filter((section) => section.length > 0).length > 1;
   const open = (index: number) => void openFight(index);
   const diagnose = (group: BossGroup) => {
@@ -309,7 +317,7 @@ function LogPulls({ log, game }: { log: LogView; game: Game | null }) {
       <div className="log-head">
         <div className="log-id">
           {(log.zone || start !== null) && <div className="cap log-heading-meta">
-            {log.zone && <span className="log-chip log-chip-zone">{log.zone}</span>}
+            {log.zone && <span className="log-chip log-chip-zone">{zoneLabel(log.zone)}</span>}
             {start !== null && <span className="log-chip log-chip-date">{formatDateTime(start)}</span>}
           </div>}
           <h1 ref={titleRef} tabIndex={-1} className="num log-title">{log.fileName}</h1>
@@ -332,7 +340,7 @@ function LogPulls({ log, game }: { log: LogView; game: Game | null }) {
           )}
         </div>
       </div>
-      <LogSummary key={log.id} log={log} />
+      <LogSummary log={log} reviews={raids.flatMap(raid => reviews[raid.key] ?? [])} pending={pending} />
       <div className="log-fights-head" id="log-fight-list">
         <h2 className="h2">{t('raidSummary.fights')}</h2>
         <label className="toggle">
@@ -351,7 +359,7 @@ function LogPulls({ log, game }: { log: LogView; game: Game | null }) {
               ? t('raid.progress', { size: groupSize, killed, total }) : t('raid.kills', { killed, total })}</span>
             {extraKilled > 0 && <span>{t('raid.extraKills', { count: extraKilled })}</span>}
           </div>
-          <RaidRankings key={log.id} roster={roster} bosses={bosses} log={log} />
+          <RaidRankings name={name} onReviews={reviewHandlers.get(key)} roster={roster} bosses={bosses} log={log} />
           <PullList groups={bosses} onOpen={open} onOpenSet={(set) => void openSet(set)} onDiagnose={diagnose} />
           {raidCombat.length > 0 && <CombatFold key={'combat-' + log.id} pulls={raidCombat} onOpen={open} title={t('combat.trash')} />}
         </section>

@@ -11,7 +11,7 @@ const files = new Map<string, Promise<unknown>>();
 // Load only the active client's tables, on first hover. A missing optional
 // file leaves the logged facts visible and can be retried on the next hover.
 export function useHoverData<T>(game: string | null, prefix: string) {
-  const file = locale === 'zh-CN' && (game === 'retail' || game === 'forever') ? prefix + game : null;
+  const file = locale !== 'en-US' && (game === 'retail' || game === 'forever') ? prefix + game : null;
   const [result, setResult] = useState<{ file: string; data: T }>();
   useEffect(() => {
     if (!file) return;

@@ -8,7 +8,9 @@ import type { SetRow } from '../overview/setOverviewModel';
 import { hitName, reportSpellName, rosterIndex } from '../reports/reportData';
 import { PlayerName } from '../reports/PlayerName';
 import { BossTile } from '../BossTile';
-import { BossSummaryExport } from '../raidSummary/BossSummaryExport';
+import { MemberReviewList } from '../raidSummary/LogSummary';
+import { memberReviews } from '../raidSummary/memberReviews';
+import { BossSummaryExport, useSetReview } from '../raidSummary/BossSummaryExport';
 import { RaidAssetsPanel } from './RaidAssetsPanel';
 import { RaidPerformancePanel, type RaidPerformanceSummary } from './RaidPerformancePanel';
 import { WipeDamageEvidence } from './WipeDamageEvidence';
@@ -102,6 +104,8 @@ export function RaidDiagnosis({ overview, fight, rows }: Props) {
   const available = first?.context.filter((entry) => entry.item === 'defensive' && (entry.state === 'available' || entry.state === 'never_used')) ?? [];
   const shownDeaths = wave?.deaths ?? deaths;
   const cut = overview.timeline.cutoffMs !== null || rows?.some(({ pull }) => pull.cutoffMs !== null);
+  const reviewIndices = rows && !cut && exportRows.length === rows.length ? exportRows.map(row => row.index).join() : '';
+  const setReports = useSetReview(log?.id, reviewIndices);
   const recurring = recurrent?.waveBlows[0];
   const mainBlow = wave?.killingBlows[0];
   const preparation = usePreparation(overview);
@@ -158,13 +162,15 @@ export function RaidDiagnosis({ overview, fight, rows }: Props) {
         ) : !dungeonRun && (
           <SummaryValue label={t('diagnosis.bossHp')} value={fight.bossHpPercent !== null ? formatPercent(fight.bossHpPercent) : t('diagnosis.noHp')} />
         )}
-        {log && exportRows.length > 0 && <BossSummaryExport key={`${log.id}:${exportRows.map(row => row.index).join(',')}`} log={log} rows={exportRows} />}
+        {log && exportRows.length > 0 && <BossSummaryExport key={`${log.id}:${exportRows.map(row => row.index).join(',')}`} log={log} rows={exportRows} prepared={setReports} />}
       </header>
       {!cut && !dungeonRun && <section className="panel panel-pad diagnosis-findings" aria-labelledby="diagnosis-findings-title">
         <h3 id="diagnosis-findings-title" className="h2">{t('diagnosis.summaryTitle')}</h3>
         {findings.length > 0 ? <ul>{findings.map(item => <li key={item.href}>
           <strong>{item.title}</strong><p>{item.body}</p><a href={item.href}>{item.link}</a>
         </li>)}</ul> : <p className="muted">{t(rows ? 'diagnosis.summaryNoWave' : 'diagnosis.summaryNoDeaths')}</p>}
+        {reviewIndices && (setReports === null ? <p className="muted">{t('diagnosis.performanceUnavailable')}</p> :
+          <MemberReviewList pending={!setReports} reviews={setReports ? memberReviews(setReports.performance, exportRows[0].name) : []} />)}
       </section>}
       {!cut && buffIndices && log && (log.dataGame === 'forever' || log.dataGame === 'retail') &&
         <RaidBuffPanel key={`${log.id}:${buffIndices}`} logId={log.id} indices={buffIndices} game={log.dataGame} />}

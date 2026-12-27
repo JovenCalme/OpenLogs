@@ -8,6 +8,7 @@ import { THEMES, type ThemeName } from '../theme';
 import { effectiveScale, SCALE_AT_BASE, UI_SIZES } from '../uiScale';
 import { type AvailableUpdate, fetchUpdate } from '../updateCheck';
 import { useAutoScale } from '../hooks/useAutoScale';
+import { LanguagePicker } from './chrome/LanguagePicker';
 import { LogDirectorySettings } from './LogDirectorySettings';
 import { WclSettings } from './wcl/WclSettings';
 
@@ -174,6 +175,8 @@ export function SettingsDialog() {
           </button>
         </div>
         <div className="settings-body">
+          <h3 className="cap settings-label">{t('settings.language')}</h3>
+          <LanguagePicker />
           <LogDirectorySettings />
           {WCL_ENABLED && <WclSettings />}
           <h3 className="cap settings-label">{t('theme.title')}</h3>

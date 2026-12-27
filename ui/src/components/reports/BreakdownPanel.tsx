@@ -13,7 +13,7 @@ import { RowsMenu } from '../filters/RowsMenu';
 import { captionOf } from '../filters/sides';
 import { classColor, gameClassColor } from '../overview/players';
 import { AbsorbMarks, absorbNote } from './absorbMarks';
-import { PlayerIcon } from './PlayerName';
+import { PlayerIcon, PlayerRoleIcon } from './PlayerName';
 import { RankedHead, SideActions } from './ReportParts';
 import { barWidth, rosterIndex } from './reportData';
 
@@ -209,7 +209,7 @@ function rowVisuals(tab: MetricTab, roster: Map<number, PlayerRef>) {
     const pet = rowPet(row.key);
     return (
       <span className="player-name" style={player ? { color: classColor(player.classToken) } : undefined}>
-        <span className="name-label">{rowLabel(row)}</span>
+        <span className="name-label" title={rowLabel(row)}>{rowLabel(row)}</span>
         {pet && <span className="ab-pet">{pet}</span>}
         {row.key.kind === 'ability' && row.key.rowKind === 'support' && <span className="rtag rtag-support">{t('report.supportTag')}</span>}
       </span>
@@ -228,17 +228,18 @@ interface RowInteraction {
 /** Shared ranked rows for the fight report and the raid overview. */
 export function BreakdownRows({
   tab, breakdown, title, unit, extraColumns = [], fill, total, onPreview, describedBy,
-  interaction, roster = rosterIndex(breakdown.roster), rowClassName, ranks,
+  interaction, roster = rosterIndex(breakdown.roster), rowClassName, ranks, showRoles,
 }: RowsProps & {
   interaction?: RowInteraction;
   roster?: Map<number, PlayerRef>;
+  showRoles?: boolean;
   rowClassName?: (row: GroupedRow) => string | undefined;
   ranks?: ReadonlyMap<GroupedRow, number>;
 }) {
   const columns = extraColumns.filter((column) => !column.hasValue || breakdown.rows.some(column.hasValue));
   const grid = extraGrid(columns);
   const top = Math.max(0, ...breakdown.rows.map((r) => r.amount));
-  const { icon, name, plainFill } = rowVisuals(tab, roster);
+  const { playerOf, icon, name, plainFill } = rowVisuals(tab, roster);
   return (
     <div className="scroll-x">
       <div className="report-rows breakdown-rows" data-metric={tab} style={grid} role="group" aria-label={t('breakdown.rowsOf', { title })}>
@@ -257,6 +258,7 @@ export function BreakdownRows({
           const amount = formatScaled(row.amount);
           const preview = onPreview?.(row);
           const onName = interaction?.nameAction(row);
+          const role = showRoles && playerOf(row)?.role;
           const cells = (
             <>
               <span className="num rrow-rank">{ranks?.get(row) ?? index + 1}</span>
@@ -274,6 +276,7 @@ export function BreakdownRows({
                 onMouseEnter={preview && ((event) => preview(event.currentTarget, event.currentTarget.closest<HTMLElement>('.rrow')))}
                 onMouseLeave={preview && (() => preview(null, null))}
               >
+                {role && <PlayerRoleIcon role={role} />}
                 {icon(row)}
                 {name(row)}
               </span>
