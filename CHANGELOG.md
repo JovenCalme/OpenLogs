@@ -2,6 +2,12 @@
 
 [Chinese edition releases](https://github.com/JovenCalme/OpenLogs/releases) · [Upstream history](https://github.com/Shaydera/OpenLogs/releases)
 
+## 1.1.31 - 2026-12-31
+
+- 首领战排行榜直接展开当前榜单的全部成员，随页面一起滚动。窗口较窄时，附加指标会自动换行。
+- 伤害输出、治疗、承受伤害、死亡、打断和驱散榜均可点击「导出榜单图」，将所选首领的完整排名按当前排序保存为 PNG。
+- 榜单图以职业色显示玩家姓名，保留职责图标和专精名称，优先显示专精图标，缺少专精图标时显示职业图标。
+
 ## 1.1.30 - 2026-12-27
 
 - 在首页、战斗页工具栏或设置中切换繁體中文、简体中文和 English。应用会记住语言选择，切换时无需重新打开日志。
