@@ -143,23 +143,63 @@
 .raid-selection span { margin-right: auto; }
 .raid-roster li label:has(input:enabled) { cursor: pointer; }
 .raid-roster li input { margin: 0; accent-color: var(--accent); }
-.raid-rankings { min-width: 0; }
+.raid-rankings { min-width: 0; container-type: inline-size; }
 .raid-rankings > header {
   flex-wrap: wrap;
   padding: 12px 14px;
   justify-content: space-between;
   font-size: 13px;
 }
-.raid-rankings h3 { margin: 0; font-size: 16px; }
+.raid-rankings h3 { margin: 0 auto 0 0; font-size: 16px; }
+.raid-rankings > header .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding-inline: 12px;
+  font-size: 13px;
+}
+.raid-rankings > header [role="status"] { flex-basis: 100%; text-align: end; }
 .raid-ranking-tabs { display: flex; flex-wrap: wrap; align-items: center; padding-inline: 6px 14px; border-block: 1px solid var(--line); }
 .raid-ranking-tabs .diagnosis-ranking-controls { margin: 4px 0; }
-.raid-ranking-results { max-height: 480px; overflow: auto; }
+.raid-ranking-results .scroll-box { max-height: none; overflow: visible; }
 .raid-ranking-results > .panel { border: none; }
 .raid-ranking-results .rrow-name { align-items: center; gap: 6px; }
-.raid-ranking-results .rrow-name .name-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.raid-ranking-results .rrow-name .name-label,
+.raid-ranking-results .kick-name,
+.raid-ranking-results .sd-name .player-name-text,
+.raid-ranking-results .sd-sub { white-space: normal; overflow-wrap: anywhere; }
 .raid-ranking-results .rrow-name .player-role-icon { width: 16px; height: 16px; }
-.raid-ranking-results .kick-prow { grid-template-columns: 30px 28px minmax(120px, 1fr) minmax(120px, 1.4fr); }
+.raid-ranking-results .kick-prows { min-width: 0; }
+.raid-ranking-results .kick-prow { grid-template-columns: 30px 28px minmax(0, 1fr) minmax(78px, 1.4fr); }
+.raid-ranking-results .sd-name { flex-wrap: wrap; gap: 3px 8px; }
 .raid-ranking-results .diagnosis-row-secondary { font-size: 11px; }
 .raid-ranking-results .rrow.diagnosis-review-row { background: var(--diagnosis-row-bg); }
 .raid-ranking-total { padding: 8px 14px; font-size: 13px; color: var(--muted); }
 .raid-ranking-total .num { color: var(--text); font-weight: 650; }
+
+/* Below the width of the full set of metric columns, keep numbers with their labels. */
+@container metric-report (690px <= width < 1090px) {
+  .raid-ranking-results .breakdown-rows { min-width: 0; }
+  .raid-ranking-results .rrow-head { display: none; }
+  .raid-ranking-results .rrow-static {
+    grid-template-columns: 28px minmax(150px, 190px) minmax(0, 1fr);
+    padding-block: 8px;
+    row-gap: 4px;
+  }
+  .raid-ranking-results .rrow-metrics {
+    grid-column: 2 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    justify-content: flex-end;
+  }
+  .raid-ranking-results .rrow-metric { display: inline-flex; gap: 6px; align-items: baseline; }
+  .raid-ranking-results .rrow-metric::before { content: attr(data-label); color: var(--muted); font-size: 11px; }
+}
+@container (width < 620px) {
+  .raid-rankings > header .muted { order: 1; flex-basis: 100%; }
+  .raid-ranking-results .sd-col-bar-sm { width: 18%; }
+  .raid-ranking-results .sd-col-num { width: 68px; }
+  .raid-ranking-results .sd-table :is(th, td) { padding-inline: 6px; white-space: normal; }
+}

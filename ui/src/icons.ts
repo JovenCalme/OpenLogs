@@ -25,6 +25,16 @@ const classTokens = new Map(classesSpecs.classes.map((c) => [c.id, c.token]));
 export const classTokenFor = (id: number) => classTokens.get(id) ?? null;
 const specIcons = new Set(classesSpecs.specs.map(spec => spec.icon));
 const playerIconUrl = (name: string) => `${import.meta.env.BASE_URL}player-icons/${name}.jpg`;
+
+/** PNG export must stay readable by canvas even when game icons resolve to a CDN. */
+export function localPlayerIcons(spec: string | null, token: string | null): string[] {
+  const urls: string[] = [];
+  const src = spec && iconSrc(specIcon(spec), iconTables());
+  if (src && new URL(src, document.baseURI).origin === location.origin) urls.push(src);
+  if (token && /^[a-z]+$/i.test(token)) urls.push(playerIconUrl(classIconName(token)));
+  return urls;
+}
+
 type BossPortrait = { mesh: string; directory?: string; portrait?: string; portraitFor?: number };
 const foreverBosses: Readonly<Record<string, BossPortrait>> = sceneCatalogue.forever.bosses;
 const nativePortrait = (boss?: BossPortrait) => boss?.directory && boss.portrait

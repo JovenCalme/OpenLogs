@@ -26,6 +26,28 @@ interface ReportRanking {
   rows: { name: string; value: string; detail: string; fraction: number }[];
 }
 
+interface Leaderboard {
+  player: string;
+  metric: string;
+  unit?: string;
+  share?: string;
+  rows: {
+    rank: number;
+    name: string;
+    role?: keyof typeof rolePaths | null;
+    spec?: string | null;
+    iconUrls?: string[];
+    nameColor?: string;
+    color?: string;
+    fraction: number;
+    value: string;
+    rate?: string;
+    share?: string;
+    detail?: string;
+    review?: boolean;
+  }[];
+}
+
 export interface RaidSummaryPng {
   title: string;
   subtitle?: string;
@@ -36,6 +58,7 @@ export interface RaidSummaryPng {
   conclusionTone?: ReportTone;
   kpis: readonly { label: string; value: string; detail?: string; tone?: ReportTone }[];
   rankings?: readonly ReportRanking[];
+  leaderboard?: Leaderboard;
   rankingNote?: string;
   sections: readonly { title: string; rows: readonly RaidSummaryPngRow[]; columns?: 1 | 2; tone?: ReportTone }[];
   footer?: string;
@@ -96,16 +119,35 @@ function textLines(ctx: CanvasRenderingContext2D, value: string, width: number):
   });
 }
 
-function reportLayout(ctx: CanvasRenderingContext2D, report: RaidSummaryPng, draw: boolean) {
+async function leaderboardIcons(rows: Leaderboard['rows']) {
+  const cache = new Map<string, Promise<HTMLImageElement | undefined>>();
+  return Promise.all(rows.map(async row => {
+    for (const src of row.iconUrls ?? []) {
+      let loading = cache.get(src);
+      if (!loading) {
+        const image = new Image();
+        image.crossOrigin = 'anonymous';
+        image.src = src;
+        loading = image.decode().then(() => image, () => undefined);
+        cache.set(src, loading);
+      }
+      const image = await loading;
+      if (image) return image;
+    }
+  }));
+}
+
+function reportLayout(ctx: CanvasRenderingContext2D, report: RaidSummaryPng, draw: boolean, icons: (HTMLImageElement | undefined)[] = []) {
   ctx.textBaseline = 'top';
   let painting = draw;
-  function write(text: string, x: number, y: number, width: number, size: number, color: string, heavy = false) {
+  function write(text: string, x: number, y: number, width: number, size: number, color: string, heavy = false, right = false) {
     ctx.font = `${heavy ? 700 : 400} ${size}px ${FONT}`;
     const lineHeight = Math.ceil(size * 1.45);
     const lines = textLines(ctx, text, width);
     if (painting) {
       ctx.fillStyle = color;
-      lines.forEach((line, index) => ctx.fillText(line, x, y + lineHeight * index));
+      ctx.textAlign = right ? 'right' : 'left';
+      lines.forEach((line, index) => ctx.fillText(line, right ? x + width : x, y + lineHeight * index));
     }
     return y + lines.length * lineHeight;
   }
@@ -256,6 +298,58 @@ function reportLayout(ctx: CanvasRenderingContext2D, report: RaidSummaryPng, dra
     return report.rankingNote ? write(report.rankingNote, MARGIN, end + 1, CONTENT, 16, PALETTE.secondary) : end;
   }
 
+  function leaderboard(table: Leaderboard, top: number) {
+    const left = MARGIN + 14;
+    const right = WIDTH - MARGIN - 14;
+    const iconX = left + 75;
+    const iconSize = 38;
+    const nameX = iconX + iconSize + 12;
+    const trackX = nameX + 242;
+    const shareX = right - 94;
+    const rateX = shareX - 124;
+    const valueX = (table.unit ? rateX : right) - 130;
+    function number(text: string, x: number, width: number, y: number, heading = false) {
+      return write(text, x, y, width, heading ? 16 : 19, heading ? PALETTE.secondary : PALETTE.primary, !heading, true);
+    }
+    const head = top + 10;
+    let next = Math.max(
+      write('#', left, head, 40, 16, PALETTE.secondary),
+      write(table.player, nameX, head, 230, 16, PALETTE.secondary),
+      write(table.metric, trackX, head, valueX - trackX + 120, 16, PALETTE.secondary),
+      table.unit ? number(table.unit, rateX, 110, head, true) : head,
+      table.share ? number(table.share, shareX, 94, head, true) : head,
+    ) + 9;
+    for (const [index, row] of table.rows.entries()) {
+      bar(MARGIN, next, CONTENT, 1, PALETTE.frame);
+      const y = next + 13;
+      const color = row.color || PALETTE.accent;
+      const center = y + (row.spec ? 23 : 17);
+      write(String(row.rank), left, center - 11, 42, 18, PALETTE.secondary, true);
+      if (row.role) glyph(rolePaths[row.role], left + 44, center - 11, row.role === 'healer' ? TONES.healing.ink : TONES.tank.ink);
+      const icon = icons[index];
+      if (icon) {
+        const iconY = center - iconSize / 2;
+        bar(iconX - 1, iconY - 1, iconSize + 2, iconSize + 2, color);
+        ctx.drawImage(icon, iconX, iconY, iconSize, iconSize);
+      }
+      let nameEnd = write(row.name, nameX, row.spec ? y : center - 11, 228, 19, row.nameColor || row.color || PALETTE.primary, true);
+      if (row.spec) nameEnd = write(row.spec, nameX, nameEnd, 228, 15, PALETTE.secondary);
+      const track = valueX - trackX - 10;
+      bar(trackX, y + 5, track, 13, PALETTE.frame);
+      bar(trackX, y + 5, track * row.fraction, 13, color);
+      let end = Math.max(
+        number(row.value, valueX, 116, y),
+        row.rate ? number(row.rate, rateX, 110, y) : y,
+        row.share ? number(row.share, shareX, 94, y) : y,
+      );
+      if (row.detail) end = write(row.detail, trackX, end, right - trackX, 15, row.review ? TONES.danger.ink : PALETTE.secondary);
+      next = Math.max(nameEnd, end, center + iconSize / 2) + 9;
+    }
+    bar(MARGIN, next, CONTENT, 1, PALETTE.frame);
+    return next;
+  }
+
+  if (report.leaderboard) y = leaderboard(report.leaderboard, y);
   for (const section of report.sections) {
     if (!section.rows.length) continue;
     const tone = section.tone ?? 'neutral';
@@ -292,7 +386,8 @@ export async function renderRaidSummaryPng(report: RaidSummaryPng): Promise<Blob
   ctx.fillStyle = PALETTE.backdrop;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.scale(scale, scale);
-  reportLayout(ctx, report, true);
+  const icons = report.leaderboard ? await leaderboardIcons(report.leaderboard.rows) : [];
+  reportLayout(ctx, report, true, icons);
   return canvasToPng(canvas);
 }
 

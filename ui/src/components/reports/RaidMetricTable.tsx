@@ -3,10 +3,10 @@ import { t } from '../../i18n/i18n';
 import type { MetricTab } from '../../store';
 import { PerformanceBenchmark } from '../diagnosis/RaidPerformancePanel';
 import type { PeerRow } from '../diagnosis/performance';
-import { BreakdownRows, NOTHING_LOGGED } from './BreakdownPanel';
+import { BreakdownRows, NOTHING_LOGGED, type ExtraColumn } from './BreakdownPanel';
 import { metricColumns } from './metricColumns';
 
-const headings = {
+export const raidMetricHeadings = {
   damage: ['tabs.damageDone', 'report.dps'],
   healing: ['tabs.healing', 'report.hps'],
   taken: ['tabs.damageTaken', 'report.dtps'],
@@ -20,8 +20,8 @@ interface Props {
 }
 
 export function RaidMetricTable({ tab, breakdown, performance, ranks }: Props) {
-  const [title, unit] = headings[tab];
-  const extraColumns = metricColumns(tab);
+  const [title, unit] = raidMetricHeadings[tab];
+  const extraColumns: ExtraColumn[] = metricColumns(tab);
   const peerPerformance = tab === 'taken' ? undefined : performance;
   const diagnosis = (row: GroupedRow) => row.key.kind === 'unit' && row.key.unit.kind === 'player'
     ? peerPerformance?.get(row.key.unit.actorId)

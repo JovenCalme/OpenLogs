@@ -12,8 +12,9 @@ function luminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-function contrast(a: string, b: string): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+function contrast(tokens: Record<string, string>, a: string, b: string): number {
+  const resolve = (value: string): string => (value.startsWith('var(--') ? resolve(tokens[value.slice(6, -1)]) : value);
+  const [hi, lo] = [luminance(resolve(a)), luminance(resolve(b))].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);
 }
 
@@ -58,17 +59,16 @@ describe('theme colours', () => {
     expect(classPairs).toHaveLength(13 * 4);
 
     const failures = [...FIXED_PAIRS, ...classPairs]
-      .map(([foreground, background, minimum]) => ({ pair: `${foreground} on ${background}`, ratio: contrast(tokens[foreground], tokens[background]), minimum }))
+      .map(([foreground, background, minimum]) => ({ pair: `${foreground} on ${background}`, ratio: contrast(tokens, tokens[foreground], tokens[background]), minimum }))
       .filter(({ ratio, minimum }) => !(ratio >= minimum));
     expect(failures).toEqual([]);
   });
 
   it.each(combinations)('give bar text 4.5:1 on every fill and the track in %s, %s', (theme, mode) => {
     const tokens = themeTokens(tokensCss, theme, mode);
-    const resolve = (value: string): string => (value.startsWith('var(--') ? resolve(tokens[value.slice(6, -1)]) : value);
     const fills = ['hp-fill', 'cast-fill', ...[...Object.values(POWER_TOKENS), 'other'].map((power) => `power-${power}`)];
     const failures = [...fills.map((fill) => [tokens[`${fill}-text`] ?? tokens['bar-text-on-fill'], tokens[fill], fill]), [tokens.text, tokens['bar-track'], 'bar-track']]
-      .map(([text, background, name]) => ({ name, ratio: contrast(resolve(text), resolve(background)) }))
+      .map(([text, background, name]) => ({ name, ratio: contrast(tokens, text, background) }))
       .filter(({ ratio }) => !(ratio >= TEXT));
     expect(failures).toEqual([]);
   });

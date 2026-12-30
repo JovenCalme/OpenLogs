@@ -1,48 +1,38 @@
 import { useEffect, useId, useLayoutEffect, useState } from 'react';
-import type { GroupedRow, LogView } from '../../api/types';
-import { formatAmount, formatInteger } from '../../i18n/format';
-import { t } from '../../i18n/i18n';
+import type { LogView } from '../../api/types';
+import { formatInteger } from '../../i18n/format';
+import { t, type MessageKey } from '../../i18n/i18n';
 import type { RaidSection } from '../../pulls/raidSections';
 import { useApp } from '../../store';
 import { RaidDeathTable } from '../deaths/RaidDeathTable';
-import { reviewFirst } from '../diagnosis/performance';
 import { RaidKickTable } from '../interrupts/InterruptsTab';
 import { RaidMetricTable } from '../reports/RaidMetricTable';
-import type { RaidSummaryPngRow } from './exportPng';
+import { exportRaidSummaryPng, RaidSummaryPngSizeError, type RaidSummaryPngRow } from './exportPng';
 import { memberReviews } from './memberReviews';
+import { orderedRanking, rankingSnapshot, rankingTabs as tabs, type RaidRanking, type RankingMetric as Metric } from './raidRanking';
 import { raidReports, type RaidReports } from './raidReports';
 
-const tabs = [
-  ['damage', 'tabs.damageDone'], ['healing', 'tabs.healing'], ['taken', 'tabs.damageTaken'],
-  ['deaths', 'tabs.deaths'], ['interrupts', 'kicks.interrupts'], ['dispels', 'kicks.dispels'],
-] as const;
-type Metric = typeof tabs[number][0];
 type Props = Pick<RaidSection, 'roster' | 'bosses'> & {
   log: LogView;
   name?: string;
   onReviews?: (rows: RaidSummaryPngRow[] | undefined) => void;
 };
 
-function Ranking({ data, metric, order, bosses }: { data: RaidReports; metric: Metric; order: string; bosses: Props['bosses'] }) {
-  const direction = order === 'asc' ? 1 : -1;
-  if (metric === 'deaths') {
-    const byPlayer = [...data.deaths.byPlayer].sort((a, b) => direction * (a.deaths - b.deaths));
+function Ranking({ ranking, bosses }: { ranking: RaidRanking; bosses: Props['bosses'] }) {
+  if (ranking.kind === 'deaths') {
     const names = new Map(bosses.flatMap(boss => boss.pulls.map(pull => [pull.index, boss.name] as const)));
-    return <RaidDeathTable report={{ ...data.deaths, byPlayer }} pullNames={names} />;
+    return <RaidDeathTable report={ranking.report} pullNames={names} />;
   }
-  if (metric === 'interrupts' || metric === 'dispels') {
-    const key = metric === 'interrupts' ? 'interruptRows' : 'dispelRows';
-    const rows = [...data.kicks[key]].sort((a, b) => direction * (a.count - b.count));
-    return <RaidKickTable kind={metric} report={{ ...data.kicks, [key]: rows }} />;
+  if (ranking.kind === 'kicks') {
+    return <RaidKickTable kind={ranking.metric} report={ranking.report} />;
   }
-  const breakdown = data[metric];
-  const performance = metric === 'taken' ? undefined : data.performance[metric];
-  const member = (row: GroupedRow) => row.key.kind === 'unit' && row.key.unit.kind === 'player'
-    ? performance?.get(row.key.unit.actorId) : undefined;
-  const ranks = new Map(breakdown.rows.map((row, i) => [row, i + 1]));
-  const rows = [...breakdown.rows].sort((a, b) => order === 'review'
-    ? reviewFirst(member(a), member(b)) : direction * (a.amount - b.amount));
-  return <RaidMetricTable tab={metric} breakdown={{ ...breakdown, rows }} performance={performance} ranks={ranks} />;
+  return <>
+    <div className="raid-ranking-total">
+      {t('raid.rankings.total')} <span className="num">{formatInteger(ranking.report.total)}</span>
+      {ranking.vehicle && <> · {ranking.vehicle}</>}
+    </div>
+    <RaidMetricTable tab={ranking.metric} breakdown={ranking.report} performance={ranking.performance} ranks={ranking.ranks} />
+  </>;
 }
 
 export function RaidRankings({ roster, bosses, log, name, onReviews }: Props) {
@@ -51,6 +41,8 @@ export function RaidRankings({ roster, bosses, log, name, onReviews }: Props) {
   const [orders, setOrders] = useState<Partial<Record<Metric, string>>>({});
   const order = orders[metric] ?? 'desc';
   const [retry, setRetry] = useState(0);
+  const [exporting, setExporting] = useState(false);
+  const [notice, setNotice] = useState<{ key: string; message: MessageKey }>();
   const [result, setResult] = useState<{ log: LogView; key: string; data: RaidReports | null }>();
   const opening = useApp(s => s.opening);
   const includeOverkill = useApp(s => s.includeOverkill);
@@ -91,6 +83,14 @@ export function RaidRankings({ roster, bosses, log, name, onReviews }: Props) {
   const message = !killed.size ? 'raid.rankings.noKills' : !selected ? 'raid.rankings.none'
     : data === undefined ? 'raid.rankings.loading' : 'raid.rankings.incomplete';
   const diagnostic = metric === 'damage' || metric === 'healing';
+  const scope = t('raid.rankings.scope', { selected, total: killed.size, count: indices.size });
+  const ranking = data && orderedRanking(data, metric, order);
+  const rankingKey = metric + order + key;
+  const orderLabels = {
+    desc: t(diagnostic ? 'diagnosis.rankingRate' : 'raid.rankings.desc'),
+    review: t('diagnosis.rankingReviewFirst'),
+    asc: t('raid.rankings.asc'),
+  };
   const reviewCount = (tab: Metric) => data && (tab === 'damage' || tab === 'healing')
     ? [...data.performance[tab].values()].filter(row => row.needsReview).length : 0;
 
@@ -99,6 +99,24 @@ export function RaidRankings({ roster, bosses, log, name, onReviews }: Props) {
     if (next.has(id)) next.delete(id);
     else next.add(id);
     setExcluded(next);
+  }
+
+  async function save() {
+    if (!ranking?.rows.length || exporting || opening) return;
+    setExporting(true);
+    setNotice(undefined);
+    try {
+      const saved = await exportRaidSummaryPng(rankingSnapshot(ranking, {
+        name, fileName: log.fileName, scope, order: orderLabels[order as keyof typeof orderLabels],
+        bosses: [...new Set(bosses.filter(boss => boss.pulls.some(pull => indices.has(pull.index))).map(boss => boss.name))],
+      }));
+      if (saved) setNotice({ key: rankingKey, message: 'raid.rankings.exportDone' });
+    } catch (error) {
+      setNotice({ key: rankingKey, message: error instanceof RaidSummaryPngSizeError
+        ? 'raid.rankings.exportTooLarge' : 'raid.rankings.exportFailed' });
+    } finally {
+      setExporting(false);
+    }
   }
 
   return <>
@@ -127,7 +145,14 @@ export function RaidRankings({ roster, bosses, log, name, onReviews }: Props) {
     <section className="panel raid-rankings" aria-label={t('raid.rankings.title')}>
       <header>
         <h3>{t('raid.rankings.title')}</h3>
-        <span className="muted" aria-live="polite">{t('raid.rankings.scope', { selected, total: killed.size, count: indices.size })}</span>
+        <span className="muted" aria-live="polite">{scope}</span>
+        <button type="button" className="btn" disabled={!ranking?.rows.length || exporting || !!opening} onClick={() => void save()}>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          {t(exporting ? 'raidSummary.exporting' : 'raid.rankings.export')}
+        </button>
+        {notice?.key === rankingKey && <span className="muted" role="status">{t(notice.message)}</span>}
       </header>
       <div className="raid-ranking-tabs">
         <div className="tabs" role="tablist" aria-label={t('raid.rankings.title')}>
@@ -151,25 +176,15 @@ export function RaidRankings({ roster, bosses, log, name, onReviews }: Props) {
         <div className="diagnosis-ranking-controls">
           <label>{t('diagnosis.rankingOrder')}
             <select value={order} onChange={event => setOrders({ ...orders, [metric]: event.currentTarget.value })}>
-              <option value="desc">{t(diagnostic ? 'diagnosis.rankingRate' : 'raid.rankings.desc')}</option>
-              {diagnostic && <option value="review">{t('diagnosis.rankingReviewFirst')}</option>}
-              <option value="asc">{t('raid.rankings.asc')}</option>
+              <option value="desc">{orderLabels.desc}</option>
+              {diagnostic && <option value="review">{orderLabels.review}</option>}
+              <option value="asc">{orderLabels.asc}</option>
             </select>
           </label>
         </div>
       </div>
-      <div role="tabpanel" id={id} aria-labelledby={id + metric} className="raid-ranking-results" key={metric + order + key}>
-        {data ? <>
-          {metric !== 'deaths' && metric !== 'interrupts' && metric !== 'dispels' &&
-            <div className="raid-ranking-total">
-              {t('raid.rankings.total')} <span className="num">{formatInteger(data[metric].total)}</span>
-              {metric === 'damage' && data.raidVehicleDamage > 0 && <>
-                {' · '}{t('report.raidVehicleDamage', { amount: formatAmount(data.raidVehicleDamage) })}
-                {data.vehicleDominant && <> · {t('raid.rankings.vehicleDominant')}</>}
-              </>}
-            </div>}
-          <Ranking data={data} metric={metric} order={order} bosses={bosses} />
-        </> : <div role="status" className="muted pad">{t(message)}{' '}
+      <div role="tabpanel" id={id} aria-labelledby={id + metric} className="raid-ranking-results" key={rankingKey}>
+        {ranking ? <Ranking ranking={ranking} bosses={bosses} /> : <div role="status" className="muted pad">{t(message)}{' '}
           {data === null && <button type="button" className="btn" onClick={() => setRetry(retry + 1)}>{t('view.retry')}</button>}
         </div>}
       </div>

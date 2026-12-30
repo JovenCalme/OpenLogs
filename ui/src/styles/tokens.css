@@ -99,20 +99,25 @@
   --wow-class-druid: #ff7c0a;
   --wow-class-demonhunter: #a330c9;
   --wow-class-evoker: #33937f;
+  /* The PNG always uses a dark background, even when the app is in light mode. */
+  --dark-class-deathknight: #e65a73;
+  --dark-class-shaman: #3d95f0;
+  --dark-class-demonhunter: #bc66de;
+  --dark-class-evoker: #3baa93;
   /* Report text needs contrast against theme surfaces. */
   --class-warrior: #c69b6d;
   --class-paladin: #f48cba;
   --class-hunter: #aad372;
   --class-rogue: #fff468;
   --class-priest: #ffffff;
-  --class-deathknight: #e65a73;
-  --class-shaman: #3d95f0;
+  --class-deathknight: var(--dark-class-deathknight);
+  --class-shaman: var(--dark-class-shaman);
   --class-mage: #3fc7eb;
   --class-warlock: #8788ee;
   --class-monk: #00ff98;
   --class-druid: #ff7c0a;
-  --class-demonhunter: #bc66de;
-  --class-evoker: #3baa93;
+  --class-demonhunter: var(--dark-class-demonhunter);
+  --class-evoker: var(--dark-class-evoker);
 
   /* Item qualities in their game hues (gear names and icon rings), adjusted for 4.5:1 on the panels. */
   --quality-poor: #9d9d9d;

@@ -245,6 +245,13 @@ function PerformanceRow({ row, rank, metric, end, raidTotal, maximumRate, split 
   </tr>;
 }
 
+export function benchmarkGroup(benchmark: NonNullable<RaidPerformanceRow['benchmark']>) {
+  const label = benchmark.kind === 'team' ? 'diagnosis.teamReference'
+    : benchmark.kind === 'spec' ? (benchmark.referenceOnly ? 'diagnosis.specReference' : 'diagnosis.specPeers')
+    : benchmark.referenceOnly ? 'diagnosis.roleReference' : 'diagnosis.rolePeers';
+  return t(label, { count: benchmark.peers });
+}
+
 export function PerformanceBenchmark({ row, showAlive }: { showAlive?: boolean; row?: Pick<RaidPerformanceRow, 'benchmark' | 'needsReview'> }) {
   const benchmark = row?.benchmark;
   const contribution = benchmark?.contribution;
@@ -254,9 +261,6 @@ export function PerformanceBenchmark({ row, showAlive }: { showAlive?: boolean; 
     other && [t(other.kind === 'role' ? 'diagnosis.rolePeers' : 'diagnosis.specPeers', { count: other.peers }),
       formatAmount(other.perSecond), formatPercent(other.differencePct)].join(' · '),
   ].filter(Boolean).join('\n') : undefined;
-  const label = benchmark?.kind === 'team' ? 'diagnosis.teamReference'
-    : benchmark?.kind === 'spec' ? (benchmark.referenceOnly ? 'diagnosis.specReference' : 'diagnosis.specPeers')
-    : benchmark?.referenceOnly ? 'diagnosis.roleReference' : 'diagnosis.rolePeers';
   return benchmark ? <>
       <span className="num">{formatAmount(benchmark.perSecond)}</span>{' '}
       <span className={row?.needsReview ? 'diagnosis-gap diagnosis-review-label num' : 'diagnosis-gap num'}
@@ -265,7 +269,7 @@ export function PerformanceBenchmark({ row, showAlive }: { showAlive?: boolean; 
         {benchmark.differencePct > 0 ? '+' : ''}{formatPercent(benchmark.differencePct)}
       </span>
       <span className="diagnosis-row-secondary" title={benchmark.referenceOnly ? t('diagnosis.referenceHint') : hint}>
-        {t(label, { count: benchmark.peers })}
+        {benchmarkGroup(benchmark)}
         {showAlive && contribution && <span className="review-alive" aria-label={t('raid.rankings.alive', { value: formatPercent(Math.round(contribution.alivePct)) })}>
           <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true"><path d={heartPath} /></svg>
           {formatPercent(Math.round(contribution.alivePct))}

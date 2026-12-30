@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { decodeSpellIcons } from './gameData';
-import { bossIcon, bossNpcIcon, classIcon, iconSrc, namedIcon, spellIcon } from './icons';
+import { bossIcon, bossNpcIcon, classIcon, iconSrc, localPlayerIcons, namedIcon, spellIcon } from './icons';
 
 const ICONS = 'https://render.worldofwarcraft.com/us/icons/56/';
 
 describe('iconSrc', () => {
+  it('keeps local player art in spec then class order for PNG export', () => {
+    expect(localPlayerIcons('spell_holy_magicalsentry', 'MAGE')).toEqual([
+      '/player-icons/spell_holy_magicalsentry.jpg', '/player-icons/classicon_mage.jpg',
+    ]);
+    expect(localPlayerIcons(null, 'MAGE')).toEqual(['/player-icons/classicon_mage.jpg']);
+    expect(localPlayerIcons('unknown-spec', null)).toEqual([]);
+  });
+
   const tables = {
     // Spells 5, 99 and 44425; 99 and 44425 share an icon.
     spells: decodeSpellIcons({ names: ['spell_normal', 'spell_holy_magicalsentry'], ids: [5, 94, 44326], icons: [0, 1, 1] }),
